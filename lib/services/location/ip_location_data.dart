@@ -6,7 +6,7 @@ part 'ip_location_data.freezed.dart';
 part 'ip_location_data.g.dart';
 
 @freezed
-class IpLocationData with _$IpLocationData {
+abstract class IpLocationData with _$IpLocationData {
   const factory IpLocationData({
     String? ip,
     String? hostname,
@@ -40,7 +40,7 @@ class IpLocationData with _$IpLocationData {
 }
 
 @freezed
-class Currency with _$Currency {
+abstract class Currency with _$Currency {
   const factory Currency({
     String? code,
     String? name,
@@ -51,7 +51,7 @@ class Currency with _$Currency {
 }
 
 @freezed
-class TimeZone with _$TimeZone {
+abstract class TimeZone with _$TimeZone {
   const factory TimeZone({
     String? name,
     int? offset,

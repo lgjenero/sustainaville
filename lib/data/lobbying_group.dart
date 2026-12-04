@@ -16,7 +16,7 @@ enum LobbyingGroupOfficeStyle {
 }
 
 @freezed
-class LobbyingGroup with _$LobbyingGroup {
+abstract class LobbyingGroup with _$LobbyingGroup {
   const factory LobbyingGroup({
     required String id,
     required String name,

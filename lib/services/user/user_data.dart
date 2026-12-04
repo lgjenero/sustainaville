@@ -36,7 +36,7 @@ enum OnboardingTooltip {
 }
 
 @freezed
-class UserData with _$UserData {
+abstract class UserData with _$UserData {
   const factory UserData({
     @Default('UN') String countryCode,
     @Default(0) int finishedLevel,

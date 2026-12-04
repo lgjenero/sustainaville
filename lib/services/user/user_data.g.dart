@@ -6,34 +6,33 @@ part of 'user_data.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$UserDataImpl _$$UserDataImplFromJson(Map<String, dynamic> json) =>
-    _$UserDataImpl(
-      countryCode: json['countryCode'] as String? ?? 'UN',
-      finishedLevel: (json['finishedLevel'] as num?)?.toInt() ?? 0,
-      achievements: (json['achievements'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
-          const [],
-      introShown: json['introShown'] as bool? ?? false,
-      onboardingTooltipsShown:
-          (json['onboardingTooltipsShown'] as List<dynamic>?)
-                  ?.map((e) => $enumDecode(_$OnboardingTooltipEnumMap, e))
-                  .toSet() ??
-              const {},
-      flag: json['flag'] as String? ?? 'UN',
-    );
+_UserData _$UserDataFromJson(Map<String, dynamic> json) => _UserData(
+  countryCode: json['countryCode'] as String? ?? 'UN',
+  finishedLevel: (json['finishedLevel'] as num?)?.toInt() ?? 0,
+  achievements:
+      (json['achievements'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
+  introShown: json['introShown'] as bool? ?? false,
+  onboardingTooltipsShown:
+      (json['onboardingTooltipsShown'] as List<dynamic>?)
+          ?.map((e) => $enumDecode(_$OnboardingTooltipEnumMap, e))
+          .toSet() ??
+      const {},
+  flag: json['flag'] as String? ?? 'UN',
+);
 
-Map<String, dynamic> _$$UserDataImplToJson(_$UserDataImpl instance) =>
-    <String, dynamic>{
-      'countryCode': instance.countryCode,
-      'finishedLevel': instance.finishedLevel,
-      'achievements': instance.achievements,
-      'introShown': instance.introShown,
-      'onboardingTooltipsShown': instance.onboardingTooltipsShown
-          .map((e) => _$OnboardingTooltipEnumMap[e]!)
-          .toList(),
-      'flag': instance.flag,
-    };
+Map<String, dynamic> _$UserDataToJson(_UserData instance) => <String, dynamic>{
+  'countryCode': instance.countryCode,
+  'finishedLevel': instance.finishedLevel,
+  'achievements': instance.achievements,
+  'introShown': instance.introShown,
+  'onboardingTooltipsShown': instance.onboardingTooltipsShown
+      .map((e) => _$OnboardingTooltipEnumMap[e]!)
+      .toList(),
+  'flag': instance.flag,
+};
 
 const _$OnboardingTooltipEnumMap = {
   OnboardingTooltip.reps: 'reps',

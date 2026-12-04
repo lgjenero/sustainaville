@@ -6,33 +6,79 @@ part of 'auth_service.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$authServiceHash() => r'49d5f3167ba1b3e2594d6447218c2de3421024e6';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [authService].
 @ProviderFor(authService)
-final authServiceProvider = AutoDisposeProvider<AuthService>.internal(
-  authService,
-  name: r'authServiceProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$authServiceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final authServiceProvider = AuthServiceProvider._();
 
-typedef AuthServiceRef = AutoDisposeProviderRef<AuthService>;
-String _$loggedInUserHash() => r'59828c749ceb4fdedf4f3c2c62b78fdbbd1117ed';
+final class AuthServiceProvider
+    extends $FunctionalProvider<AuthService, AuthService, AuthService>
+    with $Provider<AuthService> {
+  AuthServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'authServiceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-/// See also [loggedInUser].
+  @override
+  String debugGetCreateSourceHash() => _$authServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<AuthService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AuthService create(Ref ref) {
+    return authService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AuthService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AuthService>(value),
+    );
+  }
+}
+
+String _$authServiceHash() => r'3f6e8068b4408c3e4da27dbb44303a38c6ce53b8';
+
 @ProviderFor(loggedInUser)
-final loggedInUserProvider = AutoDisposeStreamProvider<User?>.internal(
-  loggedInUser,
-  name: r'loggedInUserProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$loggedInUserHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final loggedInUserProvider = LoggedInUserProvider._();
 
-typedef LoggedInUserRef = AutoDisposeStreamProviderRef<User?>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+final class LoggedInUserProvider
+    extends $FunctionalProvider<AsyncValue<User?>, User?, Stream<User?>>
+    with $FutureModifier<User?>, $StreamProvider<User?> {
+  LoggedInUserProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'loggedInUserProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$loggedInUserHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<User?> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<User?> create(Ref ref) {
+    return loggedInUser(ref);
+  }
+}
+
+String _$loggedInUserHash() => r'871622cb9f32a937ce395802257b26d2f9f467cc';

@@ -6,21 +6,52 @@ part of 'ip_location_service.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$ipLocationServiceHash() => r'5b91b1a8c2e858fd9575bfa8ecfc77d2ff53787c';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [ipLocationService].
 @ProviderFor(ipLocationService)
-final ipLocationServiceProvider =
-    AutoDisposeProvider<IpLocationService>.internal(
-  ipLocationService,
-  name: r'ipLocationServiceProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$ipLocationServiceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final ipLocationServiceProvider = IpLocationServiceProvider._();
 
-typedef IpLocationServiceRef = AutoDisposeProviderRef<IpLocationService>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+final class IpLocationServiceProvider
+    extends
+        $FunctionalProvider<
+          IpLocationService,
+          IpLocationService,
+          IpLocationService
+        >
+    with $Provider<IpLocationService> {
+  IpLocationServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'ipLocationServiceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$ipLocationServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<IpLocationService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  IpLocationService create(Ref ref) {
+    return ipLocationService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(IpLocationService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<IpLocationService>(value),
+    );
+  }
+}
+
+String _$ipLocationServiceHash() => r'160c4a13d69744db9cdcd40268109b9eb98909e6';

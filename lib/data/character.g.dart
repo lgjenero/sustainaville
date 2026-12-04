@@ -6,9 +6,8 @@ part of 'character.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ChararcterDesignImpl _$$ChararcterDesignImplFromJson(
-        Map<String, dynamic> json) =>
-    _$ChararcterDesignImpl(
+_ChararcterDesign _$ChararcterDesignFromJson(Map<String, dynamic> json) =>
+    _ChararcterDesign(
       body: json['body'] as String,
       hair: json['hair'] as String,
       hairColor: json['hairColor'] as String,
@@ -19,8 +18,7 @@ _$ChararcterDesignImpl _$$ChararcterDesignImplFromJson(
       hat: json['hat'] as String?,
     );
 
-Map<String, dynamic> _$$ChararcterDesignImplToJson(
-        _$ChararcterDesignImpl instance) =>
+Map<String, dynamic> _$ChararcterDesignToJson(_ChararcterDesign instance) =>
     <String, dynamic>{
       'body': instance.body,
       'hair': instance.hair,
@@ -32,14 +30,13 @@ Map<String, dynamic> _$$ChararcterDesignImplToJson(
       'hat': instance.hat,
     };
 
-_$CharacterImpl _$$CharacterImplFromJson(Map<String, dynamic> json) =>
-    _$CharacterImpl(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      design: ChararcterDesign.fromJson(json['design'] as Map<String, dynamic>),
-    );
+_Character _$CharacterFromJson(Map<String, dynamic> json) => _Character(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  design: ChararcterDesign.fromJson(json['design'] as Map<String, dynamic>),
+);
 
-Map<String, dynamic> _$$CharacterImplToJson(_$CharacterImpl instance) =>
+Map<String, dynamic> _$CharacterToJson(_Character instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,

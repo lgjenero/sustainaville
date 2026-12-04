@@ -7,7 +7,7 @@ part 'constituency.freezed.dart';
 part 'constituency.g.dart';
 
 @freezed
-class Constituency with _$Constituency {
+abstract class Constituency with _$Constituency {
   const factory Constituency({
     required String id,
     required String name,

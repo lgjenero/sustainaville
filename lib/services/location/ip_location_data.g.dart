@@ -6,8 +6,8 @@ part of 'ip_location_data.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$IpLocationDataImpl _$$IpLocationDataImplFromJson(Map<String, dynamic> json) =>
-    _$IpLocationDataImpl(
+_IpLocationData _$IpLocationDataFromJson(Map<String, dynamic> json) =>
+    _IpLocationData(
       ip: json['ip'] as String?,
       hostname: json['hostname'] as String?,
       continentCode: json['continent_code'] as String?,
@@ -40,8 +40,7 @@ _$IpLocationDataImpl _$$IpLocationDataImplFromJson(Map<String, dynamic> json) =>
           : TimeZone.fromJson(json['time_zone'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$$IpLocationDataImplToJson(
-        _$IpLocationDataImpl instance) =>
+Map<String, dynamic> _$IpLocationDataToJson(_IpLocationData instance) =>
     <String, dynamic>{
       'ip': instance.ip,
       'hostname': instance.hostname,
@@ -71,36 +70,32 @@ Map<String, dynamic> _$$IpLocationDataImplToJson(
       'time_zone': instance.timeZone?.toJson(),
     };
 
-_$CurrencyImpl _$$CurrencyImplFromJson(Map<String, dynamic> json) =>
-    _$CurrencyImpl(
-      code: json['code'] as String?,
-      name: json['name'] as String?,
-      symbol: json['symbol'] as String?,
-    );
+_Currency _$CurrencyFromJson(Map<String, dynamic> json) => _Currency(
+  code: json['code'] as String?,
+  name: json['name'] as String?,
+  symbol: json['symbol'] as String?,
+);
 
-Map<String, dynamic> _$$CurrencyImplToJson(_$CurrencyImpl instance) =>
-    <String, dynamic>{
-      'code': instance.code,
-      'name': instance.name,
-      'symbol': instance.symbol,
-    };
+Map<String, dynamic> _$CurrencyToJson(_Currency instance) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'symbol': instance.symbol,
+};
 
-_$TimeZoneImpl _$$TimeZoneImplFromJson(Map<String, dynamic> json) =>
-    _$TimeZoneImpl(
-      name: json['name'] as String?,
-      offset: (json['offset'] as num?)?.toInt(),
-      currentTime: json['current_time'] as String?,
-      currentTimeUnix: (json['current_time_unix'] as num?)?.toDouble(),
-      isDst: json['is_dst'] as bool?,
-      dstSavings: (json['dst_savings'] as num?)?.toInt(),
-    );
+_TimeZone _$TimeZoneFromJson(Map<String, dynamic> json) => _TimeZone(
+  name: json['name'] as String?,
+  offset: (json['offset'] as num?)?.toInt(),
+  currentTime: json['current_time'] as String?,
+  currentTimeUnix: (json['current_time_unix'] as num?)?.toDouble(),
+  isDst: json['is_dst'] as bool?,
+  dstSavings: (json['dst_savings'] as num?)?.toInt(),
+);
 
-Map<String, dynamic> _$$TimeZoneImplToJson(_$TimeZoneImpl instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'offset': instance.offset,
-      'current_time': instance.currentTime,
-      'current_time_unix': instance.currentTimeUnix,
-      'is_dst': instance.isDst,
-      'dst_savings': instance.dstSavings,
-    };
+Map<String, dynamic> _$TimeZoneToJson(_TimeZone instance) => <String, dynamic>{
+  'name': instance.name,
+  'offset': instance.offset,
+  'current_time': instance.currentTime,
+  'current_time_unix': instance.currentTimeUnix,
+  'is_dst': instance.isDst,
+  'dst_savings': instance.dstSavings,
+};

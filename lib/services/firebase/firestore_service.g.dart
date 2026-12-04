@@ -6,20 +6,51 @@ part of 'firestore_service.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$firestoreServiceHash() => r'1d930b735b7add2ebd14cf4d14a0d9229f89adb6';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [firestoreService].
 @ProviderFor(firestoreService)
-final firestoreServiceProvider = AutoDisposeProvider<FirestoreService>.internal(
-  firestoreService,
-  name: r'firestoreServiceProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$firestoreServiceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final firestoreServiceProvider = FirestoreServiceProvider._();
 
-typedef FirestoreServiceRef = AutoDisposeProviderRef<FirestoreService>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+final class FirestoreServiceProvider
+    extends
+        $FunctionalProvider<
+          FirestoreService,
+          FirestoreService,
+          FirestoreService
+        >
+    with $Provider<FirestoreService> {
+  FirestoreServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'firestoreServiceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$firestoreServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<FirestoreService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  FirestoreService create(Ref ref) {
+    return firestoreService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FirestoreService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FirestoreService>(value),
+    );
+  }
+}
+
+String _$firestoreServiceHash() => r'd58dec34927e1728938961a32662ed04726c2318';

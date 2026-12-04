@@ -8,7 +8,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'ip_location_service.g.dart';
 
 @riverpod
-IpLocationService ipLocationService(IpLocationServiceRef ref) {
+IpLocationService ipLocationService(Ref ref) {
   return IpLocationService.instance;
 }
 

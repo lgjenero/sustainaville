@@ -6,7 +6,7 @@ part 'room.g.dart';
 enum RoomFurniturePosition { left, right, back, center }
 
 @freezed
-class RoomFurniture with _$RoomFurniture {
+abstract class RoomFurniture with _$RoomFurniture {
   const factory RoomFurniture({
     required String type,
     required RoomFurniturePosition position,
@@ -16,7 +16,7 @@ class RoomFurniture with _$RoomFurniture {
 }
 
 @freezed
-class RoomWindows with _$RoomWindows {
+abstract class RoomWindows with _$RoomWindows {
   const factory RoomWindows({
     required String type,
     required int count,
@@ -26,7 +26,7 @@ class RoomWindows with _$RoomWindows {
 }
 
 @freezed
-class RoomDesign with _$RoomDesign {
+abstract class RoomDesign with _$RoomDesign {
   const factory RoomDesign({
     required String size,
     required String walls,
@@ -39,7 +39,7 @@ class RoomDesign with _$RoomDesign {
 }
 
 @freezed
-class Room with _$Room {
+abstract class Room with _$Room {
   const factory Room({
     required String id,
     required String name,

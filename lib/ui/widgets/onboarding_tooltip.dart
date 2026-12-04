@@ -40,23 +40,25 @@ class OnboardingTooltipWidget extends ConsumerWidget {
     });
 
     return SuperTooltip(
-      backgroundColor: AppColors.gameBackground,
-      borderColor: AppColors.gameForeground,
-      borderWidth: 3,
-      hasShadow: false,
-      showBarrier: true,
+      style: const TooltipStyle(
+        backgroundColor: AppColors.gameBackground,
+        borderColor: AppColors.gameForeground,
+        borderWidth: 3,
+        hasShadow: false,
+      ),
+      barrierConfig: const BarrierConfiguration(show: true),
       content: Text(
         message,
         style: const TextStyle(fontFamily: 'VT323', fontSize: 24),
       ),
-      arrowTipDistance: 30,
-      popupDirection: direction,
+      arrowConfig: const ArrowConfiguration(tipDistance: 30),
+      positionConfig: PositionConfiguration(preferredDirection: direction),
       controller: ref.read(onboardingTooltipsProvider).tooltipControllers[type],
       onHide: () {
         ref.read(onboardingTooltipsProvider.notifier).markTooltipAsShown(type);
         onHide?.call();
       },
-      fadeInDuration: const Duration(milliseconds: 600),
+      animationConfig: const AnimationConfiguration(fadeInDuration: Duration(milliseconds: 600)),
       child: child,
     );
   }

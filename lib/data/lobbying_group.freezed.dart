@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'lobbying_group.dart';
@@ -9,351 +9,325 @@ part of 'lobbying_group.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
-LobbyingGroup _$LobbyingGroupFromJson(Map<String, dynamic> json) {
-  return _LobbyingGroup.fromJson(json);
-}
 
 /// @nodoc
 mixin _$LobbyingGroup {
-  String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  @StringConverter()
-  String get agenda => throw _privateConstructorUsedError;
-  @StringConverter()
-  String get areasOfInfluence => throw _privateConstructorUsedError;
-  Character get leader => throw _privateConstructorUsedError;
-  String get officeStyle => throw _privateConstructorUsedError;
-  @StringListConverter()
-  List<String> get supportBase => throw _privateConstructorUsedError;
-  String get influenceLevel => throw _privateConstructorUsedError;
-  String get financialStrength => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $LobbyingGroupCopyWith<LobbyingGroup> get copyWith =>
-      throw _privateConstructorUsedError;
+ String get id; String get name;@StringConverter() String get agenda;@StringConverter() String get areasOfInfluence; Character get leader; String get officeStyle;@StringListConverter() List<String> get supportBase; String get influenceLevel; String get financialStrength;
+/// Create a copy of LobbyingGroup
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LobbyingGroupCopyWith<LobbyingGroup> get copyWith => _$LobbyingGroupCopyWithImpl<LobbyingGroup>(this as LobbyingGroup, _$identity);
+
+  /// Serializes this LobbyingGroup to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as LobbyingGroup;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LobbyingGroup&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.agenda, _this.agenda) || other.agenda == _this.agenda)&&(identical(other.areasOfInfluence, _this.areasOfInfluence) || other.areasOfInfluence == _this.areasOfInfluence)&&(identical(other.leader, _this.leader) || other.leader == _this.leader)&&(identical(other.officeStyle, _this.officeStyle) || other.officeStyle == _this.officeStyle)&&const DeepCollectionEquality().equals(other.supportBase, _this.supportBase)&&(identical(other.influenceLevel, _this.influenceLevel) || other.influenceLevel == _this.influenceLevel)&&(identical(other.financialStrength, _this.financialStrength) || other.financialStrength == _this.financialStrength));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as LobbyingGroup;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.agenda,_this.areasOfInfluence,_this.leader,_this.officeStyle,const DeepCollectionEquality().hash(_this.supportBase),_this.influenceLevel,_this.financialStrength);
+}
+
+@override
+String toString() {
+  final _this = this as LobbyingGroup;
+  return 'LobbyingGroup(id: ${_this.id}, name: ${_this.name}, agenda: ${_this.agenda}, areasOfInfluence: ${_this.areasOfInfluence}, leader: ${_this.leader}, officeStyle: ${_this.officeStyle}, supportBase: ${_this.supportBase}, influenceLevel: ${_this.influenceLevel}, financialStrength: ${_this.financialStrength})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $LobbyingGroupCopyWith<$Res> {
-  factory $LobbyingGroupCopyWith(
-          LobbyingGroup value, $Res Function(LobbyingGroup) then) =
-      _$LobbyingGroupCopyWithImpl<$Res, LobbyingGroup>;
-  @useResult
-  $Res call(
-      {String id,
-      String name,
-      @StringConverter() String agenda,
-      @StringConverter() String areasOfInfluence,
-      Character leader,
-      String officeStyle,
-      @StringListConverter() List<String> supportBase,
-      String influenceLevel,
-      String financialStrength});
+abstract mixin class $LobbyingGroupCopyWith<$Res>  {
+  factory $LobbyingGroupCopyWith(LobbyingGroup value, $Res Function(LobbyingGroup) _then) = _$LobbyingGroupCopyWithImpl;
+@useResult
+$Res call({
+ String id, String name,@StringConverter() String agenda,@StringConverter() String areasOfInfluence, Character leader, String officeStyle,@StringListConverter() List<String> supportBase, String influenceLevel, String financialStrength
+});
 
-  $CharacterCopyWith<$Res> get leader;
+
+$CharacterCopyWith<$Res> get leader;
+
 }
-
 /// @nodoc
-class _$LobbyingGroupCopyWithImpl<$Res, $Val extends LobbyingGroup>
+class _$LobbyingGroupCopyWithImpl<$Res>
     implements $LobbyingGroupCopyWith<$Res> {
-  _$LobbyingGroupCopyWithImpl(this._value, this._then);
+  _$LobbyingGroupCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final LobbyingGroup _self;
+  final $Res Function(LobbyingGroup) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? agenda = null,
-    Object? areasOfInfluence = null,
-    Object? leader = null,
-    Object? officeStyle = null,
-    Object? supportBase = null,
-    Object? influenceLevel = null,
-    Object? financialStrength = null,
-  }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      agenda: null == agenda
-          ? _value.agenda
-          : agenda // ignore: cast_nullable_to_non_nullable
-              as String,
-      areasOfInfluence: null == areasOfInfluence
-          ? _value.areasOfInfluence
-          : areasOfInfluence // ignore: cast_nullable_to_non_nullable
-              as String,
-      leader: null == leader
-          ? _value.leader
-          : leader // ignore: cast_nullable_to_non_nullable
-              as Character,
-      officeStyle: null == officeStyle
-          ? _value.officeStyle
-          : officeStyle // ignore: cast_nullable_to_non_nullable
-              as String,
-      supportBase: null == supportBase
-          ? _value.supportBase
-          : supportBase // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      influenceLevel: null == influenceLevel
-          ? _value.influenceLevel
-          : influenceLevel // ignore: cast_nullable_to_non_nullable
-              as String,
-      financialStrength: null == financialStrength
-          ? _value.financialStrength
-          : financialStrength // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $CharacterCopyWith<$Res> get leader {
-    return $CharacterCopyWith<$Res>(_value.leader, (value) {
-      return _then(_value.copyWith(leader: value) as $Val);
-    });
-  }
+/// Create a copy of LobbyingGroup
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? agenda = null,Object? areasOfInfluence = null,Object? leader = null,Object? officeStyle = null,Object? supportBase = null,Object? influenceLevel = null,Object? financialStrength = null,}) {
+  return _then(LobbyingGroup(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,agenda: null == agenda ? _self.agenda : agenda // ignore: cast_nullable_to_non_nullable
+as String,areasOfInfluence: null == areasOfInfluence ? _self.areasOfInfluence : areasOfInfluence // ignore: cast_nullable_to_non_nullable
+as String,leader: null == leader ? _self.leader : leader // ignore: cast_nullable_to_non_nullable
+as Character,officeStyle: null == officeStyle ? _self.officeStyle : officeStyle // ignore: cast_nullable_to_non_nullable
+as String,supportBase: null == supportBase ? _self.supportBase : supportBase // ignore: cast_nullable_to_non_nullable
+as List<String>,influenceLevel: null == influenceLevel ? _self.influenceLevel : influenceLevel // ignore: cast_nullable_to_non_nullable
+as String,financialStrength: null == financialStrength ? _self.financialStrength : financialStrength // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+/// Create a copy of LobbyingGroup
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CharacterCopyWith<$Res> get leader {
+  
+  return $CharacterCopyWith<$Res>(_self.leader, (value) {
+    return _then(_self.copyWith(leader: value));
+  });
+}
 }
 
-/// @nodoc
-abstract class _$$LobbyingGroupImplCopyWith<$Res>
-    implements $LobbyingGroupCopyWith<$Res> {
-  factory _$$LobbyingGroupImplCopyWith(
-          _$LobbyingGroupImpl value, $Res Function(_$LobbyingGroupImpl) then) =
-      __$$LobbyingGroupImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {String id,
-      String name,
-      @StringConverter() String agenda,
-      @StringConverter() String areasOfInfluence,
-      Character leader,
-      String officeStyle,
-      @StringListConverter() List<String> supportBase,
-      String influenceLevel,
-      String financialStrength});
 
-  @override
-  $CharacterCopyWith<$Res> get leader;
+/// Adds pattern-matching-related methods to [LobbyingGroup].
+extension LobbyingGroupPatterns on LobbyingGroup {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LobbyingGroup value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LobbyingGroup() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LobbyingGroup value)  $default,){
+final _that = this;
+switch (_that) {
+case _LobbyingGroup():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LobbyingGroup value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LobbyingGroup() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name, @StringConverter()  String agenda, @StringConverter()  String areasOfInfluence,  Character leader,  String officeStyle, @StringListConverter()  List<String> supportBase,  String influenceLevel,  String financialStrength)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LobbyingGroup() when $default != null:
+return $default(_that.id,_that.name,_that.agenda,_that.areasOfInfluence,_that.leader,_that.officeStyle,_that.supportBase,_that.influenceLevel,_that.financialStrength);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name, @StringConverter()  String agenda, @StringConverter()  String areasOfInfluence,  Character leader,  String officeStyle, @StringListConverter()  List<String> supportBase,  String influenceLevel,  String financialStrength)  $default,) {final _that = this;
+switch (_that) {
+case _LobbyingGroup():
+return $default(_that.id,_that.name,_that.agenda,_that.areasOfInfluence,_that.leader,_that.officeStyle,_that.supportBase,_that.influenceLevel,_that.financialStrength);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name, @StringConverter()  String agenda, @StringConverter()  String areasOfInfluence,  Character leader,  String officeStyle, @StringListConverter()  List<String> supportBase,  String influenceLevel,  String financialStrength)?  $default,) {final _that = this;
+switch (_that) {
+case _LobbyingGroup() when $default != null:
+return $default(_that.id,_that.name,_that.agenda,_that.areasOfInfluence,_that.leader,_that.officeStyle,_that.supportBase,_that.influenceLevel,_that.financialStrength);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-class __$$LobbyingGroupImplCopyWithImpl<$Res>
-    extends _$LobbyingGroupCopyWithImpl<$Res, _$LobbyingGroupImpl>
-    implements _$$LobbyingGroupImplCopyWith<$Res> {
-  __$$LobbyingGroupImplCopyWithImpl(
-      _$LobbyingGroupImpl _value, $Res Function(_$LobbyingGroupImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? agenda = null,
-    Object? areasOfInfluence = null,
-    Object? leader = null,
-    Object? officeStyle = null,
-    Object? supportBase = null,
-    Object? influenceLevel = null,
-    Object? financialStrength = null,
-  }) {
-    return _then(_$LobbyingGroupImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      agenda: null == agenda
-          ? _value.agenda
-          : agenda // ignore: cast_nullable_to_non_nullable
-              as String,
-      areasOfInfluence: null == areasOfInfluence
-          ? _value.areasOfInfluence
-          : areasOfInfluence // ignore: cast_nullable_to_non_nullable
-              as String,
-      leader: null == leader
-          ? _value.leader
-          : leader // ignore: cast_nullable_to_non_nullable
-              as Character,
-      officeStyle: null == officeStyle
-          ? _value.officeStyle
-          : officeStyle // ignore: cast_nullable_to_non_nullable
-              as String,
-      supportBase: null == supportBase
-          ? _value._supportBase
-          : supportBase // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      influenceLevel: null == influenceLevel
-          ? _value.influenceLevel
-          : influenceLevel // ignore: cast_nullable_to_non_nullable
-              as String,
-      financialStrength: null == financialStrength
-          ? _value.financialStrength
-          : financialStrength // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$LobbyingGroupImpl implements _LobbyingGroup {
-  const _$LobbyingGroupImpl(
-      {required this.id,
-      required this.name,
-      @StringConverter() required this.agenda,
-      @StringConverter() required this.areasOfInfluence,
-      required this.leader,
-      required this.officeStyle,
-      @StringListConverter() required final List<String> supportBase,
-      required this.influenceLevel,
-      required this.financialStrength})
-      : _supportBase = supportBase;
 
-  factory _$LobbyingGroupImpl.fromJson(Map<String, dynamic> json) =>
-      _$$LobbyingGroupImplFromJson(json);
+class _LobbyingGroup implements LobbyingGroup {
+  const _LobbyingGroup({required this.id, required this.name, @StringConverter() required this.agenda, @StringConverter() required this.areasOfInfluence, required this.leader, required this.officeStyle, @StringListConverter() required  List<String> supportBase, required this.influenceLevel, required this.financialStrength}): _supportBase = supportBase;
+  factory _LobbyingGroup.fromJson(Map<String, dynamic> json) => _$LobbyingGroupFromJson(json);
 
-  @override
-  final String id;
-  @override
-  final String name;
-  @override
-  @StringConverter()
-  final String agenda;
-  @override
-  @StringConverter()
-  final String areasOfInfluence;
-  @override
-  final Character leader;
-  @override
-  final String officeStyle;
-  final List<String> _supportBase;
-  @override
-  @StringListConverter()
-  List<String> get supportBase {
-    if (_supportBase is EqualUnmodifiableListView) return _supportBase;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_supportBase);
-  }
+@override final  String id;
+@override final  String name;
+@override@StringConverter() final  String agenda;
+@override@StringConverter() final  String areasOfInfluence;
+@override final  Character leader;
+@override final  String officeStyle;
+ final  List<String> _supportBase;
+@override@StringListConverter() List<String> get supportBase {
+  if (_supportBase is EqualUnmodifiableListView) return _supportBase;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_supportBase);
+}
 
-  @override
-  final String influenceLevel;
-  @override
-  final String financialStrength;
+@override final  String influenceLevel;
+@override final  String financialStrength;
 
-  @override
-  String toString() {
+/// Create a copy of LobbyingGroup
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LobbyingGroupCopyWith<_LobbyingGroup> get copyWith => __$LobbyingGroupCopyWithImpl<_LobbyingGroup>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LobbyingGroupToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LobbyingGroup&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.agenda, agenda) || other.agenda == agenda)&&(identical(other.areasOfInfluence, areasOfInfluence) || other.areasOfInfluence == areasOfInfluence)&&(identical(other.leader, leader) || other.leader == leader)&&(identical(other.officeStyle, officeStyle) || other.officeStyle == officeStyle)&&const DeepCollectionEquality().equals(other.supportBase, _supportBase)&&(identical(other.influenceLevel, influenceLevel) || other.influenceLevel == influenceLevel)&&(identical(other.financialStrength, financialStrength) || other.financialStrength == financialStrength));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,name,agenda,areasOfInfluence,leader,officeStyle,const DeepCollectionEquality().hash(_supportBase),influenceLevel,financialStrength);
+}
+
+@override
+String toString() {
     return 'LobbyingGroup(id: $id, name: $name, agenda: $agenda, areasOfInfluence: $areasOfInfluence, leader: $leader, officeStyle: $officeStyle, supportBase: $supportBase, influenceLevel: $influenceLevel, financialStrength: $financialStrength)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LobbyingGroupImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.agenda, agenda) || other.agenda == agenda) &&
-            (identical(other.areasOfInfluence, areasOfInfluence) ||
-                other.areasOfInfluence == areasOfInfluence) &&
-            (identical(other.leader, leader) || other.leader == leader) &&
-            (identical(other.officeStyle, officeStyle) ||
-                other.officeStyle == officeStyle) &&
-            const DeepCollectionEquality()
-                .equals(other._supportBase, _supportBase) &&
-            (identical(other.influenceLevel, influenceLevel) ||
-                other.influenceLevel == influenceLevel) &&
-            (identical(other.financialStrength, financialStrength) ||
-                other.financialStrength == financialStrength));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      name,
-      agenda,
-      areasOfInfluence,
-      leader,
-      officeStyle,
-      const DeepCollectionEquality().hash(_supportBase),
-      influenceLevel,
-      financialStrength);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LobbyingGroupImplCopyWith<_$LobbyingGroupImpl> get copyWith =>
-      __$$LobbyingGroupImplCopyWithImpl<_$LobbyingGroupImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LobbyingGroupImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _LobbyingGroup implements LobbyingGroup {
-  const factory _LobbyingGroup(
-      {required final String id,
-      required final String name,
-      @StringConverter() required final String agenda,
-      @StringConverter() required final String areasOfInfluence,
-      required final Character leader,
-      required final String officeStyle,
-      @StringListConverter() required final List<String> supportBase,
-      required final String influenceLevel,
-      required final String financialStrength}) = _$LobbyingGroupImpl;
 
-  factory _LobbyingGroup.fromJson(Map<String, dynamic> json) =
-      _$LobbyingGroupImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String get name;
-  @override
-  @StringConverter()
-  String get agenda;
-  @override
-  @StringConverter()
-  String get areasOfInfluence;
-  @override
-  Character get leader;
-  @override
-  String get officeStyle;
-  @override
-  @StringListConverter()
-  List<String> get supportBase;
-  @override
-  String get influenceLevel;
-  @override
-  String get financialStrength;
-  @override
-  @JsonKey(ignore: true)
-  _$$LobbyingGroupImplCopyWith<_$LobbyingGroupImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$LobbyingGroupCopyWith<$Res> implements $LobbyingGroupCopyWith<$Res> {
+  factory _$LobbyingGroupCopyWith(_LobbyingGroup value, $Res Function(_LobbyingGroup) _then) = __$LobbyingGroupCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String name,@StringConverter() String agenda,@StringConverter() String areasOfInfluence, Character leader, String officeStyle,@StringListConverter() List<String> supportBase, String influenceLevel, String financialStrength
+});
+
+
+@override $CharacterCopyWith<$Res> get leader;
+
+}
+/// @nodoc
+class __$LobbyingGroupCopyWithImpl<$Res>
+    implements _$LobbyingGroupCopyWith<$Res> {
+  __$LobbyingGroupCopyWithImpl(this._self, this._then);
+
+  final _LobbyingGroup _self;
+  final $Res Function(_LobbyingGroup) _then;
+
+/// Create a copy of LobbyingGroup
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? agenda = null,Object? areasOfInfluence = null,Object? leader = null,Object? officeStyle = null,Object? supportBase = null,Object? influenceLevel = null,Object? financialStrength = null,}) {
+  return _then(_LobbyingGroup(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,agenda: null == agenda ? _self.agenda : agenda // ignore: cast_nullable_to_non_nullable
+as String,areasOfInfluence: null == areasOfInfluence ? _self.areasOfInfluence : areasOfInfluence // ignore: cast_nullable_to_non_nullable
+as String,leader: null == leader ? _self.leader : leader // ignore: cast_nullable_to_non_nullable
+as Character,officeStyle: null == officeStyle ? _self.officeStyle : officeStyle // ignore: cast_nullable_to_non_nullable
+as String,supportBase: null == supportBase ? _self._supportBase : supportBase // ignore: cast_nullable_to_non_nullable
+as List<String>,influenceLevel: null == influenceLevel ? _self.influenceLevel : influenceLevel // ignore: cast_nullable_to_non_nullable
+as String,financialStrength: null == financialStrength ? _self.financialStrength : financialStrength // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+/// Create a copy of LobbyingGroup
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CharacterCopyWith<$Res> get leader {
+  
+  return $CharacterCopyWith<$Res>(_self.leader, (value) {
+    return _then(_self.copyWith(leader: value));
+  });
+}
+}
+
+// dart format on

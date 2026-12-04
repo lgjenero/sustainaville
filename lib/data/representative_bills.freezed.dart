@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'representative_bills.dart';
@@ -9,347 +9,562 @@ part of 'representative_bills.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
-RepresentativeBill _$RepresentativeBillFromJson(Map<String, dynamic> json) {
-  return _RepresentativeBill.fromJson(json);
-}
 
 /// @nodoc
 mixin _$RepresentativeBill {
-  String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $RepresentativeBillCopyWith<RepresentativeBill> get copyWith =>
-      throw _privateConstructorUsedError;
+ String get id; String get name; String get description;
+/// Create a copy of RepresentativeBill
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RepresentativeBillCopyWith<RepresentativeBill> get copyWith => _$RepresentativeBillCopyWithImpl<RepresentativeBill>(this as RepresentativeBill, _$identity);
+
+  /// Serializes this RepresentativeBill to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as RepresentativeBill;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RepresentativeBill&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as RepresentativeBill;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.description);
+}
+
+@override
+String toString() {
+  final _this = this as RepresentativeBill;
+  return 'RepresentativeBill(id: ${_this.id}, name: ${_this.name}, description: ${_this.description})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $RepresentativeBillCopyWith<$Res> {
-  factory $RepresentativeBillCopyWith(
-          RepresentativeBill value, $Res Function(RepresentativeBill) then) =
-      _$RepresentativeBillCopyWithImpl<$Res, RepresentativeBill>;
-  @useResult
-  $Res call({String id, String name, String description});
-}
+abstract mixin class $RepresentativeBillCopyWith<$Res>  {
+  factory $RepresentativeBillCopyWith(RepresentativeBill value, $Res Function(RepresentativeBill) _then) = _$RepresentativeBillCopyWithImpl;
+@useResult
+$Res call({
+ String id, String name, String description
+});
 
+
+
+
+}
 /// @nodoc
-class _$RepresentativeBillCopyWithImpl<$Res, $Val extends RepresentativeBill>
+class _$RepresentativeBillCopyWithImpl<$Res>
     implements $RepresentativeBillCopyWith<$Res> {
-  _$RepresentativeBillCopyWithImpl(this._value, this._then);
+  _$RepresentativeBillCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final RepresentativeBill _self;
+  final $Res Function(RepresentativeBill) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? description = null,
-  }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
-          ? _value.description
-          : description // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
-  }
+/// Create a copy of RepresentativeBill
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? description = null,}) {
+  return _then(RepresentativeBill(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$RepresentativeBillImplCopyWith<$Res>
-    implements $RepresentativeBillCopyWith<$Res> {
-  factory _$$RepresentativeBillImplCopyWith(_$RepresentativeBillImpl value,
-          $Res Function(_$RepresentativeBillImpl) then) =
-      __$$RepresentativeBillImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String id, String name, String description});
 }
 
-/// @nodoc
-class __$$RepresentativeBillImplCopyWithImpl<$Res>
-    extends _$RepresentativeBillCopyWithImpl<$Res, _$RepresentativeBillImpl>
-    implements _$$RepresentativeBillImplCopyWith<$Res> {
-  __$$RepresentativeBillImplCopyWithImpl(_$RepresentativeBillImpl _value,
-      $Res Function(_$RepresentativeBillImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? description = null,
-  }) {
-    return _then(_$RepresentativeBillImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
-          ? _value.description
-          : description // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+/// Adds pattern-matching-related methods to [RepresentativeBill].
+extension RepresentativeBillPatterns on RepresentativeBill {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _RepresentativeBill value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _RepresentativeBill() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _RepresentativeBill value)  $default,){
+final _that = this;
+switch (_that) {
+case _RepresentativeBill():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _RepresentativeBill value)?  $default,){
+final _that = this;
+switch (_that) {
+case _RepresentativeBill() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String description)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _RepresentativeBill() when $default != null:
+return $default(_that.id,_that.name,_that.description);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String description)  $default,) {final _that = this;
+switch (_that) {
+case _RepresentativeBill():
+return $default(_that.id,_that.name,_that.description);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String description)?  $default,) {final _that = this;
+switch (_that) {
+case _RepresentativeBill() when $default != null:
+return $default(_that.id,_that.name,_that.description);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$RepresentativeBillImpl implements _RepresentativeBill {
-  const _$RepresentativeBillImpl(
-      {required this.id, required this.name, required this.description});
 
-  factory _$RepresentativeBillImpl.fromJson(Map<String, dynamic> json) =>
-      _$$RepresentativeBillImplFromJson(json);
+class _RepresentativeBill implements RepresentativeBill {
+  const _RepresentativeBill({required this.id, required this.name, required this.description});
+  factory _RepresentativeBill.fromJson(Map<String, dynamic> json) => _$RepresentativeBillFromJson(json);
 
-  @override
-  final String id;
-  @override
-  final String name;
-  @override
-  final String description;
+@override final  String id;
+@override final  String name;
+@override final  String description;
 
-  @override
-  String toString() {
+/// Create a copy of RepresentativeBill
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$RepresentativeBillCopyWith<_RepresentativeBill> get copyWith => __$RepresentativeBillCopyWithImpl<_RepresentativeBill>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$RepresentativeBillToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RepresentativeBill&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,name,description);
+}
+
+@override
+String toString() {
     return 'RepresentativeBill(id: $id, name: $name, description: $description)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RepresentativeBillImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.description, description) ||
-                other.description == description));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, name, description);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RepresentativeBillImplCopyWith<_$RepresentativeBillImpl> get copyWith =>
-      __$$RepresentativeBillImplCopyWithImpl<_$RepresentativeBillImpl>(
-          this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$RepresentativeBillImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _RepresentativeBill implements RepresentativeBill {
-  const factory _RepresentativeBill(
-      {required final String id,
-      required final String name,
-      required final String description}) = _$RepresentativeBillImpl;
 
-  factory _RepresentativeBill.fromJson(Map<String, dynamic> json) =
-      _$RepresentativeBillImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String get name;
-  @override
-  String get description;
-  @override
-  @JsonKey(ignore: true)
-  _$$RepresentativeBillImplCopyWith<_$RepresentativeBillImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-RepresentativeBills _$RepresentativeBillsFromJson(Map<String, dynamic> json) {
-  return _RepresentativeBills.fromJson(json);
+/// @nodoc
+abstract mixin class _$RepresentativeBillCopyWith<$Res> implements $RepresentativeBillCopyWith<$Res> {
+  factory _$RepresentativeBillCopyWith(_RepresentativeBill value, $Res Function(_RepresentativeBill) _then) = __$RepresentativeBillCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String name, String description
+});
+
+
+
+
 }
+/// @nodoc
+class __$RepresentativeBillCopyWithImpl<$Res>
+    implements _$RepresentativeBillCopyWith<$Res> {
+  __$RepresentativeBillCopyWithImpl(this._self, this._then);
+
+  final _RepresentativeBill _self;
+  final $Res Function(_RepresentativeBill) _then;
+
+/// Create a copy of RepresentativeBill
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? description = null,}) {
+  return _then(_RepresentativeBill(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$RepresentativeBills {
-  String get representativeId => throw _privateConstructorUsedError;
-  List<RepresentativeBill> get bills => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $RepresentativeBillsCopyWith<RepresentativeBills> get copyWith =>
-      throw _privateConstructorUsedError;
+ String get representativeId; List<RepresentativeBill> get bills;
+/// Create a copy of RepresentativeBills
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RepresentativeBillsCopyWith<RepresentativeBills> get copyWith => _$RepresentativeBillsCopyWithImpl<RepresentativeBills>(this as RepresentativeBills, _$identity);
+
+  /// Serializes this RepresentativeBills to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as RepresentativeBills;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RepresentativeBills&&(identical(other.representativeId, _this.representativeId) || other.representativeId == _this.representativeId)&&const DeepCollectionEquality().equals(other.bills, _this.bills));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as RepresentativeBills;
+  return Object.hash(runtimeType,_this.representativeId,const DeepCollectionEquality().hash(_this.bills));
+}
+
+@override
+String toString() {
+  final _this = this as RepresentativeBills;
+  return 'RepresentativeBills(representativeId: ${_this.representativeId}, bills: ${_this.bills})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $RepresentativeBillsCopyWith<$Res> {
-  factory $RepresentativeBillsCopyWith(
-          RepresentativeBills value, $Res Function(RepresentativeBills) then) =
-      _$RepresentativeBillsCopyWithImpl<$Res, RepresentativeBills>;
-  @useResult
-  $Res call({String representativeId, List<RepresentativeBill> bills});
-}
+abstract mixin class $RepresentativeBillsCopyWith<$Res>  {
+  factory $RepresentativeBillsCopyWith(RepresentativeBills value, $Res Function(RepresentativeBills) _then) = _$RepresentativeBillsCopyWithImpl;
+@useResult
+$Res call({
+ String representativeId, List<RepresentativeBill> bills
+});
 
+
+
+
+}
 /// @nodoc
-class _$RepresentativeBillsCopyWithImpl<$Res, $Val extends RepresentativeBills>
+class _$RepresentativeBillsCopyWithImpl<$Res>
     implements $RepresentativeBillsCopyWith<$Res> {
-  _$RepresentativeBillsCopyWithImpl(this._value, this._then);
+  _$RepresentativeBillsCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final RepresentativeBills _self;
+  final $Res Function(RepresentativeBills) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? representativeId = null,
-    Object? bills = null,
-  }) {
-    return _then(_value.copyWith(
-      representativeId: null == representativeId
-          ? _value.representativeId
-          : representativeId // ignore: cast_nullable_to_non_nullable
-              as String,
-      bills: null == bills
-          ? _value.bills
-          : bills // ignore: cast_nullable_to_non_nullable
-              as List<RepresentativeBill>,
-    ) as $Val);
-  }
+/// Create a copy of RepresentativeBills
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? representativeId = null,Object? bills = null,}) {
+  return _then(RepresentativeBills(
+representativeId: null == representativeId ? _self.representativeId : representativeId // ignore: cast_nullable_to_non_nullable
+as String,bills: null == bills ? _self.bills : bills // ignore: cast_nullable_to_non_nullable
+as List<RepresentativeBill>,
+  ));
 }
 
-/// @nodoc
-abstract class _$$RepresentativeBillsImplCopyWith<$Res>
-    implements $RepresentativeBillsCopyWith<$Res> {
-  factory _$$RepresentativeBillsImplCopyWith(_$RepresentativeBillsImpl value,
-          $Res Function(_$RepresentativeBillsImpl) then) =
-      __$$RepresentativeBillsImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String representativeId, List<RepresentativeBill> bills});
 }
 
-/// @nodoc
-class __$$RepresentativeBillsImplCopyWithImpl<$Res>
-    extends _$RepresentativeBillsCopyWithImpl<$Res, _$RepresentativeBillsImpl>
-    implements _$$RepresentativeBillsImplCopyWith<$Res> {
-  __$$RepresentativeBillsImplCopyWithImpl(_$RepresentativeBillsImpl _value,
-      $Res Function(_$RepresentativeBillsImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? representativeId = null,
-    Object? bills = null,
-  }) {
-    return _then(_$RepresentativeBillsImpl(
-      representativeId: null == representativeId
-          ? _value.representativeId
-          : representativeId // ignore: cast_nullable_to_non_nullable
-              as String,
-      bills: null == bills
-          ? _value._bills
-          : bills // ignore: cast_nullable_to_non_nullable
-              as List<RepresentativeBill>,
-    ));
-  }
+/// Adds pattern-matching-related methods to [RepresentativeBills].
+extension RepresentativeBillsPatterns on RepresentativeBills {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _RepresentativeBills value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _RepresentativeBills() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _RepresentativeBills value)  $default,){
+final _that = this;
+switch (_that) {
+case _RepresentativeBills():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _RepresentativeBills value)?  $default,){
+final _that = this;
+switch (_that) {
+case _RepresentativeBills() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String representativeId,  List<RepresentativeBill> bills)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _RepresentativeBills() when $default != null:
+return $default(_that.representativeId,_that.bills);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String representativeId,  List<RepresentativeBill> bills)  $default,) {final _that = this;
+switch (_that) {
+case _RepresentativeBills():
+return $default(_that.representativeId,_that.bills);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String representativeId,  List<RepresentativeBill> bills)?  $default,) {final _that = this;
+switch (_that) {
+case _RepresentativeBills() when $default != null:
+return $default(_that.representativeId,_that.bills);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$RepresentativeBillsImpl implements _RepresentativeBills {
-  const _$RepresentativeBillsImpl(
-      {required this.representativeId,
-      required final List<RepresentativeBill> bills})
-      : _bills = bills;
 
-  factory _$RepresentativeBillsImpl.fromJson(Map<String, dynamic> json) =>
-      _$$RepresentativeBillsImplFromJson(json);
+class _RepresentativeBills implements RepresentativeBills {
+  const _RepresentativeBills({required this.representativeId, required  List<RepresentativeBill> bills}): _bills = bills;
+  factory _RepresentativeBills.fromJson(Map<String, dynamic> json) => _$RepresentativeBillsFromJson(json);
 
-  @override
-  final String representativeId;
-  final List<RepresentativeBill> _bills;
-  @override
-  List<RepresentativeBill> get bills {
-    if (_bills is EqualUnmodifiableListView) return _bills;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_bills);
-  }
+@override final  String representativeId;
+ final  List<RepresentativeBill> _bills;
+@override List<RepresentativeBill> get bills {
+  if (_bills is EqualUnmodifiableListView) return _bills;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_bills);
+}
 
-  @override
-  String toString() {
+
+/// Create a copy of RepresentativeBills
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$RepresentativeBillsCopyWith<_RepresentativeBills> get copyWith => __$RepresentativeBillsCopyWithImpl<_RepresentativeBills>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$RepresentativeBillsToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RepresentativeBills&&(identical(other.representativeId, representativeId) || other.representativeId == representativeId)&&const DeepCollectionEquality().equals(other.bills, _bills));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,representativeId,const DeepCollectionEquality().hash(_bills));
+}
+
+@override
+String toString() {
     return 'RepresentativeBills(representativeId: $representativeId, bills: $bills)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RepresentativeBillsImpl &&
-            (identical(other.representativeId, representativeId) ||
-                other.representativeId == representativeId) &&
-            const DeepCollectionEquality().equals(other._bills, _bills));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(runtimeType, representativeId,
-      const DeepCollectionEquality().hash(_bills));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RepresentativeBillsImplCopyWith<_$RepresentativeBillsImpl> get copyWith =>
-      __$$RepresentativeBillsImplCopyWithImpl<_$RepresentativeBillsImpl>(
-          this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$RepresentativeBillsImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _RepresentativeBills implements RepresentativeBills {
-  const factory _RepresentativeBills(
-          {required final String representativeId,
-          required final List<RepresentativeBill> bills}) =
-      _$RepresentativeBillsImpl;
 
-  factory _RepresentativeBills.fromJson(Map<String, dynamic> json) =
-      _$RepresentativeBillsImpl.fromJson;
-
-  @override
-  String get representativeId;
-  @override
-  List<RepresentativeBill> get bills;
-  @override
-  @JsonKey(ignore: true)
-  _$$RepresentativeBillsImplCopyWith<_$RepresentativeBillsImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$RepresentativeBillsCopyWith<$Res> implements $RepresentativeBillsCopyWith<$Res> {
+  factory _$RepresentativeBillsCopyWith(_RepresentativeBills value, $Res Function(_RepresentativeBills) _then) = __$RepresentativeBillsCopyWithImpl;
+@override @useResult
+$Res call({
+ String representativeId, List<RepresentativeBill> bills
+});
+
+
+
+
+}
+/// @nodoc
+class __$RepresentativeBillsCopyWithImpl<$Res>
+    implements _$RepresentativeBillsCopyWith<$Res> {
+  __$RepresentativeBillsCopyWithImpl(this._self, this._then);
+
+  final _RepresentativeBills _self;
+  final $Res Function(_RepresentativeBills) _then;
+
+/// Create a copy of RepresentativeBills
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? representativeId = null,Object? bills = null,}) {
+  return _then(_RepresentativeBills(
+representativeId: null == representativeId ? _self.representativeId : representativeId // ignore: cast_nullable_to_non_nullable
+as String,bills: null == bills ? _self._bills : bills // ignore: cast_nullable_to_non_nullable
+as List<RepresentativeBill>,
+  ));
+}
+
+
+}
+
+// dart format on

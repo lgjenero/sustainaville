@@ -15,7 +15,7 @@ enum PartyOfficeStyle {
 }
 
 @freezed
-class Party with _$Party {
+abstract class Party with _$Party {
   const factory Party({
     required String id,
     required String name,

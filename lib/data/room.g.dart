@@ -6,13 +6,13 @@ part of 'room.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$RoomFurnitureImpl _$$RoomFurnitureImplFromJson(Map<String, dynamic> json) =>
-    _$RoomFurnitureImpl(
+_RoomFurniture _$RoomFurnitureFromJson(Map<String, dynamic> json) =>
+    _RoomFurniture(
       type: json['type'] as String,
       position: $enumDecode(_$RoomFurniturePositionEnumMap, json['position']),
     );
 
-Map<String, dynamic> _$$RoomFurnitureImplToJson(_$RoomFurnitureImpl instance) =>
+Map<String, dynamic> _$RoomFurnitureToJson(_RoomFurniture instance) =>
     <String, dynamic>{
       'type': instance.type,
       'position': _$RoomFurniturePositionEnumMap[instance.position]!,
@@ -25,31 +25,27 @@ const _$RoomFurniturePositionEnumMap = {
   RoomFurniturePosition.center: 'center',
 };
 
-_$RoomWindowsImpl _$$RoomWindowsImplFromJson(Map<String, dynamic> json) =>
-    _$RoomWindowsImpl(
-      type: json['type'] as String,
-      count: (json['count'] as num).toInt(),
-    );
+_RoomWindows _$RoomWindowsFromJson(Map<String, dynamic> json) => _RoomWindows(
+  type: json['type'] as String,
+  count: (json['count'] as num).toInt(),
+);
 
-Map<String, dynamic> _$$RoomWindowsImplToJson(_$RoomWindowsImpl instance) =>
-    <String, dynamic>{
-      'type': instance.type,
-      'count': instance.count,
-    };
+Map<String, dynamic> _$RoomWindowsToJson(_RoomWindows instance) =>
+    <String, dynamic>{'type': instance.type, 'count': instance.count};
 
-_$RoomDesignImpl _$$RoomDesignImplFromJson(Map<String, dynamic> json) =>
-    _$RoomDesignImpl(
-      size: json['size'] as String,
-      walls: json['walls'] as String,
-      floor: json['floor'] as String,
-      windows: RoomWindows.fromJson(json['windows'] as Map<String, dynamic>),
-      furniture: (json['furniture'] as List<dynamic>?)
-              ?.map((e) => RoomFurniture.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
-    );
+_RoomDesign _$RoomDesignFromJson(Map<String, dynamic> json) => _RoomDesign(
+  size: json['size'] as String,
+  walls: json['walls'] as String,
+  floor: json['floor'] as String,
+  windows: RoomWindows.fromJson(json['windows'] as Map<String, dynamic>),
+  furniture:
+      (json['furniture'] as List<dynamic>?)
+          ?.map((e) => RoomFurniture.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+);
 
-Map<String, dynamic> _$$RoomDesignImplToJson(_$RoomDesignImpl instance) =>
+Map<String, dynamic> _$RoomDesignToJson(_RoomDesign instance) =>
     <String, dynamic>{
       'size': instance.size,
       'walls': instance.walls,
@@ -58,19 +54,18 @@ Map<String, dynamic> _$$RoomDesignImplToJson(_$RoomDesignImpl instance) =>
       'furniture': instance.furniture.map((e) => e.toJson()).toList(),
     };
 
-_$RoomImpl _$$RoomImplFromJson(Map<String, dynamic> json) => _$RoomImpl(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      description: json['description'] as String?,
-      design: RoomDesign.fromJson(json['design'] as Map<String, dynamic>),
-      clues: (json['clues'] as List<dynamic>).map((e) => e as String).toList(),
-    );
+_Room _$RoomFromJson(Map<String, dynamic> json) => _Room(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  description: json['description'] as String?,
+  design: RoomDesign.fromJson(json['design'] as Map<String, dynamic>),
+  clues: (json['clues'] as List<dynamic>).map((e) => e as String).toList(),
+);
 
-Map<String, dynamic> _$$RoomImplToJson(_$RoomImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'description': instance.description,
-      'design': instance.design.toJson(),
-      'clues': instance.clues,
-    };
+Map<String, dynamic> _$RoomToJson(_Room instance) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'description': instance.description,
+  'design': instance.design.toJson(),
+  'clues': instance.clues,
+};

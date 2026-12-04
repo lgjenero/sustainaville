@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'party.dart';
@@ -9,308 +9,325 @@ part of 'party.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
-Party _$PartyFromJson(Map<String, dynamic> json) {
-  return _Party.fromJson(json);
-}
 
 /// @nodoc
 mixin _$Party {
-  String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String get ideologicalStance => throw _privateConstructorUsedError;
-  Character get leader => throw _privateConstructorUsedError;
-  String get officeStyle => throw _privateConstructorUsedError;
-  @StringListConverter()
-  List<String> get keyPolicies => throw _privateConstructorUsedError;
-  @StringListConverter()
-  List<String> get supportBase => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $PartyCopyWith<Party> get copyWith => throw _privateConstructorUsedError;
+ String get id; String get name; String get ideologicalStance; Character get leader; String get officeStyle;@StringListConverter() List<String> get keyPolicies;@StringListConverter() List<String> get supportBase;
+/// Create a copy of Party
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PartyCopyWith<Party> get copyWith => _$PartyCopyWithImpl<Party>(this as Party, _$identity);
+
+  /// Serializes this Party to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Party;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Party&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.ideologicalStance, _this.ideologicalStance) || other.ideologicalStance == _this.ideologicalStance)&&(identical(other.leader, _this.leader) || other.leader == _this.leader)&&(identical(other.officeStyle, _this.officeStyle) || other.officeStyle == _this.officeStyle)&&const DeepCollectionEquality().equals(other.keyPolicies, _this.keyPolicies)&&const DeepCollectionEquality().equals(other.supportBase, _this.supportBase));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Party;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.ideologicalStance,_this.leader,_this.officeStyle,const DeepCollectionEquality().hash(_this.keyPolicies),const DeepCollectionEquality().hash(_this.supportBase));
+}
+
+@override
+String toString() {
+  final _this = this as Party;
+  return 'Party(id: ${_this.id}, name: ${_this.name}, ideologicalStance: ${_this.ideologicalStance}, leader: ${_this.leader}, officeStyle: ${_this.officeStyle}, keyPolicies: ${_this.keyPolicies}, supportBase: ${_this.supportBase})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $PartyCopyWith<$Res> {
-  factory $PartyCopyWith(Party value, $Res Function(Party) then) =
-      _$PartyCopyWithImpl<$Res, Party>;
-  @useResult
-  $Res call(
-      {String id,
-      String name,
-      String ideologicalStance,
-      Character leader,
-      String officeStyle,
-      @StringListConverter() List<String> keyPolicies,
-      @StringListConverter() List<String> supportBase});
+abstract mixin class $PartyCopyWith<$Res>  {
+  factory $PartyCopyWith(Party value, $Res Function(Party) _then) = _$PartyCopyWithImpl;
+@useResult
+$Res call({
+ String id, String name, String ideologicalStance, Character leader, String officeStyle,@StringListConverter() List<String> keyPolicies,@StringListConverter() List<String> supportBase
+});
 
-  $CharacterCopyWith<$Res> get leader;
+
+$CharacterCopyWith<$Res> get leader;
+
 }
-
 /// @nodoc
-class _$PartyCopyWithImpl<$Res, $Val extends Party>
+class _$PartyCopyWithImpl<$Res>
     implements $PartyCopyWith<$Res> {
-  _$PartyCopyWithImpl(this._value, this._then);
+  _$PartyCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final Party _self;
+  final $Res Function(Party) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? ideologicalStance = null,
-    Object? leader = null,
-    Object? officeStyle = null,
-    Object? keyPolicies = null,
-    Object? supportBase = null,
-  }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      ideologicalStance: null == ideologicalStance
-          ? _value.ideologicalStance
-          : ideologicalStance // ignore: cast_nullable_to_non_nullable
-              as String,
-      leader: null == leader
-          ? _value.leader
-          : leader // ignore: cast_nullable_to_non_nullable
-              as Character,
-      officeStyle: null == officeStyle
-          ? _value.officeStyle
-          : officeStyle // ignore: cast_nullable_to_non_nullable
-              as String,
-      keyPolicies: null == keyPolicies
-          ? _value.keyPolicies
-          : keyPolicies // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      supportBase: null == supportBase
-          ? _value.supportBase
-          : supportBase // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-    ) as $Val);
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $CharacterCopyWith<$Res> get leader {
-    return $CharacterCopyWith<$Res>(_value.leader, (value) {
-      return _then(_value.copyWith(leader: value) as $Val);
-    });
-  }
+/// Create a copy of Party
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? ideologicalStance = null,Object? leader = null,Object? officeStyle = null,Object? keyPolicies = null,Object? supportBase = null,}) {
+  return _then(Party(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,ideologicalStance: null == ideologicalStance ? _self.ideologicalStance : ideologicalStance // ignore: cast_nullable_to_non_nullable
+as String,leader: null == leader ? _self.leader : leader // ignore: cast_nullable_to_non_nullable
+as Character,officeStyle: null == officeStyle ? _self.officeStyle : officeStyle // ignore: cast_nullable_to_non_nullable
+as String,keyPolicies: null == keyPolicies ? _self.keyPolicies : keyPolicies // ignore: cast_nullable_to_non_nullable
+as List<String>,supportBase: null == supportBase ? _self.supportBase : supportBase // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+/// Create a copy of Party
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CharacterCopyWith<$Res> get leader {
+  
+  return $CharacterCopyWith<$Res>(_self.leader, (value) {
+    return _then(_self.copyWith(leader: value));
+  });
+}
 }
 
-/// @nodoc
-abstract class _$$PartyImplCopyWith<$Res> implements $PartyCopyWith<$Res> {
-  factory _$$PartyImplCopyWith(
-          _$PartyImpl value, $Res Function(_$PartyImpl) then) =
-      __$$PartyImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {String id,
-      String name,
-      String ideologicalStance,
-      Character leader,
-      String officeStyle,
-      @StringListConverter() List<String> keyPolicies,
-      @StringListConverter() List<String> supportBase});
 
-  @override
-  $CharacterCopyWith<$Res> get leader;
+/// Adds pattern-matching-related methods to [Party].
+extension PartyPatterns on Party {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Party value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Party() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Party value)  $default,){
+final _that = this;
+switch (_that) {
+case _Party():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Party value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Party() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String ideologicalStance,  Character leader,  String officeStyle, @StringListConverter()  List<String> keyPolicies, @StringListConverter()  List<String> supportBase)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Party() when $default != null:
+return $default(_that.id,_that.name,_that.ideologicalStance,_that.leader,_that.officeStyle,_that.keyPolicies,_that.supportBase);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String ideologicalStance,  Character leader,  String officeStyle, @StringListConverter()  List<String> keyPolicies, @StringListConverter()  List<String> supportBase)  $default,) {final _that = this;
+switch (_that) {
+case _Party():
+return $default(_that.id,_that.name,_that.ideologicalStance,_that.leader,_that.officeStyle,_that.keyPolicies,_that.supportBase);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String ideologicalStance,  Character leader,  String officeStyle, @StringListConverter()  List<String> keyPolicies, @StringListConverter()  List<String> supportBase)?  $default,) {final _that = this;
+switch (_that) {
+case _Party() when $default != null:
+return $default(_that.id,_that.name,_that.ideologicalStance,_that.leader,_that.officeStyle,_that.keyPolicies,_that.supportBase);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-class __$$PartyImplCopyWithImpl<$Res>
-    extends _$PartyCopyWithImpl<$Res, _$PartyImpl>
-    implements _$$PartyImplCopyWith<$Res> {
-  __$$PartyImplCopyWithImpl(
-      _$PartyImpl _value, $Res Function(_$PartyImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? ideologicalStance = null,
-    Object? leader = null,
-    Object? officeStyle = null,
-    Object? keyPolicies = null,
-    Object? supportBase = null,
-  }) {
-    return _then(_$PartyImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      ideologicalStance: null == ideologicalStance
-          ? _value.ideologicalStance
-          : ideologicalStance // ignore: cast_nullable_to_non_nullable
-              as String,
-      leader: null == leader
-          ? _value.leader
-          : leader // ignore: cast_nullable_to_non_nullable
-              as Character,
-      officeStyle: null == officeStyle
-          ? _value.officeStyle
-          : officeStyle // ignore: cast_nullable_to_non_nullable
-              as String,
-      keyPolicies: null == keyPolicies
-          ? _value._keyPolicies
-          : keyPolicies // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      supportBase: null == supportBase
-          ? _value._supportBase
-          : supportBase // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-    ));
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$PartyImpl implements _Party {
-  const _$PartyImpl(
-      {required this.id,
-      required this.name,
-      required this.ideologicalStance,
-      required this.leader,
-      required this.officeStyle,
-      @StringListConverter() required final List<String> keyPolicies,
-      @StringListConverter() required final List<String> supportBase})
-      : _keyPolicies = keyPolicies,
-        _supportBase = supportBase;
 
-  factory _$PartyImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PartyImplFromJson(json);
+class _Party implements Party {
+  const _Party({required this.id, required this.name, required this.ideologicalStance, required this.leader, required this.officeStyle, @StringListConverter() required  List<String> keyPolicies, @StringListConverter() required  List<String> supportBase}): _keyPolicies = keyPolicies,_supportBase = supportBase;
+  factory _Party.fromJson(Map<String, dynamic> json) => _$PartyFromJson(json);
 
-  @override
-  final String id;
-  @override
-  final String name;
-  @override
-  final String ideologicalStance;
-  @override
-  final Character leader;
-  @override
-  final String officeStyle;
-  final List<String> _keyPolicies;
-  @override
-  @StringListConverter()
-  List<String> get keyPolicies {
-    if (_keyPolicies is EqualUnmodifiableListView) return _keyPolicies;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_keyPolicies);
-  }
+@override final  String id;
+@override final  String name;
+@override final  String ideologicalStance;
+@override final  Character leader;
+@override final  String officeStyle;
+ final  List<String> _keyPolicies;
+@override@StringListConverter() List<String> get keyPolicies {
+  if (_keyPolicies is EqualUnmodifiableListView) return _keyPolicies;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_keyPolicies);
+}
 
-  final List<String> _supportBase;
-  @override
-  @StringListConverter()
-  List<String> get supportBase {
-    if (_supportBase is EqualUnmodifiableListView) return _supportBase;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_supportBase);
-  }
+ final  List<String> _supportBase;
+@override@StringListConverter() List<String> get supportBase {
+  if (_supportBase is EqualUnmodifiableListView) return _supportBase;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_supportBase);
+}
 
-  @override
-  String toString() {
+
+/// Create a copy of Party
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PartyCopyWith<_Party> get copyWith => __$PartyCopyWithImpl<_Party>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PartyToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Party&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.ideologicalStance, ideologicalStance) || other.ideologicalStance == ideologicalStance)&&(identical(other.leader, leader) || other.leader == leader)&&(identical(other.officeStyle, officeStyle) || other.officeStyle == officeStyle)&&const DeepCollectionEquality().equals(other.keyPolicies, _keyPolicies)&&const DeepCollectionEquality().equals(other.supportBase, _supportBase));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,name,ideologicalStance,leader,officeStyle,const DeepCollectionEquality().hash(_keyPolicies),const DeepCollectionEquality().hash(_supportBase));
+}
+
+@override
+String toString() {
     return 'Party(id: $id, name: $name, ideologicalStance: $ideologicalStance, leader: $leader, officeStyle: $officeStyle, keyPolicies: $keyPolicies, supportBase: $supportBase)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PartyImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.ideologicalStance, ideologicalStance) ||
-                other.ideologicalStance == ideologicalStance) &&
-            (identical(other.leader, leader) || other.leader == leader) &&
-            (identical(other.officeStyle, officeStyle) ||
-                other.officeStyle == officeStyle) &&
-            const DeepCollectionEquality()
-                .equals(other._keyPolicies, _keyPolicies) &&
-            const DeepCollectionEquality()
-                .equals(other._supportBase, _supportBase));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      name,
-      ideologicalStance,
-      leader,
-      officeStyle,
-      const DeepCollectionEquality().hash(_keyPolicies),
-      const DeepCollectionEquality().hash(_supportBase));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PartyImplCopyWith<_$PartyImpl> get copyWith =>
-      __$$PartyImplCopyWithImpl<_$PartyImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PartyImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _Party implements Party {
-  const factory _Party(
-          {required final String id,
-          required final String name,
-          required final String ideologicalStance,
-          required final Character leader,
-          required final String officeStyle,
-          @StringListConverter() required final List<String> keyPolicies,
-          @StringListConverter() required final List<String> supportBase}) =
-      _$PartyImpl;
 
-  factory _Party.fromJson(Map<String, dynamic> json) = _$PartyImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String get name;
-  @override
-  String get ideologicalStance;
-  @override
-  Character get leader;
-  @override
-  String get officeStyle;
-  @override
-  @StringListConverter()
-  List<String> get keyPolicies;
-  @override
-  @StringListConverter()
-  List<String> get supportBase;
-  @override
-  @JsonKey(ignore: true)
-  _$$PartyImplCopyWith<_$PartyImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$PartyCopyWith<$Res> implements $PartyCopyWith<$Res> {
+  factory _$PartyCopyWith(_Party value, $Res Function(_Party) _then) = __$PartyCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String name, String ideologicalStance, Character leader, String officeStyle,@StringListConverter() List<String> keyPolicies,@StringListConverter() List<String> supportBase
+});
+
+
+@override $CharacterCopyWith<$Res> get leader;
+
+}
+/// @nodoc
+class __$PartyCopyWithImpl<$Res>
+    implements _$PartyCopyWith<$Res> {
+  __$PartyCopyWithImpl(this._self, this._then);
+
+  final _Party _self;
+  final $Res Function(_Party) _then;
+
+/// Create a copy of Party
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? ideologicalStance = null,Object? leader = null,Object? officeStyle = null,Object? keyPolicies = null,Object? supportBase = null,}) {
+  return _then(_Party(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,ideologicalStance: null == ideologicalStance ? _self.ideologicalStance : ideologicalStance // ignore: cast_nullable_to_non_nullable
+as String,leader: null == leader ? _self.leader : leader // ignore: cast_nullable_to_non_nullable
+as Character,officeStyle: null == officeStyle ? _self.officeStyle : officeStyle // ignore: cast_nullable_to_non_nullable
+as String,keyPolicies: null == keyPolicies ? _self._keyPolicies : keyPolicies // ignore: cast_nullable_to_non_nullable
+as List<String>,supportBase: null == supportBase ? _self._supportBase : supportBase // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+/// Create a copy of Party
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CharacterCopyWith<$Res> get leader {
+  
+  return $CharacterCopyWith<$Res>(_self.leader, (value) {
+    return _then(_self.copyWith(leader: value));
+  });
+}
+}
+
+// dart format on

@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'turn_response.dart';
@@ -9,1859 +9,2401 @@ part of 'turn_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
-TurnRepresentativeResponse _$TurnRepresentativeResponseFromJson(
-    Map<String, dynamic> json) {
-  return _TurnRepresentativeResponse.fromJson(json);
-}
 
 /// @nodoc
 mixin _$TurnRepresentativeResponse {
-  String get representativeId => throw _privateConstructorUsedError;
-  num? get support => throw _privateConstructorUsedError;
-  String get response => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $TurnRepresentativeResponseCopyWith<TurnRepresentativeResponse>
-      get copyWith => throw _privateConstructorUsedError;
+ String get representativeId; num? get support; String get response;
+/// Create a copy of TurnRepresentativeResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TurnRepresentativeResponseCopyWith<TurnRepresentativeResponse> get copyWith => _$TurnRepresentativeResponseCopyWithImpl<TurnRepresentativeResponse>(this as TurnRepresentativeResponse, _$identity);
+
+  /// Serializes this TurnRepresentativeResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as TurnRepresentativeResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TurnRepresentativeResponse&&(identical(other.representativeId, _this.representativeId) || other.representativeId == _this.representativeId)&&(identical(other.support, _this.support) || other.support == _this.support)&&(identical(other.response, _this.response) || other.response == _this.response));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as TurnRepresentativeResponse;
+  return Object.hash(runtimeType,_this.representativeId,_this.support,_this.response);
+}
+
+@override
+String toString() {
+  final _this = this as TurnRepresentativeResponse;
+  return 'TurnRepresentativeResponse(representativeId: ${_this.representativeId}, support: ${_this.support}, response: ${_this.response})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $TurnRepresentativeResponseCopyWith<$Res> {
-  factory $TurnRepresentativeResponseCopyWith(TurnRepresentativeResponse value,
-          $Res Function(TurnRepresentativeResponse) then) =
-      _$TurnRepresentativeResponseCopyWithImpl<$Res,
-          TurnRepresentativeResponse>;
-  @useResult
-  $Res call({String representativeId, num? support, String response});
-}
+abstract mixin class $TurnRepresentativeResponseCopyWith<$Res>  {
+  factory $TurnRepresentativeResponseCopyWith(TurnRepresentativeResponse value, $Res Function(TurnRepresentativeResponse) _then) = _$TurnRepresentativeResponseCopyWithImpl;
+@useResult
+$Res call({
+ String representativeId, num? support, String response
+});
 
+
+
+
+}
 /// @nodoc
-class _$TurnRepresentativeResponseCopyWithImpl<$Res,
-        $Val extends TurnRepresentativeResponse>
+class _$TurnRepresentativeResponseCopyWithImpl<$Res>
     implements $TurnRepresentativeResponseCopyWith<$Res> {
-  _$TurnRepresentativeResponseCopyWithImpl(this._value, this._then);
+  _$TurnRepresentativeResponseCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final TurnRepresentativeResponse _self;
+  final $Res Function(TurnRepresentativeResponse) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? representativeId = null,
-    Object? support = freezed,
-    Object? response = null,
-  }) {
-    return _then(_value.copyWith(
-      representativeId: null == representativeId
-          ? _value.representativeId
-          : representativeId // ignore: cast_nullable_to_non_nullable
-              as String,
-      support: freezed == support
-          ? _value.support
-          : support // ignore: cast_nullable_to_non_nullable
-              as num?,
-      response: null == response
-          ? _value.response
-          : response // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
-  }
+/// Create a copy of TurnRepresentativeResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? representativeId = null,Object? support = freezed,Object? response = null,}) {
+  return _then(TurnRepresentativeResponse(
+representativeId: null == representativeId ? _self.representativeId : representativeId // ignore: cast_nullable_to_non_nullable
+as String,support: freezed == support ? _self.support : support // ignore: cast_nullable_to_non_nullable
+as num?,response: null == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$TurnRepresentativeResponseImplCopyWith<$Res>
-    implements $TurnRepresentativeResponseCopyWith<$Res> {
-  factory _$$TurnRepresentativeResponseImplCopyWith(
-          _$TurnRepresentativeResponseImpl value,
-          $Res Function(_$TurnRepresentativeResponseImpl) then) =
-      __$$TurnRepresentativeResponseImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String representativeId, num? support, String response});
 }
 
-/// @nodoc
-class __$$TurnRepresentativeResponseImplCopyWithImpl<$Res>
-    extends _$TurnRepresentativeResponseCopyWithImpl<$Res,
-        _$TurnRepresentativeResponseImpl>
-    implements _$$TurnRepresentativeResponseImplCopyWith<$Res> {
-  __$$TurnRepresentativeResponseImplCopyWithImpl(
-      _$TurnRepresentativeResponseImpl _value,
-      $Res Function(_$TurnRepresentativeResponseImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? representativeId = null,
-    Object? support = freezed,
-    Object? response = null,
-  }) {
-    return _then(_$TurnRepresentativeResponseImpl(
-      representativeId: null == representativeId
-          ? _value.representativeId
-          : representativeId // ignore: cast_nullable_to_non_nullable
-              as String,
-      support: freezed == support
-          ? _value.support
-          : support // ignore: cast_nullable_to_non_nullable
-              as num?,
-      response: null == response
-          ? _value.response
-          : response // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+/// Adds pattern-matching-related methods to [TurnRepresentativeResponse].
+extension TurnRepresentativeResponsePatterns on TurnRepresentativeResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TurnRepresentativeResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TurnRepresentativeResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TurnRepresentativeResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _TurnRepresentativeResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TurnRepresentativeResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TurnRepresentativeResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String representativeId,  num? support,  String response)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TurnRepresentativeResponse() when $default != null:
+return $default(_that.representativeId,_that.support,_that.response);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String representativeId,  num? support,  String response)  $default,) {final _that = this;
+switch (_that) {
+case _TurnRepresentativeResponse():
+return $default(_that.representativeId,_that.support,_that.response);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String representativeId,  num? support,  String response)?  $default,) {final _that = this;
+switch (_that) {
+case _TurnRepresentativeResponse() when $default != null:
+return $default(_that.representativeId,_that.support,_that.response);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$TurnRepresentativeResponseImpl implements _TurnRepresentativeResponse {
-  const _$TurnRepresentativeResponseImpl(
-      {required this.representativeId, this.support, required this.response});
 
-  factory _$TurnRepresentativeResponseImpl.fromJson(
-          Map<String, dynamic> json) =>
-      _$$TurnRepresentativeResponseImplFromJson(json);
+class _TurnRepresentativeResponse implements TurnRepresentativeResponse {
+  const _TurnRepresentativeResponse({required this.representativeId, this.support, required this.response});
+  factory _TurnRepresentativeResponse.fromJson(Map<String, dynamic> json) => _$TurnRepresentativeResponseFromJson(json);
 
-  @override
-  final String representativeId;
-  @override
-  final num? support;
-  @override
-  final String response;
+@override final  String representativeId;
+@override final  num? support;
+@override final  String response;
 
-  @override
-  String toString() {
+/// Create a copy of TurnRepresentativeResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TurnRepresentativeResponseCopyWith<_TurnRepresentativeResponse> get copyWith => __$TurnRepresentativeResponseCopyWithImpl<_TurnRepresentativeResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TurnRepresentativeResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TurnRepresentativeResponse&&(identical(other.representativeId, representativeId) || other.representativeId == representativeId)&&(identical(other.support, support) || other.support == support)&&(identical(other.response, response) || other.response == response));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,representativeId,support,response);
+}
+
+@override
+String toString() {
     return 'TurnRepresentativeResponse(representativeId: $representativeId, support: $support, response: $response)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$TurnRepresentativeResponseImpl &&
-            (identical(other.representativeId, representativeId) ||
-                other.representativeId == representativeId) &&
-            (identical(other.support, support) || other.support == support) &&
-            (identical(other.response, response) ||
-                other.response == response));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, representativeId, support, response);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$TurnRepresentativeResponseImplCopyWith<_$TurnRepresentativeResponseImpl>
-      get copyWith => __$$TurnRepresentativeResponseImplCopyWithImpl<
-          _$TurnRepresentativeResponseImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$TurnRepresentativeResponseImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _TurnRepresentativeResponse
-    implements TurnRepresentativeResponse {
-  const factory _TurnRepresentativeResponse(
-      {required final String representativeId,
-      final num? support,
-      required final String response}) = _$TurnRepresentativeResponseImpl;
 
-  factory _TurnRepresentativeResponse.fromJson(Map<String, dynamic> json) =
-      _$TurnRepresentativeResponseImpl.fromJson;
-
-  @override
-  String get representativeId;
-  @override
-  num? get support;
-  @override
-  String get response;
-  @override
-  @JsonKey(ignore: true)
-  _$$TurnRepresentativeResponseImplCopyWith<_$TurnRepresentativeResponseImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
-TurnBillResponse _$TurnBillResponseFromJson(Map<String, dynamic> json) {
-  return _TurnBillResponse.fromJson(json);
+/// @nodoc
+abstract mixin class _$TurnRepresentativeResponseCopyWith<$Res> implements $TurnRepresentativeResponseCopyWith<$Res> {
+  factory _$TurnRepresentativeResponseCopyWith(_TurnRepresentativeResponse value, $Res Function(_TurnRepresentativeResponse) _then) = __$TurnRepresentativeResponseCopyWithImpl;
+@override @useResult
+$Res call({
+ String representativeId, num? support, String response
+});
+
+
+
+
 }
+/// @nodoc
+class __$TurnRepresentativeResponseCopyWithImpl<$Res>
+    implements _$TurnRepresentativeResponseCopyWith<$Res> {
+  __$TurnRepresentativeResponseCopyWithImpl(this._self, this._then);
+
+  final _TurnRepresentativeResponse _self;
+  final $Res Function(_TurnRepresentativeResponse) _then;
+
+/// Create a copy of TurnRepresentativeResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? representativeId = null,Object? support = freezed,Object? response = null,}) {
+  return _then(_TurnRepresentativeResponse(
+representativeId: null == representativeId ? _self.representativeId : representativeId // ignore: cast_nullable_to_non_nullable
+as String,support: freezed == support ? _self.support : support // ignore: cast_nullable_to_non_nullable
+as num?,response: null == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$TurnBillResponse {
-  String get billId => throw _privateConstructorUsedError;
-  num? get constituency => throw _privateConstructorUsedError;
-  num? get publicOpinion => throw _privateConstructorUsedError;
-  num? get sustainabiliyScore => throw _privateConstructorUsedError;
-  num? get greenScore => throw _privateConstructorUsedError;
-  @StringListConverter()
-  List<String> get votedFor => throw _privateConstructorUsedError;
-  @StringListConverter()
-  List<String> get votedAgainst => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $TurnBillResponseCopyWith<TurnBillResponse> get copyWith =>
-      throw _privateConstructorUsedError;
+ String get billId; num? get constituency; num? get publicOpinion; num? get sustainabiliyScore; num? get greenScore;@StringListConverter() List<String> get votedFor;@StringListConverter() List<String> get votedAgainst;
+/// Create a copy of TurnBillResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TurnBillResponseCopyWith<TurnBillResponse> get copyWith => _$TurnBillResponseCopyWithImpl<TurnBillResponse>(this as TurnBillResponse, _$identity);
+
+  /// Serializes this TurnBillResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as TurnBillResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TurnBillResponse&&(identical(other.billId, _this.billId) || other.billId == _this.billId)&&(identical(other.constituency, _this.constituency) || other.constituency == _this.constituency)&&(identical(other.publicOpinion, _this.publicOpinion) || other.publicOpinion == _this.publicOpinion)&&(identical(other.sustainabiliyScore, _this.sustainabiliyScore) || other.sustainabiliyScore == _this.sustainabiliyScore)&&(identical(other.greenScore, _this.greenScore) || other.greenScore == _this.greenScore)&&const DeepCollectionEquality().equals(other.votedFor, _this.votedFor)&&const DeepCollectionEquality().equals(other.votedAgainst, _this.votedAgainst));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as TurnBillResponse;
+  return Object.hash(runtimeType,_this.billId,_this.constituency,_this.publicOpinion,_this.sustainabiliyScore,_this.greenScore,const DeepCollectionEquality().hash(_this.votedFor),const DeepCollectionEquality().hash(_this.votedAgainst));
+}
+
+@override
+String toString() {
+  final _this = this as TurnBillResponse;
+  return 'TurnBillResponse(billId: ${_this.billId}, constituency: ${_this.constituency}, publicOpinion: ${_this.publicOpinion}, sustainabiliyScore: ${_this.sustainabiliyScore}, greenScore: ${_this.greenScore}, votedFor: ${_this.votedFor}, votedAgainst: ${_this.votedAgainst})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $TurnBillResponseCopyWith<$Res> {
-  factory $TurnBillResponseCopyWith(
-          TurnBillResponse value, $Res Function(TurnBillResponse) then) =
-      _$TurnBillResponseCopyWithImpl<$Res, TurnBillResponse>;
-  @useResult
-  $Res call(
-      {String billId,
-      num? constituency,
-      num? publicOpinion,
-      num? sustainabiliyScore,
-      num? greenScore,
-      @StringListConverter() List<String> votedFor,
-      @StringListConverter() List<String> votedAgainst});
-}
+abstract mixin class $TurnBillResponseCopyWith<$Res>  {
+  factory $TurnBillResponseCopyWith(TurnBillResponse value, $Res Function(TurnBillResponse) _then) = _$TurnBillResponseCopyWithImpl;
+@useResult
+$Res call({
+ String billId, num? constituency, num? publicOpinion, num? sustainabiliyScore, num? greenScore,@StringListConverter() List<String> votedFor,@StringListConverter() List<String> votedAgainst
+});
 
+
+
+
+}
 /// @nodoc
-class _$TurnBillResponseCopyWithImpl<$Res, $Val extends TurnBillResponse>
+class _$TurnBillResponseCopyWithImpl<$Res>
     implements $TurnBillResponseCopyWith<$Res> {
-  _$TurnBillResponseCopyWithImpl(this._value, this._then);
+  _$TurnBillResponseCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final TurnBillResponse _self;
+  final $Res Function(TurnBillResponse) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? billId = null,
-    Object? constituency = freezed,
-    Object? publicOpinion = freezed,
-    Object? sustainabiliyScore = freezed,
-    Object? greenScore = freezed,
-    Object? votedFor = null,
-    Object? votedAgainst = null,
-  }) {
-    return _then(_value.copyWith(
-      billId: null == billId
-          ? _value.billId
-          : billId // ignore: cast_nullable_to_non_nullable
-              as String,
-      constituency: freezed == constituency
-          ? _value.constituency
-          : constituency // ignore: cast_nullable_to_non_nullable
-              as num?,
-      publicOpinion: freezed == publicOpinion
-          ? _value.publicOpinion
-          : publicOpinion // ignore: cast_nullable_to_non_nullable
-              as num?,
-      sustainabiliyScore: freezed == sustainabiliyScore
-          ? _value.sustainabiliyScore
-          : sustainabiliyScore // ignore: cast_nullable_to_non_nullable
-              as num?,
-      greenScore: freezed == greenScore
-          ? _value.greenScore
-          : greenScore // ignore: cast_nullable_to_non_nullable
-              as num?,
-      votedFor: null == votedFor
-          ? _value.votedFor
-          : votedFor // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      votedAgainst: null == votedAgainst
-          ? _value.votedAgainst
-          : votedAgainst // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-    ) as $Val);
-  }
+/// Create a copy of TurnBillResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? billId = null,Object? constituency = freezed,Object? publicOpinion = freezed,Object? sustainabiliyScore = freezed,Object? greenScore = freezed,Object? votedFor = null,Object? votedAgainst = null,}) {
+  return _then(TurnBillResponse(
+billId: null == billId ? _self.billId : billId // ignore: cast_nullable_to_non_nullable
+as String,constituency: freezed == constituency ? _self.constituency : constituency // ignore: cast_nullable_to_non_nullable
+as num?,publicOpinion: freezed == publicOpinion ? _self.publicOpinion : publicOpinion // ignore: cast_nullable_to_non_nullable
+as num?,sustainabiliyScore: freezed == sustainabiliyScore ? _self.sustainabiliyScore : sustainabiliyScore // ignore: cast_nullable_to_non_nullable
+as num?,greenScore: freezed == greenScore ? _self.greenScore : greenScore // ignore: cast_nullable_to_non_nullable
+as num?,votedFor: null == votedFor ? _self.votedFor : votedFor // ignore: cast_nullable_to_non_nullable
+as List<String>,votedAgainst: null == votedAgainst ? _self.votedAgainst : votedAgainst // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
 }
 
-/// @nodoc
-abstract class _$$TurnBillResponseImplCopyWith<$Res>
-    implements $TurnBillResponseCopyWith<$Res> {
-  factory _$$TurnBillResponseImplCopyWith(_$TurnBillResponseImpl value,
-          $Res Function(_$TurnBillResponseImpl) then) =
-      __$$TurnBillResponseImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {String billId,
-      num? constituency,
-      num? publicOpinion,
-      num? sustainabiliyScore,
-      num? greenScore,
-      @StringListConverter() List<String> votedFor,
-      @StringListConverter() List<String> votedAgainst});
 }
 
-/// @nodoc
-class __$$TurnBillResponseImplCopyWithImpl<$Res>
-    extends _$TurnBillResponseCopyWithImpl<$Res, _$TurnBillResponseImpl>
-    implements _$$TurnBillResponseImplCopyWith<$Res> {
-  __$$TurnBillResponseImplCopyWithImpl(_$TurnBillResponseImpl _value,
-      $Res Function(_$TurnBillResponseImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? billId = null,
-    Object? constituency = freezed,
-    Object? publicOpinion = freezed,
-    Object? sustainabiliyScore = freezed,
-    Object? greenScore = freezed,
-    Object? votedFor = null,
-    Object? votedAgainst = null,
-  }) {
-    return _then(_$TurnBillResponseImpl(
-      billId: null == billId
-          ? _value.billId
-          : billId // ignore: cast_nullable_to_non_nullable
-              as String,
-      constituency: freezed == constituency
-          ? _value.constituency
-          : constituency // ignore: cast_nullable_to_non_nullable
-              as num?,
-      publicOpinion: freezed == publicOpinion
-          ? _value.publicOpinion
-          : publicOpinion // ignore: cast_nullable_to_non_nullable
-              as num?,
-      sustainabiliyScore: freezed == sustainabiliyScore
-          ? _value.sustainabiliyScore
-          : sustainabiliyScore // ignore: cast_nullable_to_non_nullable
-              as num?,
-      greenScore: freezed == greenScore
-          ? _value.greenScore
-          : greenScore // ignore: cast_nullable_to_non_nullable
-              as num?,
-      votedFor: null == votedFor
-          ? _value._votedFor
-          : votedFor // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      votedAgainst: null == votedAgainst
-          ? _value._votedAgainst
-          : votedAgainst // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-    ));
-  }
+/// Adds pattern-matching-related methods to [TurnBillResponse].
+extension TurnBillResponsePatterns on TurnBillResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TurnBillResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TurnBillResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TurnBillResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _TurnBillResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TurnBillResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TurnBillResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String billId,  num? constituency,  num? publicOpinion,  num? sustainabiliyScore,  num? greenScore, @StringListConverter()  List<String> votedFor, @StringListConverter()  List<String> votedAgainst)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TurnBillResponse() when $default != null:
+return $default(_that.billId,_that.constituency,_that.publicOpinion,_that.sustainabiliyScore,_that.greenScore,_that.votedFor,_that.votedAgainst);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String billId,  num? constituency,  num? publicOpinion,  num? sustainabiliyScore,  num? greenScore, @StringListConverter()  List<String> votedFor, @StringListConverter()  List<String> votedAgainst)  $default,) {final _that = this;
+switch (_that) {
+case _TurnBillResponse():
+return $default(_that.billId,_that.constituency,_that.publicOpinion,_that.sustainabiliyScore,_that.greenScore,_that.votedFor,_that.votedAgainst);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String billId,  num? constituency,  num? publicOpinion,  num? sustainabiliyScore,  num? greenScore, @StringListConverter()  List<String> votedFor, @StringListConverter()  List<String> votedAgainst)?  $default,) {final _that = this;
+switch (_that) {
+case _TurnBillResponse() when $default != null:
+return $default(_that.billId,_that.constituency,_that.publicOpinion,_that.sustainabiliyScore,_that.greenScore,_that.votedFor,_that.votedAgainst);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$TurnBillResponseImpl implements _TurnBillResponse {
-  const _$TurnBillResponseImpl(
-      {required this.billId,
-      this.constituency,
-      this.publicOpinion,
-      this.sustainabiliyScore,
-      this.greenScore,
-      @StringListConverter() final List<String> votedFor = const [],
-      @StringListConverter() final List<String> votedAgainst = const []})
-      : _votedFor = votedFor,
-        _votedAgainst = votedAgainst;
 
-  factory _$TurnBillResponseImpl.fromJson(Map<String, dynamic> json) =>
-      _$$TurnBillResponseImplFromJson(json);
+class _TurnBillResponse implements TurnBillResponse {
+  const _TurnBillResponse({required this.billId, this.constituency, this.publicOpinion, this.sustainabiliyScore, this.greenScore, @StringListConverter()  List<String> votedFor = const [], @StringListConverter()  List<String> votedAgainst = const []}): _votedFor = votedFor,_votedAgainst = votedAgainst;
+  factory _TurnBillResponse.fromJson(Map<String, dynamic> json) => _$TurnBillResponseFromJson(json);
 
-  @override
-  final String billId;
-  @override
-  final num? constituency;
-  @override
-  final num? publicOpinion;
-  @override
-  final num? sustainabiliyScore;
-  @override
-  final num? greenScore;
-  final List<String> _votedFor;
-  @override
-  @JsonKey()
-  @StringListConverter()
-  List<String> get votedFor {
-    if (_votedFor is EqualUnmodifiableListView) return _votedFor;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_votedFor);
-  }
+@override final  String billId;
+@override final  num? constituency;
+@override final  num? publicOpinion;
+@override final  num? sustainabiliyScore;
+@override final  num? greenScore;
+ final  List<String> _votedFor;
+@override@JsonKey()@StringListConverter() List<String> get votedFor {
+  if (_votedFor is EqualUnmodifiableListView) return _votedFor;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_votedFor);
+}
 
-  final List<String> _votedAgainst;
-  @override
-  @JsonKey()
-  @StringListConverter()
-  List<String> get votedAgainst {
-    if (_votedAgainst is EqualUnmodifiableListView) return _votedAgainst;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_votedAgainst);
-  }
+ final  List<String> _votedAgainst;
+@override@JsonKey()@StringListConverter() List<String> get votedAgainst {
+  if (_votedAgainst is EqualUnmodifiableListView) return _votedAgainst;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_votedAgainst);
+}
 
-  @override
-  String toString() {
+
+/// Create a copy of TurnBillResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TurnBillResponseCopyWith<_TurnBillResponse> get copyWith => __$TurnBillResponseCopyWithImpl<_TurnBillResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TurnBillResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TurnBillResponse&&(identical(other.billId, billId) || other.billId == billId)&&(identical(other.constituency, constituency) || other.constituency == constituency)&&(identical(other.publicOpinion, publicOpinion) || other.publicOpinion == publicOpinion)&&(identical(other.sustainabiliyScore, sustainabiliyScore) || other.sustainabiliyScore == sustainabiliyScore)&&(identical(other.greenScore, greenScore) || other.greenScore == greenScore)&&const DeepCollectionEquality().equals(other.votedFor, _votedFor)&&const DeepCollectionEquality().equals(other.votedAgainst, _votedAgainst));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,billId,constituency,publicOpinion,sustainabiliyScore,greenScore,const DeepCollectionEquality().hash(_votedFor),const DeepCollectionEquality().hash(_votedAgainst));
+}
+
+@override
+String toString() {
     return 'TurnBillResponse(billId: $billId, constituency: $constituency, publicOpinion: $publicOpinion, sustainabiliyScore: $sustainabiliyScore, greenScore: $greenScore, votedFor: $votedFor, votedAgainst: $votedAgainst)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$TurnBillResponseImpl &&
-            (identical(other.billId, billId) || other.billId == billId) &&
-            (identical(other.constituency, constituency) ||
-                other.constituency == constituency) &&
-            (identical(other.publicOpinion, publicOpinion) ||
-                other.publicOpinion == publicOpinion) &&
-            (identical(other.sustainabiliyScore, sustainabiliyScore) ||
-                other.sustainabiliyScore == sustainabiliyScore) &&
-            (identical(other.greenScore, greenScore) ||
-                other.greenScore == greenScore) &&
-            const DeepCollectionEquality().equals(other._votedFor, _votedFor) &&
-            const DeepCollectionEquality()
-                .equals(other._votedAgainst, _votedAgainst));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      billId,
-      constituency,
-      publicOpinion,
-      sustainabiliyScore,
-      greenScore,
-      const DeepCollectionEquality().hash(_votedFor),
-      const DeepCollectionEquality().hash(_votedAgainst));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$TurnBillResponseImplCopyWith<_$TurnBillResponseImpl> get copyWith =>
-      __$$TurnBillResponseImplCopyWithImpl<_$TurnBillResponseImpl>(
-          this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$TurnBillResponseImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _TurnBillResponse implements TurnBillResponse {
-  const factory _TurnBillResponse(
-          {required final String billId,
-          final num? constituency,
-          final num? publicOpinion,
-          final num? sustainabiliyScore,
-          final num? greenScore,
-          @StringListConverter() final List<String> votedFor,
-          @StringListConverter() final List<String> votedAgainst}) =
-      _$TurnBillResponseImpl;
 
-  factory _TurnBillResponse.fromJson(Map<String, dynamic> json) =
-      _$TurnBillResponseImpl.fromJson;
-
-  @override
-  String get billId;
-  @override
-  num? get constituency;
-  @override
-  num? get publicOpinion;
-  @override
-  num? get sustainabiliyScore;
-  @override
-  num? get greenScore;
-  @override
-  @StringListConverter()
-  List<String> get votedFor;
-  @override
-  @StringListConverter()
-  List<String> get votedAgainst;
-  @override
-  @JsonKey(ignore: true)
-  _$$TurnBillResponseImplCopyWith<_$TurnBillResponseImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-TurnIncidentResponse _$TurnIncidentResponseFromJson(Map<String, dynamic> json) {
-  return _TurnIncidentResponse.fromJson(json);
+/// @nodoc
+abstract mixin class _$TurnBillResponseCopyWith<$Res> implements $TurnBillResponseCopyWith<$Res> {
+  factory _$TurnBillResponseCopyWith(_TurnBillResponse value, $Res Function(_TurnBillResponse) _then) = __$TurnBillResponseCopyWithImpl;
+@override @useResult
+$Res call({
+ String billId, num? constituency, num? publicOpinion, num? sustainabiliyScore, num? greenScore,@StringListConverter() List<String> votedFor,@StringListConverter() List<String> votedAgainst
+});
+
+
+
+
 }
+/// @nodoc
+class __$TurnBillResponseCopyWithImpl<$Res>
+    implements _$TurnBillResponseCopyWith<$Res> {
+  __$TurnBillResponseCopyWithImpl(this._self, this._then);
+
+  final _TurnBillResponse _self;
+  final $Res Function(_TurnBillResponse) _then;
+
+/// Create a copy of TurnBillResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? billId = null,Object? constituency = freezed,Object? publicOpinion = freezed,Object? sustainabiliyScore = freezed,Object? greenScore = freezed,Object? votedFor = null,Object? votedAgainst = null,}) {
+  return _then(_TurnBillResponse(
+billId: null == billId ? _self.billId : billId // ignore: cast_nullable_to_non_nullable
+as String,constituency: freezed == constituency ? _self.constituency : constituency // ignore: cast_nullable_to_non_nullable
+as num?,publicOpinion: freezed == publicOpinion ? _self.publicOpinion : publicOpinion // ignore: cast_nullable_to_non_nullable
+as num?,sustainabiliyScore: freezed == sustainabiliyScore ? _self.sustainabiliyScore : sustainabiliyScore // ignore: cast_nullable_to_non_nullable
+as num?,greenScore: freezed == greenScore ? _self.greenScore : greenScore // ignore: cast_nullable_to_non_nullable
+as num?,votedFor: null == votedFor ? _self._votedFor : votedFor // ignore: cast_nullable_to_non_nullable
+as List<String>,votedAgainst: null == votedAgainst ? _self._votedAgainst : votedAgainst // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$TurnIncidentResponse {
-  String get incidentId => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
-  num? get constituency => throw _privateConstructorUsedError;
-  num? get publicOpinion => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $TurnIncidentResponseCopyWith<TurnIncidentResponse> get copyWith =>
-      throw _privateConstructorUsedError;
+ String get incidentId; String get description; num? get constituency; num? get publicOpinion;
+/// Create a copy of TurnIncidentResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TurnIncidentResponseCopyWith<TurnIncidentResponse> get copyWith => _$TurnIncidentResponseCopyWithImpl<TurnIncidentResponse>(this as TurnIncidentResponse, _$identity);
+
+  /// Serializes this TurnIncidentResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as TurnIncidentResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TurnIncidentResponse&&(identical(other.incidentId, _this.incidentId) || other.incidentId == _this.incidentId)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.constituency, _this.constituency) || other.constituency == _this.constituency)&&(identical(other.publicOpinion, _this.publicOpinion) || other.publicOpinion == _this.publicOpinion));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as TurnIncidentResponse;
+  return Object.hash(runtimeType,_this.incidentId,_this.description,_this.constituency,_this.publicOpinion);
+}
+
+@override
+String toString() {
+  final _this = this as TurnIncidentResponse;
+  return 'TurnIncidentResponse(incidentId: ${_this.incidentId}, description: ${_this.description}, constituency: ${_this.constituency}, publicOpinion: ${_this.publicOpinion})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $TurnIncidentResponseCopyWith<$Res> {
-  factory $TurnIncidentResponseCopyWith(TurnIncidentResponse value,
-          $Res Function(TurnIncidentResponse) then) =
-      _$TurnIncidentResponseCopyWithImpl<$Res, TurnIncidentResponse>;
-  @useResult
-  $Res call(
-      {String incidentId,
-      String description,
-      num? constituency,
-      num? publicOpinion});
-}
+abstract mixin class $TurnIncidentResponseCopyWith<$Res>  {
+  factory $TurnIncidentResponseCopyWith(TurnIncidentResponse value, $Res Function(TurnIncidentResponse) _then) = _$TurnIncidentResponseCopyWithImpl;
+@useResult
+$Res call({
+ String incidentId, String description, num? constituency, num? publicOpinion
+});
 
+
+
+
+}
 /// @nodoc
-class _$TurnIncidentResponseCopyWithImpl<$Res,
-        $Val extends TurnIncidentResponse>
+class _$TurnIncidentResponseCopyWithImpl<$Res>
     implements $TurnIncidentResponseCopyWith<$Res> {
-  _$TurnIncidentResponseCopyWithImpl(this._value, this._then);
+  _$TurnIncidentResponseCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final TurnIncidentResponse _self;
+  final $Res Function(TurnIncidentResponse) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? incidentId = null,
-    Object? description = null,
-    Object? constituency = freezed,
-    Object? publicOpinion = freezed,
-  }) {
-    return _then(_value.copyWith(
-      incidentId: null == incidentId
-          ? _value.incidentId
-          : incidentId // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
-          ? _value.description
-          : description // ignore: cast_nullable_to_non_nullable
-              as String,
-      constituency: freezed == constituency
-          ? _value.constituency
-          : constituency // ignore: cast_nullable_to_non_nullable
-              as num?,
-      publicOpinion: freezed == publicOpinion
-          ? _value.publicOpinion
-          : publicOpinion // ignore: cast_nullable_to_non_nullable
-              as num?,
-    ) as $Val);
-  }
+/// Create a copy of TurnIncidentResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? incidentId = null,Object? description = null,Object? constituency = freezed,Object? publicOpinion = freezed,}) {
+  return _then(TurnIncidentResponse(
+incidentId: null == incidentId ? _self.incidentId : incidentId // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,constituency: freezed == constituency ? _self.constituency : constituency // ignore: cast_nullable_to_non_nullable
+as num?,publicOpinion: freezed == publicOpinion ? _self.publicOpinion : publicOpinion // ignore: cast_nullable_to_non_nullable
+as num?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$TurnIncidentResponseImplCopyWith<$Res>
-    implements $TurnIncidentResponseCopyWith<$Res> {
-  factory _$$TurnIncidentResponseImplCopyWith(_$TurnIncidentResponseImpl value,
-          $Res Function(_$TurnIncidentResponseImpl) then) =
-      __$$TurnIncidentResponseImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {String incidentId,
-      String description,
-      num? constituency,
-      num? publicOpinion});
 }
 
-/// @nodoc
-class __$$TurnIncidentResponseImplCopyWithImpl<$Res>
-    extends _$TurnIncidentResponseCopyWithImpl<$Res, _$TurnIncidentResponseImpl>
-    implements _$$TurnIncidentResponseImplCopyWith<$Res> {
-  __$$TurnIncidentResponseImplCopyWithImpl(_$TurnIncidentResponseImpl _value,
-      $Res Function(_$TurnIncidentResponseImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? incidentId = null,
-    Object? description = null,
-    Object? constituency = freezed,
-    Object? publicOpinion = freezed,
-  }) {
-    return _then(_$TurnIncidentResponseImpl(
-      incidentId: null == incidentId
-          ? _value.incidentId
-          : incidentId // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
-          ? _value.description
-          : description // ignore: cast_nullable_to_non_nullable
-              as String,
-      constituency: freezed == constituency
-          ? _value.constituency
-          : constituency // ignore: cast_nullable_to_non_nullable
-              as num?,
-      publicOpinion: freezed == publicOpinion
-          ? _value.publicOpinion
-          : publicOpinion // ignore: cast_nullable_to_non_nullable
-              as num?,
-    ));
-  }
+/// Adds pattern-matching-related methods to [TurnIncidentResponse].
+extension TurnIncidentResponsePatterns on TurnIncidentResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TurnIncidentResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TurnIncidentResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TurnIncidentResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _TurnIncidentResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TurnIncidentResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TurnIncidentResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String incidentId,  String description,  num? constituency,  num? publicOpinion)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TurnIncidentResponse() when $default != null:
+return $default(_that.incidentId,_that.description,_that.constituency,_that.publicOpinion);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String incidentId,  String description,  num? constituency,  num? publicOpinion)  $default,) {final _that = this;
+switch (_that) {
+case _TurnIncidentResponse():
+return $default(_that.incidentId,_that.description,_that.constituency,_that.publicOpinion);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String incidentId,  String description,  num? constituency,  num? publicOpinion)?  $default,) {final _that = this;
+switch (_that) {
+case _TurnIncidentResponse() when $default != null:
+return $default(_that.incidentId,_that.description,_that.constituency,_that.publicOpinion);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$TurnIncidentResponseImpl implements _TurnIncidentResponse {
-  const _$TurnIncidentResponseImpl(
-      {required this.incidentId,
-      required this.description,
-      this.constituency,
-      this.publicOpinion});
 
-  factory _$TurnIncidentResponseImpl.fromJson(Map<String, dynamic> json) =>
-      _$$TurnIncidentResponseImplFromJson(json);
+class _TurnIncidentResponse implements TurnIncidentResponse {
+  const _TurnIncidentResponse({required this.incidentId, required this.description, this.constituency, this.publicOpinion});
+  factory _TurnIncidentResponse.fromJson(Map<String, dynamic> json) => _$TurnIncidentResponseFromJson(json);
 
-  @override
-  final String incidentId;
-  @override
-  final String description;
-  @override
-  final num? constituency;
-  @override
-  final num? publicOpinion;
+@override final  String incidentId;
+@override final  String description;
+@override final  num? constituency;
+@override final  num? publicOpinion;
 
-  @override
-  String toString() {
+/// Create a copy of TurnIncidentResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TurnIncidentResponseCopyWith<_TurnIncidentResponse> get copyWith => __$TurnIncidentResponseCopyWithImpl<_TurnIncidentResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TurnIncidentResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TurnIncidentResponse&&(identical(other.incidentId, incidentId) || other.incidentId == incidentId)&&(identical(other.description, description) || other.description == description)&&(identical(other.constituency, constituency) || other.constituency == constituency)&&(identical(other.publicOpinion, publicOpinion) || other.publicOpinion == publicOpinion));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,incidentId,description,constituency,publicOpinion);
+}
+
+@override
+String toString() {
     return 'TurnIncidentResponse(incidentId: $incidentId, description: $description, constituency: $constituency, publicOpinion: $publicOpinion)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$TurnIncidentResponseImpl &&
-            (identical(other.incidentId, incidentId) ||
-                other.incidentId == incidentId) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.constituency, constituency) ||
-                other.constituency == constituency) &&
-            (identical(other.publicOpinion, publicOpinion) ||
-                other.publicOpinion == publicOpinion));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, incidentId, description, constituency, publicOpinion);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$TurnIncidentResponseImplCopyWith<_$TurnIncidentResponseImpl>
-      get copyWith =>
-          __$$TurnIncidentResponseImplCopyWithImpl<_$TurnIncidentResponseImpl>(
-              this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$TurnIncidentResponseImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _TurnIncidentResponse implements TurnIncidentResponse {
-  const factory _TurnIncidentResponse(
-      {required final String incidentId,
-      required final String description,
-      final num? constituency,
-      final num? publicOpinion}) = _$TurnIncidentResponseImpl;
 
-  factory _TurnIncidentResponse.fromJson(Map<String, dynamic> json) =
-      _$TurnIncidentResponseImpl.fromJson;
-
-  @override
-  String get incidentId;
-  @override
-  String get description;
-  @override
-  num? get constituency;
-  @override
-  num? get publicOpinion;
-  @override
-  @JsonKey(ignore: true)
-  _$$TurnIncidentResponseImplCopyWith<_$TurnIncidentResponseImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
-TurnFundingResponse _$TurnFundingResponseFromJson(Map<String, dynamic> json) {
-  return _TurnFundingResponse.fromJson(json);
+/// @nodoc
+abstract mixin class _$TurnIncidentResponseCopyWith<$Res> implements $TurnIncidentResponseCopyWith<$Res> {
+  factory _$TurnIncidentResponseCopyWith(_TurnIncidentResponse value, $Res Function(_TurnIncidentResponse) _then) = __$TurnIncidentResponseCopyWithImpl;
+@override @useResult
+$Res call({
+ String incidentId, String description, num? constituency, num? publicOpinion
+});
+
+
+
+
 }
+/// @nodoc
+class __$TurnIncidentResponseCopyWithImpl<$Res>
+    implements _$TurnIncidentResponseCopyWith<$Res> {
+  __$TurnIncidentResponseCopyWithImpl(this._self, this._then);
+
+  final _TurnIncidentResponse _self;
+  final $Res Function(_TurnIncidentResponse) _then;
+
+/// Create a copy of TurnIncidentResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? incidentId = null,Object? description = null,Object? constituency = freezed,Object? publicOpinion = freezed,}) {
+  return _then(_TurnIncidentResponse(
+incidentId: null == incidentId ? _self.incidentId : incidentId // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,constituency: freezed == constituency ? _self.constituency : constituency // ignore: cast_nullable_to_non_nullable
+as num?,publicOpinion: freezed == publicOpinion ? _self.publicOpinion : publicOpinion // ignore: cast_nullable_to_non_nullable
+as num?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$TurnFundingResponse {
-  num? get amount => throw _privateConstructorUsedError;
-  num? get constituency => throw _privateConstructorUsedError;
-  num? get publicOpinion => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $TurnFundingResponseCopyWith<TurnFundingResponse> get copyWith =>
-      throw _privateConstructorUsedError;
+ num? get amount; num? get constituency; num? get publicOpinion;
+/// Create a copy of TurnFundingResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TurnFundingResponseCopyWith<TurnFundingResponse> get copyWith => _$TurnFundingResponseCopyWithImpl<TurnFundingResponse>(this as TurnFundingResponse, _$identity);
+
+  /// Serializes this TurnFundingResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as TurnFundingResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TurnFundingResponse&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.constituency, _this.constituency) || other.constituency == _this.constituency)&&(identical(other.publicOpinion, _this.publicOpinion) || other.publicOpinion == _this.publicOpinion));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as TurnFundingResponse;
+  return Object.hash(runtimeType,_this.amount,_this.constituency,_this.publicOpinion);
+}
+
+@override
+String toString() {
+  final _this = this as TurnFundingResponse;
+  return 'TurnFundingResponse(amount: ${_this.amount}, constituency: ${_this.constituency}, publicOpinion: ${_this.publicOpinion})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $TurnFundingResponseCopyWith<$Res> {
-  factory $TurnFundingResponseCopyWith(
-          TurnFundingResponse value, $Res Function(TurnFundingResponse) then) =
-      _$TurnFundingResponseCopyWithImpl<$Res, TurnFundingResponse>;
-  @useResult
-  $Res call({num? amount, num? constituency, num? publicOpinion});
-}
+abstract mixin class $TurnFundingResponseCopyWith<$Res>  {
+  factory $TurnFundingResponseCopyWith(TurnFundingResponse value, $Res Function(TurnFundingResponse) _then) = _$TurnFundingResponseCopyWithImpl;
+@useResult
+$Res call({
+ num? amount, num? constituency, num? publicOpinion
+});
 
+
+
+
+}
 /// @nodoc
-class _$TurnFundingResponseCopyWithImpl<$Res, $Val extends TurnFundingResponse>
+class _$TurnFundingResponseCopyWithImpl<$Res>
     implements $TurnFundingResponseCopyWith<$Res> {
-  _$TurnFundingResponseCopyWithImpl(this._value, this._then);
+  _$TurnFundingResponseCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final TurnFundingResponse _self;
+  final $Res Function(TurnFundingResponse) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? amount = freezed,
-    Object? constituency = freezed,
-    Object? publicOpinion = freezed,
-  }) {
-    return _then(_value.copyWith(
-      amount: freezed == amount
-          ? _value.amount
-          : amount // ignore: cast_nullable_to_non_nullable
-              as num?,
-      constituency: freezed == constituency
-          ? _value.constituency
-          : constituency // ignore: cast_nullable_to_non_nullable
-              as num?,
-      publicOpinion: freezed == publicOpinion
-          ? _value.publicOpinion
-          : publicOpinion // ignore: cast_nullable_to_non_nullable
-              as num?,
-    ) as $Val);
-  }
+/// Create a copy of TurnFundingResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? amount = freezed,Object? constituency = freezed,Object? publicOpinion = freezed,}) {
+  return _then(TurnFundingResponse(
+amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as num?,constituency: freezed == constituency ? _self.constituency : constituency // ignore: cast_nullable_to_non_nullable
+as num?,publicOpinion: freezed == publicOpinion ? _self.publicOpinion : publicOpinion // ignore: cast_nullable_to_non_nullable
+as num?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$TurnFundingResponseImplCopyWith<$Res>
-    implements $TurnFundingResponseCopyWith<$Res> {
-  factory _$$TurnFundingResponseImplCopyWith(_$TurnFundingResponseImpl value,
-          $Res Function(_$TurnFundingResponseImpl) then) =
-      __$$TurnFundingResponseImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({num? amount, num? constituency, num? publicOpinion});
 }
 
-/// @nodoc
-class __$$TurnFundingResponseImplCopyWithImpl<$Res>
-    extends _$TurnFundingResponseCopyWithImpl<$Res, _$TurnFundingResponseImpl>
-    implements _$$TurnFundingResponseImplCopyWith<$Res> {
-  __$$TurnFundingResponseImplCopyWithImpl(_$TurnFundingResponseImpl _value,
-      $Res Function(_$TurnFundingResponseImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? amount = freezed,
-    Object? constituency = freezed,
-    Object? publicOpinion = freezed,
-  }) {
-    return _then(_$TurnFundingResponseImpl(
-      amount: freezed == amount
-          ? _value.amount
-          : amount // ignore: cast_nullable_to_non_nullable
-              as num?,
-      constituency: freezed == constituency
-          ? _value.constituency
-          : constituency // ignore: cast_nullable_to_non_nullable
-              as num?,
-      publicOpinion: freezed == publicOpinion
-          ? _value.publicOpinion
-          : publicOpinion // ignore: cast_nullable_to_non_nullable
-              as num?,
-    ));
-  }
+/// Adds pattern-matching-related methods to [TurnFundingResponse].
+extension TurnFundingResponsePatterns on TurnFundingResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TurnFundingResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TurnFundingResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TurnFundingResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _TurnFundingResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TurnFundingResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TurnFundingResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( num? amount,  num? constituency,  num? publicOpinion)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TurnFundingResponse() when $default != null:
+return $default(_that.amount,_that.constituency,_that.publicOpinion);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( num? amount,  num? constituency,  num? publicOpinion)  $default,) {final _that = this;
+switch (_that) {
+case _TurnFundingResponse():
+return $default(_that.amount,_that.constituency,_that.publicOpinion);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( num? amount,  num? constituency,  num? publicOpinion)?  $default,) {final _that = this;
+switch (_that) {
+case _TurnFundingResponse() when $default != null:
+return $default(_that.amount,_that.constituency,_that.publicOpinion);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$TurnFundingResponseImpl implements _TurnFundingResponse {
-  const _$TurnFundingResponseImpl(
-      {this.amount, this.constituency, this.publicOpinion});
 
-  factory _$TurnFundingResponseImpl.fromJson(Map<String, dynamic> json) =>
-      _$$TurnFundingResponseImplFromJson(json);
+class _TurnFundingResponse implements TurnFundingResponse {
+  const _TurnFundingResponse({this.amount, this.constituency, this.publicOpinion});
+  factory _TurnFundingResponse.fromJson(Map<String, dynamic> json) => _$TurnFundingResponseFromJson(json);
 
-  @override
-  final num? amount;
-  @override
-  final num? constituency;
-  @override
-  final num? publicOpinion;
+@override final  num? amount;
+@override final  num? constituency;
+@override final  num? publicOpinion;
 
-  @override
-  String toString() {
+/// Create a copy of TurnFundingResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TurnFundingResponseCopyWith<_TurnFundingResponse> get copyWith => __$TurnFundingResponseCopyWithImpl<_TurnFundingResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TurnFundingResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TurnFundingResponse&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.constituency, constituency) || other.constituency == constituency)&&(identical(other.publicOpinion, publicOpinion) || other.publicOpinion == publicOpinion));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,amount,constituency,publicOpinion);
+}
+
+@override
+String toString() {
     return 'TurnFundingResponse(amount: $amount, constituency: $constituency, publicOpinion: $publicOpinion)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$TurnFundingResponseImpl &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.constituency, constituency) ||
-                other.constituency == constituency) &&
-            (identical(other.publicOpinion, publicOpinion) ||
-                other.publicOpinion == publicOpinion));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, amount, constituency, publicOpinion);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$TurnFundingResponseImplCopyWith<_$TurnFundingResponseImpl> get copyWith =>
-      __$$TurnFundingResponseImplCopyWithImpl<_$TurnFundingResponseImpl>(
-          this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$TurnFundingResponseImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _TurnFundingResponse implements TurnFundingResponse {
-  const factory _TurnFundingResponse(
-      {final num? amount,
-      final num? constituency,
-      final num? publicOpinion}) = _$TurnFundingResponseImpl;
 
-  factory _TurnFundingResponse.fromJson(Map<String, dynamic> json) =
-      _$TurnFundingResponseImpl.fromJson;
-
-  @override
-  num? get amount;
-  @override
-  num? get constituency;
-  @override
-  num? get publicOpinion;
-  @override
-  @JsonKey(ignore: true)
-  _$$TurnFundingResponseImplCopyWith<_$TurnFundingResponseImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-TurnCampaignResponse _$TurnCampaignResponseFromJson(Map<String, dynamic> json) {
-  return _TurnCampaignResponse.fromJson(json);
+/// @nodoc
+abstract mixin class _$TurnFundingResponseCopyWith<$Res> implements $TurnFundingResponseCopyWith<$Res> {
+  factory _$TurnFundingResponseCopyWith(_TurnFundingResponse value, $Res Function(_TurnFundingResponse) _then) = __$TurnFundingResponseCopyWithImpl;
+@override @useResult
+$Res call({
+ num? amount, num? constituency, num? publicOpinion
+});
+
+
+
+
 }
+/// @nodoc
+class __$TurnFundingResponseCopyWithImpl<$Res>
+    implements _$TurnFundingResponseCopyWith<$Res> {
+  __$TurnFundingResponseCopyWithImpl(this._self, this._then);
+
+  final _TurnFundingResponse _self;
+  final $Res Function(_TurnFundingResponse) _then;
+
+/// Create a copy of TurnFundingResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? amount = freezed,Object? constituency = freezed,Object? publicOpinion = freezed,}) {
+  return _then(_TurnFundingResponse(
+amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as num?,constituency: freezed == constituency ? _self.constituency : constituency // ignore: cast_nullable_to_non_nullable
+as num?,publicOpinion: freezed == publicOpinion ? _self.publicOpinion : publicOpinion // ignore: cast_nullable_to_non_nullable
+as num?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$TurnCampaignResponse {
-  String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
-  String get result => throw _privateConstructorUsedError;
-  num? get amount => throw _privateConstructorUsedError;
-  num? get constituency => throw _privateConstructorUsedError;
-  num? get publicOpinion => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $TurnCampaignResponseCopyWith<TurnCampaignResponse> get copyWith =>
-      throw _privateConstructorUsedError;
+ String get id; String get name; String get description; String get result; num? get amount; num? get constituency; num? get publicOpinion;
+/// Create a copy of TurnCampaignResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TurnCampaignResponseCopyWith<TurnCampaignResponse> get copyWith => _$TurnCampaignResponseCopyWithImpl<TurnCampaignResponse>(this as TurnCampaignResponse, _$identity);
+
+  /// Serializes this TurnCampaignResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as TurnCampaignResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TurnCampaignResponse&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.result, _this.result) || other.result == _this.result)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.constituency, _this.constituency) || other.constituency == _this.constituency)&&(identical(other.publicOpinion, _this.publicOpinion) || other.publicOpinion == _this.publicOpinion));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as TurnCampaignResponse;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.description,_this.result,_this.amount,_this.constituency,_this.publicOpinion);
+}
+
+@override
+String toString() {
+  final _this = this as TurnCampaignResponse;
+  return 'TurnCampaignResponse(id: ${_this.id}, name: ${_this.name}, description: ${_this.description}, result: ${_this.result}, amount: ${_this.amount}, constituency: ${_this.constituency}, publicOpinion: ${_this.publicOpinion})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $TurnCampaignResponseCopyWith<$Res> {
-  factory $TurnCampaignResponseCopyWith(TurnCampaignResponse value,
-          $Res Function(TurnCampaignResponse) then) =
-      _$TurnCampaignResponseCopyWithImpl<$Res, TurnCampaignResponse>;
-  @useResult
-  $Res call(
-      {String id,
-      String name,
-      String description,
-      String result,
-      num? amount,
-      num? constituency,
-      num? publicOpinion});
-}
+abstract mixin class $TurnCampaignResponseCopyWith<$Res>  {
+  factory $TurnCampaignResponseCopyWith(TurnCampaignResponse value, $Res Function(TurnCampaignResponse) _then) = _$TurnCampaignResponseCopyWithImpl;
+@useResult
+$Res call({
+ String id, String name, String description, String result, num? amount, num? constituency, num? publicOpinion
+});
 
+
+
+
+}
 /// @nodoc
-class _$TurnCampaignResponseCopyWithImpl<$Res,
-        $Val extends TurnCampaignResponse>
+class _$TurnCampaignResponseCopyWithImpl<$Res>
     implements $TurnCampaignResponseCopyWith<$Res> {
-  _$TurnCampaignResponseCopyWithImpl(this._value, this._then);
+  _$TurnCampaignResponseCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final TurnCampaignResponse _self;
+  final $Res Function(TurnCampaignResponse) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? description = null,
-    Object? result = null,
-    Object? amount = freezed,
-    Object? constituency = freezed,
-    Object? publicOpinion = freezed,
-  }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
-          ? _value.description
-          : description // ignore: cast_nullable_to_non_nullable
-              as String,
-      result: null == result
-          ? _value.result
-          : result // ignore: cast_nullable_to_non_nullable
-              as String,
-      amount: freezed == amount
-          ? _value.amount
-          : amount // ignore: cast_nullable_to_non_nullable
-              as num?,
-      constituency: freezed == constituency
-          ? _value.constituency
-          : constituency // ignore: cast_nullable_to_non_nullable
-              as num?,
-      publicOpinion: freezed == publicOpinion
-          ? _value.publicOpinion
-          : publicOpinion // ignore: cast_nullable_to_non_nullable
-              as num?,
-    ) as $Val);
-  }
+/// Create a copy of TurnCampaignResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? description = null,Object? result = null,Object? amount = freezed,Object? constituency = freezed,Object? publicOpinion = freezed,}) {
+  return _then(TurnCampaignResponse(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,result: null == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as String,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as num?,constituency: freezed == constituency ? _self.constituency : constituency // ignore: cast_nullable_to_non_nullable
+as num?,publicOpinion: freezed == publicOpinion ? _self.publicOpinion : publicOpinion // ignore: cast_nullable_to_non_nullable
+as num?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$TurnCampaignResponseImplCopyWith<$Res>
-    implements $TurnCampaignResponseCopyWith<$Res> {
-  factory _$$TurnCampaignResponseImplCopyWith(_$TurnCampaignResponseImpl value,
-          $Res Function(_$TurnCampaignResponseImpl) then) =
-      __$$TurnCampaignResponseImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {String id,
-      String name,
-      String description,
-      String result,
-      num? amount,
-      num? constituency,
-      num? publicOpinion});
 }
 
-/// @nodoc
-class __$$TurnCampaignResponseImplCopyWithImpl<$Res>
-    extends _$TurnCampaignResponseCopyWithImpl<$Res, _$TurnCampaignResponseImpl>
-    implements _$$TurnCampaignResponseImplCopyWith<$Res> {
-  __$$TurnCampaignResponseImplCopyWithImpl(_$TurnCampaignResponseImpl _value,
-      $Res Function(_$TurnCampaignResponseImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? description = null,
-    Object? result = null,
-    Object? amount = freezed,
-    Object? constituency = freezed,
-    Object? publicOpinion = freezed,
-  }) {
-    return _then(_$TurnCampaignResponseImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
-          ? _value.description
-          : description // ignore: cast_nullable_to_non_nullable
-              as String,
-      result: null == result
-          ? _value.result
-          : result // ignore: cast_nullable_to_non_nullable
-              as String,
-      amount: freezed == amount
-          ? _value.amount
-          : amount // ignore: cast_nullable_to_non_nullable
-              as num?,
-      constituency: freezed == constituency
-          ? _value.constituency
-          : constituency // ignore: cast_nullable_to_non_nullable
-              as num?,
-      publicOpinion: freezed == publicOpinion
-          ? _value.publicOpinion
-          : publicOpinion // ignore: cast_nullable_to_non_nullable
-              as num?,
-    ));
-  }
+/// Adds pattern-matching-related methods to [TurnCampaignResponse].
+extension TurnCampaignResponsePatterns on TurnCampaignResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TurnCampaignResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TurnCampaignResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TurnCampaignResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _TurnCampaignResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TurnCampaignResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TurnCampaignResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String description,  String result,  num? amount,  num? constituency,  num? publicOpinion)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TurnCampaignResponse() when $default != null:
+return $default(_that.id,_that.name,_that.description,_that.result,_that.amount,_that.constituency,_that.publicOpinion);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String description,  String result,  num? amount,  num? constituency,  num? publicOpinion)  $default,) {final _that = this;
+switch (_that) {
+case _TurnCampaignResponse():
+return $default(_that.id,_that.name,_that.description,_that.result,_that.amount,_that.constituency,_that.publicOpinion);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String description,  String result,  num? amount,  num? constituency,  num? publicOpinion)?  $default,) {final _that = this;
+switch (_that) {
+case _TurnCampaignResponse() when $default != null:
+return $default(_that.id,_that.name,_that.description,_that.result,_that.amount,_that.constituency,_that.publicOpinion);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$TurnCampaignResponseImpl implements _TurnCampaignResponse {
-  const _$TurnCampaignResponseImpl(
-      {required this.id,
-      required this.name,
-      required this.description,
-      required this.result,
-      this.amount,
-      this.constituency,
-      this.publicOpinion});
 
-  factory _$TurnCampaignResponseImpl.fromJson(Map<String, dynamic> json) =>
-      _$$TurnCampaignResponseImplFromJson(json);
+class _TurnCampaignResponse implements TurnCampaignResponse {
+  const _TurnCampaignResponse({required this.id, required this.name, required this.description, required this.result, this.amount, this.constituency, this.publicOpinion});
+  factory _TurnCampaignResponse.fromJson(Map<String, dynamic> json) => _$TurnCampaignResponseFromJson(json);
 
-  @override
-  final String id;
-  @override
-  final String name;
-  @override
-  final String description;
-  @override
-  final String result;
-  @override
-  final num? amount;
-  @override
-  final num? constituency;
-  @override
-  final num? publicOpinion;
+@override final  String id;
+@override final  String name;
+@override final  String description;
+@override final  String result;
+@override final  num? amount;
+@override final  num? constituency;
+@override final  num? publicOpinion;
 
-  @override
-  String toString() {
+/// Create a copy of TurnCampaignResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TurnCampaignResponseCopyWith<_TurnCampaignResponse> get copyWith => __$TurnCampaignResponseCopyWithImpl<_TurnCampaignResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TurnCampaignResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TurnCampaignResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.result, result) || other.result == result)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.constituency, constituency) || other.constituency == constituency)&&(identical(other.publicOpinion, publicOpinion) || other.publicOpinion == publicOpinion));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,name,description,result,amount,constituency,publicOpinion);
+}
+
+@override
+String toString() {
     return 'TurnCampaignResponse(id: $id, name: $name, description: $description, result: $result, amount: $amount, constituency: $constituency, publicOpinion: $publicOpinion)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$TurnCampaignResponseImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.result, result) || other.result == result) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.constituency, constituency) ||
-                other.constituency == constituency) &&
-            (identical(other.publicOpinion, publicOpinion) ||
-                other.publicOpinion == publicOpinion));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, name, description, result,
-      amount, constituency, publicOpinion);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$TurnCampaignResponseImplCopyWith<_$TurnCampaignResponseImpl>
-      get copyWith =>
-          __$$TurnCampaignResponseImplCopyWithImpl<_$TurnCampaignResponseImpl>(
-              this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$TurnCampaignResponseImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _TurnCampaignResponse implements TurnCampaignResponse {
-  const factory _TurnCampaignResponse(
-      {required final String id,
-      required final String name,
-      required final String description,
-      required final String result,
-      final num? amount,
-      final num? constituency,
-      final num? publicOpinion}) = _$TurnCampaignResponseImpl;
 
-  factory _TurnCampaignResponse.fromJson(Map<String, dynamic> json) =
-      _$TurnCampaignResponseImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String get name;
-  @override
-  String get description;
-  @override
-  String get result;
-  @override
-  num? get amount;
-  @override
-  num? get constituency;
-  @override
-  num? get publicOpinion;
-  @override
-  @JsonKey(ignore: true)
-  _$$TurnCampaignResponseImplCopyWith<_$TurnCampaignResponseImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
-TurnFeedbackResponse _$TurnFeedbackResponseFromJson(Map<String, dynamic> json) {
-  return _TurnFeedbackResponse.fromJson(json);
+/// @nodoc
+abstract mixin class _$TurnCampaignResponseCopyWith<$Res> implements $TurnCampaignResponseCopyWith<$Res> {
+  factory _$TurnCampaignResponseCopyWith(_TurnCampaignResponse value, $Res Function(_TurnCampaignResponse) _then) = __$TurnCampaignResponseCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String name, String description, String result, num? amount, num? constituency, num? publicOpinion
+});
+
+
+
+
 }
+/// @nodoc
+class __$TurnCampaignResponseCopyWithImpl<$Res>
+    implements _$TurnCampaignResponseCopyWith<$Res> {
+  __$TurnCampaignResponseCopyWithImpl(this._self, this._then);
+
+  final _TurnCampaignResponse _self;
+  final $Res Function(_TurnCampaignResponse) _then;
+
+/// Create a copy of TurnCampaignResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? description = null,Object? result = null,Object? amount = freezed,Object? constituency = freezed,Object? publicOpinion = freezed,}) {
+  return _then(_TurnCampaignResponse(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,result: null == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as String,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as num?,constituency: freezed == constituency ? _self.constituency : constituency // ignore: cast_nullable_to_non_nullable
+as num?,publicOpinion: freezed == publicOpinion ? _self.publicOpinion : publicOpinion // ignore: cast_nullable_to_non_nullable
+as num?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$TurnFeedbackResponse {
-  String? get partyId => throw _privateConstructorUsedError;
-  String? get lobbyingGroupId => throw _privateConstructorUsedError;
-  String get response => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $TurnFeedbackResponseCopyWith<TurnFeedbackResponse> get copyWith =>
-      throw _privateConstructorUsedError;
+ String? get partyId; String? get lobbyingGroupId; String get response;
+/// Create a copy of TurnFeedbackResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TurnFeedbackResponseCopyWith<TurnFeedbackResponse> get copyWith => _$TurnFeedbackResponseCopyWithImpl<TurnFeedbackResponse>(this as TurnFeedbackResponse, _$identity);
+
+  /// Serializes this TurnFeedbackResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as TurnFeedbackResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TurnFeedbackResponse&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&(identical(other.lobbyingGroupId, _this.lobbyingGroupId) || other.lobbyingGroupId == _this.lobbyingGroupId)&&(identical(other.response, _this.response) || other.response == _this.response));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as TurnFeedbackResponse;
+  return Object.hash(runtimeType,_this.partyId,_this.lobbyingGroupId,_this.response);
+}
+
+@override
+String toString() {
+  final _this = this as TurnFeedbackResponse;
+  return 'TurnFeedbackResponse(partyId: ${_this.partyId}, lobbyingGroupId: ${_this.lobbyingGroupId}, response: ${_this.response})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $TurnFeedbackResponseCopyWith<$Res> {
-  factory $TurnFeedbackResponseCopyWith(TurnFeedbackResponse value,
-          $Res Function(TurnFeedbackResponse) then) =
-      _$TurnFeedbackResponseCopyWithImpl<$Res, TurnFeedbackResponse>;
-  @useResult
-  $Res call({String? partyId, String? lobbyingGroupId, String response});
-}
+abstract mixin class $TurnFeedbackResponseCopyWith<$Res>  {
+  factory $TurnFeedbackResponseCopyWith(TurnFeedbackResponse value, $Res Function(TurnFeedbackResponse) _then) = _$TurnFeedbackResponseCopyWithImpl;
+@useResult
+$Res call({
+ String? partyId, String? lobbyingGroupId, String response
+});
 
+
+
+
+}
 /// @nodoc
-class _$TurnFeedbackResponseCopyWithImpl<$Res,
-        $Val extends TurnFeedbackResponse>
+class _$TurnFeedbackResponseCopyWithImpl<$Res>
     implements $TurnFeedbackResponseCopyWith<$Res> {
-  _$TurnFeedbackResponseCopyWithImpl(this._value, this._then);
+  _$TurnFeedbackResponseCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final TurnFeedbackResponse _self;
+  final $Res Function(TurnFeedbackResponse) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? partyId = freezed,
-    Object? lobbyingGroupId = freezed,
-    Object? response = null,
-  }) {
-    return _then(_value.copyWith(
-      partyId: freezed == partyId
-          ? _value.partyId
-          : partyId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      lobbyingGroupId: freezed == lobbyingGroupId
-          ? _value.lobbyingGroupId
-          : lobbyingGroupId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      response: null == response
-          ? _value.response
-          : response // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
-  }
+/// Create a copy of TurnFeedbackResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? partyId = freezed,Object? lobbyingGroupId = freezed,Object? response = null,}) {
+  return _then(TurnFeedbackResponse(
+partyId: freezed == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
+as String?,lobbyingGroupId: freezed == lobbyingGroupId ? _self.lobbyingGroupId : lobbyingGroupId // ignore: cast_nullable_to_non_nullable
+as String?,response: null == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$TurnFeedbackResponseImplCopyWith<$Res>
-    implements $TurnFeedbackResponseCopyWith<$Res> {
-  factory _$$TurnFeedbackResponseImplCopyWith(_$TurnFeedbackResponseImpl value,
-          $Res Function(_$TurnFeedbackResponseImpl) then) =
-      __$$TurnFeedbackResponseImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String? partyId, String? lobbyingGroupId, String response});
 }
 
-/// @nodoc
-class __$$TurnFeedbackResponseImplCopyWithImpl<$Res>
-    extends _$TurnFeedbackResponseCopyWithImpl<$Res, _$TurnFeedbackResponseImpl>
-    implements _$$TurnFeedbackResponseImplCopyWith<$Res> {
-  __$$TurnFeedbackResponseImplCopyWithImpl(_$TurnFeedbackResponseImpl _value,
-      $Res Function(_$TurnFeedbackResponseImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? partyId = freezed,
-    Object? lobbyingGroupId = freezed,
-    Object? response = null,
-  }) {
-    return _then(_$TurnFeedbackResponseImpl(
-      partyId: freezed == partyId
-          ? _value.partyId
-          : partyId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      lobbyingGroupId: freezed == lobbyingGroupId
-          ? _value.lobbyingGroupId
-          : lobbyingGroupId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      response: null == response
-          ? _value.response
-          : response // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+/// Adds pattern-matching-related methods to [TurnFeedbackResponse].
+extension TurnFeedbackResponsePatterns on TurnFeedbackResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TurnFeedbackResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TurnFeedbackResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TurnFeedbackResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _TurnFeedbackResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TurnFeedbackResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TurnFeedbackResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? partyId,  String? lobbyingGroupId,  String response)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TurnFeedbackResponse() when $default != null:
+return $default(_that.partyId,_that.lobbyingGroupId,_that.response);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? partyId,  String? lobbyingGroupId,  String response)  $default,) {final _that = this;
+switch (_that) {
+case _TurnFeedbackResponse():
+return $default(_that.partyId,_that.lobbyingGroupId,_that.response);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? partyId,  String? lobbyingGroupId,  String response)?  $default,) {final _that = this;
+switch (_that) {
+case _TurnFeedbackResponse() when $default != null:
+return $default(_that.partyId,_that.lobbyingGroupId,_that.response);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$TurnFeedbackResponseImpl implements _TurnFeedbackResponse {
-  const _$TurnFeedbackResponseImpl(
-      {this.partyId, this.lobbyingGroupId, required this.response});
 
-  factory _$TurnFeedbackResponseImpl.fromJson(Map<String, dynamic> json) =>
-      _$$TurnFeedbackResponseImplFromJson(json);
+class _TurnFeedbackResponse implements TurnFeedbackResponse {
+  const _TurnFeedbackResponse({this.partyId, this.lobbyingGroupId, required this.response});
+  factory _TurnFeedbackResponse.fromJson(Map<String, dynamic> json) => _$TurnFeedbackResponseFromJson(json);
 
-  @override
-  final String? partyId;
-  @override
-  final String? lobbyingGroupId;
-  @override
-  final String response;
+@override final  String? partyId;
+@override final  String? lobbyingGroupId;
+@override final  String response;
 
-  @override
-  String toString() {
+/// Create a copy of TurnFeedbackResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TurnFeedbackResponseCopyWith<_TurnFeedbackResponse> get copyWith => __$TurnFeedbackResponseCopyWithImpl<_TurnFeedbackResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TurnFeedbackResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TurnFeedbackResponse&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.lobbyingGroupId, lobbyingGroupId) || other.lobbyingGroupId == lobbyingGroupId)&&(identical(other.response, response) || other.response == response));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,partyId,lobbyingGroupId,response);
+}
+
+@override
+String toString() {
     return 'TurnFeedbackResponse(partyId: $partyId, lobbyingGroupId: $lobbyingGroupId, response: $response)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$TurnFeedbackResponseImpl &&
-            (identical(other.partyId, partyId) || other.partyId == partyId) &&
-            (identical(other.lobbyingGroupId, lobbyingGroupId) ||
-                other.lobbyingGroupId == lobbyingGroupId) &&
-            (identical(other.response, response) ||
-                other.response == response));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, partyId, lobbyingGroupId, response);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$TurnFeedbackResponseImplCopyWith<_$TurnFeedbackResponseImpl>
-      get copyWith =>
-          __$$TurnFeedbackResponseImplCopyWithImpl<_$TurnFeedbackResponseImpl>(
-              this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$TurnFeedbackResponseImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _TurnFeedbackResponse implements TurnFeedbackResponse {
-  const factory _TurnFeedbackResponse(
-      {final String? partyId,
-      final String? lobbyingGroupId,
-      required final String response}) = _$TurnFeedbackResponseImpl;
 
-  factory _TurnFeedbackResponse.fromJson(Map<String, dynamic> json) =
-      _$TurnFeedbackResponseImpl.fromJson;
-
-  @override
-  String? get partyId;
-  @override
-  String? get lobbyingGroupId;
-  @override
-  String get response;
-  @override
-  @JsonKey(ignore: true)
-  _$$TurnFeedbackResponseImplCopyWith<_$TurnFeedbackResponseImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
-TurnBillAmendmentResponse _$TurnBillAmendmentResponseFromJson(
-    Map<String, dynamic> json) {
-  return _TurnBillAmendmentResponse.fromJson(json);
+/// @nodoc
+abstract mixin class _$TurnFeedbackResponseCopyWith<$Res> implements $TurnFeedbackResponseCopyWith<$Res> {
+  factory _$TurnFeedbackResponseCopyWith(_TurnFeedbackResponse value, $Res Function(_TurnFeedbackResponse) _then) = __$TurnFeedbackResponseCopyWithImpl;
+@override @useResult
+$Res call({
+ String? partyId, String? lobbyingGroupId, String response
+});
+
+
+
+
 }
+/// @nodoc
+class __$TurnFeedbackResponseCopyWithImpl<$Res>
+    implements _$TurnFeedbackResponseCopyWith<$Res> {
+  __$TurnFeedbackResponseCopyWithImpl(this._self, this._then);
+
+  final _TurnFeedbackResponse _self;
+  final $Res Function(_TurnFeedbackResponse) _then;
+
+/// Create a copy of TurnFeedbackResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? partyId = freezed,Object? lobbyingGroupId = freezed,Object? response = null,}) {
+  return _then(_TurnFeedbackResponse(
+partyId: freezed == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
+as String?,lobbyingGroupId: freezed == lobbyingGroupId ? _self.lobbyingGroupId : lobbyingGroupId // ignore: cast_nullable_to_non_nullable
+as String?,response: null == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$TurnBillAmendmentResponse {
-  String? get billId => throw _privateConstructorUsedError;
-  @StringListConverter()
-  List<String> get amendments => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $TurnBillAmendmentResponseCopyWith<TurnBillAmendmentResponse> get copyWith =>
-      throw _privateConstructorUsedError;
+ String? get billId;@StringListConverter() List<String> get amendments;
+/// Create a copy of TurnBillAmendmentResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TurnBillAmendmentResponseCopyWith<TurnBillAmendmentResponse> get copyWith => _$TurnBillAmendmentResponseCopyWithImpl<TurnBillAmendmentResponse>(this as TurnBillAmendmentResponse, _$identity);
+
+  /// Serializes this TurnBillAmendmentResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as TurnBillAmendmentResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TurnBillAmendmentResponse&&(identical(other.billId, _this.billId) || other.billId == _this.billId)&&const DeepCollectionEquality().equals(other.amendments, _this.amendments));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as TurnBillAmendmentResponse;
+  return Object.hash(runtimeType,_this.billId,const DeepCollectionEquality().hash(_this.amendments));
+}
+
+@override
+String toString() {
+  final _this = this as TurnBillAmendmentResponse;
+  return 'TurnBillAmendmentResponse(billId: ${_this.billId}, amendments: ${_this.amendments})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $TurnBillAmendmentResponseCopyWith<$Res> {
-  factory $TurnBillAmendmentResponseCopyWith(TurnBillAmendmentResponse value,
-          $Res Function(TurnBillAmendmentResponse) then) =
-      _$TurnBillAmendmentResponseCopyWithImpl<$Res, TurnBillAmendmentResponse>;
-  @useResult
-  $Res call({String? billId, @StringListConverter() List<String> amendments});
-}
+abstract mixin class $TurnBillAmendmentResponseCopyWith<$Res>  {
+  factory $TurnBillAmendmentResponseCopyWith(TurnBillAmendmentResponse value, $Res Function(TurnBillAmendmentResponse) _then) = _$TurnBillAmendmentResponseCopyWithImpl;
+@useResult
+$Res call({
+ String? billId,@StringListConverter() List<String> amendments
+});
 
+
+
+
+}
 /// @nodoc
-class _$TurnBillAmendmentResponseCopyWithImpl<$Res,
-        $Val extends TurnBillAmendmentResponse>
+class _$TurnBillAmendmentResponseCopyWithImpl<$Res>
     implements $TurnBillAmendmentResponseCopyWith<$Res> {
-  _$TurnBillAmendmentResponseCopyWithImpl(this._value, this._then);
+  _$TurnBillAmendmentResponseCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final TurnBillAmendmentResponse _self;
+  final $Res Function(TurnBillAmendmentResponse) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? billId = freezed,
-    Object? amendments = null,
-  }) {
-    return _then(_value.copyWith(
-      billId: freezed == billId
-          ? _value.billId
-          : billId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      amendments: null == amendments
-          ? _value.amendments
-          : amendments // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-    ) as $Val);
-  }
+/// Create a copy of TurnBillAmendmentResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? billId = freezed,Object? amendments = null,}) {
+  return _then(TurnBillAmendmentResponse(
+billId: freezed == billId ? _self.billId : billId // ignore: cast_nullable_to_non_nullable
+as String?,amendments: null == amendments ? _self.amendments : amendments // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
 }
 
-/// @nodoc
-abstract class _$$TurnBillAmendmentResponseImplCopyWith<$Res>
-    implements $TurnBillAmendmentResponseCopyWith<$Res> {
-  factory _$$TurnBillAmendmentResponseImplCopyWith(
-          _$TurnBillAmendmentResponseImpl value,
-          $Res Function(_$TurnBillAmendmentResponseImpl) then) =
-      __$$TurnBillAmendmentResponseImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String? billId, @StringListConverter() List<String> amendments});
 }
 
-/// @nodoc
-class __$$TurnBillAmendmentResponseImplCopyWithImpl<$Res>
-    extends _$TurnBillAmendmentResponseCopyWithImpl<$Res,
-        _$TurnBillAmendmentResponseImpl>
-    implements _$$TurnBillAmendmentResponseImplCopyWith<$Res> {
-  __$$TurnBillAmendmentResponseImplCopyWithImpl(
-      _$TurnBillAmendmentResponseImpl _value,
-      $Res Function(_$TurnBillAmendmentResponseImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? billId = freezed,
-    Object? amendments = null,
-  }) {
-    return _then(_$TurnBillAmendmentResponseImpl(
-      billId: freezed == billId
-          ? _value.billId
-          : billId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      amendments: null == amendments
-          ? _value._amendments
-          : amendments // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-    ));
-  }
+/// Adds pattern-matching-related methods to [TurnBillAmendmentResponse].
+extension TurnBillAmendmentResponsePatterns on TurnBillAmendmentResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TurnBillAmendmentResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TurnBillAmendmentResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TurnBillAmendmentResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _TurnBillAmendmentResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TurnBillAmendmentResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TurnBillAmendmentResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? billId, @StringListConverter()  List<String> amendments)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TurnBillAmendmentResponse() when $default != null:
+return $default(_that.billId,_that.amendments);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? billId, @StringListConverter()  List<String> amendments)  $default,) {final _that = this;
+switch (_that) {
+case _TurnBillAmendmentResponse():
+return $default(_that.billId,_that.amendments);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? billId, @StringListConverter()  List<String> amendments)?  $default,) {final _that = this;
+switch (_that) {
+case _TurnBillAmendmentResponse() when $default != null:
+return $default(_that.billId,_that.amendments);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$TurnBillAmendmentResponseImpl implements _TurnBillAmendmentResponse {
-  const _$TurnBillAmendmentResponseImpl(
-      {this.billId,
-      @StringListConverter() final List<String> amendments = const []})
-      : _amendments = amendments;
 
-  factory _$TurnBillAmendmentResponseImpl.fromJson(Map<String, dynamic> json) =>
-      _$$TurnBillAmendmentResponseImplFromJson(json);
+class _TurnBillAmendmentResponse implements TurnBillAmendmentResponse {
+  const _TurnBillAmendmentResponse({this.billId, @StringListConverter()  List<String> amendments = const []}): _amendments = amendments;
+  factory _TurnBillAmendmentResponse.fromJson(Map<String, dynamic> json) => _$TurnBillAmendmentResponseFromJson(json);
 
-  @override
-  final String? billId;
-  final List<String> _amendments;
-  @override
-  @JsonKey()
-  @StringListConverter()
-  List<String> get amendments {
-    if (_amendments is EqualUnmodifiableListView) return _amendments;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_amendments);
-  }
+@override final  String? billId;
+ final  List<String> _amendments;
+@override@JsonKey()@StringListConverter() List<String> get amendments {
+  if (_amendments is EqualUnmodifiableListView) return _amendments;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_amendments);
+}
 
-  @override
-  String toString() {
+
+/// Create a copy of TurnBillAmendmentResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TurnBillAmendmentResponseCopyWith<_TurnBillAmendmentResponse> get copyWith => __$TurnBillAmendmentResponseCopyWithImpl<_TurnBillAmendmentResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TurnBillAmendmentResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TurnBillAmendmentResponse&&(identical(other.billId, billId) || other.billId == billId)&&const DeepCollectionEquality().equals(other.amendments, _amendments));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,billId,const DeepCollectionEquality().hash(_amendments));
+}
+
+@override
+String toString() {
     return 'TurnBillAmendmentResponse(billId: $billId, amendments: $amendments)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$TurnBillAmendmentResponseImpl &&
-            (identical(other.billId, billId) || other.billId == billId) &&
-            const DeepCollectionEquality()
-                .equals(other._amendments, _amendments));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, billId, const DeepCollectionEquality().hash(_amendments));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$TurnBillAmendmentResponseImplCopyWith<_$TurnBillAmendmentResponseImpl>
-      get copyWith => __$$TurnBillAmendmentResponseImplCopyWithImpl<
-          _$TurnBillAmendmentResponseImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$TurnBillAmendmentResponseImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _TurnBillAmendmentResponse implements TurnBillAmendmentResponse {
-  const factory _TurnBillAmendmentResponse(
-          {final String? billId,
-          @StringListConverter() final List<String> amendments}) =
-      _$TurnBillAmendmentResponseImpl;
 
-  factory _TurnBillAmendmentResponse.fromJson(Map<String, dynamic> json) =
-      _$TurnBillAmendmentResponseImpl.fromJson;
-
-  @override
-  String? get billId;
-  @override
-  @StringListConverter()
-  List<String> get amendments;
-  @override
-  @JsonKey(ignore: true)
-  _$$TurnBillAmendmentResponseImplCopyWith<_$TurnBillAmendmentResponseImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
-TurnResponse _$TurnResponseFromJson(Map<String, dynamic> json) {
-  return _TurnResponse.fromJson(json);
+/// @nodoc
+abstract mixin class _$TurnBillAmendmentResponseCopyWith<$Res> implements $TurnBillAmendmentResponseCopyWith<$Res> {
+  factory _$TurnBillAmendmentResponseCopyWith(_TurnBillAmendmentResponse value, $Res Function(_TurnBillAmendmentResponse) _then) = __$TurnBillAmendmentResponseCopyWithImpl;
+@override @useResult
+$Res call({
+ String? billId,@StringListConverter() List<String> amendments
+});
+
+
+
+
 }
+/// @nodoc
+class __$TurnBillAmendmentResponseCopyWithImpl<$Res>
+    implements _$TurnBillAmendmentResponseCopyWith<$Res> {
+  __$TurnBillAmendmentResponseCopyWithImpl(this._self, this._then);
+
+  final _TurnBillAmendmentResponse _self;
+  final $Res Function(_TurnBillAmendmentResponse) _then;
+
+/// Create a copy of TurnBillAmendmentResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? billId = freezed,Object? amendments = null,}) {
+  return _then(_TurnBillAmendmentResponse(
+billId: freezed == billId ? _self.billId : billId // ignore: cast_nullable_to_non_nullable
+as String?,amendments: null == amendments ? _self._amendments : amendments // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$TurnResponse {
-  List<TurnRepresentativeResponse> get representatives =>
-      throw _privateConstructorUsedError;
-  TurnBillResponse? get bill => throw _privateConstructorUsedError;
-  TurnFundingResponse? get funding => throw _privateConstructorUsedError;
-  TurnCampaignResponse? get campaign => throw _privateConstructorUsedError;
-  TurnFeedbackResponse? get feedback => throw _privateConstructorUsedError;
-  TurnIncidentResponse? get incident => throw _privateConstructorUsedError;
-  List<TurnBillAmendmentResponse> get billAmendments =>
-      throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $TurnResponseCopyWith<TurnResponse> get copyWith =>
-      throw _privateConstructorUsedError;
+ List<TurnRepresentativeResponse> get representatives; TurnBillResponse? get bill; TurnFundingResponse? get funding; TurnCampaignResponse? get campaign; TurnFeedbackResponse? get feedback; TurnIncidentResponse? get incident; List<TurnBillAmendmentResponse> get billAmendments;
+/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TurnResponseCopyWith<TurnResponse> get copyWith => _$TurnResponseCopyWithImpl<TurnResponse>(this as TurnResponse, _$identity);
+
+  /// Serializes this TurnResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as TurnResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TurnResponse&&const DeepCollectionEquality().equals(other.representatives, _this.representatives)&&(identical(other.bill, _this.bill) || other.bill == _this.bill)&&(identical(other.funding, _this.funding) || other.funding == _this.funding)&&(identical(other.campaign, _this.campaign) || other.campaign == _this.campaign)&&(identical(other.feedback, _this.feedback) || other.feedback == _this.feedback)&&(identical(other.incident, _this.incident) || other.incident == _this.incident)&&const DeepCollectionEquality().equals(other.billAmendments, _this.billAmendments));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as TurnResponse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.representatives),_this.bill,_this.funding,_this.campaign,_this.feedback,_this.incident,const DeepCollectionEquality().hash(_this.billAmendments));
+}
+
+@override
+String toString() {
+  final _this = this as TurnResponse;
+  return 'TurnResponse(representatives: ${_this.representatives}, bill: ${_this.bill}, funding: ${_this.funding}, campaign: ${_this.campaign}, feedback: ${_this.feedback}, incident: ${_this.incident}, billAmendments: ${_this.billAmendments})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $TurnResponseCopyWith<$Res> {
-  factory $TurnResponseCopyWith(
-          TurnResponse value, $Res Function(TurnResponse) then) =
-      _$TurnResponseCopyWithImpl<$Res, TurnResponse>;
-  @useResult
-  $Res call(
-      {List<TurnRepresentativeResponse> representatives,
-      TurnBillResponse? bill,
-      TurnFundingResponse? funding,
-      TurnCampaignResponse? campaign,
-      TurnFeedbackResponse? feedback,
-      TurnIncidentResponse? incident,
-      List<TurnBillAmendmentResponse> billAmendments});
+abstract mixin class $TurnResponseCopyWith<$Res>  {
+  factory $TurnResponseCopyWith(TurnResponse value, $Res Function(TurnResponse) _then) = _$TurnResponseCopyWithImpl;
+@useResult
+$Res call({
+ List<TurnRepresentativeResponse> representatives, TurnBillResponse? bill, TurnFundingResponse? funding, TurnCampaignResponse? campaign, TurnFeedbackResponse? feedback, TurnIncidentResponse? incident, List<TurnBillAmendmentResponse> billAmendments
+});
 
-  $TurnBillResponseCopyWith<$Res>? get bill;
-  $TurnFundingResponseCopyWith<$Res>? get funding;
-  $TurnCampaignResponseCopyWith<$Res>? get campaign;
-  $TurnFeedbackResponseCopyWith<$Res>? get feedback;
-  $TurnIncidentResponseCopyWith<$Res>? get incident;
+
+$TurnBillResponseCopyWith<$Res>? get bill;$TurnFundingResponseCopyWith<$Res>? get funding;$TurnCampaignResponseCopyWith<$Res>? get campaign;$TurnFeedbackResponseCopyWith<$Res>? get feedback;$TurnIncidentResponseCopyWith<$Res>? get incident;
+
 }
-
 /// @nodoc
-class _$TurnResponseCopyWithImpl<$Res, $Val extends TurnResponse>
+class _$TurnResponseCopyWithImpl<$Res>
     implements $TurnResponseCopyWith<$Res> {
-  _$TurnResponseCopyWithImpl(this._value, this._then);
+  _$TurnResponseCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final TurnResponse _self;
+  final $Res Function(TurnResponse) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? representatives = null,
-    Object? bill = freezed,
-    Object? funding = freezed,
-    Object? campaign = freezed,
-    Object? feedback = freezed,
-    Object? incident = freezed,
-    Object? billAmendments = null,
-  }) {
-    return _then(_value.copyWith(
-      representatives: null == representatives
-          ? _value.representatives
-          : representatives // ignore: cast_nullable_to_non_nullable
-              as List<TurnRepresentativeResponse>,
-      bill: freezed == bill
-          ? _value.bill
-          : bill // ignore: cast_nullable_to_non_nullable
-              as TurnBillResponse?,
-      funding: freezed == funding
-          ? _value.funding
-          : funding // ignore: cast_nullable_to_non_nullable
-              as TurnFundingResponse?,
-      campaign: freezed == campaign
-          ? _value.campaign
-          : campaign // ignore: cast_nullable_to_non_nullable
-              as TurnCampaignResponse?,
-      feedback: freezed == feedback
-          ? _value.feedback
-          : feedback // ignore: cast_nullable_to_non_nullable
-              as TurnFeedbackResponse?,
-      incident: freezed == incident
-          ? _value.incident
-          : incident // ignore: cast_nullable_to_non_nullable
-              as TurnIncidentResponse?,
-      billAmendments: null == billAmendments
-          ? _value.billAmendments
-          : billAmendments // ignore: cast_nullable_to_non_nullable
-              as List<TurnBillAmendmentResponse>,
-    ) as $Val);
+/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? representatives = null,Object? bill = freezed,Object? funding = freezed,Object? campaign = freezed,Object? feedback = freezed,Object? incident = freezed,Object? billAmendments = null,}) {
+  return _then(TurnResponse(
+representatives: null == representatives ? _self.representatives : representatives // ignore: cast_nullable_to_non_nullable
+as List<TurnRepresentativeResponse>,bill: freezed == bill ? _self.bill : bill // ignore: cast_nullable_to_non_nullable
+as TurnBillResponse?,funding: freezed == funding ? _self.funding : funding // ignore: cast_nullable_to_non_nullable
+as TurnFundingResponse?,campaign: freezed == campaign ? _self.campaign : campaign // ignore: cast_nullable_to_non_nullable
+as TurnCampaignResponse?,feedback: freezed == feedback ? _self.feedback : feedback // ignore: cast_nullable_to_non_nullable
+as TurnFeedbackResponse?,incident: freezed == incident ? _self.incident : incident // ignore: cast_nullable_to_non_nullable
+as TurnIncidentResponse?,billAmendments: null == billAmendments ? _self.billAmendments : billAmendments // ignore: cast_nullable_to_non_nullable
+as List<TurnBillAmendmentResponse>,
+  ));
+}
+/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TurnBillResponseCopyWith<$Res>? get bill {
+    if (_self.bill == null) {
+    return null;
   }
 
-  @override
-  @pragma('vm:prefer-inline')
-  $TurnBillResponseCopyWith<$Res>? get bill {
-    if (_value.bill == null) {
-      return null;
-    }
-
-    return $TurnBillResponseCopyWith<$Res>(_value.bill!, (value) {
-      return _then(_value.copyWith(bill: value) as $Val);
-    });
+  return $TurnBillResponseCopyWith<$Res>(_self.bill!, (value) {
+    return _then(_self.copyWith(bill: value));
+  });
+}/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TurnFundingResponseCopyWith<$Res>? get funding {
+    if (_self.funding == null) {
+    return null;
   }
 
-  @override
-  @pragma('vm:prefer-inline')
-  $TurnFundingResponseCopyWith<$Res>? get funding {
-    if (_value.funding == null) {
-      return null;
-    }
-
-    return $TurnFundingResponseCopyWith<$Res>(_value.funding!, (value) {
-      return _then(_value.copyWith(funding: value) as $Val);
-    });
+  return $TurnFundingResponseCopyWith<$Res>(_self.funding!, (value) {
+    return _then(_self.copyWith(funding: value));
+  });
+}/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TurnCampaignResponseCopyWith<$Res>? get campaign {
+    if (_self.campaign == null) {
+    return null;
   }
 
-  @override
-  @pragma('vm:prefer-inline')
-  $TurnCampaignResponseCopyWith<$Res>? get campaign {
-    if (_value.campaign == null) {
-      return null;
-    }
-
-    return $TurnCampaignResponseCopyWith<$Res>(_value.campaign!, (value) {
-      return _then(_value.copyWith(campaign: value) as $Val);
-    });
+  return $TurnCampaignResponseCopyWith<$Res>(_self.campaign!, (value) {
+    return _then(_self.copyWith(campaign: value));
+  });
+}/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TurnFeedbackResponseCopyWith<$Res>? get feedback {
+    if (_self.feedback == null) {
+    return null;
   }
 
-  @override
-  @pragma('vm:prefer-inline')
-  $TurnFeedbackResponseCopyWith<$Res>? get feedback {
-    if (_value.feedback == null) {
-      return null;
-    }
-
-    return $TurnFeedbackResponseCopyWith<$Res>(_value.feedback!, (value) {
-      return _then(_value.copyWith(feedback: value) as $Val);
-    });
+  return $TurnFeedbackResponseCopyWith<$Res>(_self.feedback!, (value) {
+    return _then(_self.copyWith(feedback: value));
+  });
+}/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TurnIncidentResponseCopyWith<$Res>? get incident {
+    if (_self.incident == null) {
+    return null;
   }
 
-  @override
-  @pragma('vm:prefer-inline')
-  $TurnIncidentResponseCopyWith<$Res>? get incident {
-    if (_value.incident == null) {
-      return null;
-    }
-
-    return $TurnIncidentResponseCopyWith<$Res>(_value.incident!, (value) {
-      return _then(_value.copyWith(incident: value) as $Val);
-    });
-  }
+  return $TurnIncidentResponseCopyWith<$Res>(_self.incident!, (value) {
+    return _then(_self.copyWith(incident: value));
+  });
+}
 }
 
-/// @nodoc
-abstract class _$$TurnResponseImplCopyWith<$Res>
-    implements $TurnResponseCopyWith<$Res> {
-  factory _$$TurnResponseImplCopyWith(
-          _$TurnResponseImpl value, $Res Function(_$TurnResponseImpl) then) =
-      __$$TurnResponseImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {List<TurnRepresentativeResponse> representatives,
-      TurnBillResponse? bill,
-      TurnFundingResponse? funding,
-      TurnCampaignResponse? campaign,
-      TurnFeedbackResponse? feedback,
-      TurnIncidentResponse? incident,
-      List<TurnBillAmendmentResponse> billAmendments});
 
-  @override
-  $TurnBillResponseCopyWith<$Res>? get bill;
-  @override
-  $TurnFundingResponseCopyWith<$Res>? get funding;
-  @override
-  $TurnCampaignResponseCopyWith<$Res>? get campaign;
-  @override
-  $TurnFeedbackResponseCopyWith<$Res>? get feedback;
-  @override
-  $TurnIncidentResponseCopyWith<$Res>? get incident;
+/// Adds pattern-matching-related methods to [TurnResponse].
+extension TurnResponsePatterns on TurnResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TurnResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TurnResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TurnResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _TurnResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TurnResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TurnResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<TurnRepresentativeResponse> representatives,  TurnBillResponse? bill,  TurnFundingResponse? funding,  TurnCampaignResponse? campaign,  TurnFeedbackResponse? feedback,  TurnIncidentResponse? incident,  List<TurnBillAmendmentResponse> billAmendments)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TurnResponse() when $default != null:
+return $default(_that.representatives,_that.bill,_that.funding,_that.campaign,_that.feedback,_that.incident,_that.billAmendments);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<TurnRepresentativeResponse> representatives,  TurnBillResponse? bill,  TurnFundingResponse? funding,  TurnCampaignResponse? campaign,  TurnFeedbackResponse? feedback,  TurnIncidentResponse? incident,  List<TurnBillAmendmentResponse> billAmendments)  $default,) {final _that = this;
+switch (_that) {
+case _TurnResponse():
+return $default(_that.representatives,_that.bill,_that.funding,_that.campaign,_that.feedback,_that.incident,_that.billAmendments);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<TurnRepresentativeResponse> representatives,  TurnBillResponse? bill,  TurnFundingResponse? funding,  TurnCampaignResponse? campaign,  TurnFeedbackResponse? feedback,  TurnIncidentResponse? incident,  List<TurnBillAmendmentResponse> billAmendments)?  $default,) {final _that = this;
+switch (_that) {
+case _TurnResponse() when $default != null:
+return $default(_that.representatives,_that.bill,_that.funding,_that.campaign,_that.feedback,_that.incident,_that.billAmendments);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-class __$$TurnResponseImplCopyWithImpl<$Res>
-    extends _$TurnResponseCopyWithImpl<$Res, _$TurnResponseImpl>
-    implements _$$TurnResponseImplCopyWith<$Res> {
-  __$$TurnResponseImplCopyWithImpl(
-      _$TurnResponseImpl _value, $Res Function(_$TurnResponseImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? representatives = null,
-    Object? bill = freezed,
-    Object? funding = freezed,
-    Object? campaign = freezed,
-    Object? feedback = freezed,
-    Object? incident = freezed,
-    Object? billAmendments = null,
-  }) {
-    return _then(_$TurnResponseImpl(
-      representatives: null == representatives
-          ? _value._representatives
-          : representatives // ignore: cast_nullable_to_non_nullable
-              as List<TurnRepresentativeResponse>,
-      bill: freezed == bill
-          ? _value.bill
-          : bill // ignore: cast_nullable_to_non_nullable
-              as TurnBillResponse?,
-      funding: freezed == funding
-          ? _value.funding
-          : funding // ignore: cast_nullable_to_non_nullable
-              as TurnFundingResponse?,
-      campaign: freezed == campaign
-          ? _value.campaign
-          : campaign // ignore: cast_nullable_to_non_nullable
-              as TurnCampaignResponse?,
-      feedback: freezed == feedback
-          ? _value.feedback
-          : feedback // ignore: cast_nullable_to_non_nullable
-              as TurnFeedbackResponse?,
-      incident: freezed == incident
-          ? _value.incident
-          : incident // ignore: cast_nullable_to_non_nullable
-              as TurnIncidentResponse?,
-      billAmendments: null == billAmendments
-          ? _value._billAmendments
-          : billAmendments // ignore: cast_nullable_to_non_nullable
-              as List<TurnBillAmendmentResponse>,
-    ));
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$TurnResponseImpl implements _TurnResponse {
-  const _$TurnResponseImpl(
-      {final List<TurnRepresentativeResponse> representatives = const [],
-      this.bill,
-      this.funding,
-      this.campaign,
-      this.feedback,
-      this.incident,
-      final List<TurnBillAmendmentResponse> billAmendments = const []})
-      : _representatives = representatives,
-        _billAmendments = billAmendments;
 
-  factory _$TurnResponseImpl.fromJson(Map<String, dynamic> json) =>
-      _$$TurnResponseImplFromJson(json);
+class _TurnResponse implements TurnResponse {
+  const _TurnResponse({ List<TurnRepresentativeResponse> representatives = const [], this.bill, this.funding, this.campaign, this.feedback, this.incident,  List<TurnBillAmendmentResponse> billAmendments = const []}): _representatives = representatives,_billAmendments = billAmendments;
+  factory _TurnResponse.fromJson(Map<String, dynamic> json) => _$TurnResponseFromJson(json);
 
-  final List<TurnRepresentativeResponse> _representatives;
-  @override
-  @JsonKey()
-  List<TurnRepresentativeResponse> get representatives {
-    if (_representatives is EqualUnmodifiableListView) return _representatives;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_representatives);
-  }
+ final  List<TurnRepresentativeResponse> _representatives;
+@override@JsonKey() List<TurnRepresentativeResponse> get representatives {
+  if (_representatives is EqualUnmodifiableListView) return _representatives;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_representatives);
+}
 
-  @override
-  final TurnBillResponse? bill;
-  @override
-  final TurnFundingResponse? funding;
-  @override
-  final TurnCampaignResponse? campaign;
-  @override
-  final TurnFeedbackResponse? feedback;
-  @override
-  final TurnIncidentResponse? incident;
-  final List<TurnBillAmendmentResponse> _billAmendments;
-  @override
-  @JsonKey()
-  List<TurnBillAmendmentResponse> get billAmendments {
-    if (_billAmendments is EqualUnmodifiableListView) return _billAmendments;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_billAmendments);
-  }
+@override final  TurnBillResponse? bill;
+@override final  TurnFundingResponse? funding;
+@override final  TurnCampaignResponse? campaign;
+@override final  TurnFeedbackResponse? feedback;
+@override final  TurnIncidentResponse? incident;
+ final  List<TurnBillAmendmentResponse> _billAmendments;
+@override@JsonKey() List<TurnBillAmendmentResponse> get billAmendments {
+  if (_billAmendments is EqualUnmodifiableListView) return _billAmendments;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_billAmendments);
+}
 
-  @override
-  String toString() {
+
+/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TurnResponseCopyWith<_TurnResponse> get copyWith => __$TurnResponseCopyWithImpl<_TurnResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TurnResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TurnResponse&&const DeepCollectionEquality().equals(other.representatives, _representatives)&&(identical(other.bill, bill) || other.bill == bill)&&(identical(other.funding, funding) || other.funding == funding)&&(identical(other.campaign, campaign) || other.campaign == campaign)&&(identical(other.feedback, feedback) || other.feedback == feedback)&&(identical(other.incident, incident) || other.incident == incident)&&const DeepCollectionEquality().equals(other.billAmendments, _billAmendments));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_representatives),bill,funding,campaign,feedback,incident,const DeepCollectionEquality().hash(_billAmendments));
+}
+
+@override
+String toString() {
     return 'TurnResponse(representatives: $representatives, bill: $bill, funding: $funding, campaign: $campaign, feedback: $feedback, incident: $incident, billAmendments: $billAmendments)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$TurnResponseImpl &&
-            const DeepCollectionEquality()
-                .equals(other._representatives, _representatives) &&
-            (identical(other.bill, bill) || other.bill == bill) &&
-            (identical(other.funding, funding) || other.funding == funding) &&
-            (identical(other.campaign, campaign) ||
-                other.campaign == campaign) &&
-            (identical(other.feedback, feedback) ||
-                other.feedback == feedback) &&
-            (identical(other.incident, incident) ||
-                other.incident == incident) &&
-            const DeepCollectionEquality()
-                .equals(other._billAmendments, _billAmendments));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_representatives),
-      bill,
-      funding,
-      campaign,
-      feedback,
-      incident,
-      const DeepCollectionEquality().hash(_billAmendments));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$TurnResponseImplCopyWith<_$TurnResponseImpl> get copyWith =>
-      __$$TurnResponseImplCopyWithImpl<_$TurnResponseImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$TurnResponseImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _TurnResponse implements TurnResponse {
-  const factory _TurnResponse(
-          {final List<TurnRepresentativeResponse> representatives,
-          final TurnBillResponse? bill,
-          final TurnFundingResponse? funding,
-          final TurnCampaignResponse? campaign,
-          final TurnFeedbackResponse? feedback,
-          final TurnIncidentResponse? incident,
-          final List<TurnBillAmendmentResponse> billAmendments}) =
-      _$TurnResponseImpl;
 
-  factory _TurnResponse.fromJson(Map<String, dynamic> json) =
-      _$TurnResponseImpl.fromJson;
-
-  @override
-  List<TurnRepresentativeResponse> get representatives;
-  @override
-  TurnBillResponse? get bill;
-  @override
-  TurnFundingResponse? get funding;
-  @override
-  TurnCampaignResponse? get campaign;
-  @override
-  TurnFeedbackResponse? get feedback;
-  @override
-  TurnIncidentResponse? get incident;
-  @override
-  List<TurnBillAmendmentResponse> get billAmendments;
-  @override
-  @JsonKey(ignore: true)
-  _$$TurnResponseImplCopyWith<_$TurnResponseImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$TurnResponseCopyWith<$Res> implements $TurnResponseCopyWith<$Res> {
+  factory _$TurnResponseCopyWith(_TurnResponse value, $Res Function(_TurnResponse) _then) = __$TurnResponseCopyWithImpl;
+@override @useResult
+$Res call({
+ List<TurnRepresentativeResponse> representatives, TurnBillResponse? bill, TurnFundingResponse? funding, TurnCampaignResponse? campaign, TurnFeedbackResponse? feedback, TurnIncidentResponse? incident, List<TurnBillAmendmentResponse> billAmendments
+});
+
+
+@override $TurnBillResponseCopyWith<$Res>? get bill;@override $TurnFundingResponseCopyWith<$Res>? get funding;@override $TurnCampaignResponseCopyWith<$Res>? get campaign;@override $TurnFeedbackResponseCopyWith<$Res>? get feedback;@override $TurnIncidentResponseCopyWith<$Res>? get incident;
+
+}
+/// @nodoc
+class __$TurnResponseCopyWithImpl<$Res>
+    implements _$TurnResponseCopyWith<$Res> {
+  __$TurnResponseCopyWithImpl(this._self, this._then);
+
+  final _TurnResponse _self;
+  final $Res Function(_TurnResponse) _then;
+
+/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? representatives = null,Object? bill = freezed,Object? funding = freezed,Object? campaign = freezed,Object? feedback = freezed,Object? incident = freezed,Object? billAmendments = null,}) {
+  return _then(_TurnResponse(
+representatives: null == representatives ? _self._representatives : representatives // ignore: cast_nullable_to_non_nullable
+as List<TurnRepresentativeResponse>,bill: freezed == bill ? _self.bill : bill // ignore: cast_nullable_to_non_nullable
+as TurnBillResponse?,funding: freezed == funding ? _self.funding : funding // ignore: cast_nullable_to_non_nullable
+as TurnFundingResponse?,campaign: freezed == campaign ? _self.campaign : campaign // ignore: cast_nullable_to_non_nullable
+as TurnCampaignResponse?,feedback: freezed == feedback ? _self.feedback : feedback // ignore: cast_nullable_to_non_nullable
+as TurnFeedbackResponse?,incident: freezed == incident ? _self.incident : incident // ignore: cast_nullable_to_non_nullable
+as TurnIncidentResponse?,billAmendments: null == billAmendments ? _self._billAmendments : billAmendments // ignore: cast_nullable_to_non_nullable
+as List<TurnBillAmendmentResponse>,
+  ));
+}
+
+/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TurnBillResponseCopyWith<$Res>? get bill {
+    if (_self.bill == null) {
+    return null;
+  }
+
+  return $TurnBillResponseCopyWith<$Res>(_self.bill!, (value) {
+    return _then(_self.copyWith(bill: value));
+  });
+}/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TurnFundingResponseCopyWith<$Res>? get funding {
+    if (_self.funding == null) {
+    return null;
+  }
+
+  return $TurnFundingResponseCopyWith<$Res>(_self.funding!, (value) {
+    return _then(_self.copyWith(funding: value));
+  });
+}/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TurnCampaignResponseCopyWith<$Res>? get campaign {
+    if (_self.campaign == null) {
+    return null;
+  }
+
+  return $TurnCampaignResponseCopyWith<$Res>(_self.campaign!, (value) {
+    return _then(_self.copyWith(campaign: value));
+  });
+}/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TurnFeedbackResponseCopyWith<$Res>? get feedback {
+    if (_self.feedback == null) {
+    return null;
+  }
+
+  return $TurnFeedbackResponseCopyWith<$Res>(_self.feedback!, (value) {
+    return _then(_self.copyWith(feedback: value));
+  });
+}/// Create a copy of TurnResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TurnIncidentResponseCopyWith<$Res>? get incident {
+    if (_self.incident == null) {
+    return null;
+  }
+
+  return $TurnIncidentResponseCopyWith<$Res>(_self.incident!, (value) {
+    return _then(_self.copyWith(incident: value));
+  });
+}
+}
+
+// dart format on

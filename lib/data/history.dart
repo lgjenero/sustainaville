@@ -4,7 +4,7 @@ part 'history.freezed.dart';
 part 'history.g.dart';
 
 @freezed
-class History with _$History {
+abstract class History with _$History {
   const factory History({
     @Default([]) List<String> messages,
   }) = _History;

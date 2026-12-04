@@ -10,7 +10,7 @@ import 'package:sustainaville/services/user/user_data.dart';
 part 'firestore_service.g.dart';
 
 @riverpod
-FirestoreService firestoreService(FirestoreServiceRef ref) {
+FirestoreService firestoreService(Ref ref) {
   return FirestoreService(firestore: FirebaseFirestore.instance);
 }
 

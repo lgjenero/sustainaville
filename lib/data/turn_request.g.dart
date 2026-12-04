@@ -6,48 +6,43 @@ part of 'turn_request.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$TurnChatRequestImpl _$$TurnChatRequestImplFromJson(
-        Map<String, dynamic> json) =>
-    _$TurnChatRequestImpl(
+_TurnChatRequest _$TurnChatRequestFromJson(Map<String, dynamic> json) =>
+    _TurnChatRequest(
       representativeId: json['representativeId'] as String,
       message: json['message'] as String,
     );
 
-Map<String, dynamic> _$$TurnChatRequestImplToJson(
-        _$TurnChatRequestImpl instance) =>
+Map<String, dynamic> _$TurnChatRequestToJson(_TurnChatRequest instance) =>
     <String, dynamic>{
       'representativeId': instance.representativeId,
       'message': instance.message,
     };
 
-_$TurnIncidentRequestImpl _$$TurnIncidentRequestImplFromJson(
-        Map<String, dynamic> json) =>
-    _$TurnIncidentRequestImpl(
+_TurnIncidentRequest _$TurnIncidentRequestFromJson(Map<String, dynamic> json) =>
+    _TurnIncidentRequest(
       representativeId: json['representativeId'] as String,
       type: $enumDecode(_$IncidentTypeEnumMap, json['type']),
     );
 
-Map<String, dynamic> _$$TurnIncidentRequestImplToJson(
-        _$TurnIncidentRequestImpl instance) =>
-    <String, dynamic>{
-      'representativeId': instance.representativeId,
-      'type': _$IncidentTypeEnumMap[instance.type]!,
-    };
+Map<String, dynamic> _$TurnIncidentRequestToJson(
+  _TurnIncidentRequest instance,
+) => <String, dynamic>{
+  'representativeId': instance.representativeId,
+  'type': _$IncidentTypeEnumMap[instance.type]!,
+};
 
 const _$IncidentTypeEnumMap = {
   IncidentType.positive: 'positive',
   IncidentType.negative: 'negative',
 };
 
-_$TurnRequestImpl _$$TurnRequestImplFromJson(Map<String, dynamic> json) =>
-    _$TurnRequestImpl(
-      turnChatRequest: json['turnChatRequest'] == null
-          ? null
-          : TurnChatRequest.fromJson(
-              json['turnChatRequest'] as Map<String, dynamic>),
-    );
+_TurnRequest _$TurnRequestFromJson(Map<String, dynamic> json) => _TurnRequest(
+  turnChatRequest: json['turnChatRequest'] == null
+      ? null
+      : TurnChatRequest.fromJson(
+          json['turnChatRequest'] as Map<String, dynamic>,
+        ),
+);
 
-Map<String, dynamic> _$$TurnRequestImplToJson(_$TurnRequestImpl instance) =>
-    <String, dynamic>{
-      'turnChatRequest': instance.turnChatRequest?.toJson(),
-    };
+Map<String, dynamic> _$TurnRequestToJson(_TurnRequest instance) =>
+    <String, dynamic>{'turnChatRequest': instance.turnChatRequest?.toJson()};

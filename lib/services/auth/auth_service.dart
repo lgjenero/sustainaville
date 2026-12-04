@@ -6,12 +6,12 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'auth_service.g.dart';
 
 @riverpod
-AuthService authService(AuthServiceRef _) {
+AuthService authService(Ref ref) {
   return AuthService(auth: FirebaseAuth.instance);
 }
 
 @riverpod
-Stream<User?> loggedInUser(LoggedInUserRef ref) {
+Stream<User?> loggedInUser(Ref ref) {
   StreamController<User?> controller = StreamController();
   StreamSubscription<User?>? subscription;
 

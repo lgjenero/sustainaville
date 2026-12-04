@@ -15,7 +15,7 @@ enum GameSaveDataSlots {
 }
 
 @freezed
-class GameSaveData with _$GameSaveData {
+abstract class GameSaveData with _$GameSaveData {
   const factory GameSaveData({
     required GameSatateData gameData,
     required GameStatus status,

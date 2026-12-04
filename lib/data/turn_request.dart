@@ -4,7 +4,7 @@ part 'turn_request.freezed.dart';
 part 'turn_request.g.dart';
 
 @freezed
-class TurnChatRequest with _$TurnChatRequest {
+abstract class TurnChatRequest with _$TurnChatRequest {
   const factory TurnChatRequest({
     required String representativeId,
     required String message,
@@ -27,7 +27,7 @@ enum IncidentType {
 }
 
 @freezed
-class TurnIncidentRequest with _$TurnIncidentRequest {
+abstract class TurnIncidentRequest with _$TurnIncidentRequest {
   const factory TurnIncidentRequest({
     required String representativeId,
     required IncidentType type,
@@ -43,7 +43,7 @@ extension TurnIncidentRequestX on TurnIncidentRequest {
 }
 
 @freezed
-class TurnRequest with _$TurnRequest {
+abstract class TurnRequest with _$TurnRequest {
   const factory TurnRequest({
     TurnChatRequest? turnChatRequest,
   }) = _TurnRequest;

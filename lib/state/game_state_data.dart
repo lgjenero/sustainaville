@@ -40,7 +40,7 @@ enum GameCreationPhase {
 }
 
 @freezed
-class GameView with _$GameView {
+abstract class GameView with _$GameView {
   const factory GameView({
     required GameViewType type,
     String? typeId,
@@ -50,7 +50,7 @@ class GameView with _$GameView {
 }
 
 @freezed
-class GameSatateData with _$GameSatateData {
+abstract class GameSatateData with _$GameSatateData {
   const factory GameSatateData({
     required GameStatus status,
     required GameCreationPhase creationPhase,

@@ -9,7 +9,7 @@ part 'character.freezed.dart';
 part 'character.g.dart';
 
 @freezed
-class ChararcterDesign with _$ChararcterDesign {
+abstract class ChararcterDesign with _$ChararcterDesign {
   const factory ChararcterDesign({
     required String body,
     required String hair,
@@ -53,7 +53,7 @@ class ChararcterDesign with _$ChararcterDesign {
 }
 
 @freezed
-class Character with _$Character {
+abstract class Character with _$Character {
   const factory Character({
     required String id,
     required String name,

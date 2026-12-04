@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:super_tooltip/super_tooltip.dart';
 import 'package:sustainaville/services/user/user_data.dart';

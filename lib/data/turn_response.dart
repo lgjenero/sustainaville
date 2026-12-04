@@ -6,7 +6,7 @@ part 'turn_response.freezed.dart';
 part 'turn_response.g.dart';
 
 @freezed
-class TurnRepresentativeResponse with _$TurnRepresentativeResponse {
+abstract class TurnRepresentativeResponse with _$TurnRepresentativeResponse {
   const factory TurnRepresentativeResponse({
     required String representativeId,
     num? support,
@@ -23,7 +23,7 @@ class TurnRepresentativeResponse with _$TurnRepresentativeResponse {
 }
 
 @freezed
-class TurnBillResponse with _$TurnBillResponse {
+abstract class TurnBillResponse with _$TurnBillResponse {
   const factory TurnBillResponse({
     required String billId,
     num? constituency,
@@ -72,7 +72,7 @@ class TurnBillResponse with _$TurnBillResponse {
 }
 
 @freezed
-class TurnIncidentResponse with _$TurnIncidentResponse {
+abstract class TurnIncidentResponse with _$TurnIncidentResponse {
   const factory TurnIncidentResponse({
     required String incidentId,
     required String description,
@@ -99,7 +99,7 @@ class TurnIncidentResponse with _$TurnIncidentResponse {
 }
 
 @freezed
-class TurnFundingResponse with _$TurnFundingResponse {
+abstract class TurnFundingResponse with _$TurnFundingResponse {
   const factory TurnFundingResponse({
     num? amount,
     num? constituency,
@@ -124,7 +124,7 @@ class TurnFundingResponse with _$TurnFundingResponse {
 }
 
 @freezed
-class TurnCampaignResponse with _$TurnCampaignResponse {
+abstract class TurnCampaignResponse with _$TurnCampaignResponse {
   const factory TurnCampaignResponse({
     required String id,
     required String name,
@@ -157,7 +157,7 @@ class TurnCampaignResponse with _$TurnCampaignResponse {
 }
 
 @freezed
-class TurnFeedbackResponse with _$TurnFeedbackResponse {
+abstract class TurnFeedbackResponse with _$TurnFeedbackResponse {
   const factory TurnFeedbackResponse({
     String? partyId,
     String? lobbyingGroupId,
@@ -174,7 +174,7 @@ class TurnFeedbackResponse with _$TurnFeedbackResponse {
 }
 
 @freezed
-class TurnBillAmendmentResponse with _$TurnBillAmendmentResponse {
+abstract class TurnBillAmendmentResponse with _$TurnBillAmendmentResponse {
   const factory TurnBillAmendmentResponse({
     String? billId,
     @Default([]) @StringListConverter() List<String> amendments,
@@ -194,7 +194,7 @@ class TurnBillAmendmentResponse with _$TurnBillAmendmentResponse {
 }
 
 @freezed
-class TurnResponse with _$TurnResponse {
+abstract class TurnResponse with _$TurnResponse {
   const factory TurnResponse({
     @Default([]) List<TurnRepresentativeResponse> representatives,
     TurnBillResponse? bill,

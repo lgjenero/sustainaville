@@ -7,7 +7,7 @@ part 'representative.freezed.dart';
 part 'representative.g.dart';
 
 @freezed
-class Representative with _$Representative {
+abstract class Representative with _$Representative {
   const factory Representative({
     required String id,
     required String name,

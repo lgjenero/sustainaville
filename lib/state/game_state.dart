@@ -503,9 +503,7 @@ class GameState extends _$GameState {
     updatedBills.replaceRange(index, index + 1, [updatedBill]);
     state = state.copyWith(bills: updatedBills);
   }
-}
 
-extension GameStateSnackBar on GameState {
   void showSnackbar(GameSnackbar snackbar) {
     ref.read(gameSnackbarStateProvider.notifier).removeAll();
     ref.read(gameSnackbarStateProvider.notifier).scheduleSnackbar(snackbar);

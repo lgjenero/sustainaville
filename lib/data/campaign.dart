@@ -4,7 +4,7 @@ part 'campaign.freezed.dart';
 part 'campaign.g.dart';
 
 @freezed
-class Campaign with _$Campaign {
+abstract class Campaign with _$Campaign {
   const factory Campaign({
     required String id,
     required String name,

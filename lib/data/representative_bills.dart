@@ -5,7 +5,7 @@ part 'representative_bills.freezed.dart';
 part 'representative_bills.g.dart';
 
 @freezed
-class RepresentativeBill with _$RepresentativeBill {
+abstract class RepresentativeBill with _$RepresentativeBill {
   const factory RepresentativeBill({
     required String id,
     required String name,
@@ -25,7 +25,7 @@ class RepresentativeBill with _$RepresentativeBill {
 }
 
 @freezed
-class RepresentativeBills with _$RepresentativeBills {
+abstract class RepresentativeBills with _$RepresentativeBills {
   const factory RepresentativeBills({
     required String representativeId,
     required List<RepresentativeBill> bills,
