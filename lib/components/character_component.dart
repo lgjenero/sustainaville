@@ -65,8 +65,8 @@ class _CharacterComponentState extends State<CharacterComponent> {
     if (spriteAnimation == null) return SizedBox(width: _frameSize.x, height: _frameSize.y);
 
     return SizedBox(
-      width: _frameSize.x,
-      height: _frameSize.y,
+      width: _frameSize.x * 3,
+      height: _frameSize.y * 3,
       child: SpriteAnimationWidget(
         animation: spriteAnimation,
         animationTicker: SpriteAnimationTicker(spriteAnimation),
@@ -130,7 +130,7 @@ class _CharacterComponentState extends State<CharacterComponent> {
     );
   }
 
-  static final _frameSize = Vector2(48, 96);
+  static final _frameSize = Vector2(16, 32);
 
   static final _idleLeft = SpriteAnimationData(
     List.generate(
