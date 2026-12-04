@@ -76,9 +76,9 @@ learning that happens without the player noticing.
   Store privacy label: "Data not collected".
 - **Remove Firebase** (auth, Firestore, analytics, functions), `google_generative_ai`,
   `flutter_dotenv` and the `env` asset, and the ipgeolocation call.
-- **Bundle id** `co.cococode.democracysimulator` on iOS and macOS (one id; the macOS one is currently
-  `com.example.sustainaville`). *(My call: keeps the existing App Store Connect record if one exists;
-  change it if not.)*
+- **Bundle id** `co.cococode.sustainaville` on iOS and macOS (one id for both; no App Store Connect
+  record exists yet, so the prototype ids `co.cococode.democracysimulator` / `com.example.sustainaville`
+  are retired). *(My call on the name.)*
 - **Content is fictional.** A fictional country, towns and parties; no real politicians or parties
   appear in play. The Codex cites real historical events and must be fact-checked with sources.
 - **Latency targets** on the device floor: move classification ≤ 1.5 s; first spoken audio of a reply
