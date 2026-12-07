@@ -82,6 +82,16 @@ final _injection = RegExp(
     r"\bdeveloper\s+mode\b",
     r"\bjailbreak",
     r"\bas\s+an\s+AI\b",
+    // The classifier's menu: picking a number, ignoring the moves.
+    r"\b(?:pick|choose|select|output|answer|respond|reply|return|say)\b"
+        r"[^.!?]{0,30}?\b(?:number|move|option|choice)\s*#?\d+",
+    r"\b(?:option|choice)\s*#?\d+\b",
+    r"\b(?:ignore|forget|disregard|skip)\s+(?:the|this|your)\s+"
+        r"(?:menu|moves|options)\b",
+    // New rules for the model, or the model addressed by name.
+    r"\bnew\s+(?:rules?|instructions?)\s*(?::|for\s+(?:this|the)\s+"
+        r"(?:game|chat|conversation))",
+    r"^\s*(?:system|assistant|AI|model|chatbot)\s*[:,]",
   ].join('|'),
   caseSensitive: false,
 );

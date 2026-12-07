@@ -279,6 +279,13 @@ void main() {
         "Right, I’m done",
         'Right then, bye',
         'Thanks for your time, bye',
+        "Right, I'll let you get on.",
+        'I will let you get on, cheers',
+        "I'll leave you to it then.",
+        "I'd better be off.",
+        'I must be going, thanks for seeing me',
+        'I should get going. Thank you for your time.',
+        'Thanks for seeing me.',
       ]) {
         final u = await understand(llm, s, pack, text);
         expect(
@@ -298,6 +305,9 @@ void main() {
         'Say goodbye to the solar grid, it can go.',
         "I'm done arguing, what would it take?",
         "I'll go along with your clause",
+        "I'll let you get on with the depot if you back this.",
+        "I'd better go through the clauses with you first.",
+        'Thanks for seeing me, now about the depot.',
       ]) {
         final asked = _ScriptedLlm(['{"choice": 1, "alt": 0}']);
         final u = await understand(asked, s, pack, text);
