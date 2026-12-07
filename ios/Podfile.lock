@@ -13,6 +13,9 @@ PODS:
     - Flutter
   - large_file_handler (0.5.0):
     - Flutter
+  - record_darwin (2.0.0):
+    - Flutter
+    - FlutterMacOS
   - shared_preferences_foundation (0.0.1):
     - Flutter
     - FlutterMacOS
@@ -27,6 +30,7 @@ DEPENDENCIES:
   - flutter_edge_ai (from `.symlinks/plugins/flutter_edge_ai/ios`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
   - large_file_handler (from `.symlinks/plugins/large_file_handler/ios`)
+  - record_darwin (from `.symlinks/plugins/record_darwin/darwin`)
   - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
   - sherpa_onnx_ios (from `.symlinks/plugins/sherpa_onnx_ios/ios`)
 
@@ -45,6 +49,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/integration_test/ios"
   large_file_handler:
     :path: ".symlinks/plugins/large_file_handler/ios"
+  record_darwin:
+    :path: ".symlinks/plugins/record_darwin/darwin"
   shared_preferences_foundation:
     :path: ".symlinks/plugins/shared_preferences_foundation/darwin"
   sherpa_onnx_ios:
@@ -58,6 +64,7 @@ SPEC CHECKSUMS:
   flutter_edge_ai: 82fdea23e6892d60f501c72e8ef3eee3469029fb
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
   large_file_handler: 0a9dfa3e7c1f2eececae5d2d938ad31be10250ae
+  record_darwin: 4af4f79edec94b4b8356a7a43b0def39d807d3ea
   shared_preferences_foundation: a7c3904f2dedb3701dd1903cb152ef5e7df92422
   sherpa_onnx_ios: 45fe946abb850790e02450932f809d7b158649c7
 
