@@ -396,13 +396,18 @@ void main() {
     expect(cold.state.endorsements, isEmpty);
   });
 
-  test('legalMoves never offers outOfLine, but applyMove accepts it', () {
+  test('outOfLine is legal in every meeting and costs patience', () {
     final s = setup(patience: 3);
-    expect(legalMoves(s, pack).whereType<MoveOutOfLine>(), isEmpty);
+    expect(legalMoves(s, pack), contains(const Move.outOfLine()));
     expect(legalMoves(s, pack), contains(const Move.leave()));
     final r = applyMove(s, pack, const Move.outOfLine());
     expect(r.exchanges.first.outcomeKey, 'out_of_line');
     expect(r.state.meeting!.patience, 1);
+    expect(
+      legalMoves(setup(clauses: [c0]), pack),
+      contains(const Move.outOfLine()),
+    );
+    expect(legalMoves(r.state, pack), contains(const Move.outOfLine()));
   });
 
   test('applyMove needs an open meeting', () {

@@ -5,6 +5,7 @@ import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/model/move.dart';
 import '../../sim/rules/lean.dart';
+import '../../sim/rules/move_labels.dart';
 import 'greybox.dart';
 
 /// A meeting with one character: who they are, the transcript with what each
@@ -44,8 +45,13 @@ class MeetingView extends StatelessWidget {
     final s = state;
     final c = content;
     final ch = character(s, meeting.characterId);
-    final moves = [for (final a in actions.whereType<MakeMove>()) a];
-    final ended = moves.isEmpty;
+    final all = actions.whereType<MakeMove>().toList();
+    final ended = all.isEmpty;
+    // outOfLine is legal but never a chip.
+    final moves = [
+      for (final a in all)
+        if (a.move is! MoveOutOfLine) a,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -65,6 +71,7 @@ class MeetingView extends StatelessWidget {
                 for (final (i, e) in meeting.transcript.indexed)
                   _ExchangeTile(
                     exchange: e,
+                    state: s,
                     content: c,
                     speaker: ch.name,
                     heatAfter: _heatAfter(i),
@@ -92,7 +99,12 @@ class MeetingView extends StatelessWidget {
                       ),
                     ],
                   )
-                : _Chips(content: c, moves: moves, onAction: onAction),
+                : _Chips(
+                    state: s,
+                    content: c,
+                    moves: moves,
+                    onAction: onAction,
+                  ),
           ),
         ),
       ],
@@ -161,12 +173,14 @@ class _Header extends StatelessWidget {
 class _ExchangeTile extends StatelessWidget {
   const _ExchangeTile({
     required this.exchange,
+    required this.state,
     required this.content,
     required this.speaker,
     required this.heatAfter,
   });
 
   final Exchange exchange;
+  final CareerState state;
   final ContentPack content;
   final String speaker;
   final int heatAfter;
@@ -183,7 +197,7 @@ class _ExchangeTile extends StatelessWidget {
         children: [
           if (!closing)
             Text(
-              'You: ${moveLabel(e.move, content)}',
+              'You: ${moveLabel(e.move, state, content)}',
               textAlign: TextAlign.right,
               style: muted,
             ),
@@ -213,11 +227,13 @@ class _ExchangeTile extends StatelessWidget {
 
 class _Chips extends StatelessWidget {
   const _Chips({
+    required this.state,
     required this.content,
     required this.moves,
     required this.onAction,
   });
 
+  final CareerState state;
   final ContentPack content;
   final List<MakeMove> moves;
   final ValueChanged<PlayerAction> onAction;
@@ -235,7 +251,7 @@ class _Chips extends StatelessWidget {
           Text(title, style: Theme.of(ctx).textTheme.titleLarge),
           for (final o in options)
             ListTile(
-              title: Text(moveLabel(o.move, content)),
+              title: Text(moveLabel(o.move, state, content)),
               subtitle: Text(
                 effectsText(content.clause(_clauseId(o.move)).effects),
               ),
@@ -268,7 +284,7 @@ class _Chips extends StatelessWidget {
         if (a.move is! MoveCutClause && a.move is! MoveAddClause) a,
     ];
     Widget chip(MakeMove a) => ActionChip(
-      label: Text(moveLabel(a.move, content)),
+      label: Text(moveLabel(a.move, state, content)),
       onPressed: () => onAction(a),
     );
     return Wrap(

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
-import '../../sim/model/move.dart';
 import '../../sim/model/world.dart';
 import '../../sim/rules/journalist.dart';
 import '../../sim/rules/lean.dart';
@@ -198,24 +197,6 @@ class LeanLabel extends StatelessWidget {
     );
   }
 }
-
-/// Chip label for a meeting move, in plain speech.
-String moveLabel(Move m, ContentPack c) => switch (m) {
-  MoveAppeal() => 'Make the case',
-  MoveRapport() => 'Small talk',
-  MoveProbe() => 'What would it take?',
-  MoveCutClause(:final clauseId) => 'Drop: ${c.clause(clauseId).title}',
-  MoveAddClause(:final clauseId) => 'Add: ${c.clause(clauseId).title}',
-  MoveOfferRider(:final clauseId) =>
-    'Attach ${c.clause(clauseId).title} for them',
-  MovePromiseFavour() => "I'll owe you one",
-  MoveCallInFavour() => 'You owe me',
-  MoveOfferMoney(:final size) =>
-    'Campaign help (${money(size == 'large' ? c.tunables.moneyLarge : c.tunables.moneySmall)})',
-  MoveAskSupport() => 'Will you endorse me?',
-  MoveLeave() => 'Leave',
-  MoveOutOfLine() => '(out of line)',
-};
 
 /// "Lean ↑ · Trust +5 · Heat ↑ — now warm" from an exchange's deltas. Heat
 /// is never shown as a number: only its direction, and its band after the

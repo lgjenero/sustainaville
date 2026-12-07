@@ -43,8 +43,8 @@ List<String> _addPool(CareerState s, ContentPack c) {
   ];
 }
 
-/// Moves the player may pick in the current meeting. `outOfLine` is never
-/// offered here; it only comes from the free-speech classifier.
+/// Moves legal in the current meeting. `outOfLine` is always legal, but it is
+/// never a chip: it only comes from the free-speech classifier.
 List<Move> legalMoves(CareerState s, ContentPack c) {
   final meeting = s.meeting;
   final bill = s.currentBill;
@@ -73,6 +73,7 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
       if (s.resources.money >= _moneyAmount(c, size)) Move.offerMoney(size),
     if (!s.endorsements.contains(ch.id)) const Move.askSupport(),
     const Move.leave(),
+    const Move.outOfLine(),
   ];
 }
 
@@ -98,7 +99,7 @@ bool _isBad(String key) => const {
   if (s.currentBill == null) {
     throw ArgumentError('applyMove requires a current bill');
   }
-  if (m is! MoveOutOfLine && !legalMoves(s, c).contains(m)) {
+  if (!legalMoves(s, c).contains(m)) {
     throw ArgumentError.value(m, 'm', 'not a legal move');
   }
   final t = c.tunables;

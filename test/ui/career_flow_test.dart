@@ -102,6 +102,19 @@ void main() {
     expect(find.text('Trust +5'), findsOneWidget);
   });
 
+  testWidgets('no chip is shown for outOfLine', (tester) async {
+    final (store, s) = await savedCareer([const PlayerAction.startWeek()]);
+    final meet = legalActions(s, pack).whereType<Meet>().first;
+
+    await tester.pumpWidget(harness(store, const CareerScreen()));
+    await settle(tester);
+    await tapVisible(tester, find.byKey(ValueKey('meet-${meet.characterId}')));
+
+    expect(find.text('Small talk'), findsOneWidget);
+    expect(find.text('Say something out of line'), findsNothing);
+    expect(find.text('The meeting is over.'), findsNothing);
+  });
+
   testWidgets('vote shows roll call and recap', (tester) async {
     final (store, s) = await savedCareer([
       const PlayerAction.startWeek(),

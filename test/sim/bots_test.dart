@@ -5,7 +5,9 @@ import 'package:sustainaville/sim/bots.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/engine.dart';
+import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 
@@ -64,6 +66,31 @@ CareerState _scramble(CareerState s, ContentPack c, SimRng rng) {
 
 void main() {
   final pack = _shipped();
+
+  test('only RandomBot ever chooses outOfLine', () {
+    var randomPicks = 0;
+    final bots = <String, Bot Function()>{
+      'clean': CleanBot.new,
+      'dirty': DirtyBot.new,
+      'opportunist': OpportunistBot.new,
+      'random': RandomBot.new,
+    };
+    for (final MapEntry(key: name, value: make) in bots.entries) {
+      for (var seed = 1; seed <= 20; seed++) {
+        var s = generateCareer(content: pack, seed: seed);
+        final bot = make();
+        final rng = SimRng(seed * 31);
+        while (s.phase != WeekPhase.ended) {
+          final a = bot.choose(s, pack, rng);
+          final out = a is MakeMove && a.move is MoveOutOfLine;
+          if (out && name == 'random') randomPicks++;
+          expect(out && name != 'random', isFalse, reason: name);
+          s = reduce(s, pack, a);
+        }
+      }
+    }
+    expect(randomPicks, greaterThan(0));
+  });
 
   test('bots only use visible information', () {
     final bots = <String, Bot Function()>{
