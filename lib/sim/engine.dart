@@ -217,6 +217,7 @@ CareerState _castVote(CareerState s, ContentPack c, bool yes) {
 }
 
 CareerState _nextWeek(CareerState s, ContentPack c) {
+  s = rivalDigRoll(s, c);
   if (s.week >= c.tunables.weeksFor(s.tier)) {
     return s.copyWith(phase: WeekPhase.election);
   }

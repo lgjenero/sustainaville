@@ -9,22 +9,33 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   final t = c.tunables;
   final heat = (s.resources.heat - t.heatDecayPerWeek).clamp(0, 100);
   var out = s.copyWith(resources: s.resources.copyWith(heat: heat));
-  if (heat < t.journalistHeatFloor) return out;
+  final belowFloor = heat < t.journalistHeatFloor;
 
+  // Leaked evidence is the journalist's first pick and ignores the heat
+  // floor; otherwise the most severe unpublished, unburied evidence of any
+  // tier.
   Evidence? target;
   for (final e in out.evidence) {
-    if (!e.published &&
-        !e.buried &&
-        (target == null || e.severity > target.severity)) {
+    if (e.published || e.buried || (belowFloor && !e.leaked)) continue;
+    if (target == null ||
+        (e.leaked && !target.leaked) ||
+        (e.leaked == target.leaked && e.severity > target.severity)) {
       target = e;
     }
   }
   if (target == null) return out;
 
-  final p = (t.journalistBase + heat * t.journalistPerHeat).clamp(
-    0.0,
-    t.journalistMax,
-  );
+  final journalist = out.characters
+      .where((x) => x.id == out.journalistId)
+      .firstOrNull;
+  final trust = journalist?.trust ?? 0;
+  final p =
+      (t.journalistBase +
+              t.journalistTierBase[out.tier - 1] +
+              heat * t.journalistPerHeat -
+              trust * t.journalistTrustFactor +
+              (target.leaked ? t.leakedChanceBonus : 0.0))
+          .clamp(0.0, t.journalistMax);
   final rng = SimRng(out.rngState);
   final hit = rng.chance(p);
   out = out.copyWith(rngState: rng.state);
@@ -148,5 +159,40 @@ String scandalHeadline(CareerState s, ContentPack c, LogEntry e) {
       if (clause != null) 'clause': clause.title.toUpperCase(),
     },
     SimRng(s.seed ^ (0x5CA4D1 + index)),
+  );
+}
+
+/// The rival digs into your past: from tier 2, while the rival stands, with
+/// chance `rivalDigChance` per unpublished, unburied, unleaked evidence item
+/// (at most 3 count), one of them is marked leaked. Its opinion cost lands
+/// only when the journalist publishes it.
+CareerState rivalDigRoll(CareerState s, ContentPack c) {
+  if (s.tier < 2 || s.rivalDestroyed || s.phase == WeekPhase.ended) return s;
+  final t = c.tunables;
+  final pool = [
+    for (final e in s.evidence)
+      if (!e.published && !e.buried && !e.leaked) e,
+  ];
+  if (pool.isEmpty) return s;
+  final rng = SimRng(s.rngState);
+  final hit = rng.chance(t.rivalDigChance * pool.length.clamp(0, 3));
+  final found = hit ? pool[rng.nextInt(pool.length)] : null;
+  final out = s.copyWith(rngState: rng.state);
+  if (found == null) return out;
+  return out.copyWith(
+    evidence: [
+      for (final e in out.evidence)
+        e.id == found.id ? e.copyWith(leaked: true) : e,
+    ],
+    log: [
+      ...out.log,
+      LogEntry(
+        kind: LogKind.rivalDug,
+        week: out.week,
+        tier: out.tier,
+        characterId: out.rivalId,
+        data: {'evidenceId': found.id},
+      ),
+    ],
   );
 }

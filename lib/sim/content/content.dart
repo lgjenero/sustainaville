@@ -71,6 +71,7 @@ const logKindNames = [
   'secretBuried',
   'dirtFed',
   'paidJournalist',
+  'rivalDug',
 ];
 
 @freezed

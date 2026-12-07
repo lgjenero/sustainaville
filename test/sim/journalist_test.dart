@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
+import 'package:sustainaville/sim/engine.dart';
+import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rules/journalist.dart';
 
@@ -99,6 +101,119 @@ void main() {
       expect(s.resources.heat, inInclusiveRange(0, 100));
     }
     expect(s.scandals, hasLength(5));
+  });
+
+  group('full journalist', () {
+    // p = journalistBase exactly (no heat term), so trust and tier terms show.
+    final flat = base.copyWith(
+      tunables: base.tunables.copyWith(
+        journalistBase: 0.3,
+        journalistPerHeat: 0,
+        journalistMax: 1,
+        journalistHeatFloor: 0,
+        journalistTierBase: const [0.0, 0.0, 0.0],
+      ),
+    );
+
+    int hits(CareerState s, ContentPack pack, {int n = 300}) {
+      var count = 0;
+      for (var i = 0; i < n; i++) {
+        final r = journalistRoll(s.copyWith(rngState: i * 7919 + 1), pack);
+        if (r.scandals.isNotEmpty) count++;
+      }
+      return count;
+    }
+
+    CareerState withTrust(CareerState s, int trust) =>
+        editChar(s, s.journalistId, (c) => c.copyWith(trust: trust));
+
+    test('tier-1 journalist is unchanged: base plus heat only', () {
+      final s = state(evidence: [ev('a', 2)]);
+      expect(s.tier, 1);
+      final n = journalistRoll(s, sure);
+      expect(n.scandals, hasLength(1));
+      // With zero trust, the tier-1 chance is journalistBase + heat term.
+      final zero = flat.copyWith(
+        tunables: flat.tunables.copyWith(journalistBase: 0),
+      );
+      expect(hits(state(evidence: [ev('a', 2)]), zero), 0);
+    });
+
+    test('trust with the journalist lowers the chance', () {
+      final s = state(evidence: [ev('a', 2)]);
+      final none = hits(withTrust(s, 0), flat);
+      final trusting = hits(withTrust(s, 100), flat);
+      final hostile = hits(withTrust(s, -100), flat);
+      expect(trusting, 0); // 0.3 - 0.4 clamps to 0
+      expect(none, greaterThan(0));
+      expect(hostile, greaterThan(none));
+    });
+
+    test('leaked evidence ignores the heat floor and adds a bonus', () {
+      final floor = sure.copyWith(
+        tunables: sure.tunables.copyWith(journalistHeatFloor: 20),
+      );
+      final quiet = state(heat: 10);
+      final plain = journalistRoll(
+        quiet.copyWith(evidence: [ev('a', 2)]),
+        floor,
+      );
+      expect(plain.scandals, isEmpty);
+      final leaked = journalistRoll(
+        quiet.copyWith(
+          evidence: [ev('a', 3), ev('b', 1).copyWith(leaked: true)],
+        ),
+        floor,
+      );
+      expect(leaked.scandals.single.evidenceId, 'b');
+      // The bonus lifts a 0.3 chance.
+      final bonus = flat.copyWith(
+        tunables: flat.tunables.copyWith(leakedChanceBonus: 0.4),
+      );
+      final s = state(evidence: [ev('a', 2).copyWith(leaked: true)]);
+      expect(hits(s, bonus), greaterThan(hits(s, flat)));
+    });
+
+    test('old-tier evidence can surface at tier 3', () {
+      final s = state(evidence: [ev('old', 2).copyWith(tier: 1)])
+          .copyWith(tier: 3);
+      final n = journalistRoll(s, sure);
+      expect(n.scandals.single.evidenceId, 'old');
+      expect(n.scandals.single.tier, 3);
+    });
+
+    group('rival digging', () {
+      final dig = base.copyWith(
+        tunables: base.tunables.copyWith(rivalDigChance: 1),
+      );
+      CareerState at(int tier, {bool destroyed = false}) =>
+          state(evidence: [ev('a', 1), ev('b', 2).copyWith(buried: true)])
+              .copyWith(tier: tier, rivalDestroyed: destroyed);
+
+      test('the rival digs only from tier 2 and not once destroyed', () {
+        expect(rivalDigRoll(at(1), dig).evidence.any((e) => e.leaked), isFalse);
+        expect(
+          rivalDigRoll(
+            at(2, destroyed: true),
+            dig,
+          ).evidence.any((e) => e.leaked),
+          isFalse,
+        );
+        final n = rivalDigRoll(at(2), dig);
+        expect(n.evidence.where((e) => e.leaked).map((e) => e.id), ['a']);
+        expect(n.log.last.kind, LogKind.rivalDug);
+        expect(n.log.last.characterId, n.rivalId);
+        expect(n.resources.publicOpinion, at(2).resources.publicOpinion);
+        // Nothing left to find the second time.
+        expect(rivalDigRoll(n, dig).log.length, n.log.length);
+      });
+
+      test('the dig runs from the week end', () {
+        var s = at(2).copyWith(phase: WeekPhase.recap);
+        s = reduce(s, dig, const PlayerAction.nextWeek());
+        expect(s.evidence.firstWhere((e) => e.id == 'a').leaked, isTrue);
+      });
+    });
   });
 
   group('scandal headline', () {

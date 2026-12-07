@@ -266,6 +266,7 @@ const _$LogKindEnumMap = {
   LogKind.secretBuried: 'secretBuried',
   LogKind.dirtFed: 'dirtFed',
   LogKind.paidJournalist: 'paidJournalist',
+  LogKind.rivalDug: 'rivalDug',
 };
 
 _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
