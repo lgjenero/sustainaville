@@ -11,6 +11,9 @@ PODS:
   - FlutterMacOS (1.0.0)
   - large_file_handler (0.5.0):
     - FlutterMacOS
+  - record_darwin (2.0.0):
+    - Flutter
+    - FlutterMacOS
   - shared_preferences_foundation (0.0.1):
     - Flutter
     - FlutterMacOS
@@ -24,6 +27,7 @@ DEPENDENCIES:
   - flutter_edge_ai_litertlm (from `Flutter/ephemeral/.symlinks/plugins/flutter_edge_ai_litertlm/macos`)
   - FlutterMacOS (from `Flutter/ephemeral`)
   - large_file_handler (from `Flutter/ephemeral/.symlinks/plugins/large_file_handler/macos`)
+  - record_darwin (from `Flutter/ephemeral/.symlinks/plugins/record_darwin/darwin`)
   - shared_preferences_foundation (from `Flutter/ephemeral/.symlinks/plugins/shared_preferences_foundation/darwin`)
   - sherpa_onnx_macos (from `Flutter/ephemeral/.symlinks/plugins/sherpa_onnx_macos/macos`)
 
@@ -40,6 +44,8 @@ EXTERNAL SOURCES:
     :path: Flutter/ephemeral
   large_file_handler:
     :path: Flutter/ephemeral/.symlinks/plugins/large_file_handler/macos
+  record_darwin:
+    :path: Flutter/ephemeral/.symlinks/plugins/record_darwin/darwin
   shared_preferences_foundation:
     :path: Flutter/ephemeral/.symlinks/plugins/shared_preferences_foundation/darwin
   sherpa_onnx_macos:
@@ -52,6 +58,7 @@ SPEC CHECKSUMS:
   flutter_edge_ai_litertlm: ba1a36c16cc017929eeb773c76b22fff3818229b
   FlutterMacOS: c232990155153907050900a2e175c7773903ba4e
   large_file_handler: b337fef756ae925be9c28112a81c7c4275d91c45
+  record_darwin: 4af4f79edec94b4b8356a7a43b0def39d807d3ea
   shared_preferences_foundation: a7c3904f2dedb3701dd1903cb152ef5e7df92422
   sherpa_onnx_macos: a421ab511daff5dfd69b23a623481ba6fe51e4d3
 

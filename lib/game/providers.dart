@@ -71,6 +71,10 @@ class ProfileNotifier extends _$ProfileNotifier {
   /// Turns character voices on or off, and saves it.
   Future<void> setVoicesOn(bool on) async =>
       save((await future).copyWith(voicesOn: on));
+
+  /// Turns talking by microphone on or off, and saves it.
+  Future<void> setMicOn(bool on) async =>
+      save((await future).copyWith(micOn: on));
 }
 
 @Riverpod(keepAlive: true)

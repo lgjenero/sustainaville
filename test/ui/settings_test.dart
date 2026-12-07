@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/game/profile.dart';
 import 'package:sustainaville/game/providers.dart';
 import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/ui/settings/settings_screen.dart';
@@ -45,5 +46,40 @@ void main() {
       (jsonDecode(store.files['profile.json']!) as Map)['voicesOn'],
       isTrue,
     );
+  });
+
+  testWidgets('the mic toggle sits under the voice toggle and saves', (
+    tester,
+  ) async {
+    final store = MemorySaveStore();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          saveRepositoryProvider.overrideWith(
+            (ref) async => SaveRepository(store),
+          ),
+        ],
+        child: const MaterialApp(home: SettingsScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final mic = find.byKey(const ValueKey('mic-toggle'));
+    expect(tester.widget<SwitchListTile>(mic).value, isTrue);
+    expect(
+      tester.getTopLeft(mic).dy,
+      greaterThan(
+        tester.getTopLeft(find.byKey(const ValueKey('voices-toggle'))).dy,
+      ),
+    );
+
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(mic).value, isFalse);
+    expect((jsonDecode(store.files['profile.json']!) as Map)['micOn'], isFalse);
+  });
+
+  test('profiles saved before the mic toggle load with the mic on', () {
+    expect(Profile.fromJson(const {'voicesOn': false}).micOn, isTrue);
   });
 }

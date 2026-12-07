@@ -1,5 +1,6 @@
 import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/material.dart';
+import 'package:sustainaville/listen/audio_session.dart';
 import 'package:sustainaville/ui/widgets/nine_patch_container.dart';
 import 'package:sustainaville/utils/constants/colors.dart';
 
@@ -12,7 +13,7 @@ class AppBackButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        FlameAudio.play('sfx/click.mp3');
+        FlameAudio.play('sfx/click.mp3', audioContext: gameAudioContext);
         onPressed?.call();
       },
       child: const NinePatchContainer(

@@ -50,6 +50,8 @@ dependencies:
   # Speech: Piper VCTK voice through sherpa-onnx (FFI, in a worker isolate).
   sherpa_onnx: ^2.0.3
   audioplayers: ^6.8.1
+  # Push-to-talk: 16 kHz mono PCM from the microphone, recognised on device.
+  record: ^7.2.0
 
 
 dev_dependencies:
@@ -89,6 +91,7 @@ flutter:
     - assets/models/
     - assets/voice/
     - assets/voice/model/
+    - assets/listen/model/
     - assets/audio/
     - assets/audio/music/
     - assets/audio/sfx/

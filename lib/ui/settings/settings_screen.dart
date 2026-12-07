@@ -30,6 +30,16 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (on) =>
                 ref.read(profileProvider.notifier).setVoicesOn(on),
           ),
+          SwitchListTile(
+            key: const ValueKey('mic-toggle'),
+            title: const Text('Talk by voice'),
+            subtitle: const Text(
+              'Hold the microphone in a meeting to speak to a character. '
+              'Speech is recognised on your device and never leaves it.',
+            ),
+            value: profile.micOn,
+            onChanged: (on) => ref.read(profileProvider.notifier).setMicOn(on),
+          ),
           const Section(
             title: 'Credits',
             children: [

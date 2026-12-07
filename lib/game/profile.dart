@@ -14,6 +14,10 @@ abstract class Profile with _$Profile {
 
     /// Characters speak their lines aloud. Off, the voice is never loaded.
     @Default(true) bool voicesOn,
+
+    /// The player may hold the mic to talk in meetings. Off, the recogniser
+    /// is never loaded and the mic is never opened.
+    @Default(true) bool micOn,
   }) = _Profile;
 
   factory Profile.fromJson(Map<String, dynamic> json) =>

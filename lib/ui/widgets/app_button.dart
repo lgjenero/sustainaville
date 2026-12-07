@@ -1,5 +1,6 @@
 import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/material.dart';
+import 'package:sustainaville/listen/audio_session.dart';
 import 'package:sustainaville/ui/widgets/nine_patch_container.dart';
 
 class AppButton extends StatelessWidget {
@@ -24,7 +25,7 @@ class AppButton extends StatelessWidget {
         opacity: enabled ? 1 : 0.5,
         child: InkWell(
           onTap: () {
-            FlameAudio.play('sfx/click.mp3');
+            FlameAudio.play('sfx/click.mp3', audioContext: gameAudioContext);
             onPressed?.call();
           },
           child: NinePatchContainer(

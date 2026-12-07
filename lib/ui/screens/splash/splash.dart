@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sustainaville/game/ai_bootstrap.dart';
+import 'package:sustainaville/listen/audio_session.dart';
 import 'package:sustainaville/ui/screens/menu/menu.dart';
 import 'package:sustainaville/ui/widgets/app_button.dart';
 import 'package:sustainaville/utils/constants/colors.dart';
@@ -24,7 +25,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    FlameAudio.bgm.initialize();
+    // The game's one audio session (see audio_session.dart), not
+    // flame_audio's default, which would reset it on iOS.
+    FlameAudio.bgm.initialize(audioContext: gameAudioContext);
     Future.wait([
       FlameAudio.audioCache.load('music/menu.mp3'),
       FlameAudio.audioCache.load('music/loading.mp3'),

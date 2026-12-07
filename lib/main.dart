@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:sustainaville/ai/gemma_llm.dart';
+import 'package:sustainaville/listen/audio_session.dart';
 import 'package:sustainaville/ui/screens/splash/splash.dart';
 import 'package:sustainaville/utils/constants/colors.dart';
 
@@ -20,6 +21,8 @@ Future<void> runGame({List<Override> overrides = const []}) async {
     // The game runs without the model; nothing here may stop it starting.
     log('On-device model engine failed to initialise', error: e, stackTrace: s);
   }
+  // Music, voices and the mic share one audio session.
+  await configureAudioSession();
   await _lockPhonesToPortrait();
   runApp(App(overrides: overrides));
 }

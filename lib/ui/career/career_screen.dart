@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../game/ai_bootstrap.dart';
 import '../../game/ai_status.dart';
 import '../../game/providers.dart';
+import '../../listen/listen_provider.dart';
 import '../../sim/content/content.dart';
 import '../../sim/engine.dart';
 import '../../sim/model/action.dart';
@@ -46,7 +47,15 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _noticeFailure();
       // Meetings speak: start the voice early (a no-op with voices off).
-      if (mounted) ref.read(voiceProvider.notifier).prepare();
+      if (!mounted) return;
+      final listen = ref.read(listenProvider.notifier);
+      ref.read(voiceProvider.notifier).prepare().whenComplete(() {
+        // Then the recogniser, when talking is possible and the microphone
+        // is already allowed (else it loads on the first hold of the mic).
+        if (mounted && ref.read(aiStatusProvider) == AiStatus.ready) {
+          listen.prepare();
+        }
+      });
     });
   }
 
