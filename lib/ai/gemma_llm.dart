@@ -54,6 +54,9 @@ class GemmaLlm implements StreamingLlmClient {
 
   InferenceModel? _model;
   Future<void>? _loading;
+
+  /// Bumped by [close]; a load begun under an older value is not kept.
+  var _generation = 0;
   Future<void> _tail = Future<void>.value();
 
   /// Registers the LiteRT-LM engine. Call once before anything else.
@@ -81,24 +84,42 @@ class GemmaLlm implements StreamingLlmClient {
   PreferredBackend? get activeBackend => _model?.activeBackend;
 
   /// Loads the model into memory (GPU first, CPU if the GPU path fails).
-  Future<void> load() =>
-      _loading ??= _load().whenComplete(() => _loading = null);
+  Future<void> load() {
+    final existing = _loading;
+    if (existing != null) return existing;
+    late final Future<void> loading;
+    loading = _load().whenComplete(() {
+      // A load from before [close] must not forget a newer one.
+      if (identical(_loading, loading)) _loading = null;
+    });
+    return _loading = loading;
+  }
 
   Future<void> _load() async {
     if (_model != null) return;
+    final generation = _generation;
+    InferenceModel model;
     try {
-      _model = await _loadModel(
+      model = await _loadModel(
         backend: preferredBackend,
         maxTokens: maxTokens,
       );
     } on Object catch (e) {
       if (preferredBackend == PreferredBackend.cpu) rethrow;
+      if (generation != _generation) return;
       log('Gemma GPU load failed (${e.runtimeType}); retrying on CPU');
-      _model = await _loadModel(
+      model = await _loadModel(
         backend: PreferredBackend.cpu,
         maxTokens: maxTokens,
       );
     }
+    // Closed while loading (given up after a timeout): a model that turns
+    // up late is released at once rather than left in memory.
+    if (generation != _generation) {
+      await model.close();
+      return;
+    }
+    _model = model;
   }
 
   @override
@@ -181,7 +202,10 @@ class GemmaLlm implements StreamingLlmClient {
     return previous.then((_) => action()).whenComplete(done.complete);
   }
 
+  /// Releases the model, and any model still loading once it arrives.
   Future<void> close() async {
+    _generation++;
+    _loading = null;
     final model = _model;
     _model = null;
     await model?.close();

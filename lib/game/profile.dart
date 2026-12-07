@@ -22,6 +22,12 @@ abstract class Profile with _$Profile {
     /// The player refused the microphone: the mic stays hidden, across
     /// launches, until the mic is turned on again in settings.
     @Default(false) bool micDenied,
+
+    /// Set while the model installs and loads, cleared when it is ready or
+    /// fails cleanly. Found set at launch, the last load crashed the app:
+    /// that session plays without the model (and clears it, so the next
+    /// launch tries once more).
+    @Default(false) bool modelLoadInProgress,
   }) = _Profile;
 
   factory Profile.fromJson(Map<String, dynamic> json) =>

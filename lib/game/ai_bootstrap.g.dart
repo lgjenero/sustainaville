@@ -8,6 +8,68 @@ part of 'ai_bootstrap.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Why talking is unavailable this session, when there is more to say than
+/// that it failed; null otherwise.
+
+@ProviderFor(AiFailureReason)
+final aiFailureReasonProvider = AiFailureReasonProvider._();
+
+/// Why talking is unavailable this session, when there is more to say than
+/// that it failed; null otherwise.
+final class AiFailureReasonProvider
+    extends $NotifierProvider<AiFailureReason, String?> {
+  /// Why talking is unavailable this session, when there is more to say than
+  /// that it failed; null otherwise.
+  AiFailureReasonProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'aiFailureReasonProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$aiFailureReasonHash();
+
+  @$internal
+  @override
+  AiFailureReason create() => AiFailureReason();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String?>(value),
+    );
+  }
+}
+
+String _$aiFailureReasonHash() => r'a5e3df95fcb968ef15247f4586e00c43903a42a9';
+
+/// Why talking is unavailable this session, when there is more to say than
+/// that it failed; null otherwise.
+
+abstract class _$AiFailureReason extends $Notifier<String?> {
+  String? build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<String?, String?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<String?, String?>,
+              String?,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
 /// How far the model's install has got, 0.0–1.0.
 
 @ProviderFor(AiInstallProgress)
@@ -67,28 +129,49 @@ abstract class _$AiInstallProgress extends $Notifier<double> {
 }
 
 /// Installs, loads and warms up the model once a session, driving
-/// [aiStatusProvider]; any failure, or a load or warm-up past its timeout,
-/// leaves it [AiStatus.failed]. Never
-/// throws. Started by the app after the menu shows; tests override it or
-/// never read it, so they stay [AiStatus.off].
+/// [aiStatusProvider]; any failure, or an install, load or warm-up past its
+/// timeout, leaves it [AiStatus.failed] and the model closed (as does
+/// giving it up later in the session), so a load that finishes late does
+/// not stay in memory. Never throws. Started by the app after the menu
+/// shows; tests override it or never read it, so they stay [AiStatus.off].
+///
+/// Crash-loop guard: [Profile.modelLoadInProgress] is saved before install
+/// and cleared on ready or on a caught failure. Found set at launch, the
+/// last load took the app down (out of memory, a native crash): this
+/// session skips the model and clears the flag, so the next launch tries
+/// once more.
 
 @ProviderFor(aiBootstrap)
 final aiBootstrapProvider = AiBootstrapProvider._();
 
 /// Installs, loads and warms up the model once a session, driving
-/// [aiStatusProvider]; any failure, or a load or warm-up past its timeout,
-/// leaves it [AiStatus.failed]. Never
-/// throws. Started by the app after the menu shows; tests override it or
-/// never read it, so they stay [AiStatus.off].
+/// [aiStatusProvider]; any failure, or an install, load or warm-up past its
+/// timeout, leaves it [AiStatus.failed] and the model closed (as does
+/// giving it up later in the session), so a load that finishes late does
+/// not stay in memory. Never throws. Started by the app after the menu
+/// shows; tests override it or never read it, so they stay [AiStatus.off].
+///
+/// Crash-loop guard: [Profile.modelLoadInProgress] is saved before install
+/// and cleared on ready or on a caught failure. Found set at launch, the
+/// last load took the app down (out of memory, a native crash): this
+/// session skips the model and clears the flag, so the next launch tries
+/// once more.
 
 final class AiBootstrapProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
   /// Installs, loads and warms up the model once a session, driving
-  /// [aiStatusProvider]; any failure, or a load or warm-up past its timeout,
-  /// leaves it [AiStatus.failed]. Never
-  /// throws. Started by the app after the menu shows; tests override it or
-  /// never read it, so they stay [AiStatus.off].
+  /// [aiStatusProvider]; any failure, or an install, load or warm-up past its
+  /// timeout, leaves it [AiStatus.failed] and the model closed (as does
+  /// giving it up later in the session), so a load that finishes late does
+  /// not stay in memory. Never throws. Started by the app after the menu
+  /// shows; tests override it or never read it, so they stay [AiStatus.off].
+  ///
+  /// Crash-loop guard: [Profile.modelLoadInProgress] is saved before install
+  /// and cleared on ready or on a caught failure. Found set at launch, the
+  /// last load took the app down (out of memory, a native crash): this
+  /// session skips the model and clears the flag, so the next launch tries
+  /// once more.
   AiBootstrapProvider._()
     : super(
         from: null,
@@ -114,7 +197,7 @@ final class AiBootstrapProvider
   }
 }
 
-String _$aiBootstrapHash() => r'5595a3744483fe8b53abb9b23601f052124bf6ab';
+String _$aiBootstrapHash() => r'1c565307ccac42e3fddc7051a188b8f4ff814115';
 
 /// Whether the player has been told this session that talking is
 /// unavailable (told once).

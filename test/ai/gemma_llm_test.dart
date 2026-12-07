@@ -78,8 +78,10 @@ class _FakeModel implements InferenceModel {
     return fakeSessions[opened++];
   }
 
+  var closed = 0;
+
   @override
-  Future<void> close() async {}
+  Future<void> close() async => closed++;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -125,6 +127,21 @@ void main() {
       loadModel: ({required backend, required maxTokens}) async => strict,
     ).generate(_request);
     expect(strict.formats.single, isNotNull);
+  });
+
+  test('a load that finishes after close is closed, not kept', () async {
+    final arriving = Completer<InferenceModel>();
+    final model = _FakeModel([]);
+    final llm = GemmaLlm(
+      loadModel: ({required backend, required maxTokens}) => arriving.future,
+    );
+    final loading = llm.load();
+    await pumpEventQueue();
+    await llm.close();
+    arriving.complete(model);
+    await loading;
+    expect(model.closed, 1, reason: 'the late model is released at once');
+    expect(llm.activeBackend, isNull);
   });
 
   test('load falls back to CPU when GPU throws', () async {

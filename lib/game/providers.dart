@@ -83,6 +83,11 @@ class ProfileNotifier extends _$ProfileNotifier {
   /// Remembers that the player refused the microphone.
   Future<void> setMicDenied(bool denied) async =>
       save((await future).copyWith(micDenied: denied));
+
+  /// Saves whether the model's install and load are under way (the
+  /// crash-loop guard; see aiBootstrap).
+  Future<void> setModelLoadInProgress(bool on) async =>
+      save((await future).copyWith(modelLoadInProgress: on));
 }
 
 @Riverpod(keepAlive: true)

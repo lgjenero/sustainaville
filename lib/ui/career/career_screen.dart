@@ -74,13 +74,12 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
       return;
     }
     ref.read(aiFailureNoticedProvider.notifier).mark();
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Talking is unavailable on this device; chips still work.',
-        ),
-      ),
-    );
+    final reason =
+        ref.read(aiFailureReasonProvider) ??
+        'Talking is unavailable on this device; chips still work.';
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(reason)));
   }
 
   Future<void> _dispatch(PlayerAction a) async {

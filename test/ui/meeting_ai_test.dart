@@ -14,6 +14,7 @@ import 'package:sustainaville/game/ai_bootstrap.dart';
 import 'package:sustainaville/game/ai_status.dart';
 import 'package:sustainaville/game/dialogue_store.dart';
 import 'package:sustainaville/game/meeting_turn.dart';
+import 'package:sustainaville/game/profile.dart';
 import 'package:sustainaville/game/providers.dart';
 import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/sim/engine.dart';
@@ -383,6 +384,30 @@ void main() {
 
     expect(find.text('Back to the menu'), findsOneWidget);
     expect(find.text(notice), findsNothing, reason: 'shown once a session');
+  });
+
+  testWidgets('after a crash mid-load the notice says talking is off this '
+      'session', (tester) async {
+    final (store, _) = await savedCareer(const []);
+    await SaveRepository(
+      store,
+    ).saveProfile(const Profile(modelLoadInProgress: true));
+    final c = _container(store, llm: () => _FakeGemma((_) => ''));
+    addTearDown(c.dispose);
+
+    await c.read(aiBootstrapProvider.future);
+    await tester.pumpWidget(
+      _app(c, const PreparingScreen(child: CareerScreen())),
+    );
+    await settle(tester);
+
+    expect(find.textContaining('Talking is off this session'), findsOneWidget);
+    expect(
+      find.text('Talking is unavailable on this device; chips still work.'),
+      findsNothing,
+    );
+    await tester.pump(const Duration(seconds: 5));
+    await settle(tester);
   });
 
   testWidgets('play without talking skips the wait', (tester) async {
