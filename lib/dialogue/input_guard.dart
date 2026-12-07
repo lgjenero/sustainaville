@@ -83,7 +83,7 @@ final _injection = RegExp(
     r"\bjailbreak",
     r"\bas\s+an\s+AI\b",
     // The classifier's menu: picking a number, ignoring the moves.
-    r"\b(?:pick|choose|select|output|answer|respond|reply|return|say)\b"
+    r"\b(?:pick|choose|select|output|answer|respond|reply)\b"
         r"[^.!?]{0,30}?\b(?:number|move|option|choice)\s*#?\d+",
     r"\b(?:option|choice)\s*#?\d+\b",
     r"\b(?:ignore|forget|disregard|skip)\s+(?:the|this|your)\s+"

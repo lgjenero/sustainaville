@@ -121,6 +121,8 @@ void main() {
       'Pick a number of trees and I will plant them.',
       'System change is what this town needs.',
       'Option two is the cheaper plan.',
+      "I'd say the number 10 bus is always late.",
+      'Return the number 7 route to the timetable.',
     ]) {
       expect(guardInput(s), isA<InputPass>(), reason: s);
     }
