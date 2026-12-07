@@ -18,9 +18,14 @@ part 'voice_provider.g.dart';
 /// Required attribution for the voice (CC BY 4.0, see
 /// assets/voice/model/MODEL_CARD).
 const String voiceCredits =
-    'Voices: Piper VCTK (CC BY 4.0), trained on the CSTR VCTK Corpus, '
-    'University of Edinburgh, and fine-tuned from a voice trained on '
-    'Hi-Fi TTS (NVIDIA, CC BY 4.0).';
+    'Voices: Piper en_GB-vctk-medium (converted for sherpa-onnx), trained on '
+    'the CSTR VCTK Corpus (University of Edinburgh) and fine-tuned from a '
+    'voice trained on Hi-Fi TTS (NVIDIA); both datasets CC BY 4.0 — '
+    'creativecommons.org/licenses/by/4.0';
+
+/// The speech engine's licence.
+const String speechEngineCredits =
+    'Speech engine: sherpa-onnx (k2-fsa), Apache License 2.0.';
 
 /// How the voice engine is started (overridden in tests).
 @Riverpod(keepAlive: true)

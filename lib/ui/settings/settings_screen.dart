@@ -30,7 +30,14 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (on) =>
                 ref.read(profileProvider.notifier).setVoicesOn(on),
           ),
-          const Section(title: 'Credits', children: [Text(voiceCredits)]),
+          const Section(
+            title: 'Credits',
+            children: [
+              Text(voiceCredits),
+              SizedBox(height: 6),
+              Text(speechEngineCredits),
+            ],
+          ),
         ],
       );
     }

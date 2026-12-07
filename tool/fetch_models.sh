@@ -20,7 +20,10 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WD="${WD:-/Users/luko/work/private/whodunit/whodunit/.claude/worktrees/voice-output}"
 PYTHON="${PYTHON:-python3}"
 TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
+# The file being fetched; its .part goes if the script fails or is stopped.
+dest=""
+trap 'rm -rf "$TMP"; [ -z "$dest" ] || rm -f "$dest.part"' EXIT
+trap 'exit 130' INT TERM
 
 GEMMA=gemma-4-E2B-it.litertlm
 GEMMA_SIZE=2588147712

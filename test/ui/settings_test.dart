@@ -28,6 +28,9 @@ void main() {
     final toggle = find.byKey(const ValueKey('voices-toggle'));
     expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
     expect(find.text(voiceCredits), findsOneWidget);
+    expect(voiceCredits, contains('creativecommons.org/licenses/by/4.0'));
+    expect(find.text(speechEngineCredits), findsOneWidget);
+    expect(speechEngineCredits, contains('Apache'));
 
     await tester.tap(toggle);
     await tester.pumpAndSettle();

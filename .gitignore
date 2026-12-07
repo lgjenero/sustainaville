@@ -54,3 +54,4 @@ env
 assets/models/*.litertlm
 assets/voice/model/*.onnx
 assets/listen/model/*.onnx
+*.part

@@ -15,6 +15,7 @@ import '../dialogue/classifier.dart';
 import '../dialogue/move_menu.dart';
 import '../dialogue/reply_facts.dart';
 import '../dialogue/reply_prompt.dart';
+import '../dialogue/spoken_part.dart';
 import '../sim/content/content.dart';
 import '../sim/model/action.dart';
 import '../sim/model/career.dart';
@@ -274,15 +275,16 @@ class MeetingTurn {
 
     if (token.cancelled) return ex.line;
     if (aiStatus() != AiStatus.ready) {
-      _emit(ex.line, speaker);
+      _emit(ex.line, speaker, handWritten: true);
       return ex.line;
     }
     final line = await writeReply(
       _CancellableLlm(llm, token, _health),
       buildReplyFacts(before, after, content, ex),
       earlier,
+      // The reply falls back to the hand-written line (the gist) whole.
       onSentence: (s) {
-        if (!token.cancelled) _emit(s, speaker);
+        if (!token.cancelled) _emit(s, speaker, handWritten: s == ex.line);
       },
     );
     if (token.cancelled) return ex.line;
@@ -294,10 +296,13 @@ class MeetingTurn {
     return line;
   }
 
-  void _emit(String line, SimCharacter speaker) {
+  /// Shows [line] and says it; of a [handWritten] line only its speech is
+  /// said ("{name} nods. 'Fine.'" says "Fine."), and narration alone is not.
+  void _emit(String line, SimCharacter speaker, {bool handWritten = false}) {
     if (_sentences.isClosed) return;
     _sentences.add(line);
-    speech?.say(line, speaker);
+    final said = handWritten ? spokenPart(line, speaker.name) : line;
+    if (said != null) speech?.say(said, speaker);
   }
 }
 

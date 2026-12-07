@@ -70,6 +70,14 @@ void main() {
     says('\$1,500k', 'one million five hundred thousand dollars');
     says('\$250 and \$1', 'two hundred and fifty dollars and one dollar');
     says('\$2.50', 'two dollars fifty');
+    says('Take \$15K.', 'Take fifteen thousand dollars.');
+    says('about 15k a year', 'about fifteen thousand a year');
+    says('20K and 3k', 'twenty thousand and three thousand');
+    expect(
+      normalizeForSpeech('the 10km walk'),
+      isNot(contains('thousand')),
+      reason: 'km is not thousands',
+    );
   });
 
   test('am and pm', () {

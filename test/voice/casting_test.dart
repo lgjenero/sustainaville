@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
+import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/voice/character_voice.dart';
 
@@ -67,13 +69,48 @@ void main() {
     expect(checked, greaterThan(1000));
   });
 
-  test('a character from an old save, with no voice tag, still gets one', () {
+  test('an old-save character takes the voice tag of its name', () {
+    for (final seed in [9, 10, 11]) {
+      final s = generateCareer(content: pack, seed: seed);
+      for (final ch in s.characters) {
+        if (ch.id == s.playerId) continue;
+        expect(
+          voiceFor(ch.copyWith(voice: null), pack),
+          voiceFor(ch, pack),
+          reason: ch.name,
+        );
+      }
+    }
+  });
+
+  test('a name no pool knows, with no tag, picks from every speaker', () {
     final s = generateCareer(content: pack, seed: 9);
-    final old = s.characters[1].copyWith(voice: null);
+    final old = s.characters[1].copyWith(voice: null, name: 'Zed Unknown');
     final voice = voiceFor(old, pack);
     expect([...pack.voices.f, ...pack.voices.m], contains(voice.speaker));
     expect(voiceFor(old, pack), voice);
     expect(voice.speed, 1.0);
+  });
+
+  test('the same slot gets different speakers across careers', () {
+    final speakers = <String>{};
+    for (var seed = 0; seed < 60; seed++) {
+      final s = generateCareer(content: pack, seed: seed);
+      final c1 = s.characters.firstWhere((c) => c.id == 'c1');
+      speakers.add(voiceFor(c1, pack).speaker);
+    }
+    expect(speakers.length, greaterThan(5));
+  });
+
+  test('a character keeps its speaker through a save round-trip', () {
+    final s = generateCareer(content: pack, seed: 21);
+    final loaded = CareerState.fromJson(
+      jsonDecode(jsonEncode(s.toJson())) as Map<String, dynamic>,
+    );
+    for (final (i, ch) in s.characters.indexed) {
+      if (ch.id == s.playerId) continue;
+      expect(voiceFor(loaded.characters[i], pack), voiceFor(ch, pack));
+    }
   });
 
   test('characters spread across the speakers', () {

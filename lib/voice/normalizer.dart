@@ -264,9 +264,9 @@ String normalizeForSpeech(String text) {
     return '${_number(pounds)} $word${pence > 0 ? ' ${_belowHundred(pence)}' : ''}';
   });
 
-  // The game's dollars, shown in thousands as "$15k".
+  // The game's dollars, shown in thousands as "$15k" (or "$15K").
   s = s.replaceAllMapped(
-    RegExp(r'\$(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(k\b)?'),
+    RegExp(r'\$(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?([kK]\b)?'),
     (m) {
       final whole = m[1]!.replaceAll(',', '');
       final fraction = m[2];
@@ -290,6 +290,13 @@ String normalizeForSpeech(String text) {
       return '${dollars(_number(whole), whole == '1')}${cents > 0 ? ' ${_belowHundred(cents)}' : ''}';
     },
   );
+  // A bare amount in thousands: "15k" is "fifteen thousand".
+  s = s.replaceAllMapped(RegExp(r'\b(\d+)[kK]\b'), (m) {
+    final digits = m[1]!;
+    return digits.length <= 9
+        ? cardinal(int.parse(digits) * 1000)
+        : '${_digits(digits)} thousand';
+  });
 
   // Times, with or without am / pm.
   s = s

@@ -324,6 +324,76 @@ void main() {
     expect(speech.said, [(ex.line, before.meeting!.characterId)]);
   });
 
+  for (final (template, spoken) in [
+    ("{name} nods slowly. 'Fine, that's fair.'", "Fine, that's fair."),
+    ('{name} stands up. The meeting is over.', null),
+    ('That is fair, Councillor.', 'That is fair, Councillor.'),
+  ]) {
+    test('a hand-written line shows whole and speaks only its speech: '
+        '$template', () async {
+      final narrated = pack.copyWith(
+        lines: LineBank(
+          lines: {
+            for (final k in pack.lines.lines.keys) k: [template],
+          },
+        ),
+      );
+      final store = MemorySaveStore();
+      final c = _container(store, narrated);
+      addTearDown(c.dispose);
+      final before = await _openMeeting(c, narrated);
+      final speech = _Speech();
+      final turn = _turn(c, _ScriptedLlm(), narrated, speech: speech);
+      addTearDown(turn.dispose);
+      final shown = <String>[];
+      turn.sentences.listen(shown.add);
+
+      await turn.chip(const Move.appeal());
+
+      final ex = _firstExchange(c.read(careerProvider).requireValue!);
+      expect(shown, [ex.line]);
+      expect(speech.said, [
+        if (spoken != null) (spoken, before.meeting!.characterId),
+      ]);
+    });
+  }
+
+  test(
+    'a model fallback to the hand-written line speaks only its speech',
+    () async {
+      final narrated = pack.copyWith(
+        lines: LineBank(
+          lines: {
+            for (final k in pack.lines.lines.keys)
+              k: ["{name} nods slowly. 'Fine, that's fair.'"],
+          },
+        ),
+      );
+      final store = MemorySaveStore();
+      final c = _container(store, narrated);
+      addTearDown(c.dispose);
+      final before = await _openMeeting(c, narrated);
+      c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+      final llm = _ScriptedLlm([
+        _choice(_menuNumber(before, narrated, const Move.appeal())),
+        'not json at all',
+      ]);
+      final speech = _Speech();
+      final turn = _turn(c, llm, narrated, speech: speech);
+      addTearDown(turn.dispose);
+      final shown = <String>[];
+      turn.sentences.listen(shown.add);
+
+      await turn.say('This bill is exactly what you care about');
+
+      final ex = _firstExchange(c.read(careerProvider).requireValue!);
+      expect(shown, [ex.line]);
+      expect(speech.said, [
+        ("Fine, that's fair.", before.meeting!.characterId),
+      ]);
+    },
+  );
+
   test('cancelling a turn silences the voice', () async {
     final store = MemorySaveStore();
     final c = _container(store, pack);

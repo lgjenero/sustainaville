@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/dialogue/reply_facts.dart';
 import 'package:sustainaville/sim/rules/money.dart';
 import 'package:sustainaville/voice/normalizer.dart';
 import 'package:sustainaville/voice/phonemizer.dart';
@@ -24,25 +25,30 @@ Iterable<String> _strings(Object? v) sync* {
   }
 }
 
-/// Everything a character may say aloud: every line template (with its
-/// slots filled the way the game fills them), every name and bio, and every
-/// clause title (the {clause} slot).
+/// Every string in the game content (as tool/voice/build_dictionary.py
+/// reads it, ids and keys aside, slots filled the way the game fills them),
+/// plus the fixed outcome sentences in lib/dialogue.
 List<String> _spokenContent() {
   final archetypes = (_json('archetypes') as List).cast<Map<String, dynamic>>();
   final clauses = (_json('clauses') as List).cast<Map<String, dynamic>>();
-  final names = [
-    for (final a in archetypes)
-      for (final n in a['namePool'] as List) (n as Map)['name'] as String,
-  ];
+  final name =
+      ((archetypes.first['namePool'] as List).first as Map)['name'] as String;
+  final files = Directory('assets/content')
+      .listSync()
+      .whereType<File>()
+      .where((f) => f.path.endsWith('.json'));
   return [
-    for (final line in _strings(_json('lines')))
-      line
-          .replaceAll('{name}', names.first)
-          .replaceAll('{clause}', clauses.first['title'] as String)
-          .replaceAll('{amount}', formatMoney(15)),
-    ...names,
-    for (final a in archetypes) ..._strings(a['bioPool']),
-    for (final c in clauses) c['title'] as String,
+    for (final f in files)
+      for (final s in _strings(jsonDecode(f.readAsStringSync())))
+        // Ids and keys (snake_case, camelCase without spaces) are not said.
+        if (s.contains(' ') ||
+            !(s.contains('_') || RegExp('[a-z][A-Z]').hasMatch(s)))
+          s
+              .replaceAll('{name}', name)
+              .replaceAll('{clause}', clauses.first['title'] as String)
+              .replaceAll('{amount}', formatMoney(15)),
+    // The help notice is shown, never spoken (and holds a web address).
+    ...outcomeSentences.values,
   ];
 }
 
@@ -54,7 +60,7 @@ void main() {
       ),
     );
     final texts = _spokenContent();
-    expect(texts.length, greaterThan(200));
+    expect(texts.length, greaterThan(500));
     final missing = <String>{};
     for (final text in texts) {
       // Slots left unfilled are not words.

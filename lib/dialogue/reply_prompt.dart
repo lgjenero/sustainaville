@@ -7,6 +7,7 @@ import 'package:sustainaville/ai/llm_client.dart';
 import 'package:sustainaville/ai/speak_streamed.dart';
 import 'package:sustainaville/dialogue/output_guard.dart';
 import 'package:sustainaville/dialogue/reply_facts.dart';
+import 'package:sustainaville/dialogue/spoken_part.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 
@@ -56,12 +57,8 @@ String _oneLine(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
 /// [line] as speech for the prompt: a narrated line ("Dennis Pyle lowers
 /// their voice. 'Here's what I need.'") gives only its quoted words, so the
 /// model is not led into narrating itself.
-String _spoken(String line, String name) {
-  final narrated = RegExp(
-    '^${RegExp.escape(name)}\\b.*?[.,:]\\s+[\'‘"“](.+?)[\'’"”]?\$',
-  ).firstMatch(line.trim());
-  return _oneLine(narrated?.group(1) ?? line);
-}
+String _spoken(String line, String name) =>
+    _oneLine(spokenPart(line, name) ?? line);
 
 /// The reply request for [f], showing the last [replyHistory] of [recent]
 /// (the meeting's earlier exchanges, oldest first).
