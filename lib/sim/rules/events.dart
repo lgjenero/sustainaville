@@ -1,6 +1,5 @@
 import '../content/content.dart';
 import '../model/career.dart';
-import '../model/world.dart';
 import '../rng.dart';
 
 /// Draws this week's event (weighted, never repeating within a career) and
