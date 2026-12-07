@@ -1,0 +1,802 @@
+[
+  {
+    "id": "green_purist",
+    "title": "Green Purist",
+    "role": "councillor",
+    "agenda": {
+      "nature": 3,
+      "air": 1,
+      "growth": -2,
+      "housing": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "growth"
+      },
+      {
+        "kind": "addClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Rowan Achterberg",
+      "Imogen Hale",
+      "Tariq Bello",
+      "Saoirse Lund",
+      "Wren Okafor"
+    ],
+    "bioPool": [
+      "Chained herself to the Fenwick willows in 2009 and has the photo framed in her office.",
+      "Refuses to drive, refuses to compromise, and drafts every motion in pencil on recycled paper.",
+      "Ran on a one-word leaflet: 'River.' Won by eleven votes."
+    ]
+  },
+  {
+    "id": "river_trust_director",
+    "title": "River Trust Director",
+    "role": "councillor",
+    "agenda": {
+      "nature": 2,
+      "air": 1,
+      "tax": 1,
+      "housing": -1
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_trust_visitor_centre"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "donor",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Celeste Varga",
+      "Malcolm Osei",
+      "Priya Ramaswamy",
+      "Hugo Brennan"
+    ],
+    "bioPool": [
+      "Runs the Wend River Trust and sits on the council, and sees no conflict in that at all.",
+      "Has saved more otters than anyone in the county and expects the budget line to say so.",
+      "Brilliant at grant applications. Some of the grants are from people you would rather not meet."
+    ]
+  },
+  {
+    "id": "climate_youth",
+    "title": "Youth Climate Councillor",
+    "role": "councillor",
+    "agenda": {
+      "transit": 3,
+      "air": 2,
+      "housing": 2,
+      "business": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "transit"
+      },
+      {
+        "kind": "cutClauseTag",
+        "tag": "business"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 55
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Juniper Mensah",
+      "Kai Dobrowski",
+      "Lola Fernández",
+      "Ezra Nakamura"
+    ],
+    "bioPool": [
+      "Elected at twenty-two off the back of the school river strikes.",
+      "Livestreams every council meeting and reads the comments out loud.",
+      "Organised the first bike bus in Sustainaville. Still cycles it every Monday."
+    ]
+  },
+  {
+    "id": "union_steward",
+    "title": "Union Steward",
+    "role": "councillor",
+    "agenda": {
+      "jobs": 3,
+      "health": 1,
+      "business": -1,
+      "air": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_depot_jobs"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Dennis Pyle",
+      "Grace Adeyemi",
+      "Kieran Walsh",
+      "Marisol Ortega",
+      "Bogdan Nowak"
+    ],
+    "bioPool": [
+      "Thirty years on the Rivermill shop floor. Knows every shift pattern by heart.",
+      "Negotiated the last plant pay deal at four in the morning and still talks about it.",
+      "Will back anything green that comes with a payslip attached."
+    ]
+  },
+  {
+    "id": "developer_ally",
+    "title": "Developer's Favourite",
+    "role": "councillor",
+    "agenda": {
+      "growth": 3,
+      "housing": 2,
+      "nature": -2,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_kessler_rezoning"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      },
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      }
+    ],
+    "fears": [
+      "donor",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Gareth Kessler-Moore",
+      "Anika Shah",
+      "Victor Lamb",
+      "Delphine Roux"
+    ],
+    "bioPool": [
+      "Plays golf with every builder in the county and wins just often enough.",
+      "Genuinely believes cranes on the skyline mean a town is alive.",
+      "Their campaign posters were printed by a firm that also builds car parks."
+    ]
+  },
+  {
+    "id": "retired_judge",
+    "title": "Retired Judge",
+    "role": "councillor",
+    "agenda": {
+      "tax": -2,
+      "health": 1,
+      "nature": 1,
+      "business": 1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      },
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": true,
+    "patience": 4,
+    "namePool": [
+      "Margaret Oyelaran",
+      "Henry Castellane",
+      "Ruth Abernethy",
+      "Samuel Achebe"
+    ],
+    "bioPool": [
+      "Forty years on the bench. Reads every clause twice and the footnotes three times.",
+      "Took the seat because 'somebody honest ought to be bored in that chamber.'",
+      "Has never accepted so much as a biscuit at a site visit."
+    ]
+  },
+  {
+    "id": "shopkeeper",
+    "title": "High Street Shopkeeper",
+    "role": "councillor",
+    "agenda": {
+      "business": 3,
+      "tax": -2,
+      "transit": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_parking_amnesty"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Fatima Haddad",
+      "Colin Brierley",
+      "Mei Lin Chau",
+      "Arturo Benedetti"
+    ],
+    "bioPool": [
+      "Runs the hardware shop on Market Row that has outlived three supermarkets.",
+      "Counts parking spaces like other people count blessings.",
+      "Wants the high street back, and is not fussy about how."
+    ]
+  },
+  {
+    "id": "party_loyalist",
+    "title": "Party Machine Loyalist",
+    "role": "councillor",
+    "agenda": {
+      "growth": 1,
+      "jobs": 1,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "money",
+        "amount": 5
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_ward_resurfacing"
+      }
+    ],
+    "fears": [
+      "donor",
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Barry Lomax",
+      "Sandra Whitlock",
+      "Desmond Ferreira",
+      "Paulette Mbeki"
+    ],
+    "bioPool": [
+      "Has voted with the group leader on every motion since 1998.",
+      "Knows exactly whose turn it is for a new roundabout.",
+      "Can deliver four streets of votes with one phone call."
+    ]
+  },
+  {
+    "id": "housing_campaigner",
+    "title": "Housing Campaigner",
+    "role": "councillor",
+    "agenda": {
+      "housing": 3,
+      "growth": 1,
+      "transit": 1,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "housing"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_tenant_fund"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 55
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Nadia Kowalczyk",
+      "Jerome Baptiste",
+      "Elif Demir",
+      "Owen Pritchard"
+    ],
+    "bioPool": [
+      "Grew up in the Riverside flats and still lives there, above the damp.",
+      "Thinks every protected meadow is a waiting list with a hedge around it.",
+      "Founded the renters' union with a megaphone and a kettle."
+    ]
+  },
+  {
+    "id": "farmer",
+    "title": "Farming Councillor",
+    "role": "councillor",
+    "agenda": {
+      "farming": 3,
+      "nature": 1,
+      "tax": -2,
+      "transit": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "farming"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_drainage_grant"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Gwen Treharne",
+      "Abdul Rahman Malik",
+      "Tom Ashcombe",
+      "Ingrid Solberg"
+    ],
+    "bioPool": [
+      "Fourth generation on the Upper Wend farms. Hates being told how to love the land.",
+      "Plants hedgerows for the birds and sprays for the bank manager.",
+      "Remembers when the river ran clear, and who muddied it, and it was not just the farms."
+    ]
+  },
+  {
+    "id": "taxpayer_watchdog",
+    "title": "Taxpayer Watchdog",
+    "role": "councillor",
+    "agenda": {
+      "tax": -3,
+      "business": 1,
+      "growth": 1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 50
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Neville Crisp",
+      "Agnieszka Wróbel",
+      "Rupert Danvers",
+      "Joy Okonkwo"
+    ],
+    "bioPool": [
+      "Publishes a monthly leaflet of 'council waste' with a magnifying glass logo.",
+      "Has read every line of the budget, including the ones nobody else reads.",
+      "Thinks the cheapest policy is usually the one nobody passes."
+    ]
+  },
+  {
+    "id": "town_doctor",
+    "title": "Town Doctor",
+    "role": "councillor",
+    "agenda": {
+      "health": 3,
+      "air": 1,
+      "jobs": 1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "health"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 55
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": true,
+    "patience": 4,
+    "namePool": [
+      "Dr Amara Nwosu",
+      "Dr Felix Hartmann",
+      "Dr Leila Farouk",
+      "Dr Callum Reid"
+    ],
+    "bioPool": [
+      "Runs the surgery on Wend Street and counts the inhalers she prescribes each winter.",
+      "Stood for council after the third child with asthma that week.",
+      "Patient, precise, and immovable on anything that touches a lung."
+    ]
+  },
+  {
+    "id": "chief_of_staff",
+    "title": "Chief of Staff",
+    "role": "chief",
+    "agenda": {
+      "growth": 1,
+      "jobs": 1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 50
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Maeve Donnelly",
+      "Ravi Chandrasekar",
+      "Ottilie Brandt",
+      "Kwame Asante"
+    ],
+    "bioPool": [
+      "Has run three campaigns, lost two, and remembers why.",
+      "Knows where every body in the town hall is buried, and who holds the spade.",
+      "Fiercely loyal, keeps a second phone, and never writes anything down."
+    ]
+  },
+  {
+    "id": "local_reporter",
+    "title": "Reporter, Wend Valley Courier",
+    "role": "journalist",
+    "agenda": {
+      "health": 1,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Hannah Wexley",
+      "Diego Arrieta",
+      "Yusuf Karim",
+      "Bryony Teague"
+    ],
+    "bioPool": [
+      "The Courier's last full-time reporter. Covers the council, the courts and the pumpkin show.",
+      "Broke the 2019 bin-contract story with a Freedom of Information request and a thermos.",
+      "Not your enemy. Not your friend either."
+    ]
+  },
+  {
+    "id": "ambitious_rival",
+    "title": "Ambitious Rival",
+    "role": "rival",
+    "agenda": {
+      "growth": 2,
+      "business": 2,
+      "tax": -2,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_kessler_rezoning"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Sebastian Vance",
+      "Carla Mendoza-Price",
+      "Declan Frost",
+      "Yvette Okoro"
+    ],
+    "bioPool": [
+      "Wants the mayor's chain by thirty-five and a seat in the capital by forty.",
+      "Smiles for every camera and keeps a list of everyone who did not smile back."
+    ]
+  },
+  {
+    "id": "populist_rival",
+    "title": "Populist Rival",
+    "role": "rival",
+    "agenda": {
+      "tax": -3,
+      "jobs": 2,
+      "transit": -2
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_parking_amnesty"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Gary Pendleton",
+      "Tasha Rourke",
+      "Mick Doherty",
+      "Leanne Brightwell"
+    ],
+    "bioPool": [
+      "Calls every green scheme 'a tax on getting to work.' Sometimes they are right.",
+      "Draws the biggest crowd at every town hall, then leaves before the questions."
+    ]
+  },
+  {
+    "id": "donor_residents",
+    "title": "Riverside Residents' Fund",
+    "role": "donor",
+    "agenda": {
+      "health": 2,
+      "nature": 1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 50
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Doreen Fairley",
+      "Ahmed Siddiqui",
+      "Lucy Tran"
+    ],
+    "bioPool": [
+      "A jam jar of fivers from the Riverside allotments and a very long thank-you list."
+    ]
+  },
+  {
+    "id": "donor_shopkeepers",
+    "title": "Market Row Traders' Association",
+    "role": "donor",
+    "agenda": {
+      "business": 3,
+      "tax": -2
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Philippa Grange",
+      "Sunil Mehta",
+      "Rosa Delgado"
+    ],
+    "bioPool": [
+      "Twenty shopkeepers, one bank account and a firm view on parking."
+    ]
+  },
+  {
+    "id": "donor_solar",
+    "title": "Wendlight Solar Co-op",
+    "role": "donor",
+    "agenda": {
+      "air": 2,
+      "jobs": 2,
+      "business": 1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "air"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Theo Lindgren",
+      "Zainab Yusuf",
+      "Marcus Bell"
+    ],
+    "bioPool": [
+      "A local installer that would very much like the council's roof contract, thank you."
+    ]
+  },
+  {
+    "id": "donor_chemical",
+    "title": "Rivermill Chemicals",
+    "role": "donor",
+    "agenda": {
+      "jobs": 3,
+      "business": 3,
+      "air": -3
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "air"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Conrad Ashworth",
+      "Helena Strauss",
+      "Brendan Mulvaney"
+    ],
+    "bioPool": [
+      "The plant has been here since 1951. So has the smell."
+    ]
+  },
+  {
+    "id": "donor_developer",
+    "title": "Kessler Homes",
+    "role": "donor",
+    "agenda": {
+      "growth": 3,
+      "housing": 2,
+      "nature": -3
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Roland Kessler",
+      "Simone Vasquez",
+      "Pierce Langford"
+    ],
+    "bioPool": [
+      "Builds homes people can afford, eventually, on land nobody else wanted, allegedly."
+    ]
+  },
+  {
+    "id": "donor_green_trust",
+    "title": "Wend River Trust Endowment",
+    "role": "donor",
+    "agenda": {
+      "nature": 3,
+      "farming": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Lady Beatrix Ormond",
+      "Julian Faraday",
+      "Odette Mwangi"
+    ],
+    "bioPool": [
+      "A green charity whose endowment quietly came from a waste-haulage fortune."
+    ]
+  }
+]

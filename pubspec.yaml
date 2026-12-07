@@ -79,6 +79,7 @@ flutter:
 
 
   assets:
+    - assets/content/
     - assets/audio/
     - assets/audio/music/
     - assets/audio/sfx/

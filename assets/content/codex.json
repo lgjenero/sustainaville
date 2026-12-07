@@ -1,0 +1,122 @@
+[
+  {
+    "id": "bridge_to_nowhere",
+    "title": "The Bridge to Nowhere",
+    "body": "In 2005 a US federal transport bill set aside about $223 million for a bridge from Ketchikan, Alaska, to Gravina Island, home to around 50 people and the town's airport. Supporters said the airport needed a fixed link. Critics called it the \"Bridge to Nowhere\", and it became a national symbol of earmarks, or pork-barrel spending: money steered to one member's district inside a much bigger bill. In November 2005 Congress removed the requirement that the money be spent on the bridge, but Alaska kept the funds for other transport projects. In September 2007 Alaska's governor cancelled the bridge.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gravina_Island_Bridge",
+      "https://www.deseret.com/2005/11/17/19923070/congress-drops-plans-for-230-million-alaska-bridge/",
+      "https://www.politifact.com/factchecks/2007/oct/12/john-mccain/half-baked-alaska/"
+    ],
+    "trigger": "riderAdded",
+    "reviewed": false
+  },
+  {
+    "id": "abramoff",
+    "title": "Jack Abramoff and the price of access",
+    "body": "Jack Abramoff was a Washington lobbyist who earned tens of millions of dollars in fees from Native American tribes with casino interests. Investigators found that he gave lawmakers and their staff meals, sports tickets, trips and campaign contributions in return for official help for his clients. In January 2006 he pleaded guilty to conspiracy, including conspiracy to bribe public officials, along with fraud and tax evasion. The investigation also led to guilty pleas or convictions for a congressman, congressional aides and government officials. In 2007 Congress passed a law tightening rules on gifts, travel and lobbying disclosure.",
+    "sources": [
+      "https://www.justice.gov/archive/opa/pr/2006/January/06_crm_002.html",
+      "https://www.npr.org/2006/01/03/5081540/lobbyist-abramoff-pleads-guilty-to-fraud-charges",
+      "https://en.wikipedia.org/wiki/Jack_Abramoff_scandals"
+    ],
+    "trigger": "moneyOffered",
+    "reviewed": false
+  },
+  {
+    "id": "ohio_house_bill_6",
+    "title": "Ohio's House Bill 6",
+    "body": "In 2019 Ohio passed House Bill 6, a ratepayer-funded rescue of two nuclear power plants worth about $1.3 billion, which also weakened the state's renewable energy and efficiency standards. Federal prosecutors later showed that FirstEnergy and related companies had paid about $60 million into a nonprofit, Generation Now, controlled by House Speaker Larry Householder, to win him the speakership, pass the bill and defeat a referendum against it. Householder was convicted of racketeering conspiracy in 2023 and sentenced to 20 years in prison. FirstEnergy admitted the scheme and paid a $230 million penalty. Ohio repealed the nuclear subsidies in 2021.",
+    "sources": [
+      "https://www.justice.gov/usao-sdoh/pr/former-ohio-house-speaker-sentenced-20-years-prison-leading-racketeering-conspiracy",
+      "https://www.pbs.org/newshour/nation/former-gop-ohio-house-speaker-sentenced-to-20-years-for-role-in-60m-bribery-scheme",
+      "https://en.wikipedia.org/wiki/Ohio_nuclear_bribery_scandal"
+    ],
+    "trigger": "dirtyDonation",
+    "reviewed": false
+  },
+  {
+    "id": "bell_california",
+    "title": "The salaries of Bell, California",
+    "body": "In July 2010 the Los Angeles Times reported that officials in Bell, a small working-class city near Los Angeles, were paying themselves extraordinary salaries. The city manager, Robert Rizzo, was earning about $787,000 a year, and most members of the part-time city council were paid close to $100,000. Residents packed council meetings, and in 2011 they voted the council out in a recall election. Prosecutors charged Rizzo and other officials with corruption, and several, including Rizzo, were convicted and jailed. The two reporters behind the story helped the Times win the 2011 Pulitzer Prize for Public Service.",
+    "sources": [
+      "https://www.pulitzer.org/winners/los-angeles-times-4",
+      "https://www.npr.org/2011/04/19/135533137/-la-times-story-wins-pulitzer-community-applause",
+      "https://en.wikipedia.org/wiki/City_of_Bell_scandal"
+    ],
+    "trigger": "scandalPublished",
+    "reviewed": false
+  },
+  {
+    "id": "waxman_markey",
+    "title": "The cap-and-trade bill that died",
+    "body": "The American Clean Energy and Security Act would have created a national cap-and-trade system for greenhouse gases in the United States: a falling limit on emissions, with permits that companies could buy and sell. It passed the House of Representatives on 26 June 2009 by 219 votes to 212. To win support, its authors gave free permits to utilities, manufacturers and other industries. The Senate never voted on it. Supporters could not count on the 60 votes needed to overcome a filibuster, and by mid-2010 the effort was abandoned. Later US climate policy relied more on regulation and tax credits.",
+    "sources": [
+      "https://clerk.house.gov/evs/2009/roll477",
+      "https://en.wikipedia.org/wiki/American_Clean_Energy_and_Security_Act",
+      "https://www.eenews.net/articles/7-years-later-failed-waxman-markey-bill-still-makes-waves/"
+    ],
+    "trigger": "billFailed",
+    "reviewed": false
+  },
+  {
+    "id": "cheonggyecheon",
+    "title": "Seoul digs up its river",
+    "body": "In central Seoul, the Cheonggyecheon stream had been paved over and topped with an elevated highway carrying around 169,000 vehicles a day. In 2003 the city began tearing the highway down, and a restored stream with a park about 5.8 km long opened in 2005. Street merchants protested at first; the city held more than 4,200 meetings with them. Studies afterwards found the stream corridor several degrees cooler in summer and far more plant, fish and bird species, while bus use rose. The project cost about US$380 million, and critics point out that most of its water is pumped in from the Han River.",
+    "sources": [
+      "https://landscapeperformance.org/case-study-briefs/cheonggyecheon-stream-restoration",
+      "https://en.wikipedia.org/wiki/Cheonggyecheon",
+      "https://leekuanyewworldcityprize.gov.sg/case-studies/cheonggyecheon/"
+    ],
+    "trigger": "billPassed",
+    "reviewed": false
+  },
+  {
+    "id": "compromise_of_1790",
+    "title": "Logrolling: the dinner-table bargain",
+    "body": "Logrolling means trading votes: I back your measure if you back mine. A famous example comes from the United States in 1790. Treasury Secretary Alexander Hamilton wanted the federal government to take over the states' war debts, and James Madison and other southern members of Congress were blocking it. According to Thomas Jefferson, at a dinner he hosted in June 1790 Madison agreed to stop blocking the debt plan, and Hamilton agreed to help put the permanent national capital on the Potomac River. Congress passed both measures that summer. Historians still debate how much the dinner itself decided.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Compromise_of_1790",
+      "https://prologue.blogs.archives.gov/2015/05/31/the-compromise-of-1790/",
+      "https://www.monticello.org/encyclopedia/washington-dc"
+    ],
+    "trigger": "favourPromised",
+    "reviewed": false
+  },
+  {
+    "id": "great_smog",
+    "title": "Never waste a crisis: London's Great Smog",
+    "body": "Political scientists call a crisis a \"policy window\": a moment when ideas that have waited for years suddenly become possible. In December 1952 a thick smog of coal smoke and fog sat over London for about five days. Officials at the time linked around 4,000 deaths to it, and later research put the toll nearer 12,000. The government first set up an inquiry, and pressure from MPs and the public led to the Clean Air Act 1956. The Act let towns create smoke control areas where only smokeless fuels could be burned. It took years to take full effect, and London had more smogs in the meantime.",
+    "sources": [
+      "https://weather.metoffice.gov.uk/learn-about/weather/case-studies/great-smog",
+      "https://www.britannica.com/event/Great-Smog-of-London",
+      "https://blog.nationalarchives.gov.uk/the-great-smog-of-1952/"
+    ],
+    "trigger": "crisis",
+    "reviewed": false
+  },
+  {
+    "id": "axe_the_tax",
+    "title": "Australia's carbon price and the ballot box",
+    "body": "In July 2012 Australia introduced a carbon price. Large emitters paid for each tonne of carbon dioxide they released, and many households were compensated through tax cuts and payments. The opposition campaigned against it as a \"carbon tax\" that raised electricity bills, with the slogan \"axe the tax\". It won the September 2013 federal election, though many issues shaped that result. In July 2014 Parliament repealed the scheme, and Australia became the first country to abolish a carbon price. Supporters and critics still argue over how much it cut emissions and how much it cost households.",
+    "sources": [
+      "https://www.npr.org/sections/thetwo-way/2014/07/17/332251967/australia-repeals-an-unpopular-tax-on-carbon-emissions",
+      "https://www.nature.com/articles/511392a",
+      "https://icapcarbonaction.com/en/news/abolition-australian-carbon-pricing-mechanism-0"
+    ],
+    "trigger": "electionLost",
+    "reviewed": false
+  },
+  {
+    "id": "stop_spadina",
+    "title": "Stop Spadina: residents against the expressway",
+    "body": "In the 1960s Toronto began building the Spadina Expressway, a highway that would have cut through established neighbourhoods towards downtown. Residents organised against it under the banner \"Stop Spadina\", joined by university academics and the urban writer Jane Jacobs. They held public meetings, lobbied politicians and fought the plan at the Ontario Municipal Board, which still approved it in early 1971. Months later, on 3 June 1971, Ontario Premier Bill Davis withdrew provincial support and stopped the expressway, saying transport should be built for people rather than cars. The part already built, now Allen Road, still ends well short of downtown.",
+    "sources": [
+      "https://thecanadianencyclopedia.ca/en/article/toronto-feature-spadina-expressway",
+      "https://en.wikipedia.org/wiki/Cancelled_expressways_in_Toronto",
+      "https://www.theglobeandmail.com/opinion/editorials/article-fifty-years-ago-bill-davis-killed-the-spadina-expressway-doug-ford/"
+    ],
+    "trigger": "wentPublic",
+    "reviewed": false
+  }
+]

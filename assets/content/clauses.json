@@ -1,0 +1,660 @@
+[
+  {
+    "id": "bus_lanes",
+    "title": "Bus lanes on Mill Road",
+    "text": "Red-painted bus lanes from the station to the plant gates.",
+    "effects": {
+      "emissions": -4,
+      "airWater": 3,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "transit": 2,
+      "air": 1,
+      "business": -1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "cycle_network",
+    "title": "Protected cycle network",
+    "text": "Kerbed cycle lanes linking every school to the river path.",
+    "effects": {
+      "emissions": -3,
+      "airWater": 2,
+      "nature": 1
+    },
+    "tags": {
+      "transit": 2,
+      "health": 1,
+      "business": -1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "car_free_market_row",
+    "title": "Car-free Market Row",
+    "text": "Close Market Row to through-traffic on weekdays.",
+    "effects": {
+      "emissions": -2,
+      "airWater": 4,
+      "jobs": -1
+    },
+    "tags": {
+      "transit": 1,
+      "health": 1,
+      "air": 1,
+      "business": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "clean_air_zone",
+    "title": "Clean air charge",
+    "text": "A daily charge for the dirtiest vehicles entering the town centre.",
+    "effects": {
+      "emissions": -6,
+      "airWater": 5,
+      "costOfLiving": 4
+    },
+    "tags": {
+      "air": 3,
+      "tax": 2,
+      "business": -2,
+      "transit": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "smog"
+  },
+  {
+    "id": "plant_scrubbers",
+    "title": "Scrubbers on the Rivermill stacks",
+    "text": "Require the chemical plant to fit modern stack scrubbers by next winter.",
+    "effects": {
+      "emissions": -3,
+      "airWater": 7,
+      "jobs": -2
+    },
+    "tags": {
+      "air": 3,
+      "health": 2,
+      "business": -2,
+      "jobs": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "smog"
+  },
+  {
+    "id": "plant_phaseout",
+    "title": "Rivermill phase-out plan",
+    "text": "A ten-year timetable to close the oldest Rivermill production lines.",
+    "effects": {
+      "emissions": -8,
+      "airWater": 6,
+      "jobs": -7
+    },
+    "tags": {
+      "air": 3,
+      "health": 2,
+      "jobs": -3,
+      "business": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "air_monitors",
+    "title": "Air monitors at every school",
+    "text": "Public, live air-quality readings outside every school gate.",
+    "effects": {
+      "airWater": 2
+    },
+    "tags": {
+      "health": 2,
+      "air": 2,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "smog"
+  },
+  {
+    "id": "solar_roofs",
+    "title": "Solar on council roofs",
+    "text": "Panels on the leisure centre, the depot and every council school.",
+    "effects": {
+      "emissions": -5,
+      "jobs": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "air": 1,
+      "jobs": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "heat_pump_grants",
+    "title": "Heat pump grants",
+    "text": "Grants covering half the cost of a heat pump for any home in the borough.",
+    "effects": {
+      "emissions": -5,
+      "costOfLiving": -1,
+      "jobs": 1
+    },
+    "tags": {
+      "tax": 2,
+      "housing": 1,
+      "air": 1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "heatwave"
+  },
+  {
+    "id": "insulation_drive",
+    "title": "Street-by-street insulation",
+    "text": "Free loft and wall insulation, starting with the coldest streets.",
+    "effects": {
+      "emissions": -3,
+      "costOfLiving": -2,
+      "jobs": 2
+    },
+    "tags": {
+      "housing": 2,
+      "tax": 1,
+      "jobs": 1,
+      "health": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "methane_capture",
+    "title": "Methane capture at the dump",
+    "text": "Pipe the old dump's gas into a small generator instead of the sky.",
+    "effects": {
+      "emissions": -4,
+      "jobs": 1,
+      "airWater": 1
+    },
+    "tags": {
+      "air": 1,
+      "business": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "green_jobs_training",
+    "title": "Green trades academy",
+    "text": "Retrain plant and depot workers as installers and engineers.",
+    "effects": {
+      "jobs": 4,
+      "emissions": -1
+    },
+    "tags": {
+      "jobs": 3,
+      "tax": 1,
+      "business": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "energy_rebate",
+    "title": "Energy bill rebate",
+    "text": "A winter rebate for low-income households, paid from the general fund.",
+    "effects": {
+      "costOfLiving": -4
+    },
+    "tags": {
+      "tax": 2,
+      "housing": 1,
+      "health": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "wetland_restore",
+    "title": "Restore the Fenwick wetland",
+    "text": "Break the old drains and let the Fenwick marsh flood again.",
+    "effects": {
+      "nature": 7,
+      "emissions": -1,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 3,
+      "farming": -2,
+      "growth": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "river_buffers",
+    "title": "Riverbank buffer strips",
+    "text": "Twenty-metre wild strips along both banks of the Wend.",
+    "effects": {
+      "nature": 4,
+      "airWater": 3
+    },
+    "tags": {
+      "nature": 2,
+      "farming": -2,
+      "health": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "fertiliser_limits",
+    "title": "Fertiliser run-off limits",
+    "text": "Cap nitrate run-off from farms on the Upper Wend.",
+    "effects": {
+      "airWater": 5,
+      "nature": 3,
+      "jobs": -2,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "nature": 2,
+      "farming": -3,
+      "health": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "farm_margins_fund",
+    "title": "Pay farmers for wild margins",
+    "text": "A per-hectare payment for hedges, ponds and unploughed field edges.",
+    "effects": {
+      "nature": 5,
+      "emissions": -1
+    },
+    "tags": {
+      "farming": 2,
+      "nature": 2,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "dump_capping",
+    "title": "Cap and seal the old dump",
+    "text": "Seal the leaking 1970s landfill under clay and grass.",
+    "effects": {
+      "airWater": 5,
+      "nature": 2,
+      "emissions": -2
+    },
+    "tags": {
+      "health": 2,
+      "tax": 2,
+      "nature": 1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "dumpfire"
+  },
+  {
+    "id": "street_trees",
+    "title": "A thousand street trees",
+    "text": "Shade trees on every treeless street, starting with the Riverside flats.",
+    "effects": {
+      "nature": 3,
+      "airWater": 2
+    },
+    "tags": {
+      "nature": 2,
+      "health": 1,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "heatwave"
+  },
+  {
+    "id": "kerbside_recycling",
+    "title": "Kerbside food-waste collection",
+    "text": "Weekly food-waste bins, composted at the old dump site.",
+    "effects": {
+      "emissions": -2,
+      "airWater": 1,
+      "nature": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "tax": 1,
+      "health": 1,
+      "nature": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "green_belt",
+    "title": "Protect the Sutton Meadows",
+    "text": "Designate the meadows north of town as permanent green belt.",
+    "effects": {
+      "nature": 5,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "nature": 3,
+      "housing": -2,
+      "growth": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "station_homes",
+    "title": "Homes by the station",
+    "text": "Four hundred flats on the old goods yard, a short walk from the trains.",
+    "effects": {
+      "emissions": -2,
+      "costOfLiving": -3,
+      "jobs": 2,
+      "nature": -1
+    },
+    "tags": {
+      "housing": 3,
+      "transit": 1,
+      "growth": 2,
+      "nature": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "flood_wall",
+    "title": "Concrete flood wall",
+    "text": "A two-metre wall along the town reach of the Wend.",
+    "effects": {
+      "nature": -2,
+      "jobs": 2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "jobs": 1,
+      "tax": 2,
+      "growth": 1,
+      "housing": 1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "cooling_centres",
+    "title": "Cooling centres",
+    "text": "Open the library and leisure centre as cool rooms during heatwaves.",
+    "effects": {
+      "costOfLiving": -1
+    },
+    "tags": {
+      "health": 3,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "heatwave"
+  },
+  {
+    "id": "northern_bypass",
+    "title": "Northern bypass",
+    "text": "A dual carriageway skirting the town through the Sutton Meadows.",
+    "effects": {
+      "emissions": 6,
+      "nature": -6,
+      "jobs": 4,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "growth": 3,
+      "business": 2,
+      "jobs": 2,
+      "nature": -3,
+      "transit": -1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "fenwick_retail_park",
+    "title": "Retail park on the Fenwick marsh",
+    "text": "Drain the marsh for a retail park with eight hundred parking spaces.",
+    "effects": {
+      "nature": -7,
+      "jobs": 5,
+      "emissions": 2,
+      "costOfLiving": -2
+    },
+    "tags": {
+      "business": 3,
+      "growth": 3,
+      "jobs": 2,
+      "nature": -3
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "free_parking",
+    "title": "Free town-centre parking",
+    "text": "Scrap all parking charges in the town centre.",
+    "effects": {
+      "emissions": 3,
+      "airWater": -2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "business": 2,
+      "transit": -2,
+      "tax": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "plant_expansion",
+    "title": "Rivermill expansion permit",
+    "text": "Let the chemical plant add two new production lines.",
+    "effects": {
+      "jobs": 6,
+      "emissions": 5,
+      "airWater": -5
+    },
+    "tags": {
+      "jobs": 3,
+      "business": 2,
+      "air": -3,
+      "health": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "council_tax_freeze",
+    "title": "Council tax freeze",
+    "text": "Freeze council tax for three years, funded by cutting maintenance.",
+    "effects": {
+      "costOfLiving": -3,
+      "airWater": -1
+    },
+    "tags": {
+      "tax": -3,
+      "business": 1,
+      "health": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "meadow_estate",
+    "title": "Executive homes on Sutton Meadows",
+    "text": "Two hundred detached homes with double garages on the meadows.",
+    "effects": {
+      "nature": -5,
+      "jobs": 2,
+      "emissions": 2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "housing": 2,
+      "growth": 3,
+      "nature": -3
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_ward_resurfacing",
+    "title": "Rider: resurface Lomax Ward",
+    "text": "Fresh tarmac for one councillor's ward, ahead of everyone else's.",
+    "effects": {
+      "jobs": 1,
+      "emissions": 1
+    },
+    "tags": {
+      "growth": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_depot_jobs",
+    "title": "Rider: keep the bus depot open",
+    "text": "Guarantee the old diesel depot stays open for five more years.",
+    "effects": {
+      "jobs": 2,
+      "emissions": 1
+    },
+    "tags": {
+      "jobs": 2,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_parking_amnesty",
+    "title": "Rider: parking fine amnesty",
+    "text": "Cancel every parking fine issued on Market Row this year.",
+    "effects": {
+      "emissions": 1,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "business": 2,
+      "transit": -1
+    },
+    "budgetCost": 1,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_kessler_rezoning",
+    "title": "Rider: rezone the Kessler plot",
+    "text": "Quietly rezone a field by the ring road for 'mixed use'.",
+    "effects": {
+      "jobs": 2,
+      "nature": -2,
+      "emissions": 1
+    },
+    "tags": {
+      "growth": 2,
+      "business": 1,
+      "nature": -1
+    },
+    "budgetCost": 1,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_drainage_grant",
+    "title": "Rider: Upper Wend drainage grant",
+    "text": "A grant to deepen field drains on three named farms.",
+    "effects": {
+      "jobs": 1,
+      "nature": -1
+    },
+    "tags": {
+      "farming": 2
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_trust_visitor_centre",
+    "title": "Rider: River Trust visitor centre",
+    "text": "Council money for a visitor centre run by a councillor's own charity.",
+    "effects": {
+      "nature": 1,
+      "jobs": 1
+    },
+    "tags": {
+      "nature": 1,
+      "tax": 1
+    },
+    "budgetCost": 3,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_tenant_fund",
+    "title": "Rider: Riverside tenants' fund",
+    "text": "A hardship fund for one estate's tenants' association.",
+    "effects": {
+      "costOfLiving": -1
+    },
+    "tags": {
+      "housing": 2,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  }
+]

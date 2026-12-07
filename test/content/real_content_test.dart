@@ -1,0 +1,130 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/sim/content/content.dart';
+import 'package:sustainaville/sim/content/content_loader.dart';
+import 'package:sustainaville/sim/content/validate.dart';
+import 'package:sustainaville/sim/model/world.dart';
+
+const _files = [
+  'archetypes',
+  'clauses',
+  'bills',
+  'events',
+  'donors',
+  'campaigns',
+  'codex',
+  'lines',
+  'tunables',
+  'world',
+];
+
+/// The one tag vocabulary shared by agendas, clauses and donor demands.
+const _tagVocabulary = {
+  'nature',
+  'air',
+  'transit',
+  'jobs',
+  'tax',
+  'business',
+  'housing',
+  'farming',
+  'growth',
+  'health',
+};
+
+ContentPack _shipped() => parseContent({
+  for (final f in _files)
+    '$f.json': File('assets/content/$f.json').readAsStringSync(),
+});
+
+void main() {
+  test('shipped content is valid and meets M1 minimums', () {
+    final p = _shipped();
+    expect(validateContent(p), isEmpty);
+
+    final councillors = p.archetypes.where((a) => a.role == 'councillor');
+    expect(councillors.length, greaterThanOrEqualTo(10));
+    for (final role in ['chief', 'journalist', 'rival']) {
+      expect(
+        p.archetypes.where((a) => a.role == role),
+        isNotEmpty,
+        reason: role,
+      );
+    }
+    expect(councillors.where((a) => a.incorruptible), isNotEmpty);
+
+    expect(p.clauses.length, greaterThanOrEqualTo(30));
+    expect(p.clauses.where((c) => c.isRider).length, greaterThanOrEqualTo(6));
+    expect(
+      p.clauses.where((c) => c.crisisTag != null).length,
+      greaterThanOrEqualTo(6),
+    );
+
+    expect(p.bills.length, greaterThanOrEqualTo(8));
+    int bills(String sponsor) =>
+        p.bills.where((b) => b.sponsor == sponsor).length;
+    expect(bills('player'), greaterThanOrEqualTo(3));
+    expect(bills('rival'), greaterThanOrEqualTo(2));
+    expect(bills('crisis'), greaterThanOrEqualTo(2));
+
+    expect(p.events.length, greaterThanOrEqualTo(12));
+    expect(
+      p.events.where((e) => e.crisisTag != null).length,
+      greaterThanOrEqualTo(4),
+    );
+
+    expect(p.donors.length, greaterThanOrEqualTo(6));
+    expect(p.donors.where((d) => !d.dirty).length, greaterThanOrEqualTo(2));
+    expect(p.donors.where((d) => d.dirty).length, greaterThanOrEqualTo(2));
+    expect(p.donors.where((d) => d.strings).length, greaterThanOrEqualTo(3));
+
+    expect(p.campaigns.length, greaterThanOrEqualTo(3));
+
+    expect(p.codex.length, greaterThanOrEqualTo(10));
+    for (final e in p.codex) {
+      expect(
+        e.sources.where((s) => s.startsWith('http')).length,
+        greaterThanOrEqualTo(2),
+        reason: e.id,
+      );
+      expect(
+        e.body.trim().split(RegExp(r'\s+')).length,
+        lessThanOrEqualTo(120),
+        reason: e.id,
+      );
+      expect(e.reviewed, isFalse, reason: e.id);
+    }
+
+    for (final k in outcomeKeys) {
+      expect(p.lines.lines[k]!.length, greaterThanOrEqualTo(3), reason: k);
+    }
+    expect(p.lines.archetypeOverrides.length, greaterThanOrEqualTo(4));
+
+    for (final a in p.archetypes) {
+      expect(_tagVocabulary, containsAll(a.agenda.keys), reason: a.id);
+    }
+    for (final c in p.clauses) {
+      expect(_tagVocabulary, containsAll(c.tags.keys), reason: c.id);
+    }
+    for (final d in p.donors) {
+      if (d.demandTag != null) {
+        expect(_tagVocabulary, contains(d.demandTag), reason: d.id);
+      }
+    }
+
+    expect(
+      p.tier1Start,
+      const WorldStats(
+        emissions: 70,
+        airWater: 40,
+        nature: 35,
+        jobs: 60,
+        costOfLiving: 50,
+      ),
+    );
+    expect(p.tier1Target.emissions, 30);
+    expect(p.tier1Target.airWater, 80);
+    expect(p.tier1Target.nature, 75);
+  });
+}

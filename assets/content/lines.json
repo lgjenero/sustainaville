@@ -1,0 +1,300 @@
+{
+  "lines": {
+    "appeal_good": [
+      "That's the first sensible thing I've heard in this building all week.",
+      "You know what, you're right. Put me down as warming up.",
+      "Hm. Say that again at the vote and I might even clap.",
+      "{name} nods slowly. 'Fine, that's an argument I can sell at home.'"
+    ],
+    "appeal_bad": [
+      "Lovely speech. Wrong audience.",
+      "You're arguing with someone who isn't in the room. It isn't me.",
+      "I've heard that pitch before. It didn't pay anyone's rent then either.",
+      "{name} checks their watch. 'Is that the whole case?'"
+    ],
+    "rapport_good": [
+      "Ha. All right, you're more human than your leaflets.",
+      "Tea? I keep the good biscuits for people I don't mind.",
+      "You remembered my daughter's name. That's either kind or very well briefed.",
+      "{name} actually laughs. 'Don't tell anyone I did that.'"
+    ],
+    "rapport_tired": [
+      "We've done the small talk. Can we do the actual talk?",
+      "Flattery twice in one meeting? Now I'm suspicious.",
+      "Yes, yes, lovely weather. What do you want?"
+    ],
+    "probe_price": [
+      "What would it take? I'll tell you, since you asked nicely.",
+      "Everyone has a number. Mine just isn't always money.",
+      "Give me something I can take back to my ward and we'll talk.",
+      "{name} lowers their voice. 'Here's what I need, and it stays in this room.'"
+    ],
+    "probe_fear": [
+      "If I'm honest, it's not you I'm worried about.",
+      "You want to know what keeps me up? Fine, but you didn't hear it from me.",
+      "Some people in this town can end a career with one phone call. I'd rather not find out who."
+    ],
+    "probe_refused": [
+      "That's a very personal question from someone I barely trust.",
+      "Nice try. Buy me a coffee first, or several.",
+      "I don't show my cards to people who haven't shown me theirs.",
+      "{name} smiles without warmth. 'Next question.'"
+    ],
+    "cut_pleased": [
+      "Without {clause}? Now we're talking.",
+      "You've dropped {clause}. That's a gesture I can work with.",
+      "{clause} is gone? Write my name down, then.",
+      "{name} exhales. 'Finally, {clause} was the part I couldn't swallow.'"
+    ],
+    "cut_neutral": [
+      "Cutting {clause} doesn't really change my mind either way.",
+      "Fine, {clause} is out. I'm not sure why you're telling me.",
+      "That's somebody else's problem solved. Not mine.",
+      "Noted: the bill got shorter. My position didn't."
+    ],
+    "add_pleased": [
+      "{clause}? That's exactly what this bill was missing.",
+      "Now you've put {clause} in, I can look my voters in the eye.",
+      "You added {clause}. I didn't think you had it in you.",
+      "{name} sits up. '{clause}, in the bill, in writing?'"
+    ],
+    "add_neutral": [
+      "Adding {clause} makes it longer. Not better, to me.",
+      "{clause}, right. Somebody will be pleased, and it isn't me.",
+      "More clauses, more problems. I'll read it again.",
+      "Fine, {clause} is in. Don't expect a round of applause."
+    ],
+    "rider_accepted": [
+      "{clause} attached? Then you've got my vote, and I never said why.",
+      "It's not pork if it's for my ward. It's investment.",
+      "Pin {clause} to the back and we'll call it a good day's work.",
+      "{name} shakes your hand a little too firmly. '{clause}: a pleasure doing business.'"
+    ],
+    "favour_promised": [
+      "I'll remember that. You will too, when I call it in.",
+      "A favour, then. One day, at a bad moment, I'll ask for it back.",
+      "Done. Don't look so worried, it's how this place has always run.",
+      "{name} writes something small in a notebook. 'Consider it noted.'"
+    ],
+    "favour_called": [
+      "You've got me. I owe you, and I pay my debts.",
+      "That's the favour, is it? Fine, we're square after this.",
+      "I hate that you're right about what I owe. You have my vote.",
+      "{name} sighs. 'I did say I'd pay you back. Unfortunately, I meant it.'"
+    ],
+    "money_accepted": [
+      "{amount} for the campaign fund? Very generous, and entirely above board, I'm sure.",
+      "{amount}? Leaflets don't print themselves, so I'll see what I can do.",
+      "I'll put the {amount} towards something useful. Like keeping my seat.",
+      "{name} pockets the envelope without looking at it."
+    ],
+    "money_refused": [
+      "Put that away. I won't forget I saw it.",
+      "{amount}? Is that what you think I cost?",
+      "I'm going to pretend you didn't offer me {amount}. Other people may not be so kind.",
+      "{name} goes very still. 'This meeting is over.'"
+    ],
+    "support_given": [
+      "Yes, I'll stand next to you at the election. Don't make me regret it.",
+      "You've earned it. I'll say so in public, which costs me more than you think.",
+      "Fine, my name on your leaflet. Spell it right.",
+      "{name} shakes your hand. 'You've got my backing, so keep earning it.'"
+    ],
+    "support_refused": [
+      "Endorse you? I barely know which way you'll vote next week.",
+      "Ask me again when you've done something I can point to.",
+      "My voters would never forgive me. Neither would I.",
+      "{name} shakes their head. 'Not this time.'"
+    ],
+    "leave": [
+      "Same time never, then.",
+      "Door's that way. Mind the bucket, the roof leaks.",
+      "Good luck at the vote. You'll need it.",
+      "{name} is already back on the phone before you reach the door."
+    ],
+    "out_of_line": [
+      "I'm going to assume you've had a long day.",
+      "Do you talk to everyone like that, or am I special?",
+      "That's not how we do things here. Try again, politely.",
+      "{name} stares at you. 'Would you like to start that again?'"
+    ],
+    "patience_out": [
+      "I've given you more time than my own family today. We're done.",
+      "Enough. Come back when you've got something new.",
+      "I have a planning committee in five minutes and a headache already.",
+      "{name} stands up. The meeting is over."
+    ],
+    "iou_called_on_player": [
+      "Remember that favour? I'm calling it in: vote my way on this one.",
+      "You owe me. This bill is how you pay.",
+      "I helped you once. Today you help me, and nobody needs to know why.",
+      "{name} catches you in the corridor. 'About that favour: now would be good.'"
+    ],
+    "promise_kept": [
+      "You kept your word. That's rarer in here than you'd think.",
+      "Promise made, promise kept. I'll remember that too.",
+      "Well. You're better than your reputation.",
+      "{name} gives you a small nod across the chamber."
+    ],
+    "promise_broken": [
+      "You gave me your word. I'll be telling people what it's worth.",
+      "Funny. I could have sworn we had a deal.",
+      "That's twice I've trusted a politician. That's twice too many.",
+      "{name} doesn't look at you. They don't need to."
+    ],
+    "donation_taken": [
+      "{amount} towards the cause. We'll be in touch about the cause.",
+      "Happy to help with {amount}. We'll remember who our friends are.",
+      "There's {amount} in the account. No strings, of course, mostly.",
+      "{name} slides a cheque for {amount} across the table and smiles."
+    ],
+    "public_campaign": [
+      "The hall was half full and the questions were hostile. Your aide says that's a good night.",
+      "People read it. Some of them even agreed.",
+      "A pensioner stopped you outside the post office to say she'd changed her mind.",
+      "The kettle ran out before the questions did."
+    ],
+    "scandal_headline": [
+      "COURIER EXCLUSIVE: {name} AND THE ENVELOPE",
+      "WHO PAID FOR {name}'S VOTE?",
+      "TOWN HALL CASH ROW: {name} 'CANNOT RECALL' {amount} PAYMENT",
+      "{name} FACES CALLS TO QUIT OVER BACKROOM DEAL"
+    ],
+    "event_news": [
+      "WEND VALLEY COURIER: Breaking news from across the valley.",
+      "FRONT PAGE: The town wakes up to the news.",
+      "THIS WEEK IN SUSTAINAVILLE: All eyes on the town hall.",
+      "LOCAL NEWS: Council under pressure as the story spreads."
+    ]
+  },
+  "archetypeOverrides": {
+    "green_purist": {
+      "appeal_good": [
+        "Yes. Finally someone in this chamber who's read the river report.",
+        "That's the town I was elected to save. Keep talking."
+      ],
+      "appeal_bad": [
+        "You sound like a developer with a recycling bin.",
+        "Half-measures are how we got a dead river."
+      ],
+      "cut_pleased": [
+        "Good riddance to {clause}. The river thanks you.",
+        "Without {clause} this is nearly a bill I could be proud of."
+      ],
+      "rider_accepted": [
+        "{clause} isn't pork. It's the only clause in here with a heartbeat.",
+        "Fine, attach {clause}. I'll tell myself it's for the otters."
+      ],
+      "money_accepted": [
+        "{amount} for the campaign? It's for the river, I'll keep telling myself.",
+        "I hate that this is how it works. Give me the {amount}."
+      ]
+    },
+    "union_steward": {
+      "appeal_good": [
+        "Jobs first, and you said it before I had to. Go on.",
+        "That's a pitch I can take down the plant canteen."
+      ],
+      "appeal_bad": [
+        "Tell that to a forty-eight-year-old welder with a mortgage.",
+        "Clean air doesn't pay the gas bill, love."
+      ],
+      "add_pleased": [
+        "{clause}. Now that's a clause with a payslip in it.",
+        "Put {clause} in and my members will carry you on their shoulders."
+      ],
+      "probe_price": [
+        "Jobs, real ones with a pension. That's my price, always has been.",
+        "Keep the depot open and you'll find me very reasonable."
+      ]
+    },
+    "retired_judge": {
+      "appeal_good": [
+        "A sound argument, properly made. I'm persuaded, provisionally.",
+        "That would survive cross-examination. Proceed."
+      ],
+      "appeal_bad": [
+        "Assertion is not evidence, councillor.",
+        "I've heard better arguments from defendants who'd already confessed."
+      ],
+      "money_refused": [
+        "I spent forty years sending people to prison for less than {amount}. Leave.",
+        "You have just made a very serious mistake. I will be making a note of it."
+      ],
+      "rapport_good": [
+        "You may use my first name in here. Outside this room you may not.",
+        "Sit. You've the look of someone who reads the footnotes."
+      ]
+    },
+    "shopkeeper": {
+      "appeal_good": [
+        "If it brings feet back to Market Row, I'm listening.",
+        "That's good for trade. I'll put it in the window."
+      ],
+      "appeal_bad": [
+        "Every bus lane is a parking space I'll never see again.",
+        "You're asking me to pay for your conscience out of my till."
+      ],
+      "cut_pleased": [
+        "No {clause}? Then my customers can still park, so it's a deal.",
+        "That's one less thing for the high street to survive."
+      ],
+      "rider_accepted": [
+        "{clause}? My customers will be thrilled, and so will I.",
+        "Pin {clause} on it and I'll sign before the ink dries."
+      ]
+    },
+    "developer_ally": {
+      "appeal_good": [
+        "Growth with a green ribbon on it. I can sell that.",
+        "Cranes and trees. Why not both?"
+      ],
+      "appeal_bad": [
+        "You can't eat a meadow. You can live in a house.",
+        "Every newt you save costs a family a home."
+      ],
+      "rider_accepted": [
+        "{clause}? You'll barely notice it, which is rather the point.",
+        "Lovely. My friends at Kessler will be very grateful for {clause}."
+      ],
+      "money_accepted": [
+        "{amount}, cash? Good, you know how this works.",
+        "I'll treat the {amount} as an investment in a shared vision."
+      ]
+    },
+    "river_trust_director": {
+      "probe_price": [
+        "The Trust's visitor centre needs funding. It's for the children, mostly.",
+        "Fund the Trust and the Trust will remember. So will I."
+      ],
+      "rider_accepted": [
+        "The visitor centre! The otters thank you, and so does the board.",
+        "{clause}. I'll make sure there's a plaque, a small one."
+      ],
+      "money_accepted": [
+        "{amount}, for the river. I'll find the right line in the accounts.",
+        "Every penny of that {amount} goes to nature, eventually."
+      ]
+    },
+    "town_doctor": {
+      "appeal_good": [
+        "Fewer inhalers. That's the only metric I care about. Yes.",
+        "I'll be honest: that would empty half my waiting room."
+      ],
+      "money_refused": [
+        "I prescribe things for a living. Bribes aren't on the list.",
+        "Put the {amount} away. I'd rather lose the vote than my licence."
+      ]
+    },
+    "local_reporter": {
+      "rapport_good": [
+        "Off the record? You're less dull than your press releases.",
+        "Fine, I'll have the coffee. It doesn't buy you a headline."
+      ],
+      "money_refused": [
+        "Did you just try to pay off the press? That's tomorrow's front page sorted.",
+        "{amount}? I'll quote you on that."
+      ]
+    }
+  }
+}

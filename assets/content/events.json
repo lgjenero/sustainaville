@@ -1,0 +1,206 @@
+[
+  {
+    "id": "river_flood",
+    "title": "The Wend bursts its banks",
+    "text": "Three days of rain and the river is in the Riverside flats. Sandbags are running out.",
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "nature": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "nature": -2,
+      "jobs": -1
+    },
+    "opinionDelta": -3,
+    "crisisTag": "flood",
+    "spawnsBillTemplateId": "flood_response"
+  },
+  {
+    "id": "smog_week",
+    "title": "Smog alert: schools keep children indoors",
+    "text": "A brown haze has sat over the valley for five days. The surgery has run out of inhalers.",
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "airWater": 50
+    },
+    "weightIfAbove": {
+      "emissions": 60
+    },
+    "statEffects": {
+      "airWater": -2
+    },
+    "opinionDelta": -2,
+    "crisisTag": "smog",
+    "spawnsBillTemplateId": "smog_emergency"
+  },
+  {
+    "id": "heatwave",
+    "title": "Hottest week on record",
+    "text": "Tarmac is melting on Mill Road and the care homes are calling for fans.",
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "nature": 45
+    },
+    "weightIfAbove": {
+      "emissions": 55
+    },
+    "statEffects": {
+      "costOfLiving": 1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "heatwave",
+    "spawnsBillTemplateId": "heatwave_response"
+  },
+  {
+    "id": "dump_fire",
+    "title": "Fire at the old dump",
+    "text": "The landfill has been smouldering since Tuesday. Nobody can agree whose job it is to put it out.",
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "airWater": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "airWater": -3,
+      "emissions": 1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "dumpfire",
+    "spawnsBillTemplateId": "dump_fire_response"
+  },
+  {
+    "id": "fish_kill",
+    "title": "Dead fish below the weir",
+    "text": "Hundreds of roach float belly-up by the Rivermill outfall. The plant blames the farms; the farms blame the plant.",
+    "baseWeight": 1.0,
+    "weightIfBelow": {
+      "airWater": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "nature": -2
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "plant_layoffs",
+    "title": "Rivermill cuts eighty jobs",
+    "text": "The plant blames energy costs and 'regulatory uncertainty'. The union blames the plant.",
+    "baseWeight": 1.0,
+    "weightIfBelow": {
+      "jobs": 58
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": -3
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "shop_closure",
+    "title": "Another shop shutters on Market Row",
+    "text": "The bakery that survived two recessions is now a vape shop.",
+    "baseWeight": 1.0,
+    "weightIfBelow": {
+      "jobs": 58
+    },
+    "weightIfAbove": {
+      "costOfLiving": 52
+    },
+    "statEffects": {
+      "jobs": -1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "energy_price_spike",
+    "title": "Energy bills jump again",
+    "text": "The new tariff lands on every doormat in town on the same morning.",
+    "baseWeight": 1.0,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 50
+    },
+    "statEffects": {
+      "costOfLiving": 3
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "otters_return",
+    "title": "Otters spotted in the Wend",
+    "text": "First sighting in forty years. The Courier puts it on the front page, above the football.",
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "nature": 42
+    },
+    "statEffects": {
+      "nature": 1
+    },
+    "opinionDelta": 2
+  },
+  {
+    "id": "battery_plant_bid",
+    "title": "Battery maker scouts Sustainaville",
+    "text": "A clean-tech firm wants a town with cheap land and clean power. It has two other towns on its list.",
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "emissions": 60
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 2
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "asthma_study",
+    "title": "Study links Rivermill to child asthma",
+    "text": "University researchers publish a decade of hospital data. The plant's lawyers are reading it very slowly.",
+    "baseWeight": 0.9,
+    "weightIfBelow": {
+      "airWater": 50
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -1
+  },
+  {
+    "id": "pothole_season",
+    "title": "Pothole season",
+    "text": "A councillor's car loses a wheel on Station Hill. Suddenly everyone has a pothole story.",
+    "baseWeight": 1.0,
+    "weightIfBelow": {},
+    "weightIfAbove": {},
+    "statEffects": {
+      "costOfLiving": 1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "county_fair",
+    "title": "County fair breaks records",
+    "text": "Sun, cider and a prize marrow. For one weekend, nobody is angry about anything.",
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 1
+    },
+    "opinionDelta": 2
+  },
+  {
+    "id": "school_strike",
+    "title": "Pupils march for the river",
+    "text": "Four hundred schoolchildren walk out and line the Wend with hand-painted signs.",
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "nature": 40
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": 1
+  }
+]

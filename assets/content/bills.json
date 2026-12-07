@@ -1,0 +1,189 @@
+[
+  {
+    "id": "clean_air_act",
+    "title": "Clean Air for Sustainaville",
+    "sponsor": "player",
+    "clausePool": [
+      "bus_lanes",
+      "plant_scrubbers",
+      "clean_air_zone",
+      "cycle_network",
+      "car_free_market_row",
+      "air_monitors",
+      "energy_rebate"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 52
+  },
+  {
+    "id": "river_recovery",
+    "title": "Wend River Recovery Plan",
+    "sponsor": "player",
+    "clausePool": [
+      "wetland_restore",
+      "river_buffers",
+      "fertiliser_limits",
+      "farm_margins_fund",
+      "dump_capping",
+      "street_trees"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 50
+  },
+  {
+    "id": "warm_homes",
+    "title": "Warm Homes, Clean Power",
+    "sponsor": "player",
+    "clausePool": [
+      "solar_roofs",
+      "heat_pump_grants",
+      "insulation_drive",
+      "energy_rebate",
+      "green_jobs_training",
+      "methane_capture"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 55
+  },
+  {
+    "id": "rivermill_transition",
+    "title": "Rivermill Transition Deal",
+    "sponsor": "player",
+    "clausePool": [
+      "plant_phaseout",
+      "plant_scrubbers",
+      "green_jobs_training",
+      "methane_capture",
+      "dump_capping",
+      "energy_rebate"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 46
+  },
+  {
+    "id": "compact_town",
+    "title": "A Town You Can Walk",
+    "sponsor": "player",
+    "clausePool": [
+      "station_homes",
+      "green_belt",
+      "bus_lanes",
+      "cycle_network",
+      "kerbside_recycling",
+      "street_trees"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 50
+  },
+  {
+    "id": "northern_bypass_act",
+    "title": "Northern Bypass Act",
+    "sponsor": "rival",
+    "clausePool": [
+      "northern_bypass",
+      "free_parking",
+      "council_tax_freeze",
+      "meadow_estate",
+      "street_trees",
+      "bus_lanes"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 56
+  },
+  {
+    "id": "fenwick_retail_park",
+    "title": "Fenwick Retail Park Scheme",
+    "sponsor": "rival",
+    "clausePool": [
+      "fenwick_retail_park",
+      "free_parking",
+      "council_tax_freeze",
+      "green_jobs_training",
+      "river_buffers"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 55
+  },
+  {
+    "id": "rivermill_growth_deal",
+    "title": "Rivermill Growth Deal",
+    "sponsor": "rival",
+    "clausePool": [
+      "plant_expansion",
+      "council_tax_freeze",
+      "meadow_estate",
+      "green_jobs_training",
+      "plant_scrubbers"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 53
+  },
+  {
+    "id": "flood_response",
+    "title": "Emergency Flood Response",
+    "sponsor": "crisis",
+    "clausePool": [
+      "flood_wall",
+      "wetland_restore",
+      "river_buffers",
+      "energy_rebate"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 64,
+    "requiresEventTag": "flood"
+  },
+  {
+    "id": "smog_emergency",
+    "title": "Smog Emergency Measures",
+    "sponsor": "crisis",
+    "clausePool": [
+      "air_monitors",
+      "plant_scrubbers",
+      "clean_air_zone",
+      "bus_lanes"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 62,
+    "requiresEventTag": "smog"
+  },
+  {
+    "id": "heatwave_response",
+    "title": "Heatwave Response Package",
+    "sponsor": "crisis",
+    "clausePool": [
+      "cooling_centres",
+      "street_trees",
+      "heat_pump_grants",
+      "energy_rebate"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 63,
+    "requiresEventTag": "heatwave"
+  },
+  {
+    "id": "dump_fire_response",
+    "title": "Dump Fire Clean-up Act",
+    "sponsor": "crisis",
+    "clausePool": [
+      "dump_capping",
+      "methane_capture",
+      "air_monitors",
+      "kerbside_recycling"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 62,
+    "requiresEventTag": "dumpfire"
+  }
+]

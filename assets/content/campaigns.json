@@ -1,0 +1,23 @@
+[
+  {
+    "id": "town_hall",
+    "title": "Town hall meeting",
+    "cost": 2,
+    "opinionDelta": 3,
+    "billSupportDelta": 5
+  },
+  {
+    "id": "flyers",
+    "title": "Door-to-door flyers",
+    "cost": 3,
+    "opinionDelta": 1,
+    "billSupportDelta": 10
+  },
+  {
+    "id": "op_ed",
+    "title": "Op-ed in the Wend Valley Courier",
+    "cost": 1,
+    "opinionDelta": 2,
+    "billSupportDelta": 4
+  }
+]

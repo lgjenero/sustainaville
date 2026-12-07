@@ -1,0 +1,49 @@
+[
+  {
+    "id": "residents_fund",
+    "archetypeId": "donor_residents",
+    "amount": 3,
+    "strings": false,
+    "dirty": false
+  },
+  {
+    "id": "market_row_traders",
+    "archetypeId": "donor_shopkeepers",
+    "amount": 5,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "business"
+  },
+  {
+    "id": "wendlight_solar",
+    "archetypeId": "donor_solar",
+    "amount": 6,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "air"
+  },
+  {
+    "id": "rivermill_chemicals",
+    "archetypeId": "donor_chemical",
+    "amount": 15,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "jobs"
+  },
+  {
+    "id": "kessler_homes",
+    "archetypeId": "donor_developer",
+    "amount": 12,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "growth"
+  },
+  {
+    "id": "river_trust_endowment",
+    "archetypeId": "donor_green_trust",
+    "amount": 10,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "nature"
+  }
+]
