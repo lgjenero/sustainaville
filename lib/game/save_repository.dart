@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../sim/model/career.dart';
+import 'dialogue_store.dart';
 import 'profile.dart';
 
 abstract class SaveStore {
@@ -57,6 +58,7 @@ class SaveRepository {
 
   static const careerFile = 'career.json';
   static const profileFile = 'profile.json';
+  static const dialogueFile = 'dialogue.json';
   static const supportedCareerSchema = 1;
 
   /// Null when absent, corrupt, or from an unknown schema version.
@@ -77,7 +79,27 @@ class SaveRepository {
   Future<void> saveCareer(CareerState s) =>
       _store.write(careerFile, jsonEncode(s.toJson()));
 
-  Future<void> clearCareer() => _store.delete(careerFile);
+  /// Clears the career and its dialogue together.
+  Future<void> clearCareer() async {
+    await _store.delete(careerFile);
+    await clearDialogue();
+  }
+
+  /// Empty when absent or corrupt.
+  Future<DialogueStore> loadDialogue() async {
+    try {
+      final raw = await _store.read(dialogueFile);
+      if (raw == null) return const DialogueStore();
+      return DialogueStore.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return const DialogueStore();
+    }
+  }
+
+  Future<void> saveDialogue(DialogueStore d) =>
+      _store.write(dialogueFile, jsonEncode(d.toJson()));
+
+  Future<void> clearDialogue() => _store.delete(dialogueFile);
 
   Future<Profile> loadProfile() async {
     try {

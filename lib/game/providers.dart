@@ -12,6 +12,7 @@ import '../sim/engine.dart';
 import '../sim/model/action.dart';
 import '../sim/model/career.dart';
 import '../sim/rules/run_generator.dart';
+import 'dialogue_store.dart';
 import 'profile.dart';
 import 'save_repository.dart';
 
@@ -75,12 +76,15 @@ class CareerNotifier extends _$CareerNotifier {
     return repo.loadCareer();
   }
 
+  /// The career, once loaded; null when there is none.
+  Future<CareerState?> get loaded => future;
+
   Future<void> _tail = Future.value();
 
   /// Runs [job] after every previously queued job has finished, so state
   /// reads and disk writes never interleave. A failing job doesn't block
   /// later ones.
-  Future<void> _enqueue(Future<void> Function() job) {
+  Future<T> _enqueue<T>(Future<T> Function() job) {
     final run = _tail.then((_) => job());
     _tail = run.then((_) {}, onError: (_) {});
     return run;
@@ -95,14 +99,25 @@ class CareerNotifier extends _$CareerNotifier {
           seed: seed ?? DateTime.now().microsecondsSinceEpoch,
           backgroundId: backgroundId,
         );
+        await repo.clearDialogue();
+        ref.invalidate(dialogueProvider);
         state = AsyncData(s);
         await repo.saveCareer(s);
       });
 
-  Future<void> dispatch(PlayerAction a) => _enqueue(() async {
+  Future<void> dispatch(PlayerAction a) => dispatchWithResult(a);
+
+  /// Applies [a] and returns the state before and after it. With
+  /// [precondition], [a] is applied only if the state it would apply to
+  /// passes; otherwise nothing changes and the result is null.
+  Future<(CareerState, CareerState)?> dispatchWithResult(
+    PlayerAction a, {
+    bool Function(CareerState current)? precondition,
+  }) => _enqueue(() async {
     final current = await future;
     if (current == null) throw StateError('No active career');
     if (current.ending != null) throw StateError('Career has ended');
+    if (precondition != null && !precondition(current)) return null;
     final content = await ref.read(contentPackProvider.future);
     final repo = await ref.read(saveRepositoryProvider.future);
     final next = reduce(current, content, a);
@@ -110,7 +125,7 @@ class CareerNotifier extends _$CareerNotifier {
     final ending = next.ending;
     if (ending == null) {
       await repo.saveCareer(next);
-      return;
+      return (current, next);
     }
     // Profile first, then clear the career: a crash in between leaves the
     // last pre-ending save, never a lost ending.
@@ -125,11 +140,40 @@ class CareerNotifier extends _$CareerNotifier {
           ),
         );
     await repo.clearCareer();
+    ref.invalidate(dialogueProvider);
+    return (current, next);
   });
 
   Future<void> abandon() => _enqueue(() async {
     final repo = await ref.read(saveRepositoryProvider.future);
     await repo.clearCareer();
+    ref.invalidate(dialogueProvider);
     state = const AsyncData(null);
   });
+}
+
+/// AI-written lines of the current career, saved beside it in
+/// `dialogue.json` and cleared with it.
+@Riverpod(keepAlive: true)
+class DialogueNotifier extends _$DialogueNotifier {
+  @override
+  Future<DialogueStore> build() async {
+    final repo = await ref.watch(saveRepositoryProvider.future);
+    return repo.loadDialogue();
+  }
+
+  /// Adds [entries] for the career seeded [seed] and saves them. Runs on
+  /// the career's queue, so it never races a clear; dropped when that
+  /// career is no longer the active one.
+  Future<void> put(Map<String, String> entries, {required int seed}) =>
+      ref.read(careerProvider.notifier)._enqueue(() async {
+        final career = await ref.read(careerProvider.future);
+        if (career == null || career.ending != null || career.seed != seed) {
+          return;
+        }
+        final repo = await ref.read(saveRepositoryProvider.future);
+        final next = (await future).withLines(entries);
+        await repo.saveDialogue(next);
+        state = AsyncData(next);
+      });
 }

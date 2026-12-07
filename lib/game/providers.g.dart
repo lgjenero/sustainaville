@@ -155,7 +155,7 @@ final class CareerNotifierProvider
   CareerNotifier create() => CareerNotifier();
 }
 
-String _$careerNotifierHash() => r'8151ded4fae6bfded52cb930b58e423b234d004d';
+String _$careerNotifierHash() => r'36ff068984cabf71401537487e035b3964a9640e';
 
 abstract class _$CareerNotifier extends $AsyncNotifier<CareerState?> {
   FutureOr<CareerState?> build();
@@ -168,6 +168,60 @@ abstract class _$CareerNotifier extends $AsyncNotifier<CareerState?> {
             as $ClassProviderElement<
               AnyNotifier<AsyncValue<CareerState?>, CareerState?>,
               AsyncValue<CareerState?>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// AI-written lines of the current career, saved beside it in
+/// `dialogue.json` and cleared with it.
+
+@ProviderFor(DialogueNotifier)
+final dialogueProvider = DialogueNotifierProvider._();
+
+/// AI-written lines of the current career, saved beside it in
+/// `dialogue.json` and cleared with it.
+final class DialogueNotifierProvider
+    extends $AsyncNotifierProvider<DialogueNotifier, DialogueStore> {
+  /// AI-written lines of the current career, saved beside it in
+  /// `dialogue.json` and cleared with it.
+  DialogueNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'dialogueProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$dialogueNotifierHash();
+
+  @$internal
+  @override
+  DialogueNotifier create() => DialogueNotifier();
+}
+
+String _$dialogueNotifierHash() => r'f436bee7fd569d01c0bd68b24c8e4bfffee7980a';
+
+/// AI-written lines of the current career, saved beside it in
+/// `dialogue.json` and cleared with it.
+
+abstract class _$DialogueNotifier extends $AsyncNotifier<DialogueStore> {
+  FutureOr<DialogueStore> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<DialogueStore>, DialogueStore>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<DialogueStore>, DialogueStore>,
+              AsyncValue<DialogueStore>,
               Object?,
               Object?
             >;
