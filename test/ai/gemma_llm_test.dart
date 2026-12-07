@@ -43,9 +43,12 @@ class _FakeSession implements InferenceModelSession {
 }
 
 class _FakeModel implements InferenceModel {
-  _FakeModel(this.fakeSessions);
+  _FakeModel(this.fakeSessions, {this.activeBackend});
   final List<_FakeSession> fakeSessions;
   int opened = 0;
+
+  @override
+  final PreferredBackend? activeBackend;
 
   @override
   ResponseFormatUnsupportedException? refusalFor(ResponseFormat format) => null;
@@ -104,6 +107,18 @@ void main() {
     expect(backends, [PreferredBackend.gpu, PreferredBackend.cpu]);
     await llm.load();
     expect(backends, hasLength(2), reason: 'load is idempotent');
+  });
+
+  test('activeBackend reports what the loaded model runs on', () async {
+    final llm = GemmaLlm(
+      loadModel: ({required backend, required maxTokens}) async =>
+          _FakeModel([], activeBackend: PreferredBackend.cpu),
+    );
+    expect(llm.activeBackend, isNull, reason: 'nothing loaded yet');
+    await llm.load();
+    expect(llm.activeBackend, PreferredBackend.cpu, reason: 'GPU was requested; the engine fell back');
+    await llm.close();
+    expect(llm.activeBackend, isNull);
   });
 
   test('a CPU-only load failure is rethrown', () async {

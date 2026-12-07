@@ -53,6 +53,10 @@ class GemmaLlm implements StreamingLlmClient {
     ).fromAsset(gemmaModelAssetPath).withProgress((percent) => onProgress?.call(percent / 100.0)).install();
   }
 
+  /// The backend the loaded model actually runs on, as the engine reports it
+  /// (it may fall back from GPU on its own). Null before load or when unknown.
+  PreferredBackend? get activeBackend => _model?.activeBackend;
+
   /// Loads the model into memory (GPU first, CPU if the GPU path fails).
   Future<void> load() => _loading ??= _load().whenComplete(() => _loading = null);
 
