@@ -208,6 +208,8 @@ void main() {
       'You never paid attention to the depot.',
       "I'll pay a visit to the site.",
       'We pay tribute to the drivers.',
+      "I did say I'd pay you back. Unfortunately, I meant it.",
+      'Time to pay back the favour.',
     ]) {
       expect(allowsReply(text, _bare), isTrue, reason: text);
     }

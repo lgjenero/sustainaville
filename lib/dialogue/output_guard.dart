@@ -119,12 +119,14 @@ const Set<String> _vagueScales = {
 final _perCent = RegExp(r'\bper\s*cent\b', caseSensitive: false);
 
 /// Money talk: said only when a cleared fact is about money. "Pay" in
-/// "pay attention", "pay a visit" and the like is not money.
+/// "pay attention", "pay a visit", "pay you back" (a favour) and the like is
+/// not money.
 final _moneyWords = RegExp(
   r'\b(?:money|cash|quid|funds?|funding|donations?|bribes?|bribery|budgets?'
   r'|campaign\s+chest'
   r'|(?:pay|pays|paid|paying)\b(?!\s+(?:attention|heed|tribute|homage'
-  r'|respects?|(?:a\s+)?visits?|(?:a\s+)?compliments?|lip\s+service)\b))\b',
+  r'|respects?|(?:a\s+)?visits?|(?:a\s+)?compliments?|lip\s+service'
+  r'|(?:(?:you|me|him|her|them|us|it)\s+)?back)\b))\b',
   caseSensitive: false,
 );
 
