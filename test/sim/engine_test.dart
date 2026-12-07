@@ -63,6 +63,49 @@ void main() {
     expect(legalActions(s, pack), isEmpty);
   });
 
+  group('record term', () {
+    CareerState atVote(String sponsor, int lean) {
+      final s = step(career(1), const PlayerAction.startWeek());
+      return s.copyWith(
+        phase: WeekPhase.vote,
+        currentBill: s.currentBill!.copyWith(
+          sponsor: sponsor,
+          leanShift: {for (final id in councillorIds(s)) id: lean},
+        ),
+      );
+    }
+
+    test('the player passing their bill raises opinion', () {
+      final s = atVote('player', 100);
+      final n = step(s, const PlayerAction.castVote(true));
+      expect(n.passedBills.last.sponsor, 'player');
+      expect(
+        n.resources.publicOpinion,
+        s.resources.publicOpinion + pack.tunables.billPassedOpinion,
+      );
+    });
+
+    test('the player failing their bill lowers opinion', () {
+      final s = atVote('player', -100);
+      final n = step(s, const PlayerAction.castVote(true));
+      expect(n.failedBills.last.sponsor, 'player');
+      expect(
+        n.resources.publicOpinion,
+        s.resources.publicOpinion - pack.tunables.billFailedOpinion,
+      );
+    });
+
+    test('other sponsors leave opinion alone', () {
+      for (final sponsor in ['rival', 'crisis']) {
+        for (final lean in [100, -100]) {
+          final s = atVote(sponsor, lean);
+          final n = step(s, const PlayerAction.castVote(true));
+          expect(n.resources.publicOpinion, s.resources.publicOpinion);
+        }
+      }
+    });
+  });
+
   test('illegal action throws', () {
     final s = career(1);
     expect(

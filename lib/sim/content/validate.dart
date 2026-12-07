@@ -93,6 +93,23 @@ List<String> validateContent(ContentPack p) {
         'publicSupport',
       });
     }
+    for (final price in a.prices) {
+      final tag = price.tag;
+      if (tag == null) continue;
+      final weight = a.agenda[tag] ?? 0;
+      if (price.kind == 'cutClauseTag' && weight >= 0) {
+        problems.add(
+          'Archetype "${a.id}" wants "$tag" clauses cut but its agenda '
+          'does not oppose "$tag"',
+        );
+      }
+      if (price.kind == 'addClauseTag' && weight <= 0) {
+        problems.add(
+          'Archetype "${a.id}" wants "$tag" clauses added but its agenda '
+          'does not favour "$tag"',
+        );
+      }
+    }
     if (a.prices.isEmpty) problems.add('Archetype "${a.id}" has no prices');
     if (a.fears.isEmpty) problems.add('Archetype "${a.id}" has no fears');
     if (a.namePool.isEmpty) problems.add('Archetype "${a.id}" has no names');

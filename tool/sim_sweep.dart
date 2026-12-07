@@ -22,6 +22,7 @@ const _files = [
 
 final _bots = <String, Bot Function()>{
   'clean': CleanBot.new,
+  'clean-quiet': () => CleanBot(goPublic: false),
   'dirty': DirtyBot.new,
   'opportunist': OpportunistBot.new,
   'random': RandomBot.new,

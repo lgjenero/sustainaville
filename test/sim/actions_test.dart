@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rules/actions.dart';
@@ -56,6 +58,29 @@ void main() {
     expect(n.resources.publicOpinion, s.resources.publicOpinion + 1);
     expect(n.currentBill!.publicSupport, 58);
     expect(n.log.last.kind, LogKind.wentPublic);
+  });
+
+  test('reusing a campaign decays its opinion gain', () {
+    final t = pack.tunables;
+    var s = base(money: 20).copyWith(
+      resources: base().resources.copyWith(money: 20, publicOpinion: 40),
+    );
+    final gains = <int>[];
+    for (var i = 0; i < 3; i++) {
+      final n = goPublic(s, pack, 'town_hall');
+      gains.add(n.resources.publicOpinion - s.resources.publicOpinion);
+      s = n;
+    }
+    expect(s.campaignUses, {'town_hall': 3});
+    expect(gains, [
+      for (var i = 0; i < 3; i++)
+        (3 * math.pow(t.campaignRepeatDecay, i)).round(),
+    ]);
+    expect(gains.first, greaterThan(gains.last));
+    // Another campaign starts fresh.
+    final other = goPublic(s, pack, 'ad_push');
+    expect(other.resources.publicOpinion, s.resources.publicOpinion + 1);
+    expect(other.campaignUses, {'town_hall': 3, 'ad_push': 1});
   });
 
   test('donor calls in IOU on a matching bill', () {

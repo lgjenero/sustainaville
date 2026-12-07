@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import '../content/content.dart';
 import '../model/career.dart';
 
@@ -69,7 +71,9 @@ CareerState fundraise(CareerState s, ContentPack c, String donorId) {
   );
 }
 
-/// Spends money on a campaign. Does not charge an action.
+/// Spends money on a campaign. Each earlier run of the same campaign this
+/// career scales its opinion gain by `campaignRepeatDecay`. Does not charge
+/// an action.
 CareerState goPublic(CareerState s, ContentPack c, String campaignId) {
   final matches = c.campaigns.where((x) => x.id == campaignId);
   if (matches.isEmpty) {
@@ -83,13 +87,14 @@ CareerState goPublic(CareerState s, ContentPack c, String campaignId) {
   if (s.resources.money < camp.cost) {
     throw ArgumentError.value(campaignId, 'campaignId', 'not enough money');
   }
+  final uses = s.campaignUses[campaignId] ?? 0;
+  final gain = (camp.opinionDelta * pow(c.tunables.campaignRepeatDecay, uses))
+      .round();
   return s.copyWith(
+    campaignUses: {...s.campaignUses, campaignId: uses + 1},
     resources: s.resources.copyWith(
       money: s.resources.money - camp.cost,
-      publicOpinion: (s.resources.publicOpinion + camp.opinionDelta).clamp(
-        0,
-        100,
-      ),
+      publicOpinion: (s.resources.publicOpinion + gain).clamp(0, 100),
     ),
     currentBill: bill.copyWith(
       publicSupport: (bill.publicSupport + camp.billSupportDelta).clamp(0, 100),

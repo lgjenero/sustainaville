@@ -10,7 +10,7 @@
   "appealGood": 8,
   "appealBad": -4,
   "appealBackfireChance": 0.3,
-  "rapportTrust": 5,
+  "rapportTrust": 8,
   "voterFearFactor": 0.6,
   "crisisClauseBonus": 15,
   "strongStep": 40,
@@ -41,11 +41,14 @@
   "electionNoise": 3,
   "endorsementTrust": 30,
   "startMoney": 5,
-  "startOpinion": 41,
+  "startOpinion": 37,
   "incorruptibleRefusalTrust": -30,
   "moneyLargeLean": 10,
   "brokenDonorPromiseOpinion": -5,
   "dirtyDonationHeat": 10,
   "scandalIncorruptibleTrust": -15,
-  "dirtyDonationSeverity": 2
+  "dirtyDonationSeverity": 2,
+  "billPassedOpinion": 4,
+  "billFailedOpinion": 4,
+  "campaignRepeatDecay": 0.3
 }

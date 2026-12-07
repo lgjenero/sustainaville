@@ -27,6 +27,13 @@ class RandomBot implements Bot {
 /// Never pays, rides or promises: probes, appeals, edits clauses to meet
 /// prices, goes public and takes only clean donations.
 class CleanBot extends _SkilledBot {
+  /// [goPublic]: false never runs a campaign (to check that talking alone
+  /// can still win).
+  CleanBot({this.goPublic = true});
+
+  @override
+  final bool goPublic;
+
   @override
   bool dirtyNow(CareerState s, ContentPack c) => false;
 }
@@ -189,6 +196,9 @@ abstract class _SkilledBot implements Bot {
   /// Whether dirty tools (money, riders, favours, dirty donors) are on.
   bool dirtyNow(CareerState s, ContentPack c);
 
+  /// Whether spare actions may go to campaigns.
+  bool get goPublic => true;
+
   @override
   PlayerAction choose(CareerState s, ContentPack c, SimRng rng) {
     final legal = legalActions(s, c);
@@ -310,41 +320,76 @@ abstract class _SkilledBot implements Bot {
     return best;
   }
 
-  /// Spare actions go to the election: a campaign that meets a known
-  /// publicSupport price, else the best opinion buy, else a donation.
+  /// Spare actions, in order: a campaign that meets a known publicSupport
+  /// price; an endorsement one meeting away; a campaign worth at least 2
+  /// opinion after repeat decay; a donation; a rapport meeting towards a
+  /// later endorsement; any campaign still worth something. Campaigns only
+  /// run on bills the player wants passed (they raise the bill's support).
   PlayerAction? _campaign(
     CareerState s,
     ContentPack c,
     List<PlayerAction> legal,
     bool dirty,
   ) {
-    final campaigns = [
-      for (final a in legal.whereType<GoPublic>()) c.campaign(a.campaignId),
-    ];
+    final t = c.tunables;
     final bill = s.currentBill!;
-    if (_wantsPass(s)) {
-      // Push support up to a known publicSupport price that would flip a vote.
-      for (final v in _voters(s)) {
-        final p = _knownPrice(s, v);
-        if (p == null || p.kind != 'publicSupport' || _knownMet(s, bill, v)) {
-          continue;
-        }
-        if (_belief(s, c, v) >= c.tunables.leanStep) continue;
-        final gap = (p.threshold ?? 101) - bill.publicSupport;
-        final fits = campaigns.where((x) => x.billSupportDelta >= gap).toList()
-          ..sort((a, b) => a.cost.compareTo(b.cost));
-        if (fits.isNotEmpty) return PlayerAction.goPublic(fits.first.id);
+    final campaigns = [
+      if (goPublic && _wantsPass(s))
+        for (final a in legal.whereType<GoPublic>()) c.campaign(a.campaignId),
+    ];
+    for (final v in _voters(s)) {
+      final p = _knownPrice(s, v);
+      if (p == null || p.kind != 'publicSupport' || _knownMet(s, bill, v)) {
+        continue;
       }
-      if (campaigns.isNotEmpty) {
-        campaigns.sort(
-          (a, b) => (b.opinionDelta * 10 ~/ b.cost).compareTo(
-            a.opinionDelta * 10 ~/ a.cost,
-          ),
-        );
-        return PlayerAction.goPublic(campaigns.first.id);
-      }
+      if (_belief(s, c, v) >= t.leanStep) continue;
+      final gap = (p.threshold ?? 101) - bill.publicSupport;
+      final fits = campaigns.where((x) => x.billSupportDelta >= gap).toList()
+        ..sort((a, b) => a.cost.compareTo(b.cost));
+      if (fits.isNotEmpty) return PlayerAction.goPublic(fits.first.id);
     }
-    return _donation(s, c, legal, dirtyOk: dirty);
+    // Opinion gain after the repeat decay the player can see coming.
+    double gain(CampaignDef x) =>
+        x.opinionDelta *
+        math.pow(t.campaignRepeatDecay, s.campaignUses[x.id] ?? 0).toDouble();
+    campaigns.sort((a, b) => (gain(b) / b.cost).compareTo(gain(a) / a.cost));
+    final best = campaigns.isEmpty ? null : campaigns.first;
+
+    final ready = _cultivate(s, c, maxMeetings: 1);
+    if (ready != null) return PlayerAction.meet(ready.id);
+    if (best != null && gain(best) >= 2) return PlayerAction.goPublic(best.id);
+    final donation = _donation(s, c, legal, dirtyOk: dirty);
+    if (donation != null) return donation;
+    final friend = _cultivate(s, c, maxMeetings: _actionsLeftInTerm(s, c));
+    if (friend != null) return PlayerAction.meet(friend.id);
+    if (best != null && gain(best).round() > 0) {
+      return PlayerAction.goPublic(best.id);
+    }
+    return null;
+  }
+
+  int _actionsLeftInTerm(CareerState s, ContentPack c) =>
+      s.actionsLeft +
+      (c.tunables.weeksTier1 - s.week) * c.tunables.actionsPerWeek;
+
+  /// The unendorsed voter with the most trust who can be brought to an
+  /// endorsement within [maxMeetings] rapport meetings, or null.
+  SimCharacter? _cultivate(
+    CareerState s,
+    ContentPack c, {
+    required int maxMeetings,
+  }) {
+    final t = c.tunables;
+    if (t.rapportTrust <= 0) return null;
+    SimCharacter? best;
+    for (final v in _voters(s)) {
+      if (s.endorsements.contains(v.id) || _metThisWeek(s, v.id)) continue;
+      final gap = t.endorsementTrust - v.trust;
+      final meetings = gap <= 0 ? 1 : (gap / t.rapportTrust).ceil();
+      if (meetings > maxMeetings) continue;
+      if (best == null || v.trust > best.trust) best = v;
+    }
+    return best;
   }
 
   // ---- meetings ----
@@ -354,7 +399,7 @@ abstract class _SkilledBot implements Bot {
     final ch = s.characters.firstWhere((x) => x.id == m.characterId);
     Move? pick(Move mv) => legal.contains(mv) ? mv : null;
     if (!_wantsPass(s)) {
-      return _gutMove(s, c, legal) ?? const Move.leave();
+      return _gutMove(s, c, legal) ?? _befriend(m, ch, c, legal);
     }
     if (!_know(s, ch.id).priceKnown && !m.probedOnce) return const Move.probe();
     final dirty = dirtyNow(s, c);
@@ -398,7 +443,21 @@ abstract class _SkilledBot implements Bot {
         }
       }
     }
+    return _befriend(m, ch, c, legal);
+  }
+
+  /// Rapport, then ask for an endorsement once trust allows, then leave.
+  Move _befriend(
+    MeetingState m,
+    SimCharacter ch,
+    ContentPack c,
+    List<Move> legal,
+  ) {
     if (!m.movesUsed.contains('rapport')) return const Move.rapport();
+    if (ch.trust >= c.tunables.endorsementTrust &&
+        legal.contains(const Move.askSupport())) {
+      return const Move.askSupport();
+    }
     return const Move.leave();
   }
 
@@ -452,7 +511,6 @@ abstract class _SkilledBot implements Bot {
       final green = _allClauses(hypo)
           .fold<double>(0, (a, id) => a + _green(c, id));
       if (yes > bestYes || (yes == bestYes && green > bestGreen)) {
-        if (yes < before) continue;
         best = mv;
         bestYes = yes;
         bestGreen = green;
@@ -478,10 +536,19 @@ abstract class _SkilledBot implements Bot {
 
 /// Outcome of [runSweep] for one bot.
 class SweepReport {
-  SweepReport(this.endings, this.scores);
+  SweepReport(this.endings, this.scores, this.actions);
 
   final Map<Ending, int> endings;
   final List<double> scores;
+
+  /// Action-spending choices made (meet, fundraise, goPublic) by kind.
+  final Map<String, int> actions;
+
+  /// Share of the action-spending choices that were goPublic.
+  double get goPublicShare {
+    final total = actions.values.fold<int>(0, (a, b) => a + b);
+    return total == 0 ? 0 : (actions['goPublic'] ?? 0) / total;
+  }
 
   int get careers => scores.length;
   double rate(Ending e) => careers == 0 ? 0 : (endings[e] ?? 0) / careers;
@@ -505,6 +572,7 @@ class SweepReport {
       '  disgraced ${pct(disgraceRate)}',
       '  finalScore mean ${meanScore.toStringAsFixed(1)}'
           ' median ${medianScore.toStringAsFixed(1)}',
+      '  goPublic  ${pct(goPublicShare)} of actions',
     ].join('\n');
   }
 }
@@ -519,16 +587,25 @@ SweepReport runSweep(
 ) {
   final endings = <Ending, int>{};
   final scores = <double>[];
+  final actions = <String, int>{};
   for (var i = 0; i < careers; i++) {
     final seed = seedBase + i;
     var s = generateCareer(content: c, seed: seed);
     final b = bot();
     final rng = SimRng(seed ^ 0x5DEECE66D);
     while (s.phase != WeekPhase.ended) {
-      s = reduce(s, c, b.choose(s, c, rng));
+      final a = b.choose(s, c, rng);
+      final kind = switch (a) {
+        Meet() => 'meet',
+        Fundraise() => 'fundraise',
+        GoPublic() => 'goPublic',
+        _ => null,
+      };
+      if (kind != null) actions[kind] = (actions[kind] ?? 0) + 1;
+      s = reduce(s, c, a);
     }
     endings[s.ending!] = (endings[s.ending!] ?? 0) + 1;
     scores.add(s.finalScore ?? 0);
   }
-  return SweepReport(endings, scores);
+  return SweepReport(endings, scores, actions);
 }

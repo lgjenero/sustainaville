@@ -27,12 +27,14 @@ ContentPack _shipped() => parseContent({
     '$f.json': File('assets/content/$f.json').readAsStringSync(),
 });
 
-/// A copy of [s] whose hidden fields are re-rolled: the price, fear and
-/// incorruptibility of every character the player has not learned about.
+/// A copy of [s] whose hidden fields are re-rolled: the archetype id, price,
+/// fear and incorruptibility of every character the player has not learned
+/// about.
 /// Characters whose exact lean is visible this week are left alone, since
 /// their visible step already depends on those fields.
 CareerState _scramble(CareerState s, ContentPack c, SimRng rng) {
   final prices = [for (final a in c.archetypes) ...a.prices];
+  final archetypeIds = [for (final a in c.archetypes) a.id];
   const fears = ['voters', 'donor', 'secret'];
   final refused = {
     for (final e in s.log)
@@ -45,6 +47,7 @@ CareerState _scramble(CareerState s, ContentPack c, SimRng rng) {
           ch
         else
           ch.copyWith(
+            archetypeId: rng.pick(archetypeIds),
             price: (s.knowledge[ch.id]?.priceKnown ?? false)
                 ? ch.price
                 : rng.pick(prices),
@@ -65,6 +68,7 @@ void main() {
   test('bots only use visible information', () {
     final bots = <String, Bot Function()>{
       'clean': CleanBot.new,
+      'quiet': () => CleanBot(goPublic: false),
       'dirty': DirtyBot.new,
       'opportunist': OpportunistBot.new,
     };
@@ -89,22 +93,32 @@ void main() {
     }
   });
 
-  test('sweep of 200 careers per bot is within M1 bands', () {
-    final clean = runSweep(pack, CleanBot.new, 200, 1000);
-    final dirty = runSweep(pack, DirtyBot.new, 200, 1000);
-    final random = runSweep(pack, RandomBot.new, 200, 1000);
-    final opportunist = runSweep(pack, OpportunistBot.new, 200, 1000);
+  // 400 careers per bot (seeds 1000..1399). Margins at the time of tuning:
+  // clean promoted 46.3% (band 30-60), clean score 32.5 < dirty 41.3, dirty
+  // disgraced 15.0% (>= 10), random promoted 12.3% (< 25), clean goPublic
+  // 30.6% of actions (< 40), quiet clean promoted 30.5% (>= 15).
+  test('sweep of 400 careers per bot is within M1 bands', () {
+    const n = 400;
+    final clean = runSweep(pack, CleanBot.new, n, 1000);
+    final quiet = runSweep(pack, () => CleanBot(goPublic: false), n, 1000);
+    final dirty = runSweep(pack, DirtyBot.new, n, 1000);
+    final random = runSweep(pack, RandomBot.new, n, 1000);
+    final opportunist = runSweep(pack, OpportunistBot.new, n, 1000);
     final table = [
       clean.toTable('CleanBot'),
+      quiet.toTable('CleanBot(goPublic: false)'),
       dirty.toTable('DirtyBot'),
       random.toTable('RandomBot'),
       opportunist.toTable('OpportunistBot'),
     ].join('\n');
 
-    expect(clean.careers, 200);
+    expect(clean.careers, n);
     expect(clean.promotionRate, inInclusiveRange(0.30, 0.60), reason: table);
     expect(clean.meanScore, lessThan(dirty.meanScore), reason: table);
     expect(dirty.disgraceRate, greaterThanOrEqualTo(0.10), reason: table);
     expect(random.promotionRate, lessThan(0.25), reason: table);
+    // Conversation, not campaign spam, carries clean play.
+    expect(clean.goPublicShare, lessThan(0.40), reason: table);
+    expect(quiet.promotionRate, greaterThanOrEqualTo(0.15), reason: table);
   });
 }

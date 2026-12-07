@@ -138,6 +138,15 @@ CareerState _castVote(CareerState s, ContentPack c, bool yes) {
   } else {
     out = out.copyWith(failedBills: [...out.failedBills, bill]);
   }
+  if (bill.sponsor == 'player') {
+    final t = c.tunables;
+    final delta = tally.passed ? t.billPassedOpinion : -t.billFailedOpinion;
+    out = out.copyWith(
+      resources: out.resources.copyWith(
+        publicOpinion: (out.resources.publicOpinion + delta).clamp(0, 100),
+      ),
+    );
+  }
   out = out.copyWith(
     phase: WeekPhase.recap,
     playerVote: tally.votes,

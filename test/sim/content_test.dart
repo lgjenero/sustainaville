@@ -91,6 +91,32 @@ void main() {
     expect(problems, contains('journalist'));
   });
 
+  test('validator rejects clause prices that oppose the agenda', () {
+    final p = _pack();
+    final a = p.archetypes.first;
+    Archetype priced(PriceDef price) =>
+        a.copyWith(agenda: const {'jobs': 2, 'tax': -2}, prices: [price]);
+    String check(PriceDef price) => validateContent(
+      p.copyWith(archetypes: [priced(price), ...p.archetypes.skip(1)]),
+    ).join('\n');
+
+    expect(check(const PriceDef(kind: 'cutClauseTag', tag: 'tax')), isEmpty);
+    expect(check(const PriceDef(kind: 'addClauseTag', tag: 'jobs')), isEmpty);
+    expect(
+      check(const PriceDef(kind: 'cutClauseTag', tag: 'jobs')),
+      contains(a.id),
+    );
+    expect(
+      check(const PriceDef(kind: 'addClauseTag', tag: 'tax')),
+      contains(a.id),
+    );
+    // A tag missing from the agenda counts as neither for nor against.
+    expect(
+      check(const PriceDef(kind: 'cutClauseTag', tag: 'nature')),
+      contains(a.id),
+    );
+  });
+
   test('validator rejects codex entries with fewer than 2 sources', () {
     final p = _pack();
     final bad = p.copyWith(

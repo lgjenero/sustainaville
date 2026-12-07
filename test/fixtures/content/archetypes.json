@@ -100,7 +100,8 @@
     "title": "Developer",
     "role": "donor",
     "agenda": {
-      "growth": 3
+      "growth": 3,
+      "green": -2
     },
     "prices": [
       {

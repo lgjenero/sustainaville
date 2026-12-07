@@ -316,6 +316,11 @@ _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
           ?.map((e) => e as String)
           .toSet() ??
       const {},
+  campaignUses:
+      (json['campaignUses'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toInt()),
+      ) ??
+      const {},
   log:
       (json['log'] as List<dynamic>?)
           ?.map((e) => LogEntry.fromJson(e as Map<String, dynamic>))
@@ -365,6 +370,7 @@ Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
       'seenEventIds': instance.seenEventIds,
       'playerVote': instance.playerVote,
       'donorsTapped': instance.donorsTapped.toList(),
+      'campaignUses': instance.campaignUses,
       'log': instance.log.map((e) => e.toJson()).toList(),
       'ending': _$EndingEnumMap[instance.ending],
       'finalScore': instance.finalScore,

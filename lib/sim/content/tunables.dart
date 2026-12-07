@@ -56,6 +56,9 @@ abstract class Tunables with _$Tunables {
     @Default(10) int dirtyDonationHeat,
     @Default(-15) int scandalIncorruptibleTrust,
     @Default(2) int dirtyDonationSeverity,
+    @Default(4) int billPassedOpinion,
+    @Default(4) int billFailedOpinion,
+    @Default(0.5) double campaignRepeatDecay,
   }) = _Tunables;
 
   factory Tunables.fromJson(Map<String, dynamic> json) =>

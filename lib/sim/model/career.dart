@@ -232,6 +232,9 @@ abstract class CareerState with _$CareerState {
 
     /// Donor ids already fundraised from; each donor gives once per career.
     @Default({}) Set<String> donorsTapped,
+
+    /// campaignId -> times run this career; repeats gain less opinion.
+    @Default({}) Map<String, int> campaignUses,
     @Default([]) List<LogEntry> log,
     Ending? ending,
     double? finalScore,

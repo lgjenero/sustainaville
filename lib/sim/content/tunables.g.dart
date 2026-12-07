@@ -64,6 +64,9 @@ _Tunables _$TunablesFromJson(Map<String, dynamic> json) => _Tunables(
   scandalIncorruptibleTrust:
       (json['scandalIncorruptibleTrust'] as num?)?.toInt() ?? -15,
   dirtyDonationSeverity: (json['dirtyDonationSeverity'] as num?)?.toInt() ?? 2,
+  billPassedOpinion: (json['billPassedOpinion'] as num?)?.toInt() ?? 4,
+  billFailedOpinion: (json['billFailedOpinion'] as num?)?.toInt() ?? 4,
+  campaignRepeatDecay: (json['campaignRepeatDecay'] as num?)?.toDouble() ?? 0.5,
 );
 
 Map<String, dynamic> _$TunablesToJson(_Tunables instance) => <String, dynamic>{
@@ -116,4 +119,7 @@ Map<String, dynamic> _$TunablesToJson(_Tunables instance) => <String, dynamic>{
   'dirtyDonationHeat': instance.dirtyDonationHeat,
   'scandalIncorruptibleTrust': instance.scandalIncorruptibleTrust,
   'dirtyDonationSeverity': instance.dirtyDonationSeverity,
+  'billPassedOpinion': instance.billPassedOpinion,
+  'billFailedOpinion': instance.billFailedOpinion,
+  'campaignRepeatDecay': instance.campaignRepeatDecay,
 };

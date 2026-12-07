@@ -47,5 +47,8 @@
   "brokenDonorPromiseOpinion": -5,
   "dirtyDonationHeat": 10,
   "scandalIncorruptibleTrust": -15,
-  "dirtyDonationSeverity": 2
+  "dirtyDonationSeverity": 2,
+  "billPassedOpinion": 4,
+  "billFailedOpinion": 4,
+  "campaignRepeatDecay": 0.5
 }
