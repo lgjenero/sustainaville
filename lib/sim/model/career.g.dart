@@ -1,0 +1,370 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'career.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_SimCharacter _$SimCharacterFromJson(Map<String, dynamic> json) =>
+    _SimCharacter(
+      id: json['id'] as String,
+      archetypeId: json['archetypeId'] as String,
+      name: json['name'] as String,
+      bio: json['bio'] as String,
+      role: json['role'] as String,
+      agenda:
+          (json['agenda'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, (e as num).toInt()),
+          ) ??
+          const {},
+      price: PriceDef.fromJson(json['price'] as Map<String, dynamic>),
+      fear: json['fear'] as String,
+      incorruptible: json['incorruptible'] as bool? ?? false,
+      trust: (json['trust'] as num?)?.toInt() ?? 0,
+      patienceMax: (json['patienceMax'] as num?)?.toInt() ?? 3,
+    );
+
+Map<String, dynamic> _$SimCharacterToJson(_SimCharacter instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'archetypeId': instance.archetypeId,
+      'name': instance.name,
+      'bio': instance.bio,
+      'role': instance.role,
+      'agenda': instance.agenda,
+      'price': instance.price.toJson(),
+      'fear': instance.fear,
+      'incorruptible': instance.incorruptible,
+      'trust': instance.trust,
+      'patienceMax': instance.patienceMax,
+    };
+
+_Bill _$BillFromJson(Map<String, dynamic> json) => _Bill(
+  id: json['id'] as String,
+  templateId: json['templateId'] as String,
+  title: json['title'] as String,
+  sponsor: json['sponsor'] as String,
+  clauseIds: (json['clauseIds'] as List<dynamic>)
+      .map((e) => e as String)
+      .toList(),
+  riderClauseIds:
+      (json['riderClauseIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
+  publicSupport: (json['publicSupport'] as num).toInt(),
+  leanShift:
+      (json['leanShift'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toInt()),
+      ) ??
+      const {},
+  priceMetFor:
+      (json['priceMetFor'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toSet() ??
+      const {},
+);
+
+Map<String, dynamic> _$BillToJson(_Bill instance) => <String, dynamic>{
+  'id': instance.id,
+  'templateId': instance.templateId,
+  'title': instance.title,
+  'sponsor': instance.sponsor,
+  'clauseIds': instance.clauseIds,
+  'riderClauseIds': instance.riderClauseIds,
+  'publicSupport': instance.publicSupport,
+  'leanShift': instance.leanShift,
+  'priceMetFor': instance.priceMetFor.toList(),
+};
+
+_Iou _$IouFromJson(Map<String, dynamic> json) => _Iou(
+  id: json['id'] as String,
+  creditorId: json['creditorId'] as String,
+  debtorId: json['debtorId'] as String,
+  demandTag: json['demandTag'] as String?,
+  calledIn: json['calledIn'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$IouToJson(_Iou instance) => <String, dynamic>{
+  'id': instance.id,
+  'creditorId': instance.creditorId,
+  'debtorId': instance.debtorId,
+  'demandTag': instance.demandTag,
+  'calledIn': instance.calledIn,
+};
+
+_Evidence _$EvidenceFromJson(Map<String, dynamic> json) => _Evidence(
+  id: json['id'] as String,
+  kind: json['kind'] as String,
+  characterId: json['characterId'] as String?,
+  severity: (json['severity'] as num).toInt(),
+  week: (json['week'] as num).toInt(),
+  published: json['published'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$EvidenceToJson(_Evidence instance) => <String, dynamic>{
+  'id': instance.id,
+  'kind': instance.kind,
+  'characterId': instance.characterId,
+  'severity': instance.severity,
+  'week': instance.week,
+  'published': instance.published,
+};
+
+_Scandal _$ScandalFromJson(Map<String, dynamic> json) => _Scandal(
+  evidenceId: json['evidenceId'] as String,
+  severity: (json['severity'] as num).toInt(),
+  week: (json['week'] as num).toInt(),
+);
+
+Map<String, dynamic> _$ScandalToJson(_Scandal instance) => <String, dynamic>{
+  'evidenceId': instance.evidenceId,
+  'severity': instance.severity,
+  'week': instance.week,
+};
+
+_Resources _$ResourcesFromJson(Map<String, dynamic> json) => _Resources(
+  money: (json['money'] as num).toInt(),
+  publicOpinion: (json['publicOpinion'] as num).toInt(),
+  heat: (json['heat'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$ResourcesToJson(_Resources instance) =>
+    <String, dynamic>{
+      'money': instance.money,
+      'publicOpinion': instance.publicOpinion,
+      'heat': instance.heat,
+    };
+
+_Knowledge _$KnowledgeFromJson(Map<String, dynamic> json) => _Knowledge(
+  priceKnown: json['priceKnown'] as bool? ?? false,
+  fearKnown: json['fearKnown'] as bool? ?? false,
+  leanKnownWeek: (json['leanKnownWeek'] as num?)?.toInt() ?? -1,
+);
+
+Map<String, dynamic> _$KnowledgeToJson(_Knowledge instance) =>
+    <String, dynamic>{
+      'priceKnown': instance.priceKnown,
+      'fearKnown': instance.fearKnown,
+      'leanKnownWeek': instance.leanKnownWeek,
+    };
+
+_Exchange _$ExchangeFromJson(Map<String, dynamic> json) => _Exchange(
+  move: Move.fromJson(json['move'] as Map<String, dynamic>),
+  outcomeKey: json['outcomeKey'] as String,
+  line: json['line'] as String,
+  deltas:
+      (json['deltas'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toInt()),
+      ) ??
+      const {},
+);
+
+Map<String, dynamic> _$ExchangeToJson(_Exchange instance) => <String, dynamic>{
+  'move': instance.move.toJson(),
+  'outcomeKey': instance.outcomeKey,
+  'line': instance.line,
+  'deltas': instance.deltas,
+};
+
+_MeetingState _$MeetingStateFromJson(Map<String, dynamic> json) =>
+    _MeetingState(
+      characterId: json['characterId'] as String,
+      exchanges: (json['exchanges'] as num?)?.toInt() ?? 0,
+      patience: (json['patience'] as num).toInt(),
+      transcript:
+          (json['transcript'] as List<dynamic>?)
+              ?.map((e) => Exchange.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+      probedOnce: json['probedOnce'] as bool? ?? false,
+      movesUsed:
+          (json['movesUsed'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toSet() ??
+          const {},
+    );
+
+Map<String, dynamic> _$MeetingStateToJson(_MeetingState instance) =>
+    <String, dynamic>{
+      'characterId': instance.characterId,
+      'exchanges': instance.exchanges,
+      'patience': instance.patience,
+      'transcript': instance.transcript.map((e) => e.toJson()).toList(),
+      'probedOnce': instance.probedOnce,
+      'movesUsed': instance.movesUsed.toList(),
+    };
+
+_LogEntry _$LogEntryFromJson(Map<String, dynamic> json) => _LogEntry(
+  kind: $enumDecode(_$LogKindEnumMap, json['kind']),
+  week: (json['week'] as num).toInt(),
+  characterId: json['characterId'] as String?,
+  billId: json['billId'] as String?,
+  data: json['data'] as Map<String, dynamic>? ?? const {},
+);
+
+Map<String, dynamic> _$LogEntryToJson(_LogEntry instance) => <String, dynamic>{
+  'kind': _$LogKindEnumMap[instance.kind]!,
+  'week': instance.week,
+  'characterId': instance.characterId,
+  'billId': instance.billId,
+  'data': instance.data,
+};
+
+const _$LogKindEnumMap = {
+  LogKind.billPassed: 'billPassed',
+  LogKind.billFailed: 'billFailed',
+  LogKind.riderAdded: 'riderAdded',
+  LogKind.clauseCut: 'clauseCut',
+  LogKind.favourPromised: 'favourPromised',
+  LogKind.favourCalledIn: 'favourCalledIn',
+  LogKind.favourBroken: 'favourBroken',
+  LogKind.moneyOffered: 'moneyOffered',
+  LogKind.moneyRefused: 'moneyRefused',
+  LogKind.donorStrings: 'donorStrings',
+  LogKind.dirtyDonation: 'dirtyDonation',
+  LogKind.wentPublic: 'wentPublic',
+  LogKind.scandalPublished: 'scandalPublished',
+  LogKind.crisis: 'crisis',
+  LogKind.electionWon: 'electionWon',
+  LogKind.electionLost: 'electionLost',
+  LogKind.disgraced: 'disgraced',
+};
+
+_CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
+  schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
+  seed: (json['seed'] as num).toInt(),
+  rngState: (json['rngState'] as num).toInt(),
+  tier: (json['tier'] as num?)?.toInt() ?? 1,
+  week: (json['week'] as num).toInt(),
+  phase: $enumDecode(_$WeekPhaseEnumMap, json['phase']),
+  actionsLeft: (json['actionsLeft'] as num).toInt(),
+  backgroundId: json['backgroundId'] as String,
+  characters: (json['characters'] as List<dynamic>)
+      .map((e) => SimCharacter.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  playerId: json['playerId'] as String,
+  rivalId: json['rivalId'] as String,
+  chiefId: json['chiefId'] as String,
+  journalistId: json['journalistId'] as String,
+  billSchedule: (json['billSchedule'] as List<dynamic>)
+      .map((e) => e as String)
+      .toList(),
+  currentBill: json['currentBill'] == null
+      ? null
+      : Bill.fromJson(json['currentBill'] as Map<String, dynamic>),
+  passedBills:
+      (json['passedBills'] as List<dynamic>?)
+          ?.map((e) => Bill.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  failedBills:
+      (json['failedBills'] as List<dynamic>?)
+          ?.map((e) => Bill.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  worldStart: WorldStats.fromJson(json['worldStart'] as Map<String, dynamic>),
+  world: WorldStats.fromJson(json['world'] as Map<String, dynamic>),
+  worldTarget: WorldStats.fromJson(json['worldTarget'] as Map<String, dynamic>),
+  resources: Resources.fromJson(json['resources'] as Map<String, dynamic>),
+  ious:
+      (json['ious'] as List<dynamic>?)
+          ?.map((e) => Iou.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  evidence:
+      (json['evidence'] as List<dynamic>?)
+          ?.map((e) => Evidence.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  scandals:
+      (json['scandals'] as List<dynamic>?)
+          ?.map((e) => Scandal.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  endorsements:
+      (json['endorsements'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toSet() ??
+      const {},
+  knowledge:
+      (json['knowledge'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, Knowledge.fromJson(e as Map<String, dynamic>)),
+      ) ??
+      const {},
+  meeting: json['meeting'] == null
+      ? null
+      : MeetingState.fromJson(json['meeting'] as Map<String, dynamic>),
+  currentEventId: json['currentEventId'] as String?,
+  crisisTag: json['crisisTag'] as String?,
+  playerVote: (json['playerVote'] as Map<String, dynamic>?)?.map(
+    (k, e) => MapEntry(k, e as bool),
+  ),
+  log:
+      (json['log'] as List<dynamic>?)
+          ?.map((e) => LogEntry.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  ending: $enumDecodeNullable(_$EndingEnumMap, json['ending']),
+  finalScore: (json['finalScore'] as num?)?.toDouble(),
+  codexUnlocked:
+      (json['codexUnlocked'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
+    <String, dynamic>{
+      'schemaVersion': instance.schemaVersion,
+      'seed': instance.seed,
+      'rngState': instance.rngState,
+      'tier': instance.tier,
+      'week': instance.week,
+      'phase': _$WeekPhaseEnumMap[instance.phase]!,
+      'actionsLeft': instance.actionsLeft,
+      'backgroundId': instance.backgroundId,
+      'characters': instance.characters.map((e) => e.toJson()).toList(),
+      'playerId': instance.playerId,
+      'rivalId': instance.rivalId,
+      'chiefId': instance.chiefId,
+      'journalistId': instance.journalistId,
+      'billSchedule': instance.billSchedule,
+      'currentBill': instance.currentBill?.toJson(),
+      'passedBills': instance.passedBills.map((e) => e.toJson()).toList(),
+      'failedBills': instance.failedBills.map((e) => e.toJson()).toList(),
+      'worldStart': instance.worldStart.toJson(),
+      'world': instance.world.toJson(),
+      'worldTarget': instance.worldTarget.toJson(),
+      'resources': instance.resources.toJson(),
+      'ious': instance.ious.map((e) => e.toJson()).toList(),
+      'evidence': instance.evidence.map((e) => e.toJson()).toList(),
+      'scandals': instance.scandals.map((e) => e.toJson()).toList(),
+      'endorsements': instance.endorsements.toList(),
+      'knowledge': instance.knowledge.map((k, e) => MapEntry(k, e.toJson())),
+      'meeting': instance.meeting?.toJson(),
+      'currentEventId': instance.currentEventId,
+      'crisisTag': instance.crisisTag,
+      'playerVote': instance.playerVote,
+      'log': instance.log.map((e) => e.toJson()).toList(),
+      'ending': _$EndingEnumMap[instance.ending],
+      'finalScore': instance.finalScore,
+      'codexUnlocked': instance.codexUnlocked,
+    };
+
+const _$WeekPhaseEnumMap = {
+  WeekPhase.briefing: 'briefing',
+  WeekPhase.actions: 'actions',
+  WeekPhase.meeting: 'meeting',
+  WeekPhase.vote: 'vote',
+  WeekPhase.recap: 'recap',
+  WeekPhase.election: 'election',
+  WeekPhase.ended: 'ended',
+};
+
+const _$EndingEnumMap = {
+  Ending.promoted: 'promoted',
+  Ending.votedOut: 'votedOut',
+  Ending.disgraced: 'disgraced',
+};

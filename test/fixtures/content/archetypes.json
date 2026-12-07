@@ -187,5 +187,63 @@
       "Long-serving member of the district.",
       "Newly elected, still learning the corridors."
     ]
+  },
+  {
+    "id": "rural_councillor",
+    "title": "Rural Councillor",
+    "role": "councillor",
+    "agenda": {
+      "nature": 2,
+      "cost": 1
+    },
+    "prices": [
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Jo Lindqvist",
+      "Mara Quinn",
+      "Tomas Reyes"
+    ],
+    "bioPool": [
+      "Runs a family business in the old quarter.",
+      "Chaired the housing committee twice."
+    ]
+  },
+  {
+    "id": "council_chief",
+    "title": "Council Chief",
+    "role": "chief",
+    "agenda": {
+      "fairness": 1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 55
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Jo Lindqvist",
+      "Mara Quinn",
+      "Tomas Reyes"
+    ],
+    "bioPool": [
+      "Runs a family business in the old quarter.",
+      "Chaired the housing committee twice."
+    ]
   }
 ]

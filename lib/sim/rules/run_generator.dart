@@ -1,0 +1,83 @@
+import '../content/content.dart';
+import '../model/career.dart';
+import '../rng.dart';
+
+const _playerId = 'player';
+
+/// Builds a fresh tier-1 career deterministically from [seed].
+CareerState generateCareer({
+  required ContentPack content,
+  required int seed,
+  String backgroundId = 'activist',
+}) {
+  final rng = SimRng(seed);
+  final t = content.tunables;
+  var next = 0;
+
+  SimCharacter draw(Archetype a) => SimCharacter(
+    id: 'c${next++}',
+    archetypeId: a.id,
+    name: rng.pick(a.namePool),
+    bio: rng.pick(a.bioPool),
+    role: a.role,
+    agenda: a.agenda,
+    price: rng.pick(a.prices),
+    fear: rng.pick(a.fears),
+    incorruptible: a.incorruptible,
+    patienceMax: a.patience,
+  );
+
+  List<Archetype> byRole(String role) => [
+    for (final a in content.archetypes)
+      if (a.role == role) a,
+  ];
+
+  final councillors = [
+    for (final a in rng.sample(byRole('councillor'), 4)) draw(a),
+  ];
+  final rival = rng.pick(councillors);
+  final chief = draw(rng.pick(byRole('chief')));
+  final journalist = draw(rng.pick(byRole('journalist')));
+  final donors = [
+    for (final d in content.donors) draw(content.archetype(d.archetypeId)),
+  ];
+
+  const player = SimCharacter(
+    id: _playerId,
+    archetypeId: _playerId,
+    name: 'You',
+    bio: '',
+    role: 'player',
+    price: PriceDef(kind: 'none'),
+    fear: 'voters',
+  );
+
+  final characters = [player, ...councillors, chief, journalist, ...donors];
+
+  return CareerState(
+    seed: seed,
+    rngState: rng.state,
+    week: 1,
+    phase: WeekPhase.briefing,
+    actionsLeft: t.actionsPerWeek,
+    backgroundId: backgroundId,
+    characters: characters,
+    playerId: _playerId,
+    rivalId: rival.id,
+    chiefId: chief.id,
+    journalistId: journalist.id,
+    billSchedule: [
+      for (var w = 1; w <= t.weeksTier1; w++)
+        switch (w) {
+          2 => 'rival',
+          3 => 'crisisOrPlayer',
+          _ => 'player',
+        },
+    ],
+    worldStart: content.tier1Start,
+    world: content.tier1Start,
+    worldTarget: content.tier1Target,
+    resources: Resources(money: t.startMoney, publicOpinion: t.startOpinion),
+    knowledge: {for (final c in characters) c.id: const Knowledge()},
+  );
+}

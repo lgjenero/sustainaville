@@ -1,0 +1,231 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../content/content.dart';
+import 'move.dart';
+import 'world.dart';
+
+part 'career.freezed.dart';
+part 'career.g.dart';
+
+enum WeekPhase { briefing, actions, meeting, vote, recap, election, ended }
+
+enum Ending { promoted, votedOut, disgraced }
+
+/// Names must match `logKindNames` in content.dart.
+enum LogKind {
+  billPassed,
+  billFailed,
+  riderAdded,
+  clauseCut,
+  favourPromised,
+  favourCalledIn,
+  favourBroken,
+  moneyOffered,
+  moneyRefused,
+  donorStrings,
+  dirtyDonation,
+  wentPublic,
+  scandalPublished,
+  crisis,
+  electionWon,
+  electionLost,
+  disgraced,
+}
+
+@freezed
+abstract class SimCharacter with _$SimCharacter {
+  const factory SimCharacter({
+    required String id,
+    required String archetypeId,
+    required String name,
+    required String bio,
+    required String role,
+    @Default({}) Map<String, int> agenda,
+    required PriceDef price,
+    required String fear,
+    @Default(false) bool incorruptible,
+    @Default(0) int trust,
+    @Default(3) int patienceMax,
+  }) = _SimCharacter;
+
+  factory SimCharacter.fromJson(Map<String, dynamic> json) =>
+      _$SimCharacterFromJson(json);
+}
+
+@freezed
+abstract class Bill with _$Bill {
+  const factory Bill({
+    required String id,
+    required String templateId,
+    required String title,
+    required String sponsor,
+    required List<String> clauseIds,
+    @Default([]) List<String> riderClauseIds,
+    required int publicSupport,
+
+    /// charId -> accumulated meeting shift this week.
+    @Default({}) Map<String, int> leanShift,
+    @Default({}) Set<String> priceMetFor,
+  }) = _Bill;
+
+  factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
+}
+
+@freezed
+abstract class Iou with _$Iou {
+  const factory Iou({
+    required String id,
+    required String creditorId,
+
+    /// 'player' or a character id.
+    required String debtorId,
+    String? demandTag,
+    @Default(false) bool calledIn,
+  }) = _Iou;
+
+  factory Iou.fromJson(Map<String, dynamic> json) => _$IouFromJson(json);
+}
+
+@freezed
+abstract class Evidence with _$Evidence {
+  const factory Evidence({
+    required String id,
+
+    /// A `LogKind` name.
+    required String kind,
+    String? characterId,
+
+    /// 1..3
+    required int severity,
+    required int week,
+    @Default(false) bool published,
+  }) = _Evidence;
+
+  factory Evidence.fromJson(Map<String, dynamic> json) =>
+      _$EvidenceFromJson(json);
+}
+
+@freezed
+abstract class Scandal with _$Scandal {
+  const factory Scandal({
+    required String evidenceId,
+    required int severity,
+    required int week,
+  }) = _Scandal;
+
+  factory Scandal.fromJson(Map<String, dynamic> json) =>
+      _$ScandalFromJson(json);
+}
+
+@freezed
+abstract class Resources with _$Resources {
+  const factory Resources({
+    required int money,
+    required int publicOpinion,
+    @Default(0) int heat,
+  }) = _Resources;
+
+  factory Resources.fromJson(Map<String, dynamic> json) =>
+      _$ResourcesFromJson(json);
+}
+
+@freezed
+abstract class Knowledge with _$Knowledge {
+  const factory Knowledge({
+    @Default(false) bool priceKnown,
+    @Default(false) bool fearKnown,
+
+    /// -1 = never.
+    @Default(-1) int leanKnownWeek,
+  }) = _Knowledge;
+
+  factory Knowledge.fromJson(Map<String, dynamic> json) =>
+      _$KnowledgeFromJson(json);
+}
+
+@freezed
+abstract class Exchange with _$Exchange {
+  const factory Exchange({
+    required Move move,
+    required String outcomeKey,
+    required String line,
+    @Default({}) Map<String, int> deltas,
+  }) = _Exchange;
+
+  factory Exchange.fromJson(Map<String, dynamic> json) =>
+      _$ExchangeFromJson(json);
+}
+
+@freezed
+abstract class MeetingState with _$MeetingState {
+  const factory MeetingState({
+    required String characterId,
+    @Default(0) int exchanges,
+    required int patience,
+    @Default([]) List<Exchange> transcript,
+    @Default(false) bool probedOnce,
+    @Default({}) Set<String> movesUsed,
+  }) = _MeetingState;
+
+  factory MeetingState.fromJson(Map<String, dynamic> json) =>
+      _$MeetingStateFromJson(json);
+}
+
+@freezed
+abstract class LogEntry with _$LogEntry {
+  const factory LogEntry({
+    required LogKind kind,
+    required int week,
+    String? characterId,
+    String? billId,
+    @Default({}) Map<String, Object?> data,
+  }) = _LogEntry;
+
+  factory LogEntry.fromJson(Map<String, dynamic> json) =>
+      _$LogEntryFromJson(json);
+}
+
+@freezed
+abstract class CareerState with _$CareerState {
+  const factory CareerState({
+    @Default(1) int schemaVersion,
+    required int seed,
+    required int rngState,
+    @Default(1) int tier,
+    required int week,
+    required WeekPhase phase,
+    required int actionsLeft,
+    required String backgroundId,
+    required List<SimCharacter> characters,
+    required String playerId,
+    required String rivalId,
+    required String chiefId,
+    required String journalistId,
+
+    /// One slot kind per week: 'player' | 'rival' | 'crisisOrPlayer'.
+    required List<String> billSchedule,
+    Bill? currentBill,
+    @Default([]) List<Bill> passedBills,
+    @Default([]) List<Bill> failedBills,
+    required WorldStats worldStart,
+    required WorldStats world,
+    required WorldStats worldTarget,
+    required Resources resources,
+    @Default([]) List<Iou> ious,
+    @Default([]) List<Evidence> evidence,
+    @Default([]) List<Scandal> scandals,
+    @Default({}) Set<String> endorsements,
+    @Default({}) Map<String, Knowledge> knowledge,
+    MeetingState? meeting,
+    String? currentEventId,
+    String? crisisTag,
+    Map<String, bool>? playerVote,
+    @Default([]) List<LogEntry> log,
+    Ending? ending,
+    double? finalScore,
+    @Default([]) List<String> codexUnlocked,
+  }) = _CareerState;
+
+  factory CareerState.fromJson(Map<String, dynamic> json) =>
+      _$CareerStateFromJson(json);
+}

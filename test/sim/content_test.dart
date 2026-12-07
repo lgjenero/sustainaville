@@ -29,7 +29,7 @@ ContentPack _pack() => parseContent(_load());
 void main() {
   test('parses the fixture pack', () {
     final p = _pack();
-    expect(p.archetypes.length, 6);
+    expect(p.archetypes.length, 8);
     expect(p.clauses.length, 10);
     expect(p.bills.length, 4);
     expect(p.events.length, 4);
