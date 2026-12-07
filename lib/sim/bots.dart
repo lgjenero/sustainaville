@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'content/content.dart';
+import 'content/tunables.dart';
 import 'engine.dart';
 import 'model/action.dart';
 import 'model/career.dart';
@@ -212,6 +213,8 @@ abstract class _SkilledBot implements Bot {
       case WeekPhase.briefing:
       case WeekPhase.recap:
       case WeekPhase.election:
+      case WeekPhase.promotion:
+      case WeekPhase.debate:
       case WeekPhase.ended:
         return legal.first;
     }
@@ -370,7 +373,7 @@ abstract class _SkilledBot implements Bot {
 
   int _actionsLeftInTerm(CareerState s, ContentPack c) =>
       s.actionsLeft +
-      (c.tunables.weeksTier1 - s.week) * c.tunables.actionsPerWeek;
+      (c.tunables.weeksFor(s.tier) - s.week) * c.tunables.actionsPerWeek;
 
   /// The unendorsed voter with the most trust who can be brought to an
   /// endorsement within [maxMeetings] rapport meetings, or null.
@@ -578,7 +581,9 @@ class SweepReport {
 }
 
 /// Plays [careers] tier-1 careers (seeds `seedBase` onward) with a fresh bot
-/// from [bot] each, and tallies endings and final scores.
+/// from [bot] each, and tallies endings and final scores. A tier-1 election
+/// won stops the career there and counts as `Ending.promoted`, scored by the
+/// tier's score (the three-tier sweep is Task 13's).
 SweepReport runSweep(
   ContentPack c,
   Bot Function() bot,
@@ -593,7 +598,7 @@ SweepReport runSweep(
     var s = generateCareer(content: c, seed: seed);
     final b = bot();
     final rng = SimRng(seed ^ 0x5DEECE66D);
-    while (s.phase != WeekPhase.ended) {
+    while (s.phase != WeekPhase.ended && s.phase != WeekPhase.promotion) {
       final a = b.choose(s, c, rng);
       final kind = switch (a) {
         Meet() => 'meet',
@@ -604,8 +609,9 @@ SweepReport runSweep(
       if (kind != null) actions[kind] = (actions[kind] ?? 0) + 1;
       s = reduce(s, c, a);
     }
-    endings[s.ending!] = (endings[s.ending!] ?? 0) + 1;
-    scores.add(s.finalScore ?? 0);
+    final ending = s.ending ?? Ending.promoted;
+    endings[ending] = (endings[ending] ?? 0) + 1;
+    scores.add(s.finalScore ?? s.tierScores.last);
   }
   return SweepReport(endings, scores, actions);
 }

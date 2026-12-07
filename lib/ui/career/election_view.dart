@@ -90,7 +90,8 @@ class _ElectionResultViewState extends State<ElectionResultView> {
   @override
   void initState() {
     super.initState();
-    if (widget.ended.ending == null) {
+    if (widget.ended.ending == null &&
+        widget.ended.phase != WeekPhase.promotion) {
       throw StateError('Election result shown before the election');
     }
     _result = electionResult(widget.before, widget.content);
@@ -103,6 +104,8 @@ class _ElectionResultViewState extends State<ElectionResultView> {
     'endorsements' => 'Endorsements',
     'scandals' => 'Scandals',
     'populist' => 'Populist challenger',
+    'party' => 'Your party',
+    'debate' => 'The debate',
     'noise' => 'Luck on the night',
     _ => key,
   };
@@ -110,7 +113,10 @@ class _ElectionResultViewState extends State<ElectionResultView> {
   @override
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
-    final won = widget.ended.ending == Ending.promoted;
+    final won =
+        widget.ended.phase == WeekPhase.promotion ||
+        widget.ended.ending == Ending.completed ||
+        widget.ended.ending == Ending.promoted;
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),

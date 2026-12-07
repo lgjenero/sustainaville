@@ -7,9 +7,23 @@ import 'world.dart';
 part 'career.freezed.dart';
 part 'career.g.dart';
 
-enum WeekPhase { briefing, actions, meeting, vote, recap, election, ended }
+/// `promotion` follows an election won at tier 1 or 2; `debate` comes
+/// before the tier-3 election (Task 10).
+enum WeekPhase {
+  briefing,
+  actions,
+  meeting,
+  vote,
+  recap,
+  election,
+  promotion,
+  debate,
+  ended,
+}
 
-enum Ending { promoted, votedOut, disgraced }
+/// `promoted` ended M1 careers at tier 1; it is kept so their saves still
+/// load, but is never produced again. A won tier-3 election is `completed`.
+enum Ending { promoted, votedOut, disgraced, completed }
 
 /// Names must match `logKindNames` in content.dart.
 enum LogKind {
@@ -53,6 +67,15 @@ abstract class SimCharacter with _$SimCharacter {
     /// "f" or "m": the voice the name was written for. Null in careers
     /// saved before voices.
     String? voice,
+
+    /// The `SecretDef` id of the dirt they carry, if any.
+    String? secretId,
+
+    /// The `PartyDef` id of a tier-3 councillor.
+    String? partyId,
+
+    /// The `FactionDef` id they are tied to (donors and tier-2+ councillors).
+    String? factionId,
   }) = _SimCharacter;
 
   factory SimCharacter.fromJson(Map<String, dynamic> json) =>
@@ -118,6 +141,9 @@ abstract class Scandal with _$Scandal {
     required String evidenceId,
     required int severity,
     required int week,
+
+    /// The tier it broke at; only this tier's scandals weigh on its election.
+    @Default(1) int tier,
   }) = _Scandal;
 
   factory Scandal.fromJson(Map<String, dynamic> json) =>
@@ -144,6 +170,7 @@ abstract class Knowledge with _$Knowledge {
 
     /// -1 = never.
     @Default(-1) int leanKnownWeek,
+    @Default(false) bool secretKnown,
   }) = _Knowledge;
 
   factory Knowledge.fromJson(Map<String, dynamic> json) =>
@@ -250,6 +277,21 @@ abstract class CareerState with _$CareerState {
     Ending? ending,
     double? finalScore,
     @Default([]) List<String> codexUnlocked,
+
+    /// World-fixed score of each tier whose election was won, in order.
+    @Default([]) List<double> tierScores,
+
+    /// The player's standing with their party (tier 3).
+    @Default(60) int partyLoyalty,
+
+    /// The player's party, drawn at promotion to tier 3.
+    String? playerPartyId,
+
+    /// The rival was ruined and does not climb with the player.
+    @Default(false) bool rivalDestroyed,
+
+    /// Characters who left a chamber, in the order they left.
+    @Default([]) List<String> retiredIds,
   }) = _CareerState;
 
   factory CareerState.fromJson(Map<String, dynamic> json) =>

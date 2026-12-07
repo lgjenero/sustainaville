@@ -55,6 +55,15 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
     throw ArgumentError('legalMoves requires a meeting and a current bill');
   }
   final ch = _meetingCharacter(s);
+  // The journalist only talks (Task 4 adds what else can be said to them).
+  if (ch.id == s.journalistId) {
+    return const [
+      Move.appeal(),
+      Move.rapport(),
+      Move.leave(),
+      Move.outOfLine(),
+    ];
+  }
   return [
     const Move.appeal(),
     const Move.rapport(),

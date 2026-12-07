@@ -161,7 +161,8 @@ CareerState resolvePlayerVote(CareerState s, ContentPack c, bool playerYes) {
   if (wantsYes == playerYes) return s.copyWith(ious: called);
   final t = c.tunables;
   final creditor = s.characters.firstWhere((x) => x.id == iou.creditorId);
-  final opinion = creditor.role == 'donor'
+  // A donor stays one in retirement: their funding was public.
+  final opinion = creditor.donorId != null
       ? (s.resources.publicOpinion + t.brokenDonorPromiseOpinion).clamp(0, 100)
       : s.resources.publicOpinion;
   return s.copyWith(

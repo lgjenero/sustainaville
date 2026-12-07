@@ -52,6 +52,10 @@ PlayerAction _$PlayerActionFromJson(
           return HoldElection.fromJson(
             json
           );
+                case 'promote':
+          return Promote.fromJson(
+            json
+          );
         
           default:
             throw CheckedFromJsonException(
@@ -110,7 +114,7 @@ extension PlayerActionPatterns on PlayerAction {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( StartWeek value)?  startWeek,TResult Function( Meet value)?  meet,TResult Function( MakeMove value)?  move,TResult Function( Fundraise value)?  fundraise,TResult Function( GoPublic value)?  goPublic,TResult Function( ToVote value)?  toVote,TResult Function( CastVote value)?  castVote,TResult Function( NextWeek value)?  nextWeek,TResult Function( HoldElection value)?  holdElection,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( StartWeek value)?  startWeek,TResult Function( Meet value)?  meet,TResult Function( MakeMove value)?  move,TResult Function( Fundraise value)?  fundraise,TResult Function( GoPublic value)?  goPublic,TResult Function( ToVote value)?  toVote,TResult Function( CastVote value)?  castVote,TResult Function( NextWeek value)?  nextWeek,TResult Function( HoldElection value)?  holdElection,TResult Function( Promote value)?  promote,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case StartWeek() when startWeek != null:
@@ -122,7 +126,8 @@ return goPublic(_that);case ToVote() when toVote != null:
 return toVote(_that);case CastVote() when castVote != null:
 return castVote(_that);case NextWeek() when nextWeek != null:
 return nextWeek(_that);case HoldElection() when holdElection != null:
-return holdElection(_that);case _:
+return holdElection(_that);case Promote() when promote != null:
+return promote(_that);case _:
   return orElse();
 
 }
@@ -140,7 +145,7 @@ return holdElection(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( StartWeek value)  startWeek,required TResult Function( Meet value)  meet,required TResult Function( MakeMove value)  move,required TResult Function( Fundraise value)  fundraise,required TResult Function( GoPublic value)  goPublic,required TResult Function( ToVote value)  toVote,required TResult Function( CastVote value)  castVote,required TResult Function( NextWeek value)  nextWeek,required TResult Function( HoldElection value)  holdElection,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( StartWeek value)  startWeek,required TResult Function( Meet value)  meet,required TResult Function( MakeMove value)  move,required TResult Function( Fundraise value)  fundraise,required TResult Function( GoPublic value)  goPublic,required TResult Function( ToVote value)  toVote,required TResult Function( CastVote value)  castVote,required TResult Function( NextWeek value)  nextWeek,required TResult Function( HoldElection value)  holdElection,required TResult Function( Promote value)  promote,}){
 final _that = this;
 switch (_that) {
 case StartWeek():
@@ -152,7 +157,8 @@ return goPublic(_that);case ToVote():
 return toVote(_that);case CastVote():
 return castVote(_that);case NextWeek():
 return nextWeek(_that);case HoldElection():
-return holdElection(_that);}
+return holdElection(_that);case Promote():
+return promote(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -166,7 +172,7 @@ return holdElection(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( StartWeek value)?  startWeek,TResult? Function( Meet value)?  meet,TResult? Function( MakeMove value)?  move,TResult? Function( Fundraise value)?  fundraise,TResult? Function( GoPublic value)?  goPublic,TResult? Function( ToVote value)?  toVote,TResult? Function( CastVote value)?  castVote,TResult? Function( NextWeek value)?  nextWeek,TResult? Function( HoldElection value)?  holdElection,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( StartWeek value)?  startWeek,TResult? Function( Meet value)?  meet,TResult? Function( MakeMove value)?  move,TResult? Function( Fundraise value)?  fundraise,TResult? Function( GoPublic value)?  goPublic,TResult? Function( ToVote value)?  toVote,TResult? Function( CastVote value)?  castVote,TResult? Function( NextWeek value)?  nextWeek,TResult? Function( HoldElection value)?  holdElection,TResult? Function( Promote value)?  promote,}){
 final _that = this;
 switch (_that) {
 case StartWeek() when startWeek != null:
@@ -178,7 +184,8 @@ return goPublic(_that);case ToVote() when toVote != null:
 return toVote(_that);case CastVote() when castVote != null:
 return castVote(_that);case NextWeek() when nextWeek != null:
 return nextWeek(_that);case HoldElection() when holdElection != null:
-return holdElection(_that);case _:
+return holdElection(_that);case Promote() when promote != null:
+return promote(_that);case _:
   return null;
 
 }
@@ -195,7 +202,7 @@ return holdElection(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  startWeek,TResult Function( String characterId)?  meet,TResult Function( Move move)?  move,TResult Function( String donorId)?  fundraise,TResult Function( String campaignId)?  goPublic,TResult Function()?  toVote,TResult Function( bool yes)?  castVote,TResult Function()?  nextWeek,TResult Function()?  holdElection,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  startWeek,TResult Function( String characterId)?  meet,TResult Function( Move move)?  move,TResult Function( String donorId)?  fundraise,TResult Function( String campaignId)?  goPublic,TResult Function()?  toVote,TResult Function( bool yes)?  castVote,TResult Function()?  nextWeek,TResult Function()?  holdElection,TResult Function()?  promote,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case StartWeek() when startWeek != null:
 return startWeek();case Meet() when meet != null:
@@ -206,7 +213,8 @@ return goPublic(_that.campaignId);case ToVote() when toVote != null:
 return toVote();case CastVote() when castVote != null:
 return castVote(_that.yes);case NextWeek() when nextWeek != null:
 return nextWeek();case HoldElection() when holdElection != null:
-return holdElection();case _:
+return holdElection();case Promote() when promote != null:
+return promote();case _:
   return orElse();
 
 }
@@ -224,7 +232,7 @@ return holdElection();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  startWeek,required TResult Function( String characterId)  meet,required TResult Function( Move move)  move,required TResult Function( String donorId)  fundraise,required TResult Function( String campaignId)  goPublic,required TResult Function()  toVote,required TResult Function( bool yes)  castVote,required TResult Function()  nextWeek,required TResult Function()  holdElection,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  startWeek,required TResult Function( String characterId)  meet,required TResult Function( Move move)  move,required TResult Function( String donorId)  fundraise,required TResult Function( String campaignId)  goPublic,required TResult Function()  toVote,required TResult Function( bool yes)  castVote,required TResult Function()  nextWeek,required TResult Function()  holdElection,required TResult Function()  promote,}) {final _that = this;
 switch (_that) {
 case StartWeek():
 return startWeek();case Meet():
@@ -235,7 +243,8 @@ return goPublic(_that.campaignId);case ToVote():
 return toVote();case CastVote():
 return castVote(_that.yes);case NextWeek():
 return nextWeek();case HoldElection():
-return holdElection();}
+return holdElection();case Promote():
+return promote();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -249,7 +258,7 @@ return holdElection();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  startWeek,TResult? Function( String characterId)?  meet,TResult? Function( Move move)?  move,TResult? Function( String donorId)?  fundraise,TResult? Function( String campaignId)?  goPublic,TResult? Function()?  toVote,TResult? Function( bool yes)?  castVote,TResult? Function()?  nextWeek,TResult? Function()?  holdElection,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  startWeek,TResult? Function( String characterId)?  meet,TResult? Function( Move move)?  move,TResult? Function( String donorId)?  fundraise,TResult? Function( String campaignId)?  goPublic,TResult? Function()?  toVote,TResult? Function( bool yes)?  castVote,TResult? Function()?  nextWeek,TResult? Function()?  holdElection,TResult? Function()?  promote,}) {final _that = this;
 switch (_that) {
 case StartWeek() when startWeek != null:
 return startWeek();case Meet() when meet != null:
@@ -260,7 +269,8 @@ return goPublic(_that.campaignId);case ToVote() when toVote != null:
 return toVote();case CastVote() when castVote != null:
 return castVote(_that.yes);case NextWeek() when nextWeek != null:
 return nextWeek();case HoldElection() when holdElection != null:
-return holdElection();case _:
+return holdElection();case Promote() when promote != null:
+return promote();case _:
   return null;
 
 }
@@ -800,6 +810,45 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'PlayerAction.holdElection()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+@JsonSerializable()
+
+class Promote implements PlayerAction {
+  const Promote({ String? $type}): $type = $type ?? 'promote';
+  factory Promote.fromJson(Map<String, dynamic> json) => _$PromoteFromJson(json);
+
+
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PromoteToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is Promote);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'PlayerAction.promote()';
 }
 
 

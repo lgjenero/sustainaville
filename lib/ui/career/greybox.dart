@@ -252,6 +252,7 @@ String endingTitle(Ending e) => switch (e) {
   Ending.promoted => 'Promoted: the region awaits',
   Ending.votedOut => 'Voted out',
   Ending.disgraced => 'Disgraced',
+  Ending.completed => 'Career complete',
 };
 
 SimCharacter character(CareerState s, String id) =>

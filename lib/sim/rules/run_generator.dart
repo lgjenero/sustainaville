@@ -1,8 +1,17 @@
 import '../content/content.dart';
+import '../content/tunables.dart';
 import '../model/career.dart';
 import '../rng.dart';
 
 const _playerId = 'player';
+
+/// One bill slot per week of a [weeks]-week term: the rival's bill in week 2
+/// and every third week after, a crisis (or the player's bill) in week 3,
+/// the player's bill otherwise.
+List<String> billScheduleFor(int weeks) => [
+  for (var w = 1; w <= weeks; w++)
+    if (w == 3) 'crisisOrPlayer' else if (w % 3 == 2) 'rival' else 'player',
+];
 
 /// Builds a fresh tier-1 career deterministically from [seed].
 CareerState generateCareer({
@@ -44,7 +53,8 @@ CareerState generateCareer({
   final journalist = draw(rng.pick(byRole('journalist')));
   final donors = [
     for (final d in content.donorsFor(1))
-      draw(content.archetype(d.archetypeId)).copyWith(donorId: d.id),
+      draw(content.archetype(d.archetypeId))
+          .copyWith(donorId: d.id, factionId: d.factionId),
   ];
 
   const player = SimCharacter(
@@ -71,14 +81,7 @@ CareerState generateCareer({
     rivalId: rival.id,
     chiefId: chief.id,
     journalistId: journalist.id,
-    billSchedule: [
-      for (var w = 1; w <= t.weeksTier1; w++)
-        switch (w) {
-          2 => 'rival',
-          3 => 'crisisOrPlayer',
-          _ => 'player',
-        },
-    ],
+    billSchedule: billScheduleFor(t.weeksFor(1)),
     worldStart: content.worldStart(1),
     world: content.worldStart(1),
     worldTarget: content.worldTarget(1),

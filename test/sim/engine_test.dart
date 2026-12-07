@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/sim/content/tunables.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
@@ -308,12 +309,14 @@ void main() {
       week: pack.tunables.weeksTier1,
       log: const [LogEntry(kind: LogKind.billPassed, week: 1)],
     );
-    for (final (opinion, ending) in [
-      (100, Ending.promoted),
-      (0, Ending.votedOut),
+    for (final (tier, opinion, ending) in [
+      (3, 100, Ending.completed),
+      (1, 0, Ending.votedOut),
     ]) {
       final s = reduce(
         election.copyWith(
+          tier: tier,
+          week: pack.tunables.weeksFor(tier),
           resources: election.resources.copyWith(publicOpinion: opinion),
         ),
         pack,
@@ -324,9 +327,21 @@ void main() {
       expect(s.codexUnlocked, ['cap_and_trade']);
       expect(
         s.log.last.kind,
-        ending == Ending.promoted ? LogKind.electionWon : LogKind.electionLost,
+        ending == Ending.completed ? LogKind.electionWon : LogKind.electionLost,
       );
     }
+
+    // A tier-1 win is not an ending: no Codex yet.
+    final won = reduce(
+      election.copyWith(
+        resources: election.resources.copyWith(publicOpinion: 100),
+      ),
+      pack,
+      const PlayerAction.holdElection(),
+    );
+    expect(won.ending, isNull);
+    expect(won.phase, WeekPhase.promotion);
+    expect(won.codexUnlocked, isEmpty);
 
     // Disgrace: the journalist always publishes, and one story is enough.
     final sure = pack.copyWith(

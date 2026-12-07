@@ -52,6 +52,8 @@ void main() {
         'endorsements',
         'scandals',
         'populist',
+        'party',
+        'debate',
         'noise',
       });
       final sum = r.breakdown.values.fold<double>(0, (a, b) => a + b);

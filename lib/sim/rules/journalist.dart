@@ -30,7 +30,12 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
 
   final scandals = [
     ...out.scandals,
-    Scandal(evidenceId: target.id, severity: target.severity, week: out.week),
+    Scandal(
+      evidenceId: target.id,
+      severity: target.severity,
+      week: out.week,
+      tier: out.tier,
+    ),
   ];
   final total = scandals.fold<int>(0, (a, x) => a + x.severity);
   final disgraced = total >= t.disgraceSeverity;

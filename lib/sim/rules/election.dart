@@ -4,9 +4,10 @@ import '../content/content.dart';
 import '../model/career.dart';
 import '../rng.dart';
 
-/// The player's vote share at the tier-1 election, with each term listed in
-/// [breakdown] (the terms sum to `share`). A share of 50 or more wins.
-/// Reads the noise from `s.rngState` without advancing it.
+/// The player's vote share at the election ending the current tier, with
+/// each term listed in [breakdown] (the terms sum to `share`). A share of 50
+/// or more wins. Only scandals that broke at this tier count. Reads the noise
+/// from `s.rngState` without advancing it.
 ({double share, Map<String, double> breakdown}) electionResult(
   CareerState s,
   ContentPack c,
@@ -24,10 +25,25 @@ import '../rng.dart';
       t.electionMoneyCap.toDouble(),
     ),
     'endorsements': (s.endorsements.length * t.endorsementPoints).toDouble(),
-    'scandals': -(s.scandals.length * t.scandalElectionPenalty).toDouble(),
+    'scandals':
+        -(s.scandals.where((x) => x.tier == s.tier).length *
+                t.scandalElectionPenalty)
+            .toDouble(),
     'populist': populist ? -t.populistPenalty.toDouble() : 0,
+    'party': partyTerm(s, c),
+    'debate': debateTerm(s, c),
     'noise': (rng.nextDouble() * 2 - 1) * t.electionNoise,
   };
   final share = breakdown.values.fold<double>(0, (a, b) => a + b);
   return (share: share, breakdown: breakdown);
 }
+
+/// Tier 3: the party's backing, `(partyLoyalty - 50) x
+/// partyLoyaltyElectionFactor`. 0 below tier 3.
+double partyTerm(CareerState s, ContentPack c) => s.tier < 3
+    ? 0
+    : (s.partyLoyalty - 50) * c.tunables.partyLoyaltyElectionFactor;
+
+/// Tier 3: the debate's audience meter x `debateFactor`. Always 0 until the
+/// debate exists (Task 10 reads `s.debate?.meter` here); 0 below tier 3.
+double debateTerm(CareerState s, ContentPack c) => 0;

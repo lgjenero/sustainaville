@@ -32,8 +32,11 @@ sealed class PlayerAction with _$PlayerAction {
   /// recap -> next briefing, or election after the last week.
   const factory PlayerAction.nextWeek() = NextWeek;
 
-  /// election -> ended.
+  /// election -> promotion (a win at tier 1 or 2) or ended.
   const factory PlayerAction.holdElection() = HoldElection;
+
+  /// promotion -> briefing of the next tier.
+  const factory PlayerAction.promote() = Promote;
 
   factory PlayerAction.fromJson(Map<String, dynamic> json) =>
       _$PlayerActionFromJson(json);

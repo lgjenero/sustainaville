@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../sim/content/content.dart';
+import '../../sim/content/tunables.dart';
 import '../../sim/engine.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
@@ -22,7 +23,7 @@ class BriefingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = state;
-    final weeks = content.tunables.weeksTier1;
+    final weeks = content.tunables.weeksFor(s.tier);
     final slot = s.week - 1 < s.billSchedule.length
         ? s.billSchedule[s.week - 1]
         : null;

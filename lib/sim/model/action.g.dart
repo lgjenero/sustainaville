@@ -74,3 +74,10 @@ HoldElection _$HoldElectionFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$HoldElectionToJson(HoldElection instance) =>
     <String, dynamic>{'type': instance.$type};
+
+Promote _$PromoteFromJson(Map<String, dynamic> json) =>
+    Promote($type: json['type'] as String?);
+
+Map<String, dynamic> _$PromoteToJson(Promote instance) => <String, dynamic>{
+  'type': instance.$type,
+};

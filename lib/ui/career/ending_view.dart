@@ -58,6 +58,7 @@ class EndingView extends StatelessWidget {
             Ending.votedOut => 'The town chose someone else this time.',
             Ending.disgraced =>
               'The stories added up and you had to step down.',
+            Ending.completed => 'The country re-elected you. Career complete.',
             null => '',
           }),
           if (stories.isNotEmpty)

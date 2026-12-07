@@ -9,6 +9,7 @@ import '../../game/dialogue_store.dart';
 import '../../game/providers.dart';
 import '../../listen/listen_provider.dart';
 import '../../sim/content/content.dart';
+import '../../sim/content/tunables.dart';
 import '../../sim/engine.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
@@ -113,7 +114,7 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
     } else if (s == null || c == null) {
       body = const Center(child: CircularProgressIndicator());
     } else {
-      title = 'Week ${s.week} of ${c.tunables.weeksTier1}';
+      title = 'Week ${s.week} of ${c.tunables.weeksFor(s.tier)}';
       body = _body(s, c);
     }
     return Greybox(
@@ -122,6 +123,36 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
         body: SafeArea(
           child: AbsorbPointer(absorbing: _busy, child: body),
         ),
+      ),
+    );
+  }
+
+  /// Greybox promotion card: the tier's result and the way up.
+  Widget _promotion(CareerState s, List<PlayerAction> actions) {
+    final tt = Theme.of(context).textTheme;
+    final score = s.tierScores.isEmpty ? 0 : s.tierScores.last.round();
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('Promoted', style: tt.headlineMedium),
+          const SizedBox(height: 12),
+          Text('World fixed this term: $score%'),
+          const SizedBox(height: 24),
+          for (final a in actions.whereType<Promote>())
+            FilledButton(
+              onPressed: () {
+                // The next tier counts its weeks and its election afresh.
+                setState(() {
+                  _beforeElection = null;
+                  _electionSeen = false;
+                  _rollCallWeek = null;
+                });
+                _dispatch(a);
+              },
+              child: Text('Go up to tier ${s.tier + 1}'),
+            ),
+        ],
       ),
     );
   }
@@ -193,6 +224,19 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
             _dispatch(a);
           },
         );
+      case WeekPhase.promotion:
+        final before = _beforeElection;
+        if (before != null && !_electionSeen) {
+          return ElectionResultView(
+            before: before,
+            ended: s,
+            content: c,
+            onContinue: () => setState(() => _electionSeen = true),
+          );
+        }
+        return _promotion(s, actions);
+      case WeekPhase.debate:
+        return const Center(child: Text('The debate is not ready yet.'));
       case WeekPhase.ended:
         final before = _beforeElection;
         final heldElection = s.log.any(
