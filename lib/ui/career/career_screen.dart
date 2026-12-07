@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../game/ai_bootstrap.dart';
 import '../../game/ai_status.dart';
+import '../../game/dialogue_store.dart';
 import '../../game/providers.dart';
 import '../../listen/listen_provider.dart';
 import '../../sim/content/content.dart';
@@ -122,6 +123,7 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
 
   Widget _body(CareerState s, ContentPack c) {
     final actions = legalActions(s, c);
+    final dialogue = ref.watch(dialogueProvider).value ?? const DialogueStore();
     switch (s.phase) {
       case WeekPhase.briefing:
         return BriefingView(state: s, content: c, onAction: _dispatch);
@@ -143,6 +145,7 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
           content: c,
           actions: actions,
           onAction: _dispatch,
+          dialogue: dialogue,
         );
       case WeekPhase.meeting:
         return MeetingView(
@@ -173,6 +176,7 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
           content: c,
           actions: actions,
           onAction: _dispatch,
+          dialogue: dialogue,
         );
       case WeekPhase.election:
         return ElectionView(

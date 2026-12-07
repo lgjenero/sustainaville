@@ -94,6 +94,30 @@ void main() {
     );
     expect(c.read(aiStatusProvider), AiStatus.ready);
 
+    // Run-start flavour: the first two councillors' bios, re-voiced in the
+    // background (each falls back to the hand-written bio when it fails).
+    final cast = [
+      for (final ch in c.read(careerProvider).requireValue!.characters)
+        if (ch.role == 'councillor') ch,
+    ].take(2).toList();
+    final flavourClock = Stopwatch()..start();
+    final bioEnd = DateTime.now().add(const Duration(seconds: 60));
+    while (cast.any(
+          (ch) => c.read(dialogueProvider).requireValue[bioKey(ch.id)] == null,
+        ) &&
+        DateTime.now().isBefore(bioEnd)) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    for (final ch in cast) {
+      final stored = c.read(dialogueProvider).requireValue[bioKey(ch.id)];
+      print(
+        'AI_BIO ${ch.name} (${ch.archetypeId}) after '
+        '${flavourClock.elapsed.inSeconds}s\n'
+        '  hand-written: ${ch.bio}\n'
+        '  re-voiced: ${stored ?? '(none stored: fell back)'}',
+      );
+    }
+
     await tap(tester, find.text('Start week'));
     final meet = find.byWidgetPredicate(
       (w) =>

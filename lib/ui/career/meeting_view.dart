@@ -316,7 +316,13 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Header(state: s, content: c, meeting: meeting, character: ch),
+        _Header(
+          state: s,
+          content: c,
+          meeting: meeting,
+          character: ch,
+          bio: dialogue.bioOf(ch),
+        ),
         Expanded(
           child: SingleChildScrollView(
             reverse: true,
@@ -537,12 +543,16 @@ class _Header extends StatelessWidget {
     required this.content,
     required this.meeting,
     required this.character,
+    required this.bio,
   });
 
   final CareerState state;
   final ContentPack content;
   final MeetingState meeting;
   final SimCharacter character;
+
+  /// The character's bio: re-voiced when stored, else hand-written.
+  final String bio;
 
   @override
   Widget build(BuildContext context) {
@@ -557,7 +567,7 @@ class _Header extends StatelessWidget {
         children: [
           Text(nameWithRole(s, ch), style: tt.titleLarge),
           Text(
-            '${content.archetype(ch.archetypeId).title}. ${ch.bio}',
+            '${content.archetype(ch.archetypeId).title}. $bio',
             style: tt.bodySmall,
           ),
           const SizedBox(height: 4),

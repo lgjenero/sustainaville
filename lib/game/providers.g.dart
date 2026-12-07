@@ -206,7 +206,7 @@ final class DialogueNotifierProvider
   DialogueNotifier create() => DialogueNotifier();
 }
 
-String _$dialogueNotifierHash() => r'7b1699a53b9502c28d8c971a14ba9f88a105719a';
+String _$dialogueNotifierHash() => r'4474beb4181288c500d131a9d5d1b76f8e2c020c';
 
 /// AI-written lines of the current career, saved beside it in
 /// `dialogue.json` and cleared with it.

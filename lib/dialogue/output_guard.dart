@@ -197,6 +197,14 @@ int? _value(List<String> run) {
   return total + current;
 }
 
+/// The values of the spelled-out numbers in [text] ("forty" is 40), so a
+/// text's own numbers can be cleared for a rewording of it. Vague plurals
+/// ("hundreds") have no value and are left out.
+Set<int> spelledNumbers(String text) => {
+  for (final run in _numberRuns(text))
+    if (!(run.length == 1 && run.single == 'k')) ?_value(run),
+};
+
 /// Whether every spelled-out number in [text] has a value code cleared, and
 /// any "per cent" comes with a cleared percentage.
 bool _numberWordsCleared(String text, ReplyFacts f) {

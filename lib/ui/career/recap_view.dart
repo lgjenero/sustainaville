@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../game/dialogue_store.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
@@ -13,6 +14,7 @@ class RecapView extends StatelessWidget {
     required this.content,
     required this.actions,
     required this.onAction,
+    this.dialogue = const DialogueStore(),
     super.key,
   });
 
@@ -20,6 +22,9 @@ class RecapView extends StatelessWidget {
   final ContentPack content;
   final List<PlayerAction> actions;
   final ValueChanged<PlayerAction> onAction;
+
+  /// AI-written text of the career: the week's news, reworded once stored.
+  final DialogueStore dialogue;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +46,8 @@ class RecapView extends StatelessWidget {
                 (e.kind == LogKind.billPassed || e.kind == LogKind.billFailed)))
           e,
     ];
+    final eventId = s.currentEventId;
+    final news = eventId == null ? null : c.event(eventId);
     final record = s.log
         .where(
           (e) =>
@@ -78,7 +85,14 @@ class RecapView extends StatelessWidget {
           Section(
             title: 'This week',
             children: [
-              if (happened.isEmpty) const Text('A quiet week.'),
+              if (news != null) ...[
+                Text(
+                  'In the news: ${news.title}',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Text(dialogue.newsOf(s.week, news)),
+              ],
+              if (happened.isEmpty && news == null) const Text('A quiet week.'),
               for (final e in happened) LogLine(entry: e, state: s, content: c),
             ],
           ),

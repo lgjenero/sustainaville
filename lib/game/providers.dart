@@ -178,6 +178,9 @@ class DialogueNotifier extends _$DialogueNotifier {
     return repo.loadDialogue();
   }
 
+  /// The store, once loaded.
+  Future<DialogueStore> get loaded => future;
+
   /// Adds [entries] for the career of [generation]
   /// ([CareerNotifier.generation]) and saves them. Runs on the career's
   /// queue, so it never races a clear; dropped when that career is no

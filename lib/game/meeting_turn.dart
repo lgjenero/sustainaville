@@ -27,6 +27,7 @@ import '../voice/voice_provider.dart';
 import 'ai_status.dart';
 import 'dialogue_store.dart';
 import 'providers.dart';
+import 'turn_gate.dart';
 
 part 'meeting_turn.g.dart';
 
@@ -43,6 +44,7 @@ Future<MeetingTurn> meetingTurn(Ref ref) async {
     onModelFailed: () =>
         ref.read(aiStatusProvider.notifier).set(AiStatus.failed),
     speech: _VoiceSpeech(ref.watch(voiceProvider.notifier), content),
+    turns: ref.watch(turnGateProvider),
   );
   ref.onDispose(turn.dispose);
   return turn;
@@ -107,7 +109,9 @@ class MeetingTurn {
     required this.aiStatus,
     void Function()? onModelFailed,
     this.speech,
-  }) : _health = _EngineHealth(onModelFailed);
+    TurnGate? turns,
+  }) : turns = turns ?? TurnGate(),
+       _health = _EngineHealth(onModelFailed);
 
   final LlmClient llm;
   final ContentPack content;
@@ -117,6 +121,9 @@ class MeetingTurn {
 
   /// Says each line on [sentences] aloud; silenced by [cancel].
   final MeetingSpeech? speech;
+
+  /// Busy while a turn runs, so background model work waits.
+  final TurnGate turns;
 
   /// Engine failures in a row; gives the model up (onModelFailed) after
   /// two, so the game drops to no-model mode.
@@ -211,11 +218,11 @@ class MeetingTurn {
     await _reply(result.$1, result.$2, token, generation);
   }
 
-  /// Runs [turn], then in debug builds logs the process's memory: each model
-  /// call has been seen to grow it by tens of megabytes.
+  /// Runs [turn] through [turns], then in debug builds logs the process's
+  /// memory: each model call has been seen to grow it by tens of megabytes.
   Future<T> _watchingMemory<T>(Future<T> Function() turn) async {
     try {
-      return await turn();
+      return await turns.run(turn);
     } finally {
       assert(() {
         log(

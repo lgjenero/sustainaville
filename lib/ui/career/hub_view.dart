@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../game/dialogue_store.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
@@ -18,6 +19,7 @@ class HubView extends StatelessWidget {
     required this.content,
     required this.actions,
     required this.onAction,
+    this.dialogue = const DialogueStore(),
     super.key,
   });
 
@@ -25,6 +27,9 @@ class HubView extends StatelessWidget {
   final ContentPack content;
   final List<PlayerAction> actions;
   final ValueChanged<PlayerAction> onAction;
+
+  /// AI-written text of the career: shown where stored.
+  final DialogueStore dialogue;
 
   Future<void> _pick(
     BuildContext context,
@@ -43,7 +48,7 @@ class HubView extends StatelessWidget {
     final toVote = actions.whereType<ToVote>();
 
     final left = <Widget>[
-      _NewsCard(state: s, content: c),
+      _NewsCard(state: s, content: c, dialogue: dialogue),
       _BillCard(state: s, content: c),
       _WorldCard(state: s),
       _ResourcesCard(state: s),
@@ -197,9 +202,14 @@ class VoteBoard extends StatelessWidget {
 }
 
 class _NewsCard extends StatelessWidget {
-  const _NewsCard({required this.state, required this.content});
+  const _NewsCard({
+    required this.state,
+    required this.content,
+    required this.dialogue,
+  });
   final CareerState state;
   final ContentPack content;
+  final DialogueStore dialogue;
 
   @override
   Widget build(BuildContext context) {
@@ -209,7 +219,7 @@ class _NewsCard extends StatelessWidget {
     return Section(
       title: 'News: ${e.title}',
       children: [
-        Text(e.text),
+        Text(dialogue.newsOf(state.week, e)),
         if (e.statEffects.isNotEmpty) Text(effectsText(e.statEffects)),
         if (e.opinionDelta != 0)
           Text('Public opinion ${signed(e.opinionDelta)}'),
