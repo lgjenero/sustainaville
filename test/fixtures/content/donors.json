@@ -1,0 +1,25 @@
+[
+  {
+    "id": "developer_clean",
+    "archetypeId": "developer_donor",
+    "amount": 5,
+    "strings": false,
+    "dirty": false
+  },
+  {
+    "id": "developer_strings",
+    "archetypeId": "developer_donor",
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "growth"
+  },
+  {
+    "id": "developer_dirty",
+    "archetypeId": "developer_donor",
+    "amount": 15,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "green"
+  }
+]

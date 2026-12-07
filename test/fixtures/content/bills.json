@@ -1,0 +1,55 @@
+[
+  {
+    "id": "clean_energy",
+    "title": "Clean Energy Act",
+    "sponsor": "player",
+    "clausePool": [
+      "solar_grid",
+      "factory_retrofit",
+      "smoke_filters",
+      "rider_park"
+    ],
+    "minClauses": 2,
+    "maxClauses": 4,
+    "publicSupport": 55
+  },
+  {
+    "id": "transit",
+    "title": "Transit Act",
+    "sponsor": "player",
+    "clausePool": [
+      "bus_lanes",
+      "rider_rebate",
+      "smoke_filters"
+    ],
+    "minClauses": 1,
+    "maxClauses": 3,
+    "publicSupport": 50
+  },
+  {
+    "id": "growth_plan",
+    "title": "Growth Plan",
+    "sponsor": "rival",
+    "clausePool": [
+      "housing_build",
+      "rent_cap",
+      "wetland_restore"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 45
+  },
+  {
+    "id": "flood_response",
+    "title": "Flood Response",
+    "sponsor": "crisis",
+    "clausePool": [
+      "flood_barrier",
+      "wetland_restore"
+    ],
+    "minClauses": 1,
+    "maxClauses": 2,
+    "publicSupport": 60,
+    "requiresEventTag": "flood"
+  }
+]

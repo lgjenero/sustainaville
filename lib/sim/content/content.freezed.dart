@@ -1,0 +1,3090 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'content.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$PriceDef {
+
+ String get kind; String? get tag; String? get riderClauseId; int? get amount; int? get threshold;
+/// Create a copy of PriceDef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PriceDefCopyWith<PriceDef> get copyWith => _$PriceDefCopyWithImpl<PriceDef>(this as PriceDef, _$identity);
+
+  /// Serializes this PriceDef to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PriceDef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PriceDef&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.tag, _this.tag) || other.tag == _this.tag)&&(identical(other.riderClauseId, _this.riderClauseId) || other.riderClauseId == _this.riderClauseId)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.threshold, _this.threshold) || other.threshold == _this.threshold));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PriceDef;
+  return Object.hash(runtimeType,_this.kind,_this.tag,_this.riderClauseId,_this.amount,_this.threshold);
+}
+
+@override
+String toString() {
+  final _this = this as PriceDef;
+  return 'PriceDef(kind: ${_this.kind}, tag: ${_this.tag}, riderClauseId: ${_this.riderClauseId}, amount: ${_this.amount}, threshold: ${_this.threshold})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PriceDefCopyWith<$Res>  {
+  factory $PriceDefCopyWith(PriceDef value, $Res Function(PriceDef) _then) = _$PriceDefCopyWithImpl;
+@useResult
+$Res call({
+ String kind, String? tag, String? riderClauseId, int? amount, int? threshold
+});
+
+
+
+
+}
+/// @nodoc
+class _$PriceDefCopyWithImpl<$Res>
+    implements $PriceDefCopyWith<$Res> {
+  _$PriceDefCopyWithImpl(this._self, this._then);
+
+  final PriceDef _self;
+  final $Res Function(PriceDef) _then;
+
+/// Create a copy of PriceDef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? kind = null,Object? tag = freezed,Object? riderClauseId = freezed,Object? amount = freezed,Object? threshold = freezed,}) {
+  return _then(PriceDef(
+kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as String,tag: freezed == tag ? _self.tag : tag // ignore: cast_nullable_to_non_nullable
+as String?,riderClauseId: freezed == riderClauseId ? _self.riderClauseId : riderClauseId // ignore: cast_nullable_to_non_nullable
+as String?,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as int?,threshold: freezed == threshold ? _self.threshold : threshold // ignore: cast_nullable_to_non_nullable
+as int?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PriceDef].
+extension PriceDefPatterns on PriceDef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PriceDef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PriceDef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PriceDef value)  $default,){
+final _that = this;
+switch (_that) {
+case _PriceDef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PriceDef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PriceDef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String kind,  String? tag,  String? riderClauseId,  int? amount,  int? threshold)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PriceDef() when $default != null:
+return $default(_that.kind,_that.tag,_that.riderClauseId,_that.amount,_that.threshold);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String kind,  String? tag,  String? riderClauseId,  int? amount,  int? threshold)  $default,) {final _that = this;
+switch (_that) {
+case _PriceDef():
+return $default(_that.kind,_that.tag,_that.riderClauseId,_that.amount,_that.threshold);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String kind,  String? tag,  String? riderClauseId,  int? amount,  int? threshold)?  $default,) {final _that = this;
+switch (_that) {
+case _PriceDef() when $default != null:
+return $default(_that.kind,_that.tag,_that.riderClauseId,_that.amount,_that.threshold);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _PriceDef implements PriceDef {
+  const _PriceDef({required this.kind, this.tag, this.riderClauseId, this.amount, this.threshold});
+  factory _PriceDef.fromJson(Map<String, dynamic> json) => _$PriceDefFromJson(json);
+
+@override final  String kind;
+@override final  String? tag;
+@override final  String? riderClauseId;
+@override final  int? amount;
+@override final  int? threshold;
+
+/// Create a copy of PriceDef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PriceDefCopyWith<_PriceDef> get copyWith => __$PriceDefCopyWithImpl<_PriceDef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PriceDefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PriceDef&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.tag, tag) || other.tag == tag)&&(identical(other.riderClauseId, riderClauseId) || other.riderClauseId == riderClauseId)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.threshold, threshold) || other.threshold == threshold));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,kind,tag,riderClauseId,amount,threshold);
+}
+
+@override
+String toString() {
+    return 'PriceDef(kind: $kind, tag: $tag, riderClauseId: $riderClauseId, amount: $amount, threshold: $threshold)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PriceDefCopyWith<$Res> implements $PriceDefCopyWith<$Res> {
+  factory _$PriceDefCopyWith(_PriceDef value, $Res Function(_PriceDef) _then) = __$PriceDefCopyWithImpl;
+@override @useResult
+$Res call({
+ String kind, String? tag, String? riderClauseId, int? amount, int? threshold
+});
+
+
+
+
+}
+/// @nodoc
+class __$PriceDefCopyWithImpl<$Res>
+    implements _$PriceDefCopyWith<$Res> {
+  __$PriceDefCopyWithImpl(this._self, this._then);
+
+  final _PriceDef _self;
+  final $Res Function(_PriceDef) _then;
+
+/// Create a copy of PriceDef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? kind = null,Object? tag = freezed,Object? riderClauseId = freezed,Object? amount = freezed,Object? threshold = freezed,}) {
+  return _then(_PriceDef(
+kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as String,tag: freezed == tag ? _self.tag : tag // ignore: cast_nullable_to_non_nullable
+as String?,riderClauseId: freezed == riderClauseId ? _self.riderClauseId : riderClauseId // ignore: cast_nullable_to_non_nullable
+as String?,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as int?,threshold: freezed == threshold ? _self.threshold : threshold // ignore: cast_nullable_to_non_nullable
+as int?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$Archetype {
+
+ String get id; String get title; String get role; Map<String, int> get agenda; List<PriceDef> get prices; List<String> get fears; bool get incorruptible; int get patience; List<String> get namePool; List<String> get bioPool;
+/// Create a copy of Archetype
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ArchetypeCopyWith<Archetype> get copyWith => _$ArchetypeCopyWithImpl<Archetype>(this as Archetype, _$identity);
+
+  /// Serializes this Archetype to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Archetype;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Archetype&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.agenda, _this.agenda)&&const DeepCollectionEquality().equals(other.prices, _this.prices)&&const DeepCollectionEquality().equals(other.fears, _this.fears)&&(identical(other.incorruptible, _this.incorruptible) || other.incorruptible == _this.incorruptible)&&(identical(other.patience, _this.patience) || other.patience == _this.patience)&&const DeepCollectionEquality().equals(other.namePool, _this.namePool)&&const DeepCollectionEquality().equals(other.bioPool, _this.bioPool));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Archetype;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.role,const DeepCollectionEquality().hash(_this.agenda),const DeepCollectionEquality().hash(_this.prices),const DeepCollectionEquality().hash(_this.fears),_this.incorruptible,_this.patience,const DeepCollectionEquality().hash(_this.namePool),const DeepCollectionEquality().hash(_this.bioPool));
+}
+
+@override
+String toString() {
+  final _this = this as Archetype;
+  return 'Archetype(id: ${_this.id}, title: ${_this.title}, role: ${_this.role}, agenda: ${_this.agenda}, prices: ${_this.prices}, fears: ${_this.fears}, incorruptible: ${_this.incorruptible}, patience: ${_this.patience}, namePool: ${_this.namePool}, bioPool: ${_this.bioPool})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ArchetypeCopyWith<$Res>  {
+  factory $ArchetypeCopyWith(Archetype value, $Res Function(Archetype) _then) = _$ArchetypeCopyWithImpl;
+@useResult
+$Res call({
+ String id, String title, String role, Map<String, int> agenda, List<PriceDef> prices, List<String> fears, bool incorruptible, int patience, List<String> namePool, List<String> bioPool
+});
+
+
+
+
+}
+/// @nodoc
+class _$ArchetypeCopyWithImpl<$Res>
+    implements $ArchetypeCopyWith<$Res> {
+  _$ArchetypeCopyWithImpl(this._self, this._then);
+
+  final Archetype _self;
+  final $Res Function(Archetype) _then;
+
+/// Create a copy of Archetype
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? role = null,Object? agenda = null,Object? prices = null,Object? fears = null,Object? incorruptible = null,Object? patience = null,Object? namePool = null,Object? bioPool = null,}) {
+  return _then(Archetype(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as String,agenda: null == agenda ? _self.agenda : agenda // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,prices: null == prices ? _self.prices : prices // ignore: cast_nullable_to_non_nullable
+as List<PriceDef>,fears: null == fears ? _self.fears : fears // ignore: cast_nullable_to_non_nullable
+as List<String>,incorruptible: null == incorruptible ? _self.incorruptible : incorruptible // ignore: cast_nullable_to_non_nullable
+as bool,patience: null == patience ? _self.patience : patience // ignore: cast_nullable_to_non_nullable
+as int,namePool: null == namePool ? _self.namePool : namePool // ignore: cast_nullable_to_non_nullable
+as List<String>,bioPool: null == bioPool ? _self.bioPool : bioPool // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [Archetype].
+extension ArchetypePatterns on Archetype {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Archetype value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Archetype() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Archetype value)  $default,){
+final _that = this;
+switch (_that) {
+case _Archetype():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Archetype value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Archetype() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String role,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<String> namePool,  List<String> bioPool)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Archetype() when $default != null:
+return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String role,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<String> namePool,  List<String> bioPool)  $default,) {final _that = this;
+switch (_that) {
+case _Archetype():
+return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String role,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<String> namePool,  List<String> bioPool)?  $default,) {final _that = this;
+switch (_that) {
+case _Archetype() when $default != null:
+return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Archetype implements Archetype {
+  const _Archetype({required this.id, required this.title, required this.role,  Map<String, int> agenda = const {},  List<PriceDef> prices = const [],  List<String> fears = const [], this.incorruptible = false, this.patience = 3,  List<String> namePool = const [],  List<String> bioPool = const []}): _agenda = agenda,_prices = prices,_fears = fears,_namePool = namePool,_bioPool = bioPool;
+  factory _Archetype.fromJson(Map<String, dynamic> json) => _$ArchetypeFromJson(json);
+
+@override final  String id;
+@override final  String title;
+@override final  String role;
+ final  Map<String, int> _agenda;
+@override@JsonKey() Map<String, int> get agenda {
+  if (_agenda is EqualUnmodifiableMapView) return _agenda;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_agenda);
+}
+
+ final  List<PriceDef> _prices;
+@override@JsonKey() List<PriceDef> get prices {
+  if (_prices is EqualUnmodifiableListView) return _prices;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_prices);
+}
+
+ final  List<String> _fears;
+@override@JsonKey() List<String> get fears {
+  if (_fears is EqualUnmodifiableListView) return _fears;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_fears);
+}
+
+@override@JsonKey() final  bool incorruptible;
+@override@JsonKey() final  int patience;
+ final  List<String> _namePool;
+@override@JsonKey() List<String> get namePool {
+  if (_namePool is EqualUnmodifiableListView) return _namePool;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_namePool);
+}
+
+ final  List<String> _bioPool;
+@override@JsonKey() List<String> get bioPool {
+  if (_bioPool is EqualUnmodifiableListView) return _bioPool;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_bioPool);
+}
+
+
+/// Create a copy of Archetype
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ArchetypeCopyWith<_Archetype> get copyWith => __$ArchetypeCopyWithImpl<_Archetype>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ArchetypeToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Archetype&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.agenda, _agenda)&&const DeepCollectionEquality().equals(other.prices, _prices)&&const DeepCollectionEquality().equals(other.fears, _fears)&&(identical(other.incorruptible, incorruptible) || other.incorruptible == incorruptible)&&(identical(other.patience, patience) || other.patience == patience)&&const DeepCollectionEquality().equals(other.namePool, _namePool)&&const DeepCollectionEquality().equals(other.bioPool, _bioPool));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,title,role,const DeepCollectionEquality().hash(_agenda),const DeepCollectionEquality().hash(_prices),const DeepCollectionEquality().hash(_fears),incorruptible,patience,const DeepCollectionEquality().hash(_namePool),const DeepCollectionEquality().hash(_bioPool));
+}
+
+@override
+String toString() {
+    return 'Archetype(id: $id, title: $title, role: $role, agenda: $agenda, prices: $prices, fears: $fears, incorruptible: $incorruptible, patience: $patience, namePool: $namePool, bioPool: $bioPool)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ArchetypeCopyWith<$Res> implements $ArchetypeCopyWith<$Res> {
+  factory _$ArchetypeCopyWith(_Archetype value, $Res Function(_Archetype) _then) = __$ArchetypeCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String title, String role, Map<String, int> agenda, List<PriceDef> prices, List<String> fears, bool incorruptible, int patience, List<String> namePool, List<String> bioPool
+});
+
+
+
+
+}
+/// @nodoc
+class __$ArchetypeCopyWithImpl<$Res>
+    implements _$ArchetypeCopyWith<$Res> {
+  __$ArchetypeCopyWithImpl(this._self, this._then);
+
+  final _Archetype _self;
+  final $Res Function(_Archetype) _then;
+
+/// Create a copy of Archetype
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? role = null,Object? agenda = null,Object? prices = null,Object? fears = null,Object? incorruptible = null,Object? patience = null,Object? namePool = null,Object? bioPool = null,}) {
+  return _then(_Archetype(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as String,agenda: null == agenda ? _self._agenda : agenda // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,prices: null == prices ? _self._prices : prices // ignore: cast_nullable_to_non_nullable
+as List<PriceDef>,fears: null == fears ? _self._fears : fears // ignore: cast_nullable_to_non_nullable
+as List<String>,incorruptible: null == incorruptible ? _self.incorruptible : incorruptible // ignore: cast_nullable_to_non_nullable
+as bool,patience: null == patience ? _self.patience : patience // ignore: cast_nullable_to_non_nullable
+as int,namePool: null == namePool ? _self._namePool : namePool // ignore: cast_nullable_to_non_nullable
+as List<String>,bioPool: null == bioPool ? _self._bioPool : bioPool // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$ClauseDef {
+
+ String get id; String get title; String get text; Map<Stat, double> get effects; Map<String, int> get tags; int get budgetCost; bool get isRider; String? get crisisTag;
+/// Create a copy of ClauseDef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ClauseDefCopyWith<ClauseDef> get copyWith => _$ClauseDefCopyWithImpl<ClauseDef>(this as ClauseDef, _$identity);
+
+  /// Serializes this ClauseDef to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ClauseDef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClauseDef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.text, _this.text) || other.text == _this.text)&&const DeepCollectionEquality().equals(other.effects, _this.effects)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&(identical(other.budgetCost, _this.budgetCost) || other.budgetCost == _this.budgetCost)&&(identical(other.isRider, _this.isRider) || other.isRider == _this.isRider)&&(identical(other.crisisTag, _this.crisisTag) || other.crisisTag == _this.crisisTag));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ClauseDef;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.text,const DeepCollectionEquality().hash(_this.effects),const DeepCollectionEquality().hash(_this.tags),_this.budgetCost,_this.isRider,_this.crisisTag);
+}
+
+@override
+String toString() {
+  final _this = this as ClauseDef;
+  return 'ClauseDef(id: ${_this.id}, title: ${_this.title}, text: ${_this.text}, effects: ${_this.effects}, tags: ${_this.tags}, budgetCost: ${_this.budgetCost}, isRider: ${_this.isRider}, crisisTag: ${_this.crisisTag})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ClauseDefCopyWith<$Res>  {
+  factory $ClauseDefCopyWith(ClauseDef value, $Res Function(ClauseDef) _then) = _$ClauseDefCopyWithImpl;
+@useResult
+$Res call({
+ String id, String title, String text, Map<Stat, double> effects, Map<String, int> tags, int budgetCost, bool isRider, String? crisisTag
+});
+
+
+
+
+}
+/// @nodoc
+class _$ClauseDefCopyWithImpl<$Res>
+    implements $ClauseDefCopyWith<$Res> {
+  _$ClauseDefCopyWithImpl(this._self, this._then);
+
+  final ClauseDef _self;
+  final $Res Function(ClauseDef) _then;
+
+/// Create a copy of ClauseDef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? text = null,Object? effects = null,Object? tags = null,Object? budgetCost = null,Object? isRider = null,Object? crisisTag = freezed,}) {
+  return _then(ClauseDef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String,effects: null == effects ? _self.effects : effects // ignore: cast_nullable_to_non_nullable
+as Map<Stat, double>,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,budgetCost: null == budgetCost ? _self.budgetCost : budgetCost // ignore: cast_nullable_to_non_nullable
+as int,isRider: null == isRider ? _self.isRider : isRider // ignore: cast_nullable_to_non_nullable
+as bool,crisisTag: freezed == crisisTag ? _self.crisisTag : crisisTag // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ClauseDef].
+extension ClauseDefPatterns on ClauseDef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ClauseDef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ClauseDef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ClauseDef value)  $default,){
+final _that = this;
+switch (_that) {
+case _ClauseDef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ClauseDef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ClauseDef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String text,  Map<Stat, double> effects,  Map<String, int> tags,  int budgetCost,  bool isRider,  String? crisisTag)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ClauseDef() when $default != null:
+return $default(_that.id,_that.title,_that.text,_that.effects,_that.tags,_that.budgetCost,_that.isRider,_that.crisisTag);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String text,  Map<Stat, double> effects,  Map<String, int> tags,  int budgetCost,  bool isRider,  String? crisisTag)  $default,) {final _that = this;
+switch (_that) {
+case _ClauseDef():
+return $default(_that.id,_that.title,_that.text,_that.effects,_that.tags,_that.budgetCost,_that.isRider,_that.crisisTag);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String text,  Map<Stat, double> effects,  Map<String, int> tags,  int budgetCost,  bool isRider,  String? crisisTag)?  $default,) {final _that = this;
+switch (_that) {
+case _ClauseDef() when $default != null:
+return $default(_that.id,_that.title,_that.text,_that.effects,_that.tags,_that.budgetCost,_that.isRider,_that.crisisTag);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ClauseDef implements ClauseDef {
+  const _ClauseDef({required this.id, required this.title, required this.text,  Map<Stat, double> effects = const {},  Map<String, int> tags = const {}, this.budgetCost = 0, this.isRider = false, this.crisisTag}): _effects = effects,_tags = tags;
+  factory _ClauseDef.fromJson(Map<String, dynamic> json) => _$ClauseDefFromJson(json);
+
+@override final  String id;
+@override final  String title;
+@override final  String text;
+ final  Map<Stat, double> _effects;
+@override@JsonKey() Map<Stat, double> get effects {
+  if (_effects is EqualUnmodifiableMapView) return _effects;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_effects);
+}
+
+ final  Map<String, int> _tags;
+@override@JsonKey() Map<String, int> get tags {
+  if (_tags is EqualUnmodifiableMapView) return _tags;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_tags);
+}
+
+@override@JsonKey() final  int budgetCost;
+@override@JsonKey() final  bool isRider;
+@override final  String? crisisTag;
+
+/// Create a copy of ClauseDef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ClauseDefCopyWith<_ClauseDef> get copyWith => __$ClauseDefCopyWithImpl<_ClauseDef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ClauseDefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClauseDef&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other.effects, _effects)&&const DeepCollectionEquality().equals(other.tags, _tags)&&(identical(other.budgetCost, budgetCost) || other.budgetCost == budgetCost)&&(identical(other.isRider, isRider) || other.isRider == isRider)&&(identical(other.crisisTag, crisisTag) || other.crisisTag == crisisTag));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,title,text,const DeepCollectionEquality().hash(_effects),const DeepCollectionEquality().hash(_tags),budgetCost,isRider,crisisTag);
+}
+
+@override
+String toString() {
+    return 'ClauseDef(id: $id, title: $title, text: $text, effects: $effects, tags: $tags, budgetCost: $budgetCost, isRider: $isRider, crisisTag: $crisisTag)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ClauseDefCopyWith<$Res> implements $ClauseDefCopyWith<$Res> {
+  factory _$ClauseDefCopyWith(_ClauseDef value, $Res Function(_ClauseDef) _then) = __$ClauseDefCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String title, String text, Map<Stat, double> effects, Map<String, int> tags, int budgetCost, bool isRider, String? crisisTag
+});
+
+
+
+
+}
+/// @nodoc
+class __$ClauseDefCopyWithImpl<$Res>
+    implements _$ClauseDefCopyWith<$Res> {
+  __$ClauseDefCopyWithImpl(this._self, this._then);
+
+  final _ClauseDef _self;
+  final $Res Function(_ClauseDef) _then;
+
+/// Create a copy of ClauseDef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? text = null,Object? effects = null,Object? tags = null,Object? budgetCost = null,Object? isRider = null,Object? crisisTag = freezed,}) {
+  return _then(_ClauseDef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String,effects: null == effects ? _self._effects : effects // ignore: cast_nullable_to_non_nullable
+as Map<Stat, double>,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,budgetCost: null == budgetCost ? _self.budgetCost : budgetCost // ignore: cast_nullable_to_non_nullable
+as int,isRider: null == isRider ? _self.isRider : isRider // ignore: cast_nullable_to_non_nullable
+as bool,crisisTag: freezed == crisisTag ? _self.crisisTag : crisisTag // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$BillTemplate {
+
+ String get id; String get title; String get sponsor; List<String> get clausePool; int get minClauses; int get maxClauses; int get publicSupport; String? get requiresEventTag;
+/// Create a copy of BillTemplate
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BillTemplateCopyWith<BillTemplate> get copyWith => _$BillTemplateCopyWithImpl<BillTemplate>(this as BillTemplate, _$identity);
+
+  /// Serializes this BillTemplate to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as BillTemplate;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BillTemplate&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.sponsor, _this.sponsor) || other.sponsor == _this.sponsor)&&const DeepCollectionEquality().equals(other.clausePool, _this.clausePool)&&(identical(other.minClauses, _this.minClauses) || other.minClauses == _this.minClauses)&&(identical(other.maxClauses, _this.maxClauses) || other.maxClauses == _this.maxClauses)&&(identical(other.publicSupport, _this.publicSupport) || other.publicSupport == _this.publicSupport)&&(identical(other.requiresEventTag, _this.requiresEventTag) || other.requiresEventTag == _this.requiresEventTag));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as BillTemplate;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.sponsor,const DeepCollectionEquality().hash(_this.clausePool),_this.minClauses,_this.maxClauses,_this.publicSupport,_this.requiresEventTag);
+}
+
+@override
+String toString() {
+  final _this = this as BillTemplate;
+  return 'BillTemplate(id: ${_this.id}, title: ${_this.title}, sponsor: ${_this.sponsor}, clausePool: ${_this.clausePool}, minClauses: ${_this.minClauses}, maxClauses: ${_this.maxClauses}, publicSupport: ${_this.publicSupport}, requiresEventTag: ${_this.requiresEventTag})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BillTemplateCopyWith<$Res>  {
+  factory $BillTemplateCopyWith(BillTemplate value, $Res Function(BillTemplate) _then) = _$BillTemplateCopyWithImpl;
+@useResult
+$Res call({
+ String id, String title, String sponsor, List<String> clausePool, int minClauses, int maxClauses, int publicSupport, String? requiresEventTag
+});
+
+
+
+
+}
+/// @nodoc
+class _$BillTemplateCopyWithImpl<$Res>
+    implements $BillTemplateCopyWith<$Res> {
+  _$BillTemplateCopyWithImpl(this._self, this._then);
+
+  final BillTemplate _self;
+  final $Res Function(BillTemplate) _then;
+
+/// Create a copy of BillTemplate
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? sponsor = null,Object? clausePool = null,Object? minClauses = null,Object? maxClauses = null,Object? publicSupport = null,Object? requiresEventTag = freezed,}) {
+  return _then(BillTemplate(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,sponsor: null == sponsor ? _self.sponsor : sponsor // ignore: cast_nullable_to_non_nullable
+as String,clausePool: null == clausePool ? _self.clausePool : clausePool // ignore: cast_nullable_to_non_nullable
+as List<String>,minClauses: null == minClauses ? _self.minClauses : minClauses // ignore: cast_nullable_to_non_nullable
+as int,maxClauses: null == maxClauses ? _self.maxClauses : maxClauses // ignore: cast_nullable_to_non_nullable
+as int,publicSupport: null == publicSupport ? _self.publicSupport : publicSupport // ignore: cast_nullable_to_non_nullable
+as int,requiresEventTag: freezed == requiresEventTag ? _self.requiresEventTag : requiresEventTag // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [BillTemplate].
+extension BillTemplatePatterns on BillTemplate {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BillTemplate value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BillTemplate() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BillTemplate value)  $default,){
+final _that = this;
+switch (_that) {
+case _BillTemplate():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BillTemplate value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BillTemplate() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String sponsor,  List<String> clausePool,  int minClauses,  int maxClauses,  int publicSupport,  String? requiresEventTag)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BillTemplate() when $default != null:
+return $default(_that.id,_that.title,_that.sponsor,_that.clausePool,_that.minClauses,_that.maxClauses,_that.publicSupport,_that.requiresEventTag);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String sponsor,  List<String> clausePool,  int minClauses,  int maxClauses,  int publicSupport,  String? requiresEventTag)  $default,) {final _that = this;
+switch (_that) {
+case _BillTemplate():
+return $default(_that.id,_that.title,_that.sponsor,_that.clausePool,_that.minClauses,_that.maxClauses,_that.publicSupport,_that.requiresEventTag);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String sponsor,  List<String> clausePool,  int minClauses,  int maxClauses,  int publicSupport,  String? requiresEventTag)?  $default,) {final _that = this;
+switch (_that) {
+case _BillTemplate() when $default != null:
+return $default(_that.id,_that.title,_that.sponsor,_that.clausePool,_that.minClauses,_that.maxClauses,_that.publicSupport,_that.requiresEventTag);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _BillTemplate implements BillTemplate {
+  const _BillTemplate({required this.id, required this.title, required this.sponsor, required  List<String> clausePool, this.minClauses = 1, this.maxClauses = 5, this.publicSupport = 50, this.requiresEventTag}): _clausePool = clausePool;
+  factory _BillTemplate.fromJson(Map<String, dynamic> json) => _$BillTemplateFromJson(json);
+
+@override final  String id;
+@override final  String title;
+@override final  String sponsor;
+ final  List<String> _clausePool;
+@override List<String> get clausePool {
+  if (_clausePool is EqualUnmodifiableListView) return _clausePool;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_clausePool);
+}
+
+@override@JsonKey() final  int minClauses;
+@override@JsonKey() final  int maxClauses;
+@override@JsonKey() final  int publicSupport;
+@override final  String? requiresEventTag;
+
+/// Create a copy of BillTemplate
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BillTemplateCopyWith<_BillTemplate> get copyWith => __$BillTemplateCopyWithImpl<_BillTemplate>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$BillTemplateToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BillTemplate&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.sponsor, sponsor) || other.sponsor == sponsor)&&const DeepCollectionEquality().equals(other.clausePool, _clausePool)&&(identical(other.minClauses, minClauses) || other.minClauses == minClauses)&&(identical(other.maxClauses, maxClauses) || other.maxClauses == maxClauses)&&(identical(other.publicSupport, publicSupport) || other.publicSupport == publicSupport)&&(identical(other.requiresEventTag, requiresEventTag) || other.requiresEventTag == requiresEventTag));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,title,sponsor,const DeepCollectionEquality().hash(_clausePool),minClauses,maxClauses,publicSupport,requiresEventTag);
+}
+
+@override
+String toString() {
+    return 'BillTemplate(id: $id, title: $title, sponsor: $sponsor, clausePool: $clausePool, minClauses: $minClauses, maxClauses: $maxClauses, publicSupport: $publicSupport, requiresEventTag: $requiresEventTag)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BillTemplateCopyWith<$Res> implements $BillTemplateCopyWith<$Res> {
+  factory _$BillTemplateCopyWith(_BillTemplate value, $Res Function(_BillTemplate) _then) = __$BillTemplateCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String title, String sponsor, List<String> clausePool, int minClauses, int maxClauses, int publicSupport, String? requiresEventTag
+});
+
+
+
+
+}
+/// @nodoc
+class __$BillTemplateCopyWithImpl<$Res>
+    implements _$BillTemplateCopyWith<$Res> {
+  __$BillTemplateCopyWithImpl(this._self, this._then);
+
+  final _BillTemplate _self;
+  final $Res Function(_BillTemplate) _then;
+
+/// Create a copy of BillTemplate
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? sponsor = null,Object? clausePool = null,Object? minClauses = null,Object? maxClauses = null,Object? publicSupport = null,Object? requiresEventTag = freezed,}) {
+  return _then(_BillTemplate(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,sponsor: null == sponsor ? _self.sponsor : sponsor // ignore: cast_nullable_to_non_nullable
+as String,clausePool: null == clausePool ? _self._clausePool : clausePool // ignore: cast_nullable_to_non_nullable
+as List<String>,minClauses: null == minClauses ? _self.minClauses : minClauses // ignore: cast_nullable_to_non_nullable
+as int,maxClauses: null == maxClauses ? _self.maxClauses : maxClauses // ignore: cast_nullable_to_non_nullable
+as int,publicSupport: null == publicSupport ? _self.publicSupport : publicSupport // ignore: cast_nullable_to_non_nullable
+as int,requiresEventTag: freezed == requiresEventTag ? _self.requiresEventTag : requiresEventTag // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$EventDef {
+
+ String get id; String get title; String get text; double get baseWeight; Map<Stat, double> get weightIfBelow; Map<Stat, double> get weightIfAbove; Map<Stat, double> get statEffects; int get opinionDelta; String? get crisisTag; String? get spawnsBillTemplateId;
+/// Create a copy of EventDef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$EventDefCopyWith<EventDef> get copyWith => _$EventDefCopyWithImpl<EventDef>(this as EventDef, _$identity);
+
+  /// Serializes this EventDef to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as EventDef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventDef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.baseWeight, _this.baseWeight) || other.baseWeight == _this.baseWeight)&&const DeepCollectionEquality().equals(other.weightIfBelow, _this.weightIfBelow)&&const DeepCollectionEquality().equals(other.weightIfAbove, _this.weightIfAbove)&&const DeepCollectionEquality().equals(other.statEffects, _this.statEffects)&&(identical(other.opinionDelta, _this.opinionDelta) || other.opinionDelta == _this.opinionDelta)&&(identical(other.crisisTag, _this.crisisTag) || other.crisisTag == _this.crisisTag)&&(identical(other.spawnsBillTemplateId, _this.spawnsBillTemplateId) || other.spawnsBillTemplateId == _this.spawnsBillTemplateId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as EventDef;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.text,_this.baseWeight,const DeepCollectionEquality().hash(_this.weightIfBelow),const DeepCollectionEquality().hash(_this.weightIfAbove),const DeepCollectionEquality().hash(_this.statEffects),_this.opinionDelta,_this.crisisTag,_this.spawnsBillTemplateId);
+}
+
+@override
+String toString() {
+  final _this = this as EventDef;
+  return 'EventDef(id: ${_this.id}, title: ${_this.title}, text: ${_this.text}, baseWeight: ${_this.baseWeight}, weightIfBelow: ${_this.weightIfBelow}, weightIfAbove: ${_this.weightIfAbove}, statEffects: ${_this.statEffects}, opinionDelta: ${_this.opinionDelta}, crisisTag: ${_this.crisisTag}, spawnsBillTemplateId: ${_this.spawnsBillTemplateId})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $EventDefCopyWith<$Res>  {
+  factory $EventDefCopyWith(EventDef value, $Res Function(EventDef) _then) = _$EventDefCopyWithImpl;
+@useResult
+$Res call({
+ String id, String title, String text, double baseWeight, Map<Stat, double> weightIfBelow, Map<Stat, double> weightIfAbove, Map<Stat, double> statEffects, int opinionDelta, String? crisisTag, String? spawnsBillTemplateId
+});
+
+
+
+
+}
+/// @nodoc
+class _$EventDefCopyWithImpl<$Res>
+    implements $EventDefCopyWith<$Res> {
+  _$EventDefCopyWithImpl(this._self, this._then);
+
+  final EventDef _self;
+  final $Res Function(EventDef) _then;
+
+/// Create a copy of EventDef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? text = null,Object? baseWeight = null,Object? weightIfBelow = null,Object? weightIfAbove = null,Object? statEffects = null,Object? opinionDelta = null,Object? crisisTag = freezed,Object? spawnsBillTemplateId = freezed,}) {
+  return _then(EventDef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String,baseWeight: null == baseWeight ? _self.baseWeight : baseWeight // ignore: cast_nullable_to_non_nullable
+as double,weightIfBelow: null == weightIfBelow ? _self.weightIfBelow : weightIfBelow // ignore: cast_nullable_to_non_nullable
+as Map<Stat, double>,weightIfAbove: null == weightIfAbove ? _self.weightIfAbove : weightIfAbove // ignore: cast_nullable_to_non_nullable
+as Map<Stat, double>,statEffects: null == statEffects ? _self.statEffects : statEffects // ignore: cast_nullable_to_non_nullable
+as Map<Stat, double>,opinionDelta: null == opinionDelta ? _self.opinionDelta : opinionDelta // ignore: cast_nullable_to_non_nullable
+as int,crisisTag: freezed == crisisTag ? _self.crisisTag : crisisTag // ignore: cast_nullable_to_non_nullable
+as String?,spawnsBillTemplateId: freezed == spawnsBillTemplateId ? _self.spawnsBillTemplateId : spawnsBillTemplateId // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [EventDef].
+extension EventDefPatterns on EventDef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _EventDef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _EventDef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _EventDef value)  $default,){
+final _that = this;
+switch (_that) {
+case _EventDef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _EventDef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _EventDef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String text,  double baseWeight,  Map<Stat, double> weightIfBelow,  Map<Stat, double> weightIfAbove,  Map<Stat, double> statEffects,  int opinionDelta,  String? crisisTag,  String? spawnsBillTemplateId)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _EventDef() when $default != null:
+return $default(_that.id,_that.title,_that.text,_that.baseWeight,_that.weightIfBelow,_that.weightIfAbove,_that.statEffects,_that.opinionDelta,_that.crisisTag,_that.spawnsBillTemplateId);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String text,  double baseWeight,  Map<Stat, double> weightIfBelow,  Map<Stat, double> weightIfAbove,  Map<Stat, double> statEffects,  int opinionDelta,  String? crisisTag,  String? spawnsBillTemplateId)  $default,) {final _that = this;
+switch (_that) {
+case _EventDef():
+return $default(_that.id,_that.title,_that.text,_that.baseWeight,_that.weightIfBelow,_that.weightIfAbove,_that.statEffects,_that.opinionDelta,_that.crisisTag,_that.spawnsBillTemplateId);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String text,  double baseWeight,  Map<Stat, double> weightIfBelow,  Map<Stat, double> weightIfAbove,  Map<Stat, double> statEffects,  int opinionDelta,  String? crisisTag,  String? spawnsBillTemplateId)?  $default,) {final _that = this;
+switch (_that) {
+case _EventDef() when $default != null:
+return $default(_that.id,_that.title,_that.text,_that.baseWeight,_that.weightIfBelow,_that.weightIfAbove,_that.statEffects,_that.opinionDelta,_that.crisisTag,_that.spawnsBillTemplateId);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _EventDef implements EventDef {
+  const _EventDef({required this.id, required this.title, required this.text, this.baseWeight = 1.0,  Map<Stat, double> weightIfBelow = const {},  Map<Stat, double> weightIfAbove = const {},  Map<Stat, double> statEffects = const {}, this.opinionDelta = 0, this.crisisTag, this.spawnsBillTemplateId}): _weightIfBelow = weightIfBelow,_weightIfAbove = weightIfAbove,_statEffects = statEffects;
+  factory _EventDef.fromJson(Map<String, dynamic> json) => _$EventDefFromJson(json);
+
+@override final  String id;
+@override final  String title;
+@override final  String text;
+@override@JsonKey() final  double baseWeight;
+ final  Map<Stat, double> _weightIfBelow;
+@override@JsonKey() Map<Stat, double> get weightIfBelow {
+  if (_weightIfBelow is EqualUnmodifiableMapView) return _weightIfBelow;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_weightIfBelow);
+}
+
+ final  Map<Stat, double> _weightIfAbove;
+@override@JsonKey() Map<Stat, double> get weightIfAbove {
+  if (_weightIfAbove is EqualUnmodifiableMapView) return _weightIfAbove;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_weightIfAbove);
+}
+
+ final  Map<Stat, double> _statEffects;
+@override@JsonKey() Map<Stat, double> get statEffects {
+  if (_statEffects is EqualUnmodifiableMapView) return _statEffects;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_statEffects);
+}
+
+@override@JsonKey() final  int opinionDelta;
+@override final  String? crisisTag;
+@override final  String? spawnsBillTemplateId;
+
+/// Create a copy of EventDef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EventDefCopyWith<_EventDef> get copyWith => __$EventDefCopyWithImpl<_EventDef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$EventDefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventDef&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.text, text) || other.text == text)&&(identical(other.baseWeight, baseWeight) || other.baseWeight == baseWeight)&&const DeepCollectionEquality().equals(other.weightIfBelow, _weightIfBelow)&&const DeepCollectionEquality().equals(other.weightIfAbove, _weightIfAbove)&&const DeepCollectionEquality().equals(other.statEffects, _statEffects)&&(identical(other.opinionDelta, opinionDelta) || other.opinionDelta == opinionDelta)&&(identical(other.crisisTag, crisisTag) || other.crisisTag == crisisTag)&&(identical(other.spawnsBillTemplateId, spawnsBillTemplateId) || other.spawnsBillTemplateId == spawnsBillTemplateId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,title,text,baseWeight,const DeepCollectionEquality().hash(_weightIfBelow),const DeepCollectionEquality().hash(_weightIfAbove),const DeepCollectionEquality().hash(_statEffects),opinionDelta,crisisTag,spawnsBillTemplateId);
+}
+
+@override
+String toString() {
+    return 'EventDef(id: $id, title: $title, text: $text, baseWeight: $baseWeight, weightIfBelow: $weightIfBelow, weightIfAbove: $weightIfAbove, statEffects: $statEffects, opinionDelta: $opinionDelta, crisisTag: $crisisTag, spawnsBillTemplateId: $spawnsBillTemplateId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EventDefCopyWith<$Res> implements $EventDefCopyWith<$Res> {
+  factory _$EventDefCopyWith(_EventDef value, $Res Function(_EventDef) _then) = __$EventDefCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String title, String text, double baseWeight, Map<Stat, double> weightIfBelow, Map<Stat, double> weightIfAbove, Map<Stat, double> statEffects, int opinionDelta, String? crisisTag, String? spawnsBillTemplateId
+});
+
+
+
+
+}
+/// @nodoc
+class __$EventDefCopyWithImpl<$Res>
+    implements _$EventDefCopyWith<$Res> {
+  __$EventDefCopyWithImpl(this._self, this._then);
+
+  final _EventDef _self;
+  final $Res Function(_EventDef) _then;
+
+/// Create a copy of EventDef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? text = null,Object? baseWeight = null,Object? weightIfBelow = null,Object? weightIfAbove = null,Object? statEffects = null,Object? opinionDelta = null,Object? crisisTag = freezed,Object? spawnsBillTemplateId = freezed,}) {
+  return _then(_EventDef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String,baseWeight: null == baseWeight ? _self.baseWeight : baseWeight // ignore: cast_nullable_to_non_nullable
+as double,weightIfBelow: null == weightIfBelow ? _self._weightIfBelow : weightIfBelow // ignore: cast_nullable_to_non_nullable
+as Map<Stat, double>,weightIfAbove: null == weightIfAbove ? _self._weightIfAbove : weightIfAbove // ignore: cast_nullable_to_non_nullable
+as Map<Stat, double>,statEffects: null == statEffects ? _self._statEffects : statEffects // ignore: cast_nullable_to_non_nullable
+as Map<Stat, double>,opinionDelta: null == opinionDelta ? _self.opinionDelta : opinionDelta // ignore: cast_nullable_to_non_nullable
+as int,crisisTag: freezed == crisisTag ? _self.crisisTag : crisisTag // ignore: cast_nullable_to_non_nullable
+as String?,spawnsBillTemplateId: freezed == spawnsBillTemplateId ? _self.spawnsBillTemplateId : spawnsBillTemplateId // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$DonorDef {
+
+ String get id; String get archetypeId; int get amount; bool get strings; bool get dirty; String? get demandTag;
+/// Create a copy of DonorDef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DonorDefCopyWith<DonorDef> get copyWith => _$DonorDefCopyWithImpl<DonorDef>(this as DonorDef, _$identity);
+
+  /// Serializes this DonorDef to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as DonorDef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DonorDef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.archetypeId, _this.archetypeId) || other.archetypeId == _this.archetypeId)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.strings, _this.strings) || other.strings == _this.strings)&&(identical(other.dirty, _this.dirty) || other.dirty == _this.dirty)&&(identical(other.demandTag, _this.demandTag) || other.demandTag == _this.demandTag));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as DonorDef;
+  return Object.hash(runtimeType,_this.id,_this.archetypeId,_this.amount,_this.strings,_this.dirty,_this.demandTag);
+}
+
+@override
+String toString() {
+  final _this = this as DonorDef;
+  return 'DonorDef(id: ${_this.id}, archetypeId: ${_this.archetypeId}, amount: ${_this.amount}, strings: ${_this.strings}, dirty: ${_this.dirty}, demandTag: ${_this.demandTag})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DonorDefCopyWith<$Res>  {
+  factory $DonorDefCopyWith(DonorDef value, $Res Function(DonorDef) _then) = _$DonorDefCopyWithImpl;
+@useResult
+$Res call({
+ String id, String archetypeId, int amount, bool strings, bool dirty, String? demandTag
+});
+
+
+
+
+}
+/// @nodoc
+class _$DonorDefCopyWithImpl<$Res>
+    implements $DonorDefCopyWith<$Res> {
+  _$DonorDefCopyWithImpl(this._self, this._then);
+
+  final DonorDef _self;
+  final $Res Function(DonorDef) _then;
+
+/// Create a copy of DonorDef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? archetypeId = null,Object? amount = null,Object? strings = null,Object? dirty = null,Object? demandTag = freezed,}) {
+  return _then(DonorDef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,archetypeId: null == archetypeId ? _self.archetypeId : archetypeId // ignore: cast_nullable_to_non_nullable
+as String,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as int,strings: null == strings ? _self.strings : strings // ignore: cast_nullable_to_non_nullable
+as bool,dirty: null == dirty ? _self.dirty : dirty // ignore: cast_nullable_to_non_nullable
+as bool,demandTag: freezed == demandTag ? _self.demandTag : demandTag // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [DonorDef].
+extension DonorDefPatterns on DonorDef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _DonorDef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _DonorDef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _DonorDef value)  $default,){
+final _that = this;
+switch (_that) {
+case _DonorDef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _DonorDef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _DonorDef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String archetypeId,  int amount,  bool strings,  bool dirty,  String? demandTag)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _DonorDef() when $default != null:
+return $default(_that.id,_that.archetypeId,_that.amount,_that.strings,_that.dirty,_that.demandTag);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String archetypeId,  int amount,  bool strings,  bool dirty,  String? demandTag)  $default,) {final _that = this;
+switch (_that) {
+case _DonorDef():
+return $default(_that.id,_that.archetypeId,_that.amount,_that.strings,_that.dirty,_that.demandTag);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String archetypeId,  int amount,  bool strings,  bool dirty,  String? demandTag)?  $default,) {final _that = this;
+switch (_that) {
+case _DonorDef() when $default != null:
+return $default(_that.id,_that.archetypeId,_that.amount,_that.strings,_that.dirty,_that.demandTag);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _DonorDef implements DonorDef {
+  const _DonorDef({required this.id, required this.archetypeId, required this.amount, this.strings = false, this.dirty = false, this.demandTag});
+  factory _DonorDef.fromJson(Map<String, dynamic> json) => _$DonorDefFromJson(json);
+
+@override final  String id;
+@override final  String archetypeId;
+@override final  int amount;
+@override@JsonKey() final  bool strings;
+@override@JsonKey() final  bool dirty;
+@override final  String? demandTag;
+
+/// Create a copy of DonorDef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DonorDefCopyWith<_DonorDef> get copyWith => __$DonorDefCopyWithImpl<_DonorDef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$DonorDefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DonorDef&&(identical(other.id, id) || other.id == id)&&(identical(other.archetypeId, archetypeId) || other.archetypeId == archetypeId)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.strings, strings) || other.strings == strings)&&(identical(other.dirty, dirty) || other.dirty == dirty)&&(identical(other.demandTag, demandTag) || other.demandTag == demandTag));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,archetypeId,amount,strings,dirty,demandTag);
+}
+
+@override
+String toString() {
+    return 'DonorDef(id: $id, archetypeId: $archetypeId, amount: $amount, strings: $strings, dirty: $dirty, demandTag: $demandTag)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DonorDefCopyWith<$Res> implements $DonorDefCopyWith<$Res> {
+  factory _$DonorDefCopyWith(_DonorDef value, $Res Function(_DonorDef) _then) = __$DonorDefCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String archetypeId, int amount, bool strings, bool dirty, String? demandTag
+});
+
+
+
+
+}
+/// @nodoc
+class __$DonorDefCopyWithImpl<$Res>
+    implements _$DonorDefCopyWith<$Res> {
+  __$DonorDefCopyWithImpl(this._self, this._then);
+
+  final _DonorDef _self;
+  final $Res Function(_DonorDef) _then;
+
+/// Create a copy of DonorDef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? archetypeId = null,Object? amount = null,Object? strings = null,Object? dirty = null,Object? demandTag = freezed,}) {
+  return _then(_DonorDef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,archetypeId: null == archetypeId ? _self.archetypeId : archetypeId // ignore: cast_nullable_to_non_nullable
+as String,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as int,strings: null == strings ? _self.strings : strings // ignore: cast_nullable_to_non_nullable
+as bool,dirty: null == dirty ? _self.dirty : dirty // ignore: cast_nullable_to_non_nullable
+as bool,demandTag: freezed == demandTag ? _self.demandTag : demandTag // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$CampaignDef {
+
+ String get id; String get title; int get cost; int get opinionDelta; int get billSupportDelta;
+/// Create a copy of CampaignDef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CampaignDefCopyWith<CampaignDef> get copyWith => _$CampaignDefCopyWithImpl<CampaignDef>(this as CampaignDef, _$identity);
+
+  /// Serializes this CampaignDef to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CampaignDef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CampaignDef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.cost, _this.cost) || other.cost == _this.cost)&&(identical(other.opinionDelta, _this.opinionDelta) || other.opinionDelta == _this.opinionDelta)&&(identical(other.billSupportDelta, _this.billSupportDelta) || other.billSupportDelta == _this.billSupportDelta));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CampaignDef;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.cost,_this.opinionDelta,_this.billSupportDelta);
+}
+
+@override
+String toString() {
+  final _this = this as CampaignDef;
+  return 'CampaignDef(id: ${_this.id}, title: ${_this.title}, cost: ${_this.cost}, opinionDelta: ${_this.opinionDelta}, billSupportDelta: ${_this.billSupportDelta})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CampaignDefCopyWith<$Res>  {
+  factory $CampaignDefCopyWith(CampaignDef value, $Res Function(CampaignDef) _then) = _$CampaignDefCopyWithImpl;
+@useResult
+$Res call({
+ String id, String title, int cost, int opinionDelta, int billSupportDelta
+});
+
+
+
+
+}
+/// @nodoc
+class _$CampaignDefCopyWithImpl<$Res>
+    implements $CampaignDefCopyWith<$Res> {
+  _$CampaignDefCopyWithImpl(this._self, this._then);
+
+  final CampaignDef _self;
+  final $Res Function(CampaignDef) _then;
+
+/// Create a copy of CampaignDef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? cost = null,Object? opinionDelta = null,Object? billSupportDelta = null,}) {
+  return _then(CampaignDef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,cost: null == cost ? _self.cost : cost // ignore: cast_nullable_to_non_nullable
+as int,opinionDelta: null == opinionDelta ? _self.opinionDelta : opinionDelta // ignore: cast_nullable_to_non_nullable
+as int,billSupportDelta: null == billSupportDelta ? _self.billSupportDelta : billSupportDelta // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CampaignDef].
+extension CampaignDefPatterns on CampaignDef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CampaignDef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CampaignDef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CampaignDef value)  $default,){
+final _that = this;
+switch (_that) {
+case _CampaignDef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CampaignDef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CampaignDef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  int cost,  int opinionDelta,  int billSupportDelta)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CampaignDef() when $default != null:
+return $default(_that.id,_that.title,_that.cost,_that.opinionDelta,_that.billSupportDelta);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  int cost,  int opinionDelta,  int billSupportDelta)  $default,) {final _that = this;
+switch (_that) {
+case _CampaignDef():
+return $default(_that.id,_that.title,_that.cost,_that.opinionDelta,_that.billSupportDelta);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  int cost,  int opinionDelta,  int billSupportDelta)?  $default,) {final _that = this;
+switch (_that) {
+case _CampaignDef() when $default != null:
+return $default(_that.id,_that.title,_that.cost,_that.opinionDelta,_that.billSupportDelta);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CampaignDef implements CampaignDef {
+  const _CampaignDef({required this.id, required this.title, required this.cost, this.opinionDelta = 0, this.billSupportDelta = 0});
+  factory _CampaignDef.fromJson(Map<String, dynamic> json) => _$CampaignDefFromJson(json);
+
+@override final  String id;
+@override final  String title;
+@override final  int cost;
+@override@JsonKey() final  int opinionDelta;
+@override@JsonKey() final  int billSupportDelta;
+
+/// Create a copy of CampaignDef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CampaignDefCopyWith<_CampaignDef> get copyWith => __$CampaignDefCopyWithImpl<_CampaignDef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CampaignDefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CampaignDef&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.cost, cost) || other.cost == cost)&&(identical(other.opinionDelta, opinionDelta) || other.opinionDelta == opinionDelta)&&(identical(other.billSupportDelta, billSupportDelta) || other.billSupportDelta == billSupportDelta));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,title,cost,opinionDelta,billSupportDelta);
+}
+
+@override
+String toString() {
+    return 'CampaignDef(id: $id, title: $title, cost: $cost, opinionDelta: $opinionDelta, billSupportDelta: $billSupportDelta)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CampaignDefCopyWith<$Res> implements $CampaignDefCopyWith<$Res> {
+  factory _$CampaignDefCopyWith(_CampaignDef value, $Res Function(_CampaignDef) _then) = __$CampaignDefCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String title, int cost, int opinionDelta, int billSupportDelta
+});
+
+
+
+
+}
+/// @nodoc
+class __$CampaignDefCopyWithImpl<$Res>
+    implements _$CampaignDefCopyWith<$Res> {
+  __$CampaignDefCopyWithImpl(this._self, this._then);
+
+  final _CampaignDef _self;
+  final $Res Function(_CampaignDef) _then;
+
+/// Create a copy of CampaignDef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? cost = null,Object? opinionDelta = null,Object? billSupportDelta = null,}) {
+  return _then(_CampaignDef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,cost: null == cost ? _self.cost : cost // ignore: cast_nullable_to_non_nullable
+as int,opinionDelta: null == opinionDelta ? _self.opinionDelta : opinionDelta // ignore: cast_nullable_to_non_nullable
+as int,billSupportDelta: null == billSupportDelta ? _self.billSupportDelta : billSupportDelta // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$CodexEntry {
+
+ String get id; String get title; String get body; List<String> get sources; String get trigger; bool get reviewed;
+/// Create a copy of CodexEntry
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CodexEntryCopyWith<CodexEntry> get copyWith => _$CodexEntryCopyWithImpl<CodexEntry>(this as CodexEntry, _$identity);
+
+  /// Serializes this CodexEntry to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CodexEntry;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CodexEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.body, _this.body) || other.body == _this.body)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&(identical(other.trigger, _this.trigger) || other.trigger == _this.trigger)&&(identical(other.reviewed, _this.reviewed) || other.reviewed == _this.reviewed));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CodexEntry;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.body,const DeepCollectionEquality().hash(_this.sources),_this.trigger,_this.reviewed);
+}
+
+@override
+String toString() {
+  final _this = this as CodexEntry;
+  return 'CodexEntry(id: ${_this.id}, title: ${_this.title}, body: ${_this.body}, sources: ${_this.sources}, trigger: ${_this.trigger}, reviewed: ${_this.reviewed})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CodexEntryCopyWith<$Res>  {
+  factory $CodexEntryCopyWith(CodexEntry value, $Res Function(CodexEntry) _then) = _$CodexEntryCopyWithImpl;
+@useResult
+$Res call({
+ String id, String title, String body, List<String> sources, String trigger, bool reviewed
+});
+
+
+
+
+}
+/// @nodoc
+class _$CodexEntryCopyWithImpl<$Res>
+    implements $CodexEntryCopyWith<$Res> {
+  _$CodexEntryCopyWithImpl(this._self, this._then);
+
+  final CodexEntry _self;
+  final $Res Function(CodexEntry) _then;
+
+/// Create a copy of CodexEntry
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? body = null,Object? sources = null,Object? trigger = null,Object? reviewed = null,}) {
+  return _then(CodexEntry(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
+as String,sources: null == sources ? _self.sources : sources // ignore: cast_nullable_to_non_nullable
+as List<String>,trigger: null == trigger ? _self.trigger : trigger // ignore: cast_nullable_to_non_nullable
+as String,reviewed: null == reviewed ? _self.reviewed : reviewed // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CodexEntry].
+extension CodexEntryPatterns on CodexEntry {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CodexEntry value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CodexEntry() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CodexEntry value)  $default,){
+final _that = this;
+switch (_that) {
+case _CodexEntry():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CodexEntry value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CodexEntry() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String body,  List<String> sources,  String trigger,  bool reviewed)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CodexEntry() when $default != null:
+return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_that.reviewed);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String body,  List<String> sources,  String trigger,  bool reviewed)  $default,) {final _that = this;
+switch (_that) {
+case _CodexEntry():
+return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_that.reviewed);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String body,  List<String> sources,  String trigger,  bool reviewed)?  $default,) {final _that = this;
+switch (_that) {
+case _CodexEntry() when $default != null:
+return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_that.reviewed);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CodexEntry implements CodexEntry {
+  const _CodexEntry({required this.id, required this.title, required this.body, required  List<String> sources, required this.trigger, this.reviewed = false}): _sources = sources;
+  factory _CodexEntry.fromJson(Map<String, dynamic> json) => _$CodexEntryFromJson(json);
+
+@override final  String id;
+@override final  String title;
+@override final  String body;
+ final  List<String> _sources;
+@override List<String> get sources {
+  if (_sources is EqualUnmodifiableListView) return _sources;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_sources);
+}
+
+@override final  String trigger;
+@override@JsonKey() final  bool reviewed;
+
+/// Create a copy of CodexEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CodexEntryCopyWith<_CodexEntry> get copyWith => __$CodexEntryCopyWithImpl<_CodexEntry>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CodexEntryToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CodexEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&const DeepCollectionEquality().equals(other.sources, _sources)&&(identical(other.trigger, trigger) || other.trigger == trigger)&&(identical(other.reviewed, reviewed) || other.reviewed == reviewed));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,title,body,const DeepCollectionEquality().hash(_sources),trigger,reviewed);
+}
+
+@override
+String toString() {
+    return 'CodexEntry(id: $id, title: $title, body: $body, sources: $sources, trigger: $trigger, reviewed: $reviewed)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CodexEntryCopyWith<$Res> implements $CodexEntryCopyWith<$Res> {
+  factory _$CodexEntryCopyWith(_CodexEntry value, $Res Function(_CodexEntry) _then) = __$CodexEntryCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String title, String body, List<String> sources, String trigger, bool reviewed
+});
+
+
+
+
+}
+/// @nodoc
+class __$CodexEntryCopyWithImpl<$Res>
+    implements _$CodexEntryCopyWith<$Res> {
+  __$CodexEntryCopyWithImpl(this._self, this._then);
+
+  final _CodexEntry _self;
+  final $Res Function(_CodexEntry) _then;
+
+/// Create a copy of CodexEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? body = null,Object? sources = null,Object? trigger = null,Object? reviewed = null,}) {
+  return _then(_CodexEntry(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
+as String,sources: null == sources ? _self._sources : sources // ignore: cast_nullable_to_non_nullable
+as List<String>,trigger: null == trigger ? _self.trigger : trigger // ignore: cast_nullable_to_non_nullable
+as String,reviewed: null == reviewed ? _self.reviewed : reviewed // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$LineBank {
+
+ Map<String, List<String>> get lines; Map<String, Map<String, List<String>>> get archetypeOverrides;
+/// Create a copy of LineBank
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LineBankCopyWith<LineBank> get copyWith => _$LineBankCopyWithImpl<LineBank>(this as LineBank, _$identity);
+
+  /// Serializes this LineBank to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as LineBank;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LineBank&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&const DeepCollectionEquality().equals(other.archetypeOverrides, _this.archetypeOverrides));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as LineBank;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.lines),const DeepCollectionEquality().hash(_this.archetypeOverrides));
+}
+
+@override
+String toString() {
+  final _this = this as LineBank;
+  return 'LineBank(lines: ${_this.lines}, archetypeOverrides: ${_this.archetypeOverrides})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $LineBankCopyWith<$Res>  {
+  factory $LineBankCopyWith(LineBank value, $Res Function(LineBank) _then) = _$LineBankCopyWithImpl;
+@useResult
+$Res call({
+ Map<String, List<String>> lines, Map<String, Map<String, List<String>>> archetypeOverrides
+});
+
+
+
+
+}
+/// @nodoc
+class _$LineBankCopyWithImpl<$Res>
+    implements $LineBankCopyWith<$Res> {
+  _$LineBankCopyWithImpl(this._self, this._then);
+
+  final LineBank _self;
+  final $Res Function(LineBank) _then;
+
+/// Create a copy of LineBank
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? lines = null,Object? archetypeOverrides = null,}) {
+  return _then(LineBank(
+lines: null == lines ? _self.lines : lines // ignore: cast_nullable_to_non_nullable
+as Map<String, List<String>>,archetypeOverrides: null == archetypeOverrides ? _self.archetypeOverrides : archetypeOverrides // ignore: cast_nullable_to_non_nullable
+as Map<String, Map<String, List<String>>>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [LineBank].
+extension LineBankPatterns on LineBank {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LineBank value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LineBank() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LineBank value)  $default,){
+final _that = this;
+switch (_that) {
+case _LineBank():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LineBank value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LineBank() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<String, List<String>> lines,  Map<String, Map<String, List<String>>> archetypeOverrides)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LineBank() when $default != null:
+return $default(_that.lines,_that.archetypeOverrides);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<String, List<String>> lines,  Map<String, Map<String, List<String>>> archetypeOverrides)  $default,) {final _that = this;
+switch (_that) {
+case _LineBank():
+return $default(_that.lines,_that.archetypeOverrides);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<String, List<String>> lines,  Map<String, Map<String, List<String>>> archetypeOverrides)?  $default,) {final _that = this;
+switch (_that) {
+case _LineBank() when $default != null:
+return $default(_that.lines,_that.archetypeOverrides);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _LineBank implements LineBank {
+  const _LineBank({required  Map<String, List<String>> lines,  Map<String, Map<String, List<String>>> archetypeOverrides = const {}}): _lines = lines,_archetypeOverrides = archetypeOverrides;
+  factory _LineBank.fromJson(Map<String, dynamic> json) => _$LineBankFromJson(json);
+
+ final  Map<String, List<String>> _lines;
+@override Map<String, List<String>> get lines {
+  if (_lines is EqualUnmodifiableMapView) return _lines;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_lines);
+}
+
+ final  Map<String, Map<String, List<String>>> _archetypeOverrides;
+@override@JsonKey() Map<String, Map<String, List<String>>> get archetypeOverrides {
+  if (_archetypeOverrides is EqualUnmodifiableMapView) return _archetypeOverrides;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_archetypeOverrides);
+}
+
+
+/// Create a copy of LineBank
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LineBankCopyWith<_LineBank> get copyWith => __$LineBankCopyWithImpl<_LineBank>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LineBankToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LineBank&&const DeepCollectionEquality().equals(other.lines, _lines)&&const DeepCollectionEquality().equals(other.archetypeOverrides, _archetypeOverrides));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_lines),const DeepCollectionEquality().hash(_archetypeOverrides));
+}
+
+@override
+String toString() {
+    return 'LineBank(lines: $lines, archetypeOverrides: $archetypeOverrides)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LineBankCopyWith<$Res> implements $LineBankCopyWith<$Res> {
+  factory _$LineBankCopyWith(_LineBank value, $Res Function(_LineBank) _then) = __$LineBankCopyWithImpl;
+@override @useResult
+$Res call({
+ Map<String, List<String>> lines, Map<String, Map<String, List<String>>> archetypeOverrides
+});
+
+
+
+
+}
+/// @nodoc
+class __$LineBankCopyWithImpl<$Res>
+    implements _$LineBankCopyWith<$Res> {
+  __$LineBankCopyWithImpl(this._self, this._then);
+
+  final _LineBank _self;
+  final $Res Function(_LineBank) _then;
+
+/// Create a copy of LineBank
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? lines = null,Object? archetypeOverrides = null,}) {
+  return _then(_LineBank(
+lines: null == lines ? _self._lines : lines // ignore: cast_nullable_to_non_nullable
+as Map<String, List<String>>,archetypeOverrides: null == archetypeOverrides ? _self._archetypeOverrides : archetypeOverrides // ignore: cast_nullable_to_non_nullable
+as Map<String, Map<String, List<String>>>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$ContentPack {
+
+ List<Archetype> get archetypes; List<ClauseDef> get clauses; List<BillTemplate> get bills; List<EventDef> get events; List<DonorDef> get donors; List<CampaignDef> get campaigns; List<CodexEntry> get codex; LineBank get lines; Tunables get tunables; WorldStats get tier1Start; WorldStats get tier1Target;
+/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ContentPackCopyWith<ContentPack> get copyWith => _$ContentPackCopyWithImpl<ContentPack>(this as ContentPack, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ContentPack;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ContentPack&&const DeepCollectionEquality().equals(other.archetypes, _this.archetypes)&&const DeepCollectionEquality().equals(other.clauses, _this.clauses)&&const DeepCollectionEquality().equals(other.bills, _this.bills)&&const DeepCollectionEquality().equals(other.events, _this.events)&&const DeepCollectionEquality().equals(other.donors, _this.donors)&&const DeepCollectionEquality().equals(other.campaigns, _this.campaigns)&&const DeepCollectionEquality().equals(other.codex, _this.codex)&&(identical(other.lines, _this.lines) || other.lines == _this.lines)&&(identical(other.tunables, _this.tunables) || other.tunables == _this.tunables)&&(identical(other.tier1Start, _this.tier1Start) || other.tier1Start == _this.tier1Start)&&(identical(other.tier1Target, _this.tier1Target) || other.tier1Target == _this.tier1Target));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as ContentPack;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.archetypes),const DeepCollectionEquality().hash(_this.clauses),const DeepCollectionEquality().hash(_this.bills),const DeepCollectionEquality().hash(_this.events),const DeepCollectionEquality().hash(_this.donors),const DeepCollectionEquality().hash(_this.campaigns),const DeepCollectionEquality().hash(_this.codex),_this.lines,_this.tunables,_this.tier1Start,_this.tier1Target);
+}
+
+@override
+String toString() {
+  final _this = this as ContentPack;
+  return 'ContentPack(archetypes: ${_this.archetypes}, clauses: ${_this.clauses}, bills: ${_this.bills}, events: ${_this.events}, donors: ${_this.donors}, campaigns: ${_this.campaigns}, codex: ${_this.codex}, lines: ${_this.lines}, tunables: ${_this.tunables}, tier1Start: ${_this.tier1Start}, tier1Target: ${_this.tier1Target})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ContentPackCopyWith<$Res>  {
+  factory $ContentPackCopyWith(ContentPack value, $Res Function(ContentPack) _then) = _$ContentPackCopyWithImpl;
+@useResult
+$Res call({
+ List<Archetype> archetypes, List<ClauseDef> clauses, List<BillTemplate> bills, List<EventDef> events, List<DonorDef> donors, List<CampaignDef> campaigns, List<CodexEntry> codex, LineBank lines, Tunables tunables, WorldStats tier1Start, WorldStats tier1Target
+});
+
+
+$LineBankCopyWith<$Res> get lines;$TunablesCopyWith<$Res> get tunables;$WorldStatsCopyWith<$Res> get tier1Start;$WorldStatsCopyWith<$Res> get tier1Target;
+
+}
+/// @nodoc
+class _$ContentPackCopyWithImpl<$Res>
+    implements $ContentPackCopyWith<$Res> {
+  _$ContentPackCopyWithImpl(this._self, this._then);
+
+  final ContentPack _self;
+  final $Res Function(ContentPack) _then;
+
+/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? archetypes = null,Object? clauses = null,Object? bills = null,Object? events = null,Object? donors = null,Object? campaigns = null,Object? codex = null,Object? lines = null,Object? tunables = null,Object? tier1Start = null,Object? tier1Target = null,}) {
+  return _then(ContentPack(
+archetypes: null == archetypes ? _self.archetypes : archetypes // ignore: cast_nullable_to_non_nullable
+as List<Archetype>,clauses: null == clauses ? _self.clauses : clauses // ignore: cast_nullable_to_non_nullable
+as List<ClauseDef>,bills: null == bills ? _self.bills : bills // ignore: cast_nullable_to_non_nullable
+as List<BillTemplate>,events: null == events ? _self.events : events // ignore: cast_nullable_to_non_nullable
+as List<EventDef>,donors: null == donors ? _self.donors : donors // ignore: cast_nullable_to_non_nullable
+as List<DonorDef>,campaigns: null == campaigns ? _self.campaigns : campaigns // ignore: cast_nullable_to_non_nullable
+as List<CampaignDef>,codex: null == codex ? _self.codex : codex // ignore: cast_nullable_to_non_nullable
+as List<CodexEntry>,lines: null == lines ? _self.lines : lines // ignore: cast_nullable_to_non_nullable
+as LineBank,tunables: null == tunables ? _self.tunables : tunables // ignore: cast_nullable_to_non_nullable
+as Tunables,tier1Start: null == tier1Start ? _self.tier1Start : tier1Start // ignore: cast_nullable_to_non_nullable
+as WorldStats,tier1Target: null == tier1Target ? _self.tier1Target : tier1Target // ignore: cast_nullable_to_non_nullable
+as WorldStats,
+  ));
+}
+/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LineBankCopyWith<$Res> get lines {
+  
+  return $LineBankCopyWith<$Res>(_self.lines, (value) {
+    return _then(_self.copyWith(lines: value));
+  });
+}/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TunablesCopyWith<$Res> get tunables {
+  
+  return $TunablesCopyWith<$Res>(_self.tunables, (value) {
+    return _then(_self.copyWith(tunables: value));
+  });
+}/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WorldStatsCopyWith<$Res> get tier1Start {
+  
+  return $WorldStatsCopyWith<$Res>(_self.tier1Start, (value) {
+    return _then(_self.copyWith(tier1Start: value));
+  });
+}/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WorldStatsCopyWith<$Res> get tier1Target {
+  
+  return $WorldStatsCopyWith<$Res>(_self.tier1Target, (value) {
+    return _then(_self.copyWith(tier1Target: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [ContentPack].
+extension ContentPackPatterns on ContentPack {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ContentPack value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ContentPack() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ContentPack value)  $default,){
+final _that = this;
+switch (_that) {
+case _ContentPack():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ContentPack value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ContentPack() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Archetype> archetypes,  List<ClauseDef> clauses,  List<BillTemplate> bills,  List<EventDef> events,  List<DonorDef> donors,  List<CampaignDef> campaigns,  List<CodexEntry> codex,  LineBank lines,  Tunables tunables,  WorldStats tier1Start,  WorldStats tier1Target)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ContentPack() when $default != null:
+return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.donors,_that.campaigns,_that.codex,_that.lines,_that.tunables,_that.tier1Start,_that.tier1Target);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Archetype> archetypes,  List<ClauseDef> clauses,  List<BillTemplate> bills,  List<EventDef> events,  List<DonorDef> donors,  List<CampaignDef> campaigns,  List<CodexEntry> codex,  LineBank lines,  Tunables tunables,  WorldStats tier1Start,  WorldStats tier1Target)  $default,) {final _that = this;
+switch (_that) {
+case _ContentPack():
+return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.donors,_that.campaigns,_that.codex,_that.lines,_that.tunables,_that.tier1Start,_that.tier1Target);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Archetype> archetypes,  List<ClauseDef> clauses,  List<BillTemplate> bills,  List<EventDef> events,  List<DonorDef> donors,  List<CampaignDef> campaigns,  List<CodexEntry> codex,  LineBank lines,  Tunables tunables,  WorldStats tier1Start,  WorldStats tier1Target)?  $default,) {final _that = this;
+switch (_that) {
+case _ContentPack() when $default != null:
+return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.donors,_that.campaigns,_that.codex,_that.lines,_that.tunables,_that.tier1Start,_that.tier1Target);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _ContentPack extends ContentPack {
+  const _ContentPack({required  List<Archetype> archetypes, required  List<ClauseDef> clauses, required  List<BillTemplate> bills, required  List<EventDef> events, required  List<DonorDef> donors, required  List<CampaignDef> campaigns, required  List<CodexEntry> codex, required this.lines, required this.tunables, required this.tier1Start, required this.tier1Target}): _archetypes = archetypes,_clauses = clauses,_bills = bills,_events = events,_donors = donors,_campaigns = campaigns,_codex = codex,super._();
+  
+
+ final  List<Archetype> _archetypes;
+@override List<Archetype> get archetypes {
+  if (_archetypes is EqualUnmodifiableListView) return _archetypes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_archetypes);
+}
+
+ final  List<ClauseDef> _clauses;
+@override List<ClauseDef> get clauses {
+  if (_clauses is EqualUnmodifiableListView) return _clauses;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_clauses);
+}
+
+ final  List<BillTemplate> _bills;
+@override List<BillTemplate> get bills {
+  if (_bills is EqualUnmodifiableListView) return _bills;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_bills);
+}
+
+ final  List<EventDef> _events;
+@override List<EventDef> get events {
+  if (_events is EqualUnmodifiableListView) return _events;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_events);
+}
+
+ final  List<DonorDef> _donors;
+@override List<DonorDef> get donors {
+  if (_donors is EqualUnmodifiableListView) return _donors;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_donors);
+}
+
+ final  List<CampaignDef> _campaigns;
+@override List<CampaignDef> get campaigns {
+  if (_campaigns is EqualUnmodifiableListView) return _campaigns;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_campaigns);
+}
+
+ final  List<CodexEntry> _codex;
+@override List<CodexEntry> get codex {
+  if (_codex is EqualUnmodifiableListView) return _codex;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_codex);
+}
+
+@override final  LineBank lines;
+@override final  Tunables tunables;
+@override final  WorldStats tier1Start;
+@override final  WorldStats tier1Target;
+
+/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ContentPackCopyWith<_ContentPack> get copyWith => __$ContentPackCopyWithImpl<_ContentPack>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ContentPack&&const DeepCollectionEquality().equals(other.archetypes, _archetypes)&&const DeepCollectionEquality().equals(other.clauses, _clauses)&&const DeepCollectionEquality().equals(other.bills, _bills)&&const DeepCollectionEquality().equals(other.events, _events)&&const DeepCollectionEquality().equals(other.donors, _donors)&&const DeepCollectionEquality().equals(other.campaigns, _campaigns)&&const DeepCollectionEquality().equals(other.codex, _codex)&&(identical(other.lines, lines) || other.lines == lines)&&(identical(other.tunables, tunables) || other.tunables == tunables)&&(identical(other.tier1Start, tier1Start) || other.tier1Start == tier1Start)&&(identical(other.tier1Target, tier1Target) || other.tier1Target == tier1Target));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_archetypes),const DeepCollectionEquality().hash(_clauses),const DeepCollectionEquality().hash(_bills),const DeepCollectionEquality().hash(_events),const DeepCollectionEquality().hash(_donors),const DeepCollectionEquality().hash(_campaigns),const DeepCollectionEquality().hash(_codex),lines,tunables,tier1Start,tier1Target);
+}
+
+@override
+String toString() {
+    return 'ContentPack(archetypes: $archetypes, clauses: $clauses, bills: $bills, events: $events, donors: $donors, campaigns: $campaigns, codex: $codex, lines: $lines, tunables: $tunables, tier1Start: $tier1Start, tier1Target: $tier1Target)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ContentPackCopyWith<$Res> implements $ContentPackCopyWith<$Res> {
+  factory _$ContentPackCopyWith(_ContentPack value, $Res Function(_ContentPack) _then) = __$ContentPackCopyWithImpl;
+@override @useResult
+$Res call({
+ List<Archetype> archetypes, List<ClauseDef> clauses, List<BillTemplate> bills, List<EventDef> events, List<DonorDef> donors, List<CampaignDef> campaigns, List<CodexEntry> codex, LineBank lines, Tunables tunables, WorldStats tier1Start, WorldStats tier1Target
+});
+
+
+@override $LineBankCopyWith<$Res> get lines;@override $TunablesCopyWith<$Res> get tunables;@override $WorldStatsCopyWith<$Res> get tier1Start;@override $WorldStatsCopyWith<$Res> get tier1Target;
+
+}
+/// @nodoc
+class __$ContentPackCopyWithImpl<$Res>
+    implements _$ContentPackCopyWith<$Res> {
+  __$ContentPackCopyWithImpl(this._self, this._then);
+
+  final _ContentPack _self;
+  final $Res Function(_ContentPack) _then;
+
+/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? archetypes = null,Object? clauses = null,Object? bills = null,Object? events = null,Object? donors = null,Object? campaigns = null,Object? codex = null,Object? lines = null,Object? tunables = null,Object? tier1Start = null,Object? tier1Target = null,}) {
+  return _then(_ContentPack(
+archetypes: null == archetypes ? _self._archetypes : archetypes // ignore: cast_nullable_to_non_nullable
+as List<Archetype>,clauses: null == clauses ? _self._clauses : clauses // ignore: cast_nullable_to_non_nullable
+as List<ClauseDef>,bills: null == bills ? _self._bills : bills // ignore: cast_nullable_to_non_nullable
+as List<BillTemplate>,events: null == events ? _self._events : events // ignore: cast_nullable_to_non_nullable
+as List<EventDef>,donors: null == donors ? _self._donors : donors // ignore: cast_nullable_to_non_nullable
+as List<DonorDef>,campaigns: null == campaigns ? _self._campaigns : campaigns // ignore: cast_nullable_to_non_nullable
+as List<CampaignDef>,codex: null == codex ? _self._codex : codex // ignore: cast_nullable_to_non_nullable
+as List<CodexEntry>,lines: null == lines ? _self.lines : lines // ignore: cast_nullable_to_non_nullable
+as LineBank,tunables: null == tunables ? _self.tunables : tunables // ignore: cast_nullable_to_non_nullable
+as Tunables,tier1Start: null == tier1Start ? _self.tier1Start : tier1Start // ignore: cast_nullable_to_non_nullable
+as WorldStats,tier1Target: null == tier1Target ? _self.tier1Target : tier1Target // ignore: cast_nullable_to_non_nullable
+as WorldStats,
+  ));
+}
+
+/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LineBankCopyWith<$Res> get lines {
+  
+  return $LineBankCopyWith<$Res>(_self.lines, (value) {
+    return _then(_self.copyWith(lines: value));
+  });
+}/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TunablesCopyWith<$Res> get tunables {
+  
+  return $TunablesCopyWith<$Res>(_self.tunables, (value) {
+    return _then(_self.copyWith(tunables: value));
+  });
+}/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WorldStatsCopyWith<$Res> get tier1Start {
+  
+  return $WorldStatsCopyWith<$Res>(_self.tier1Start, (value) {
+    return _then(_self.copyWith(tier1Start: value));
+  });
+}/// Create a copy of ContentPack
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WorldStatsCopyWith<$Res> get tier1Target {
+  
+  return $WorldStatsCopyWith<$Res>(_self.tier1Target, (value) {
+    return _then(_self.copyWith(tier1Target: value));
+  });
+}
+}
+
+// dart format on

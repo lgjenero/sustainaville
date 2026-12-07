@@ -1,0 +1,191 @@
+[
+  {
+    "id": "green_councillor",
+    "title": "Green Councillor",
+    "role": "councillor",
+    "agenda": {
+      "green": 3,
+      "growth": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "growth"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Alex Marlow",
+      "Sam Okoye",
+      "Priya Nair"
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ]
+  },
+  {
+    "id": "trades_councillor",
+    "title": "Trades Councillor",
+    "role": "councillor",
+    "agenda": {
+      "jobs": 3,
+      "green": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Alex Marlow",
+      "Sam Okoye",
+      "Priya Nair"
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ]
+  },
+  {
+    "id": "incorruptible_councillor",
+    "title": "Incorruptible Councillor",
+    "role": "councillor",
+    "agenda": {
+      "fairness": 3
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_park"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": true,
+    "patience": 4,
+    "namePool": [
+      "Alex Marlow",
+      "Sam Okoye",
+      "Priya Nair"
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ]
+  },
+  {
+    "id": "developer_donor",
+    "title": "Developer",
+    "role": "donor",
+    "agenda": {
+      "growth": 3
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "green"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Alex Marlow",
+      "Sam Okoye",
+      "Priya Nair"
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ]
+  },
+  {
+    "id": "reporter",
+    "title": "Reporter",
+    "role": "journalist",
+    "agenda": {
+      "fairness": 2
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 50
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      "Alex Marlow",
+      "Sam Okoye",
+      "Priya Nair"
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ]
+  },
+  {
+    "id": "populist_rival",
+    "title": "Populist Rival",
+    "role": "rival",
+    "agenda": {
+      "cost": 3
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_rebate"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 2,
+    "namePool": [
+      "Alex Marlow",
+      "Sam Okoye",
+      "Priya Nair"
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ]
+  }
+]

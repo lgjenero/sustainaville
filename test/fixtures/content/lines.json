@@ -1,0 +1,123 @@
+{
+  "lines": {
+    "appeal_good": [
+      "appeal_good: {name} on {clause} ({amount}).",
+      "appeal_good alt: {name}."
+    ],
+    "appeal_bad": [
+      "appeal_bad: {name} on {clause} ({amount}).",
+      "appeal_bad alt: {name}."
+    ],
+    "rapport_good": [
+      "rapport_good: {name} on {clause} ({amount}).",
+      "rapport_good alt: {name}."
+    ],
+    "rapport_tired": [
+      "rapport_tired: {name} on {clause} ({amount}).",
+      "rapport_tired alt: {name}."
+    ],
+    "probe_price": [
+      "probe_price: {name} on {clause} ({amount}).",
+      "probe_price alt: {name}."
+    ],
+    "probe_fear": [
+      "probe_fear: {name} on {clause} ({amount}).",
+      "probe_fear alt: {name}."
+    ],
+    "probe_refused": [
+      "probe_refused: {name} on {clause} ({amount}).",
+      "probe_refused alt: {name}."
+    ],
+    "cut_pleased": [
+      "cut_pleased: {name} on {clause} ({amount}).",
+      "cut_pleased alt: {name}."
+    ],
+    "cut_neutral": [
+      "cut_neutral: {name} on {clause} ({amount}).",
+      "cut_neutral alt: {name}."
+    ],
+    "add_pleased": [
+      "add_pleased: {name} on {clause} ({amount}).",
+      "add_pleased alt: {name}."
+    ],
+    "add_neutral": [
+      "add_neutral: {name} on {clause} ({amount}).",
+      "add_neutral alt: {name}."
+    ],
+    "rider_accepted": [
+      "rider_accepted: {name} on {clause} ({amount}).",
+      "rider_accepted alt: {name}."
+    ],
+    "favour_promised": [
+      "favour_promised: {name} on {clause} ({amount}).",
+      "favour_promised alt: {name}."
+    ],
+    "favour_called": [
+      "favour_called: {name} on {clause} ({amount}).",
+      "favour_called alt: {name}."
+    ],
+    "money_accepted": [
+      "money_accepted: {name} on {clause} ({amount}).",
+      "money_accepted alt: {name}."
+    ],
+    "money_refused": [
+      "money_refused: {name} on {clause} ({amount}).",
+      "money_refused alt: {name}."
+    ],
+    "support_given": [
+      "support_given: {name} on {clause} ({amount}).",
+      "support_given alt: {name}."
+    ],
+    "support_refused": [
+      "support_refused: {name} on {clause} ({amount}).",
+      "support_refused alt: {name}."
+    ],
+    "leave": [
+      "leave: {name} on {clause} ({amount}).",
+      "leave alt: {name}."
+    ],
+    "out_of_line": [
+      "out_of_line: {name} on {clause} ({amount}).",
+      "out_of_line alt: {name}."
+    ],
+    "patience_out": [
+      "patience_out: {name} on {clause} ({amount}).",
+      "patience_out alt: {name}."
+    ],
+    "iou_called_on_player": [
+      "iou_called_on_player: {name} on {clause} ({amount}).",
+      "iou_called_on_player alt: {name}."
+    ],
+    "promise_kept": [
+      "promise_kept: {name} on {clause} ({amount}).",
+      "promise_kept alt: {name}."
+    ],
+    "promise_broken": [
+      "promise_broken: {name} on {clause} ({amount}).",
+      "promise_broken alt: {name}."
+    ],
+    "donation_taken": [
+      "donation_taken: {name} on {clause} ({amount}).",
+      "donation_taken alt: {name}."
+    ],
+    "public_campaign": [
+      "public_campaign: {name} on {clause} ({amount}).",
+      "public_campaign alt: {name}."
+    ],
+    "scandal_headline": [
+      "scandal_headline: {name} on {clause} ({amount}).",
+      "scandal_headline alt: {name}."
+    ],
+    "event_news": [
+      "event_news: {name} on {clause} ({amount}).",
+      "event_news alt: {name}."
+    ]
+  },
+  "archetypeOverrides": {
+    "green_councillor": {
+      "appeal_good": [
+        "{name} lights up at {clause}."
+      ]
+    }
+  }
+}

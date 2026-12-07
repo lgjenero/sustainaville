@@ -1,0 +1,63 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'tunables.freezed.dart';
+part 'tunables.g.dart';
+
+/// Every balance number used by the rules; loaded from tunables.json.
+@freezed
+abstract class Tunables with _$Tunables {
+  const factory Tunables({
+    @Default(3) int actionsPerWeek,
+    @Default(4) int weeksTier1,
+    @Default(6) int maxExchanges,
+    @Default(6) int leanPerTagPoint,
+    @Default(10) int trustToLeanDivisor,
+    @Default(40) int priceMetBonus,
+    @Default(25) int favourPromisedLean,
+    @Default(50) int favourCalledLean,
+    @Default(8) int appealGood,
+    @Default(-4) int appealBad,
+    @Default(0.3) double appealBackfireChance,
+    @Default(5) int rapportTrust,
+    @Default(0.6) double voterFearFactor,
+    @Default(15) int crisisClauseBonus,
+    @Default(40) int strongStep,
+    @Default(10) int leanStep,
+    @Default(5) int moneySmall,
+    @Default(15) int moneyLarge,
+    @Default(10) int heatMoneySmall,
+    @Default(20) int heatMoneyLarge,
+    @Default(5) int heatRider,
+    @Default(15) int heatIncorruptibleRefusal,
+    @Default(5) int heatDecayPerWeek,
+    @Default(0.0) double journalistBase,
+    @Default(0.006) double journalistPerHeat,
+    @Default(0.6) double journalistMax,
+    @Default(20) int journalistHeatFloor,
+    @Default(8) int scandalOpinionPerSeverity,
+    @Default(20) int scandalHeatRelief,
+    @Default(8) int disgraceSeverity,
+    @Default(-40) int brokenPromiseTrust,
+    @Default(0.6) double electionOpinionFactor,
+    @Default(2) int electionMoneyDivisor,
+    @Default(10) int electionMoneyCap,
+    @Default(3) int endorsementPoints,
+    @Default(4) int scandalElectionPenalty,
+    @Default(50) int populistJobsBelow,
+    @Default(60) int populistCostAbove,
+    @Default(6) int populistPenalty,
+    @Default(3) int electionNoise,
+    @Default(30) int endorsementTrust,
+    @Default(5) int startMoney,
+    @Default(50) int startOpinion,
+    @Default(-30) int incorruptibleRefusalTrust,
+    @Default(10) int moneyLargeLean,
+    @Default(-5) int brokenDonorPromiseOpinion,
+    @Default(10) int dirtyDonationHeat,
+    @Default(-15) int scandalIncorruptibleTrust,
+    @Default(2) int dirtyDonationSeverity,
+  }) = _Tunables;
+
+  factory Tunables.fromJson(Map<String, dynamic> json) =>
+      _$TunablesFromJson(json);
+}

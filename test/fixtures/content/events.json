@@ -1,0 +1,54 @@
+[
+  {
+    "id": "flood",
+    "title": "River floods",
+    "text": "The river breaches its banks.",
+    "baseWeight": 0.5,
+    "weightIfBelow": {
+      "nature": 40
+    },
+    "statEffects": {
+      "nature": -3
+    },
+    "opinionDelta": -2,
+    "crisisTag": "flood",
+    "spawnsBillTemplateId": "flood_response"
+  },
+  {
+    "id": "smog_week",
+    "title": "Smog week",
+    "text": "A grey haze sits on the city.",
+    "baseWeight": 1.0,
+    "weightIfAbove": {
+      "emissions": 60
+    },
+    "statEffects": {
+      "airWater": -3
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "factory_opens",
+    "title": "Factory opens",
+    "text": "A new plant hires locally.",
+    "baseWeight": 1.0,
+    "statEffects": {
+      "jobs": 3,
+      "emissions": 2
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "price_spike",
+    "title": "Prices spike",
+    "text": "Groceries cost more again.",
+    "baseWeight": 1.0,
+    "weightIfAbove": {
+      "costOfLiving": 60
+    },
+    "statEffects": {
+      "costOfLiving": 3
+    },
+    "opinionDelta": -2
+  }
+]

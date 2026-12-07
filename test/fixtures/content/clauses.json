@@ -1,0 +1,153 @@
+[
+  {
+    "id": "solar_grid",
+    "title": "Solar grid",
+    "text": "Solar grid text.",
+    "effects": {
+      "emissions": -6,
+      "jobs": 2
+    },
+    "tags": {
+      "green": 2,
+      "growth": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "bus_lanes",
+    "title": "Bus lanes",
+    "text": "Bus lanes text.",
+    "effects": {
+      "emissions": -3,
+      "airWater": 2
+    },
+    "tags": {
+      "green": 2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "wetland_restore",
+    "title": "Wetland restoration",
+    "text": "Wetland restoration text.",
+    "effects": {
+      "nature": 5
+    },
+    "tags": {
+      "green": 3,
+      "growth": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "factory_retrofit",
+    "title": "Factory retrofit",
+    "text": "Factory retrofit text.",
+    "effects": {
+      "emissions": -4,
+      "jobs": -1
+    },
+    "tags": {
+      "jobs": 1,
+      "green": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "rent_cap",
+    "title": "Rent cap",
+    "text": "Rent cap text.",
+    "effects": {
+      "costOfLiving": -5
+    },
+    "tags": {
+      "fairness": 2,
+      "growth": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "housing_build",
+    "title": "Housing build",
+    "text": "Housing build text.",
+    "effects": {
+      "jobs": 3,
+      "nature": -2
+    },
+    "tags": {
+      "growth": 3,
+      "jobs": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "flood_barrier",
+    "title": "Flood barrier",
+    "text": "Flood barrier text.",
+    "effects": {
+      "nature": 1
+    },
+    "tags": {
+      "jobs": 1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "rider_park",
+    "title": "Pocket park rider",
+    "text": "Pocket park rider text.",
+    "effects": {
+      "nature": 1
+    },
+    "tags": {
+      "green": 1
+    },
+    "budgetCost": 1,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_rebate",
+    "title": "Fuel rebate rider",
+    "text": "Fuel rebate rider text.",
+    "effects": {
+      "costOfLiving": -2,
+      "emissions": 2
+    },
+    "tags": {
+      "cost": 2
+    },
+    "budgetCost": 1,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "smoke_filters",
+    "title": "Smoke filters",
+    "text": "Smoke filters text.",
+    "effects": {
+      "airWater": 4
+    },
+    "tags": {
+      "green": 2,
+      "jobs": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "town_hall",
+    "title": "Town hall",
+    "cost": 2,
+    "opinionDelta": 3,
+    "billSupportDelta": 0
+  },
+  {
+    "id": "ad_push",
+    "title": "Advert push",
+    "cost": 3,
+    "opinionDelta": 1,
+    "billSupportDelta": 8
+  }
+]
