@@ -140,6 +140,12 @@ void main() {
     expect(p.tier1Target.nature, 75);
   });
 
+  test('probe price lines promise no money they cannot back', () {
+    final lines = _shipped().lines.lines['probe_price']!;
+    expect(lines, contains('Everyone has a number. Mine might surprise you.'));
+    expect(lines.join(' '), isNot(contains('money')));
+  });
+
   test('every shipped archetype has a short voice style', () {
     for (final a in _shipped().archetypes) {
       final style = a.voiceStyle;

@@ -408,4 +408,75 @@ void main() {
       expect((await c.read(dialogueProvider.future)).lines, isEmpty);
     });
   }
+
+  test('rude words are out of line and cost patience', () async {
+    final store = MemorySaveStore();
+    final c = _container(store, pack);
+    addTearDown(c.dispose);
+    final before = await _openMeeting(c, pack);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    final outOfLine = buildMoveMenu(before, pack).length + 1;
+    final llm = _ScriptedLlm([_choice(outOfLine), _replyJson('How rude.')]);
+    final turn = _turn(c, llm, pack);
+    addTearDown(turn.dispose);
+
+    final outcome = await turn.say("you're useless");
+
+    expect(outcome.understood, const Move.outOfLine());
+    final after = c.read(careerProvider).requireValue!;
+    final m = after.meeting ?? after.lastMeeting!;
+    expect(m.transcript.first.move, const Move.outOfLine());
+    expect(m.patience, lessThan(before.meeting!.patience));
+  });
+
+  test('two engine failures in a row put the model in failed', () async {
+    final store = MemorySaveStore();
+    final c = _container(store, pack);
+    addTearDown(c.dispose);
+    await _openMeeting(c, pack);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    final llm = _ScriptedLlm([
+      () => throw StateError('engine crashed'),
+      () => throw StateError('engine crashed'),
+    ]);
+    final turn = MeetingTurn(
+      llm: llm,
+      content: pack,
+      career: c.read(careerProvider.notifier),
+      dialogue: c.read(dialogueProvider.notifier),
+      aiStatus: () => c.read(aiStatusProvider),
+      onModelFailed: () =>
+          c.read(aiStatusProvider.notifier).set(AiStatus.failed),
+    );
+    addTearDown(turn.dispose);
+
+    final outcome = await turn.say('This bill is what you care about');
+
+    expect(outcome.understood, isNull);
+    expect(c.read(aiStatusProvider), AiStatus.failed);
+  });
+
+  test('answers the model got wrong are not engine failures', () async {
+    final store = MemorySaveStore();
+    final c = _container(store, pack);
+    addTearDown(c.dispose);
+    await _openMeeting(c, pack);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    var failed = false;
+    final turn = MeetingTurn(
+      llm: _ScriptedLlm(['not json', 'not json either']),
+      content: pack,
+      career: c.read(careerProvider.notifier),
+      dialogue: c.read(dialogueProvider.notifier),
+      aiStatus: () => c.read(aiStatusProvider),
+      onModelFailed: () => failed = true,
+    );
+    addTearDown(turn.dispose);
+
+    await turn.say('This bill is what you care about');
+    await turn.say('This bill is what you care about');
+
+    expect(failed, isFalse, reason: 'script exhaustion is an LlmException');
+    expect(c.read(aiStatusProvider), AiStatus.ready);
+  });
 }

@@ -178,21 +178,45 @@ String _orList(List<String> titles) => titles.length == 1
     ? titles.single
     : '${titles.take(titles.length - 1).join(', ')} or ${titles.last}';
 
+/// What an agenda tag is about, in plain words for a prompt.
+const Map<String, String> _tagWords = {
+  'nature': 'nature',
+  'air': 'clean air',
+  'transit': 'transport',
+  'jobs': 'jobs',
+  'tax': 'taxes',
+  'business': 'local business',
+  'housing': 'housing',
+  'farming': 'farming',
+  'growth': 'growth',
+  'health': 'health',
+  'green': 'green causes',
+  'emissions': 'emissions',
+};
+
 /// The price [p] in plain words, naming clauses rather than tags.
 String _priceFact(ContentPack c, Bill bill, PriceDef p) {
   switch (p.kind) {
     case 'cutClauseTag':
       final titles = _taggedTitles(c, bill, p.tag, onBill: true);
-      return titles.isEmpty
-          ? 'What you want: a clause on this bill dropped that goes against '
-                'what you care about.'
-          : 'What you want: ${_orList(titles)} dropped from the bill.';
+      final about = _tagWords[p.tag];
+      return titles.isNotEmpty
+          ? 'What you want: ${_orList(titles)} dropped from the bill.'
+          : about != null
+          ? 'What you want: a clause on this bill dropped, one to do with '
+                '$about.'
+          : 'What you want: a clause on this bill dropped that goes against '
+                'what you care about.';
     case 'addClauseTag':
       final titles = _taggedTitles(c, bill, p.tag, onBill: false);
-      return titles.isEmpty
-          ? 'What you want: a clause added to this bill that serves what you '
-                'care about.'
-          : 'What you want: ${_orList(titles)} added to the bill.';
+      final about = _tagWords[p.tag];
+      return titles.isNotEmpty
+          ? 'What you want: ${_orList(titles)} added to the bill.'
+          : about != null
+          ? 'What you want: a clause added to this bill that does more for '
+                '$about.'
+          : 'What you want: a clause added to this bill that serves what you '
+                'care about.';
     case 'rider' when p.riderClauseId != null:
       return 'What you want: your pet project, '
           '${_clauseTitle(c, p.riderClauseId!)}, attached to the bill.';

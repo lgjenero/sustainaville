@@ -229,6 +229,36 @@ void main() {
       expect(h.cleared.join(' '), isNot(contains('Rider:')));
     });
 
+    test('a vague price names its cause in plain words, no tag ids', () {
+      final vague = _meeting(
+        pack,
+        price: const PriceDef(kind: 'cutClauseTag', tag: 'housing'),
+      );
+      final f = _facts(vague, pack, const Move.probe()).facts;
+      final price = f.cleared.firstWhere((x) => x.startsWith('What you want'));
+      expect(price, contains('housing'));
+      expect(price, isNot(contains('vague')));
+
+      final add = _meeting(
+        pack,
+        price: const PriceDef(kind: 'addClauseTag', tag: 'farming'),
+      );
+      final g = _facts(add, pack, const Move.probe()).facts;
+      final want = g.cleared.firstWhere((x) => x.startsWith('What you want'));
+      expect(want, contains('added to this bill that does more for farming'));
+    });
+
+    test('the reply prompt forbids demands the facts do not give', () {
+      final r = buildReplyRequest(cut.facts, const []);
+      expect(
+        r.system,
+        contains(
+          'Ask only for what the facts say you want. If no fact says what '
+          'you want, do not name or hint at any demand.',
+        ),
+      );
+    });
+
     test('the price and fear stay hidden until the player knows them', () {
       final money = _meeting(
         pack,

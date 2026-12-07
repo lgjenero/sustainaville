@@ -32,6 +32,16 @@ const _facts = ReplyFacts(
 
 bool _ok(String text) => allowsReply(text, _facts);
 
+/// [_facts] with no money and no percentage cleared.
+final _bare = ReplyFacts(
+  persona: _facts.persona,
+  outcome: _facts.outcome,
+  gist: 'Money talks, but not to me.',
+  cleared: const ['The clause: Bus lanes on Mill Road.'],
+  allowedNames: _facts.allowedNames,
+  allowedNumbers: const {},
+);
+
 void main() {
   test('plain in-character speech passes', () {
     for (final text in [
@@ -149,5 +159,33 @@ void main() {
     expect(_ok('Fine. ${'And so on. ' * 30}'), isFalse);
     expect(_ok('a' * 240), isTrue);
     expect(_ok('a' * 241), isFalse);
+  });
+
+  test('money words need a cleared money fact; the gist does not count', () {
+    for (final text in [
+      'Put some money behind it, Councillor.',
+      'I could use the cash.',
+      'Funding for my ward would help.',
+      'A donation would go a long way.',
+      'You pay and I vote.',
+      'Fill my campaign chest.',
+    ]) {
+      expect(allowsReply(text, _bare), isFalse, reason: text);
+      expect(_ok(text), isTrue, reason: '$text (money cleared)');
+    }
+    expect(allowsReply('That keeps the drivers safe.', _bare), isTrue);
+  });
+
+  test('shares of the public need a cleared percentage', () {
+    for (final text in [
+      'I want half the public behind it.',
+      'Get most of the town on side.',
+      'A majority of voters, Councillor.',
+      'A third of the residents would do.',
+    ]) {
+      expect(allowsReply(text, _bare), isFalse, reason: text);
+      expect(_ok(text), isTrue, reason: '$text (percent cleared)');
+    }
+    expect(allowsReply('Half the battle is turning up.', _bare), isTrue);
   });
 }

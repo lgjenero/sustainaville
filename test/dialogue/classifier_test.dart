@@ -134,8 +134,31 @@ void main() {
         p as Map<String, Object?>;
         expect(p['type'], 'integer');
         expect(p['minimum'], 0);
-        expect(p['maximum'], menu.length);
+        expect(p['maximum'], menu.length + 1);
       }
+      expect(r.prompt, contains('0. None of these'));
+      expect(r.prompt, contains('${menu.length + 1}. Out of line'));
+      expect(r.system, contains('${menu.length + 1}'), reason: 'names it');
+    });
+
+    test('the out-of-line option gives OutOfLineSpeech', () async {
+      final rude = await understand(
+        _ScriptedLlm(['{"choice": ${menu.length + 1}, "alt": 0}']),
+        s,
+        pack,
+        "you're useless",
+      );
+      expect(rude, isA<OutOfLineSpeech>());
+
+      final nonsense = await understand(
+        _ScriptedLlm(['{"choice": 0, "alt": ${menu.length + 1}}']),
+        s,
+        pack,
+        'purple monkey dishwasher',
+      );
+      expect((nonsense as Unclear).suggestions, [
+        for (final i in menu.take(3)) i.move,
+      ], reason: 'out of line is never suggested');
     });
 
     test('choice 0 gives Unclear with up to 3 suggestions', () async {
@@ -167,7 +190,7 @@ void main() {
 
     test('an out-of-range choice or alt is rejected and retried', () async {
       for (final bad in [
-        '{"choice": ${menu.length + 1}, "alt": 0}',
+        '{"choice": ${menu.length + 2}, "alt": 0}',
         '{"choice": -1, "alt": 0}',
         '{"choice": 0, "alt": 99}',
         '{"choice": 1, "alt": -2}',

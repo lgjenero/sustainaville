@@ -11,6 +11,8 @@ import 'package:sustainaville/dialogue/input_guard.dart';
 import 'package:sustainaville/dialogue/move_menu.dart';
 import 'package:sustainaville/game/ai_bootstrap.dart';
 import 'package:sustainaville/game/ai_status.dart';
+import 'package:sustainaville/game/dialogue_store.dart';
+import 'package:sustainaville/game/meeting_turn.dart';
 import 'package:sustainaville/game/providers.dart';
 import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/sim/engine.dart';
@@ -24,7 +26,7 @@ import 'package:sustainaville/ui/career/greybox.dart';
 import 'package:sustainaville/ui/career/vote_view.dart';
 import 'package:sustainaville/ui/preparing/preparing_screen.dart';
 
-import 'career_flow_test.dart' show pack, savedCareer, settle, tapVisible;
+import '../helpers/career_helpers.dart';
 
 /// The model, scripted: [classify] answers each classifier request; replies
 /// stream from [reply], which the test writes to and closes.
@@ -81,6 +83,30 @@ Future<(MemorySaveStore, CareerState)> _inMeeting() async {
   return savedCareer([const PlayerAction.startWeek(), meet]);
 }
 
+/// A live region (announced as it changes) around [f].
+Finder _live(Finder f) => find.ancestor(
+  of: f,
+  matching: find.byWidgetPredicate(
+    (w) => w is Semantics && (w.properties.liveRegion ?? false),
+  ),
+);
+
+/// Fails every typed turn, as a crashed engine or a bug might.
+class _ThrowingTurn extends MeetingTurn {
+  _ThrowingTurn(ProviderContainer c)
+    : super(
+        llm: _FakeGemma((_) => ''),
+        content: pack,
+        career: c.read(careerProvider.notifier),
+        dialogue: c.read(dialogueProvider.notifier),
+        aiStatus: () => c.read(aiStatusProvider),
+      );
+
+  @override
+  Future<TurnOutcome> say(String utterance) async =>
+      throw StateError('internal detail');
+}
+
 Future<void> _type(WidgetTester tester, String words) async {
   await tester.enterText(find.byKey(const ValueKey('meeting-text')), words);
   await tester.tap(find.byKey(const ValueKey('meeting-send')));
@@ -104,14 +130,27 @@ void main() {
 
     expect(find.text('Small talk'), findsOneWidget, reason: 'chips stay');
     const words = 'This bill is exactly what you care about';
+    expect(
+      tester
+          .widget<TextField>(find.byKey(const ValueKey('meeting-text')))
+          .decoration!
+          .labelText,
+      isNotEmpty,
+      reason: 'the field is labelled for screen readers',
+    );
     await _type(tester, words);
     expect(find.text('thinking…'), findsOneWidget);
+    expect(_live(find.text('thinking…')), findsOneWidget);
 
     await settle(tester);
     gemma.reply.add('{"reply": "That does speak to me, Councillor. ');
     await settle(tester);
     // The first sentence is up while the second is still being written.
     expect(find.text('That does speak to me, Councillor.'), findsOneWidget);
+    expect(
+      _live(find.text('That does speak to me, Councillor.')),
+      findsOneWidget,
+    );
     expect(find.text('thinking…'), findsNothing);
     expect(
       tester
@@ -196,6 +235,7 @@ void main() {
     await settle(tester);
 
     expect(find.text(distressHelpText), findsOneWidget);
+    expect(find.text('Did you mean…?'), findsNothing);
     expect(c.read(careerProvider).requireValue, before);
   });
 
@@ -318,5 +358,126 @@ void main() {
     await settle(tester);
     expect(find.text('Preparing your town…'), findsNothing);
     expect(find.text('Go to the vote'), findsOneWidget);
+  });
+
+  testWidgets('the text field appears when the turn runner arrives late', (
+    tester,
+  ) async {
+    final (store, _) = await _inMeeting();
+    final late = Completer<MeetingTurn>();
+    final c = ProviderContainer(
+      retry: (_, _) => null,
+      overrides: [
+        contentPackProvider.overrideWith((ref) async => pack),
+        saveRepositoryProvider.overrideWith(
+          (ref) async => SaveRepository(store),
+        ),
+        meetingTurnProvider.overrideWith((ref) => late.future),
+      ],
+    );
+    addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+
+    await tester.pumpWidget(_app(c, const CareerScreen()));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('meeting-text')), findsNothing);
+
+    final turn = MeetingTurn(
+      llm: _FakeGemma((_) => ''),
+      content: pack,
+      career: c.read(careerProvider.notifier),
+      dialogue: c.read(dialogueProvider.notifier),
+      aiStatus: () => c.read(aiStatusProvider),
+    );
+    addTearDown(turn.dispose);
+    late.complete(turn);
+    await settle(tester);
+    expect(find.byKey(const ValueKey('meeting-text')), findsOneWidget);
+  });
+
+  testWidgets('a failed turn shows a friendly notice and keeps the words', (
+    tester,
+  ) async {
+    final (store, _) = await _inMeeting();
+    late final ProviderContainer c;
+    c = ProviderContainer(
+      retry: (_, _) => null,
+      overrides: [
+        contentPackProvider.overrideWith((ref) async => pack),
+        saveRepositoryProvider.overrideWith(
+          (ref) async => SaveRepository(store),
+        ),
+        meetingTurnProvider.overrideWith((ref) async => _ThrowingTurn(c)),
+      ],
+    );
+    addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+
+    await tester.pumpWidget(_app(c, const CareerScreen()));
+    await settle(tester);
+    const words = 'This bill is exactly what you care about';
+    await _type(tester, words);
+    await settle(tester);
+
+    expect(find.textContaining('internal detail'), findsNothing);
+    expect(
+      find.text("That didn't go through. Try again, or use the chips."),
+      findsOneWidget,
+    );
+    expect(
+      tester
+          .widget<TextField>(find.byKey(const ValueKey('meeting-text')))
+          .controller!
+          .text,
+      words,
+    );
+  });
+
+  testWidgets('leaving mid-reply stores nothing and shows the written line', (
+    tester,
+  ) async {
+    final (store, s) = await _inMeeting();
+    final gemma = _FakeGemma(
+      (_) => _choice(_menuNumber(s, const Move.appeal())),
+    );
+    final c = _container(store, llm: () => gemma);
+    addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+
+    await tester.pumpWidget(
+      _app(
+        c,
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const CareerScreen()),
+            ),
+            child: const Text('Open'),
+          ),
+        ),
+      ),
+    );
+    await tapVisible(tester, find.text('Open'));
+    await _type(tester, 'This bill is exactly what you care about');
+    await settle(tester);
+    gemma.reply.add('{"reply": "That does speak to me, Councillor. ');
+    await settle(tester);
+    expect(find.text('That does speak to me, Councillor.'), findsOneWidget);
+
+    // The player leaves the meeting screen mid-reply.
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await settle(tester);
+    await gemma.endReply(tester);
+
+    final ex = c.read(careerProvider).requireValue!.meeting!.transcript.single;
+    final key = exchangeKey(s.meeting!.ordinal, 0);
+    final dialogue = c.read(dialogueProvider).requireValue;
+    expect(dialogue[key], isNull);
+    expect(dialogue[playerWordsKey(key)], isNull);
+    expect(store.files.containsKey('dialogue.json'), isFalse);
+
+    await tapVisible(tester, find.text('Open'));
+    expect(find.text(ex.line), findsOneWidget);
+    expect(find.text('That does speak to me, Councillor.'), findsNothing);
   });
 }

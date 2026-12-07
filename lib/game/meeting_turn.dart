@@ -36,6 +36,8 @@ Future<MeetingTurn> meetingTurn(Ref ref) async {
     career: ref.watch(careerProvider.notifier),
     dialogue: ref.watch(dialogueProvider.notifier),
     aiStatus: () => ref.read(aiStatusProvider),
+    onModelFailed: () =>
+        ref.read(aiStatusProvider.notifier).set(AiStatus.failed),
   );
   ref.onDispose(turn.dispose);
   return turn;
@@ -73,13 +75,18 @@ class MeetingTurn {
     required this.career,
     required this.dialogue,
     required this.aiStatus,
-  });
+    void Function()? onModelFailed,
+  }) : _health = _EngineHealth(onModelFailed);
 
   final LlmClient llm;
   final ContentPack content;
   final CareerNotifier career;
   final DialogueNotifier dialogue;
   final AiStatus Function() aiStatus;
+
+  /// Engine failures in a row; gives the model up (onModelFailed) after
+  /// two, so the game drops to no-model mode.
+  final _EngineHealth _health;
 
   final _sentences = StreamController<String>.broadcast();
   _Cancellation? _inFlight;
@@ -103,7 +110,7 @@ class MeetingTurn {
       throw StateError('No open meeting');
     }
     final understanding = await understand(
-      _CancellableLlm(llm, token),
+      _CancellableLlm(llm, token, _health),
       current,
       content,
       utterance,
@@ -232,7 +239,7 @@ class MeetingTurn {
       return ex.line;
     }
     final line = await writeReply(
-      _CancellableLlm(llm, token),
+      _CancellableLlm(llm, token, _health),
       buildReplyFacts(before, after, content, ex),
       earlier,
       onSentence: (s) {
@@ -250,6 +257,21 @@ class MeetingTurn {
 
   void _emit(String line) {
     if (!_sentences.isClosed) _sentences.add(line);
+  }
+}
+
+/// Consecutive engine failures (crashes, not unusable answers); at
+/// [_EngineHealth.limit] the model is given up for the session.
+class _EngineHealth {
+  _EngineHealth(this.onGiveUp);
+  static const limit = 2;
+  final void Function()? onGiveUp;
+  int _failures = 0;
+
+  void worked() => _failures = 0;
+
+  void failed() {
+    if (++_failures == limit) onGiveUp?.call();
   }
 }
 
@@ -271,14 +293,28 @@ class _Cancellation {
 /// subscription is cancelled (closing the model's session) and the stream
 /// ends at once.
 class _CancellableLlm implements StreamingLlmClient {
-  _CancellableLlm(this.inner, this.token);
+  _CancellableLlm(this.inner, this.token, this.health);
   final LlmClient inner;
   final _Cancellation token;
+  final _EngineHealth health;
+
+  /// Reports [error] to [health] unless it is the model's answer being
+  /// unusable ([LlmException]) or comes after cancellation.
+  void _failed(Object error) {
+    if (error is! LlmException && !token.cancelled) health.failed();
+  }
 
   @override
-  Future<String> generate(LlmRequest request) {
+  Future<String> generate(LlmRequest request) async {
     if (token.cancelled) throw const LlmException('cancelled');
-    return inner.generate(request);
+    try {
+      final text = await inner.generate(request);
+      health.worked();
+      return text;
+    } on Object catch (e) {
+      _failed(e);
+      rethrow;
+    }
   }
 
   @override
@@ -293,10 +329,16 @@ class _CancellableLlm implements StreamingLlmClient {
     out = StreamController<String>(
       onListen: () {
         if (token.cancelled) return stop();
+        var erred = false;
         sub = streamReply(inner, request).listen(
           out.add,
-          onError: out.addError,
+          onError: (Object e, StackTrace s) {
+            erred = true;
+            _failed(e);
+            out.addError(e, s);
+          },
           onDone: () {
+            if (!erred && !token.cancelled) health.worked();
             if (!out.isClosed) out.close();
           },
         );

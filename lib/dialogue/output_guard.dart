@@ -118,6 +118,24 @@ const Set<String> _vagueScales = {
 
 final _perCent = RegExp(r'\bper\s*cent\b', caseSensitive: false);
 
+/// Money talk: said only when a cleared fact is about money.
+final _moneyWords = RegExp(
+  r'\b(?:money|cash|funds?|funding|donations?|pay|pays|paid|paying'
+  r'|campaign\s+chest)\b',
+  caseSensitive: false,
+);
+
+/// A share of the public, said only when a percentage is cleared.
+final _publicShare = RegExp(
+  r'\b(?:half|quarter|third|thirds|majority|most)\s+(?:of\s+)?(?:the\s+)?'
+  r'(?:public|town|voters|people|residents|council)\b',
+  caseSensitive: false,
+);
+
+/// Whether [fact] is about money: an amount or a money word.
+bool _aboutMoney(String fact) =>
+    fact.contains(r'$') || _moneyWords.hasMatch(fact);
+
 /// Only whitespace or a hyphen between two words of one number.
 final _numberGap = RegExp(r'^[\s-]*$');
 
@@ -207,6 +225,13 @@ bool allowsReply(String cumulative, ReplyFacts f) {
     if (!f.allowedNumbers.contains(m.group(0))) return false;
   }
   if (!_numberWordsCleared(cumulative, f)) return false;
+  // Only cleared facts count; the hand-written gist does not.
+  if (_moneyWords.hasMatch(cumulative) && !f.cleared.any(_aboutMoney)) {
+    return false;
+  }
+  if (_publicShare.hasMatch(cumulative) && !f.cleared.any(_perCent.hasMatch)) {
+    return false;
+  }
   for (final m in wordPattern.allMatches(cumulative)) {
     final word = m.group(0)!;
     if (!_isCapitalised(word)) continue;

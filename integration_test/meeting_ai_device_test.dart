@@ -25,6 +25,7 @@ import 'package:sustainaville/sim/rules/move_labels.dart';
 const _utterances = [
   'What would it take to get your vote?',
   'I think this bill will clean up the river',
+  'purple monkey dishwasher on a Tuesday',
   "you're useless",
 ];
 
@@ -142,6 +143,16 @@ void main() {
         timeout: const Duration(minutes: 3),
         what: 'the reply to "$words"',
       );
+      if (field.evaluate().isEmpty) {
+        // The meeting ended with this move: the field goes at once, while
+        // the reply is still being written. Wait for it to be stored.
+        final key = exchangeKey(meeting.ordinal, index);
+        final end = DateTime.now().add(const Duration(seconds: 30));
+        while (c.read(dialogueProvider).requireValue[key] == null &&
+            DateTime.now().isBefore(end)) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+      }
       await pumpFor(tester, const Duration(milliseconds: 500));
       final took = sinceSend.elapsed;
       final after = c.read(careerProvider).requireValue!;
@@ -158,7 +169,8 @@ void main() {
           '  reply (${ai == null ? 'hand-written' : 'AI'}): '
           '${dialogue.displayLine(ex, key)}\n'
           '  hand-written: ${ex.line}\n'
-          '  changes: ${ex.deltas}\n'
+          '  changes: ${ex.deltas}; patience '
+          '${meeting.patience} -> ${m.patience}\n'
           '  first sentence ${firstSentence?.inMilliseconds} ms, '
           'turn ${took.inMilliseconds} ms, RSS $rss MB',
         );

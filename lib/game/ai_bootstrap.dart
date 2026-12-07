@@ -26,6 +26,12 @@ final LlmRequest warmUpRequest = LlmRequest(
   maxOutputTokens: 60,
 );
 
+/// Longest wait for the model to load before giving it up.
+const Duration aiLoadTimeout = Duration(seconds: 180);
+
+/// Longest wait for the warm-up answer before giving the model up.
+const Duration aiWarmUpTimeout = Duration(seconds: 30);
+
 /// How far the model's install has got, 0.0–1.0.
 @Riverpod(keepAlive: true)
 class AiInstallProgress extends _$AiInstallProgress {
@@ -36,7 +42,8 @@ class AiInstallProgress extends _$AiInstallProgress {
 }
 
 /// Installs, loads and warms up the model once a session, driving
-/// [aiStatusProvider]; any failure leaves it [AiStatus.failed]. Never
+/// [aiStatusProvider]; any failure, or a load or warm-up past its timeout,
+/// leaves it [AiStatus.failed]. Never
 /// throws. Started by the app after the menu shows; tests override it or
 /// never read it, so they stay [AiStatus.off].
 @Riverpod(keepAlive: true)
@@ -51,9 +58,9 @@ Future<void> aiBootstrap(Ref ref) async {
       onProgress: (p) => ref.read(aiInstallProgressProvider.notifier).set(p),
     );
     status.set(AiStatus.loading);
-    await llm.load();
+    await llm.load().timeout(aiLoadTimeout);
     try {
-      await llm.generate(warmUpRequest);
+      await llm.generate(warmUpRequest).timeout(aiWarmUpTimeout);
     } on LlmException catch (e) {
       // The model ran; only the shape of its answer was off.
       _report('Warm-up answer unusable: $e');

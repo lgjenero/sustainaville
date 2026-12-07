@@ -27,6 +27,8 @@ const _system =
     '- Address the player only as "Councillor", never sir, madam or any other '
     'title.\n'
     '- Use no numbers and no names except those in the facts given.\n'
+    '- Ask only for what the facts say you want. If no fact says what you '
+    'want, do not name or hint at any demand.\n'
     '- Speech only: no stage directions, asterisks, brackets or lists.\n'
     '- Do not lecture or moralise, and take no political side beyond your '
     'character\'s own.\n'

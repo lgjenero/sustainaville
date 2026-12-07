@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,8 +79,13 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
       final turn = next.value;
       if (turn == null || identical(turn, _turn)) return;
       _sentences?.cancel();
-      _turn = turn;
       _sentences = turn.sentences.listen(_onSentence);
+      // The text field shows only once there is a turn runner.
+      if (mounted) {
+        setState(() => _turn = turn);
+      } else {
+        _turn = turn;
+      }
     }, fireImmediately: true);
   }
 
@@ -122,9 +128,15 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
     });
   }
 
-  void _report(Object e) {
+  /// Tells the player a turn failed, in plain words; the detail is logged.
+  void _report(Object e, StackTrace s) {
+    log('Meeting turn failed', error: e, stackTrace: s, name: 'MeetingView');
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("That didn't go through. Try again, or use the chips."),
+      ),
+    );
   }
 
   Future<void> _chip(Move m) async {
@@ -134,8 +146,8 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
     _begin(null);
     try {
       await turn.chip(m);
-    } catch (e) {
-      _report(e);
+    } catch (e, s) {
+      _report(e, s);
     } finally {
       _end();
     }
@@ -151,12 +163,15 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
       final outcome = await turn.say(words);
       if (mounted) {
         setState(() {
-          _suggestions = outcome.suggestions;
+          // With distress, only the help notice: no moves offered.
           _distress = outcome.distress;
+          _suggestions = outcome.distress ? const [] : outcome.suggestions;
         });
       }
-    } catch (e) {
-      _report(e);
+    } catch (e, s) {
+      // Give the words back so the player need not type them again.
+      if (_text.text.isEmpty) _text.text = words;
+      _report(e, s);
     } finally {
       _end();
       // Disabling the field took its focus; give it back for the next words
@@ -229,6 +244,7 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
                           ),
                     speaker: ch.name,
                     heatAfter: _heatAfter(i),
+                    live: i == pending,
                   ),
                 if (pending != null && pending >= meeting.transcript.length)
                   if (_pendingWords case final words?)
@@ -241,17 +257,20 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
                       ),
                     ),
                 if (_thinking)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Row(
-                      children: [
-                        const SizedBox.square(
-                          dimension: 14,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ),
-                        const SizedBox(width: 8),
-                        Text('thinking…', style: muted),
-                      ],
+                  Semantics(
+                    liveRegion: true,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Row(
+                        children: [
+                          const SizedBox.square(
+                            dimension: 14,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                          const SizedBox(width: 8),
+                          Text('thinking…', style: muted),
+                        ],
+                      ),
                     ),
                   ),
               ],
@@ -322,7 +341,8 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
                     textInputAction: TextInputAction.send,
                     onSubmitted: (_) => _send(),
                     decoration: InputDecoration(
-                      hintText: 'Say something to ${ch.name}…',
+                      labelText: 'Talk to ${ch.name}',
+                      hintText: 'Say something…',
                     ),
                   ),
                 ),
@@ -426,6 +446,7 @@ class _ExchangeTile extends StatelessWidget {
     required this.line,
     required this.speaker,
     required this.heatAfter,
+    this.live = false,
   });
 
   final Exchange exchange;
@@ -437,6 +458,9 @@ class _ExchangeTile extends StatelessWidget {
   final String line;
   final String speaker;
   final int heatAfter;
+
+  /// The line is still being written: announce it as it grows.
+  final bool live;
 
   @override
   Widget build(BuildContext context) {
@@ -458,7 +482,7 @@ class _ExchangeTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(speaker, style: Theme.of(context).textTheme.bodySmall),
-                  Text(line),
+                  Semantics(liveRegion: live, child: Text(line)),
                 ],
               ),
             ),
