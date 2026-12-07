@@ -162,6 +162,7 @@ _Knowledge _$KnowledgeFromJson(Map<String, dynamic> json) => _Knowledge(
   fearKnown: json['fearKnown'] as bool? ?? false,
   leanKnownWeek: (json['leanKnownWeek'] as num?)?.toInt() ?? -1,
   secretKnown: json['secretKnown'] as bool? ?? false,
+  secretBuried: json['secretBuried'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$KnowledgeToJson(_Knowledge instance) =>
@@ -170,6 +171,7 @@ Map<String, dynamic> _$KnowledgeToJson(_Knowledge instance) =>
       'fearKnown': instance.fearKnown,
       'leanKnownWeek': instance.leanKnownWeek,
       'secretKnown': instance.secretKnown,
+      'secretBuried': instance.secretBuried,
     };
 
 _Exchange _$ExchangeFromJson(Map<String, dynamic> json) => _Exchange(

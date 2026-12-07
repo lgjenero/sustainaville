@@ -193,6 +193,9 @@ abstract class Knowledge with _$Knowledge {
     /// -1 = never.
     @Default(-1) int leanKnownWeek,
     @Default(false) bool secretKnown,
+
+    /// The player has offered to keep their secret quiet (once only).
+    @Default(false) bool secretBuried,
   }) = _Knowledge;
 
   factory Knowledge.fromJson(Map<String, dynamic> json) =>

@@ -648,6 +648,26 @@ void main() {
       expect(legalMoves(later, pack), contains(Move.callInFavour(iou.id)));
     });
 
+    test('a secret is offered for burying only once', () {
+      final s = secretMeeting();
+      final r = applyMove(s, pack, const Move.offerToBury());
+      expect(r.state.knowledge[who(s).id]!.secretBuried, isTrue);
+      expect(
+        legalMoves(r.state, pack),
+        isNot(contains(const Move.offerToBury())),
+      );
+      // Nor in a second meeting with them.
+      final later = applyMove(r.state, pack, const Move.leave()).state.copyWith(
+        phase: WeekPhase.meeting,
+        meeting: MeetingState(characterId: who(s).id, patience: 3),
+      );
+      expect(
+        legalMoves(later, pack),
+        isNot(contains(const Move.offerToBury())),
+      );
+      expect(legalMoves(later, pack), contains(const Move.threaten()));
+    });
+
     test("feeding dirt publishes the target's scandal", () {
       final s0 = journalistMeeting(trust: 5);
       final target = s0.characters
@@ -705,13 +725,21 @@ void main() {
     test(
       'paying the journalist buries the worst story and leaves worse evidence',
       () {
-        final s = journalistMeeting(money: 50).copyWith(
+        // Listed out of age order, so only tier then week can pick ev3.
+        final s = journalistMeeting(money: 100).copyWith(
           evidence: const [
             Evidence(id: 'ev0', kind: 'moneyOffered', severity: 2, week: 1),
-            Evidence(id: 'ev1', kind: 'riderAdded', severity: 3, week: 1),
-            Evidence(id: 'ev2', kind: 'moneyOffered', severity: 3, week: 2),
             Evidence(
-              id: 'ev3',
+              id: 'ev1',
+              kind: 'riderAdded',
+              severity: 3,
+              week: 1,
+              tier: 2,
+            ),
+            Evidence(id: 'ev2', kind: 'moneyOffered', severity: 3, week: 3),
+            Evidence(id: 'ev3', kind: 'moneyOffered', severity: 3, week: 2),
+            Evidence(
+              id: 'ev4',
               kind: 'moneyOffered',
               severity: 3,
               week: 1,
@@ -722,38 +750,72 @@ void main() {
         expect(legalMoves(s, pack), contains(const Move.payJournalist()));
         final r = applyMove(s, pack, const Move.payJournalist());
         expect(r.exchanges.first.outcomeKey, 'journalist_paid');
-        final ev = {for (final e in r.state.evidence) e.id: e};
-        // The oldest of the worst unpublished stories.
-        expect(ev['ev1']!.buried, isTrue);
-        expect(ev['ev0']!.buried, isFalse);
-        expect(ev['ev2']!.buried, isFalse);
-        expect(ev['ev3']!.buried, isFalse);
+        Set<String> buried(CareerState x) => {
+          for (final e in x.evidence)
+            if (e.buried) e.id,
+        };
+        // The oldest of the worst unpublished stories: tier 1, week 2.
+        expect(buried(r.state), {'ev3'});
         final paid = r.state.evidence.last;
         expect(paid.kind, 'paidJournalist');
         expect(paid.severity, t.payJournalistSeverity);
         expect(paid.characterId, s.journalistId);
         expect(paid.tier, 2);
-        expect(r.state.resources.money, 50 - t.payJournalistCost);
+        expect(r.state.resources.money, 100 - t.payJournalistCost);
         expect(r.state.resources.heat, t.heatMoneyLarge);
         expect(r.state.log.last.kind, LogKind.paidJournalist);
 
-        // A second payment skips what is already buried.
+        // A second payment skips what is buried: the tier-1 story goes
+        // before the tier-2 one, though it is from a later week.
         final again = applyMove(r.state, pack, const Move.payJournalist());
-        expect(
-          {for (final e in again.state.evidence) e.id: e}['ev2']!.buried,
-          isTrue,
-        );
+        expect(buried(again.state), {'ev3', 'ev2'});
       },
     );
 
     test('payJournalist needs the money', () {
-      final poor = journalistMeeting(money: t.payJournalistCost - 1);
+      const story = [
+        Evidence(id: 'ev0', kind: 'moneyOffered', severity: 2, week: 1),
+      ];
+      final poor = journalistMeeting(money: t.payJournalistCost - 1)
+          .copyWith(evidence: story);
       expect(
         legalMoves(poor, pack),
         isNot(contains(const Move.payJournalist())),
       );
-      final exact = journalistMeeting(money: t.payJournalistCost);
+      final exact = journalistMeeting(money: t.payJournalistCost)
+          .copyWith(evidence: story);
       expect(legalMoves(exact, pack), contains(const Move.payJournalist()));
+    });
+
+    test('payJournalist needs a live story to kill', () {
+      final none = journalistMeeting(money: 50);
+      expect(none.evidence, isEmpty);
+      expect(
+        legalMoves(none, pack),
+        isNot(contains(const Move.payJournalist())),
+      );
+      final dead = none.copyWith(
+        evidence: const [
+          Evidence(
+            id: 'ev0',
+            kind: 'moneyOffered',
+            severity: 3,
+            week: 1,
+            published: true,
+          ),
+          Evidence(
+            id: 'ev1',
+            kind: 'moneyOffered',
+            severity: 2,
+            week: 1,
+            buried: true,
+          ),
+        ],
+      );
+      expect(
+        legalMoves(dead, pack),
+        isNot(contains(const Move.payJournalist())),
+      );
     });
 
     test('an incorruptible journalist refuses payment', () {
@@ -773,7 +835,11 @@ void main() {
     });
 
     test('journalist meetings offer only journalist moves', () {
-      var s = journalistMeeting(money: 50);
+      var s = journalistMeeting(money: 50).copyWith(
+        evidence: const [
+          Evidence(id: 'ev0', kind: 'moneyOffered', severity: 2, week: 1),
+        ],
+      );
       final target = s.rivalId;
       s = editChar(s, target, (x) => x.copyWith(secretId: 'secret_t2'))
           .copyWith(

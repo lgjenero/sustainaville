@@ -1843,7 +1843,8 @@ as int,
 mixin _$Knowledge {
 
  bool get priceKnown; bool get fearKnown;/// -1 = never.
- int get leanKnownWeek; bool get secretKnown;
+ int get leanKnownWeek; bool get secretKnown;/// The player has offered to keep their secret quiet (once only).
+ bool get secretBuried;
 /// Create a copy of Knowledge
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1857,20 +1858,20 @@ $KnowledgeCopyWith<Knowledge> get copyWith => _$KnowledgeCopyWithImpl<Knowledge>
 @override
 bool operator ==(Object other) {
   final _this = this as Knowledge;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Knowledge&&(identical(other.priceKnown, _this.priceKnown) || other.priceKnown == _this.priceKnown)&&(identical(other.fearKnown, _this.fearKnown) || other.fearKnown == _this.fearKnown)&&(identical(other.leanKnownWeek, _this.leanKnownWeek) || other.leanKnownWeek == _this.leanKnownWeek)&&(identical(other.secretKnown, _this.secretKnown) || other.secretKnown == _this.secretKnown));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Knowledge&&(identical(other.priceKnown, _this.priceKnown) || other.priceKnown == _this.priceKnown)&&(identical(other.fearKnown, _this.fearKnown) || other.fearKnown == _this.fearKnown)&&(identical(other.leanKnownWeek, _this.leanKnownWeek) || other.leanKnownWeek == _this.leanKnownWeek)&&(identical(other.secretKnown, _this.secretKnown) || other.secretKnown == _this.secretKnown)&&(identical(other.secretBuried, _this.secretBuried) || other.secretBuried == _this.secretBuried));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Knowledge;
-  return Object.hash(runtimeType,_this.priceKnown,_this.fearKnown,_this.leanKnownWeek,_this.secretKnown);
+  return Object.hash(runtimeType,_this.priceKnown,_this.fearKnown,_this.leanKnownWeek,_this.secretKnown,_this.secretBuried);
 }
 
 @override
 String toString() {
   final _this = this as Knowledge;
-  return 'Knowledge(priceKnown: ${_this.priceKnown}, fearKnown: ${_this.fearKnown}, leanKnownWeek: ${_this.leanKnownWeek}, secretKnown: ${_this.secretKnown})';
+  return 'Knowledge(priceKnown: ${_this.priceKnown}, fearKnown: ${_this.fearKnown}, leanKnownWeek: ${_this.leanKnownWeek}, secretKnown: ${_this.secretKnown}, secretBuried: ${_this.secretBuried})';
 }
 
 
@@ -1881,7 +1882,7 @@ abstract mixin class $KnowledgeCopyWith<$Res>  {
   factory $KnowledgeCopyWith(Knowledge value, $Res Function(Knowledge) _then) = _$KnowledgeCopyWithImpl;
 @useResult
 $Res call({
- bool priceKnown, bool fearKnown, int leanKnownWeek, bool secretKnown
+ bool priceKnown, bool fearKnown, int leanKnownWeek, bool secretKnown, bool secretBuried
 });
 
 
@@ -1898,12 +1899,13 @@ class _$KnowledgeCopyWithImpl<$Res>
 
 /// Create a copy of Knowledge
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? priceKnown = null,Object? fearKnown = null,Object? leanKnownWeek = null,Object? secretKnown = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? priceKnown = null,Object? fearKnown = null,Object? leanKnownWeek = null,Object? secretKnown = null,Object? secretBuried = null,}) {
   return _then(Knowledge(
 priceKnown: null == priceKnown ? _self.priceKnown : priceKnown // ignore: cast_nullable_to_non_nullable
 as bool,fearKnown: null == fearKnown ? _self.fearKnown : fearKnown // ignore: cast_nullable_to_non_nullable
 as bool,leanKnownWeek: null == leanKnownWeek ? _self.leanKnownWeek : leanKnownWeek // ignore: cast_nullable_to_non_nullable
 as int,secretKnown: null == secretKnown ? _self.secretKnown : secretKnown // ignore: cast_nullable_to_non_nullable
+as bool,secretBuried: null == secretBuried ? _self.secretBuried : secretBuried // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -1989,10 +1991,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool priceKnown,  bool fearKnown,  int leanKnownWeek,  bool secretKnown)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool priceKnown,  bool fearKnown,  int leanKnownWeek,  bool secretKnown,  bool secretBuried)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Knowledge() when $default != null:
-return $default(_that.priceKnown,_that.fearKnown,_that.leanKnownWeek,_that.secretKnown);case _:
+return $default(_that.priceKnown,_that.fearKnown,_that.leanKnownWeek,_that.secretKnown,_that.secretBuried);case _:
   return orElse();
 
 }
@@ -2010,10 +2012,10 @@ return $default(_that.priceKnown,_that.fearKnown,_that.leanKnownWeek,_that.secre
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool priceKnown,  bool fearKnown,  int leanKnownWeek,  bool secretKnown)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool priceKnown,  bool fearKnown,  int leanKnownWeek,  bool secretKnown,  bool secretBuried)  $default,) {final _that = this;
 switch (_that) {
 case _Knowledge():
-return $default(_that.priceKnown,_that.fearKnown,_that.leanKnownWeek,_that.secretKnown);case _:
+return $default(_that.priceKnown,_that.fearKnown,_that.leanKnownWeek,_that.secretKnown,_that.secretBuried);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2030,10 +2032,10 @@ return $default(_that.priceKnown,_that.fearKnown,_that.leanKnownWeek,_that.secre
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool priceKnown,  bool fearKnown,  int leanKnownWeek,  bool secretKnown)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool priceKnown,  bool fearKnown,  int leanKnownWeek,  bool secretKnown,  bool secretBuried)?  $default,) {final _that = this;
 switch (_that) {
 case _Knowledge() when $default != null:
-return $default(_that.priceKnown,_that.fearKnown,_that.leanKnownWeek,_that.secretKnown);case _:
+return $default(_that.priceKnown,_that.fearKnown,_that.leanKnownWeek,_that.secretKnown,_that.secretBuried);case _:
   return null;
 
 }
@@ -2045,7 +2047,7 @@ return $default(_that.priceKnown,_that.fearKnown,_that.leanKnownWeek,_that.secre
 @JsonSerializable()
 
 class _Knowledge implements Knowledge {
-  const _Knowledge({this.priceKnown = false, this.fearKnown = false, this.leanKnownWeek = -1, this.secretKnown = false});
+  const _Knowledge({this.priceKnown = false, this.fearKnown = false, this.leanKnownWeek = -1, this.secretKnown = false, this.secretBuried = false});
   factory _Knowledge.fromJson(Map<String, dynamic> json) => _$KnowledgeFromJson(json);
 
 @override@JsonKey() final  bool priceKnown;
@@ -2053,6 +2055,8 @@ class _Knowledge implements Knowledge {
 /// -1 = never.
 @override@JsonKey() final  int leanKnownWeek;
 @override@JsonKey() final  bool secretKnown;
+/// The player has offered to keep their secret quiet (once only).
+@override@JsonKey() final  bool secretBuried;
 
 /// Create a copy of Knowledge
 /// with the given fields replaced by the non-null parameter values.
@@ -2067,18 +2071,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Knowledge&&(identical(other.priceKnown, priceKnown) || other.priceKnown == priceKnown)&&(identical(other.fearKnown, fearKnown) || other.fearKnown == fearKnown)&&(identical(other.leanKnownWeek, leanKnownWeek) || other.leanKnownWeek == leanKnownWeek)&&(identical(other.secretKnown, secretKnown) || other.secretKnown == secretKnown));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Knowledge&&(identical(other.priceKnown, priceKnown) || other.priceKnown == priceKnown)&&(identical(other.fearKnown, fearKnown) || other.fearKnown == fearKnown)&&(identical(other.leanKnownWeek, leanKnownWeek) || other.leanKnownWeek == leanKnownWeek)&&(identical(other.secretKnown, secretKnown) || other.secretKnown == secretKnown)&&(identical(other.secretBuried, secretBuried) || other.secretBuried == secretBuried));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,priceKnown,fearKnown,leanKnownWeek,secretKnown);
+    return Object.hash(runtimeType,priceKnown,fearKnown,leanKnownWeek,secretKnown,secretBuried);
 }
 
 @override
 String toString() {
-    return 'Knowledge(priceKnown: $priceKnown, fearKnown: $fearKnown, leanKnownWeek: $leanKnownWeek, secretKnown: $secretKnown)';
+    return 'Knowledge(priceKnown: $priceKnown, fearKnown: $fearKnown, leanKnownWeek: $leanKnownWeek, secretKnown: $secretKnown, secretBuried: $secretBuried)';
 }
 
 
@@ -2089,7 +2093,7 @@ abstract mixin class _$KnowledgeCopyWith<$Res> implements $KnowledgeCopyWith<$Re
   factory _$KnowledgeCopyWith(_Knowledge value, $Res Function(_Knowledge) _then) = __$KnowledgeCopyWithImpl;
 @override @useResult
 $Res call({
- bool priceKnown, bool fearKnown, int leanKnownWeek, bool secretKnown
+ bool priceKnown, bool fearKnown, int leanKnownWeek, bool secretKnown, bool secretBuried
 });
 
 
@@ -2106,12 +2110,13 @@ class __$KnowledgeCopyWithImpl<$Res>
 
 /// Create a copy of Knowledge
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? priceKnown = null,Object? fearKnown = null,Object? leanKnownWeek = null,Object? secretKnown = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? priceKnown = null,Object? fearKnown = null,Object? leanKnownWeek = null,Object? secretKnown = null,Object? secretBuried = null,}) {
   return _then(_Knowledge(
 priceKnown: null == priceKnown ? _self.priceKnown : priceKnown // ignore: cast_nullable_to_non_nullable
 as bool,fearKnown: null == fearKnown ? _self.fearKnown : fearKnown // ignore: cast_nullable_to_non_nullable
 as bool,leanKnownWeek: null == leanKnownWeek ? _self.leanKnownWeek : leanKnownWeek // ignore: cast_nullable_to_non_nullable
 as int,secretKnown: null == secretKnown ? _self.secretKnown : secretKnown // ignore: cast_nullable_to_non_nullable
+as bool,secretBuried: null == secretBuried ? _self.secretBuried : secretBuried // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

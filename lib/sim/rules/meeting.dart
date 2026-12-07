@@ -64,13 +64,15 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
       const Move.rapport(),
       for (final x in s.characters)
         if (x.id != s.journalistId && canLeak(s, x)) Move.feedDirt(x.id),
-      if (s.resources.money >= c.tunables.payJournalistCost)
+      if (s.resources.money >= c.tunables.payJournalistCost &&
+          s.evidence.any((e) => !e.published && !e.buried))
         const Move.payJournalist(),
       const Move.leave(),
       const Move.outOfLine(),
     ];
   }
   final secret = canLeak(s, ch);
+  final buried = s.knowledge[ch.id]?.secretBuried ?? false;
   return [
     const Move.appeal(),
     const Move.rapport(),
@@ -92,7 +94,7 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
       if (s.resources.money >= _moneyAmount(c, size)) Move.offerMoney(size),
     if (!s.endorsements.contains(ch.id)) const Move.askSupport(),
     if (secret) const Move.threaten(),
-    if (secret) const Move.offerToBury(),
+    if (secret && !buried) const Move.offerToBury(),
     const Move.leave(),
     const Move.outOfLine(),
   ];
@@ -323,6 +325,7 @@ bool _isBad(String key) => const {
         Iou(id: 'iou${ious.length}', creditorId: 'player', debtorId: ch.id),
       ];
       owed0 = 1;
+      know = know.copyWith(secretBuried: true);
       log.add(entry(LogKind.secretBuried));
     case MoveFeedDirt(:final targetId):
       key = 'dirt_taken';
@@ -338,12 +341,15 @@ bool _isBad(String key) => const {
       } else {
         key = 'journalist_paid';
         money -= amount;
-        // The worst live story; ties go to the oldest.
+        // The worst live story; ties go to the oldest (tier, then week).
         Evidence? worst;
         for (final e in evidence) {
-          if (!e.published &&
-              !e.buried &&
-              (worst == null || e.severity > worst.severity)) {
+          if (e.published || e.buried) continue;
+          if (worst == null ||
+              e.severity > worst.severity ||
+              (e.severity == worst.severity &&
+                  (e.tier < worst.tier ||
+                      (e.tier == worst.tier && e.week < worst.week)))) {
             worst = e;
           }
         }
@@ -390,6 +396,8 @@ bool _isBad(String key) => const {
     next = published.copyWith(log: [...published.log, ...log]);
   }
 
+  // `iou` +1: the player now owes them; −1: they repaid the player.
+  // `owed` +1: they now owe the player.
   final deltas = <String, int>{
     'lean': computeLean(next, c, ch.id) - leanBefore,
     'trust': trust - ch.trust,

@@ -321,6 +321,9 @@ void main() {
       final j = s.copyWith(
         tier: 2,
         meeting: MeetingState(characterId: s.journalistId, patience: 3),
+        evidence: const [
+          Evidence(id: 'ev0', kind: 'moneyOffered', severity: 2, week: 1),
+        ],
       );
       final f = _facts(j, pack, const Move.payJournalist()).facts;
       expect(f.allowedNumbers, {'${pack.tunables.payJournalistCost}'});
