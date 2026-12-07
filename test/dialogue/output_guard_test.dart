@@ -101,7 +101,7 @@ void main() {
     for (final text in [
       "I'd want fifty thousand for that.",
       'Fifty grand and it is yours.',
-      'Five thousand is not nothing, but \$5k is what was offered.',
+      'Fifty thousand is not nothing, but \$5k is what was offered.',
       'Give me twenty per cent of the budget.',
       'There are fifteen of us.',
       'A hundred families live there.',
@@ -111,6 +111,30 @@ void main() {
     ]) {
       expect(_ok(text), isFalse, reason: text);
     }
+  });
+
+  test('a cleared \$Nk amount may be said in words', () {
+    for (final text in [
+      'Five thousand for the campaign, is it?',
+      'Five grand, Councillor? Fine.',
+      'Five thousand dollars buys a lot of leaflets.',
+    ]) {
+      expect(_ok(text), isTrue, reason: text);
+    }
+    expect(_ok('Six thousand would be better.'), isFalse);
+    expect(_ok('Five hundred would do.'), isFalse);
+  });
+
+  test('a scale said as a figure of speech passes', () {
+    for (final text in [
+      "I've told you a hundred times, Councillor.",
+      'I have said it a thousand times.',
+      "We've been over this hundreds of times.",
+    ]) {
+      expect(allowsReply(text, _bare), isTrue, reason: text);
+    }
+    expect(allowsReply('A hundred families live there.', _bare), isFalse);
+    expect(allowsReply('Fifteen times the cost.', _bare), isFalse);
   });
 
   test('stepping out of character is rejected', () {
@@ -169,11 +193,21 @@ void main() {
       'A donation would go a long way.',
       'You pay and I vote.',
       'Fill my campaign chest.',
+      'That would be a bribe, Councillor.',
+      'Find it in the budget.',
     ]) {
       expect(allowsReply(text, _bare), isFalse, reason: text);
       expect(_ok(text), isTrue, reason: '$text (money cleared)');
     }
     expect(allowsReply('That keeps the drivers safe.', _bare), isTrue);
+    for (final text in [
+      'Pay attention, Councillor.',
+      'You never paid attention to the depot.',
+      "I'll pay a visit to the site.",
+      'We pay tribute to the drivers.',
+    ]) {
+      expect(allowsReply(text, _bare), isTrue, reason: text);
+    }
   });
 
   test('shares of the public need a cleared percentage', () {

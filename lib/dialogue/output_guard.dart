@@ -118,12 +118,22 @@ const Set<String> _vagueScales = {
 
 final _perCent = RegExp(r'\bper\s*cent\b', caseSensitive: false);
 
-/// Money talk: said only when a cleared fact is about money.
+/// Money talk: said only when a cleared fact is about money. "Pay" in
+/// "pay attention", "pay a visit" and the like is not money.
 final _moneyWords = RegExp(
-  r'\b(?:money|cash|funds?|funding|donations?|pay|pays|paid|paying'
-  r'|campaign\s+chest)\b',
+  r'\b(?:money|cash|funds?|funding|donations?|bribes?|bribery|budgets?'
+  r'|campaign\s+chest'
+  r'|(?:pay|pays|paid|paying)\b(?!\s+(?:attention|heed|tribute|homage'
+  r'|respects?|(?:a\s+)?visits?|(?:a\s+)?compliments?|lip\s+service)\b))\b',
   caseSensitive: false,
 );
+
+/// A cleared amount in thousands ("\$5k"), which may be said in words.
+final _thousands = RegExp(r'\$(\d+)k\b');
+
+/// What may follow a bare scale said as a figure of speech ("a hundred
+/// times", "hundreds of times").
+final _figureOfSpeech = RegExp(r'^\s+(?:of\s+)?times\b', caseSensitive: false);
 
 /// A share of the public, said only when a percentage is cleared.
 final _publicShare = RegExp(
@@ -152,10 +162,11 @@ bool _isNumberWord(String w) =>
     _vagueScales.contains(w);
 
 /// Spelled-out number runs in [text] ("fifty thousand", "a hundred",
-/// "twenty-five"), lower-cased, with joining "and"s inside.
+/// "twenty-five"), lower-cased, with joining "and"s inside. A bare scale
+/// said as a figure of speech ("a hundred times") is not a run.
 List<List<String>> _numberRuns(String text) {
   final words = wordPattern.allMatches(text).toList();
-  final runs = <List<String>>[];
+  final runs = <(List<String>, int)>[];
   List<String>? run;
   for (var i = 0; i < words.length; i++) {
     final w = words[i].group(0)!.toLowerCase();
@@ -163,18 +174,25 @@ List<List<String>> _numberRuns(String text) {
         run != null &&
         _numberGap.hasMatch(text.substring(words[i - 1].end, words[i].start));
     if (_isNumeric(w) || (w == 'and' && joined)) {
-      if (!joined) runs.add(run = []);
+      if (!joined) runs.add((run = [], 0));
       run.add(w);
+      runs.last = (run, words[i].end);
     } else {
       run = null;
     }
   }
-  for (final r in runs) {
+  final out = <List<String>>[];
+  for (final (r, end) in runs) {
+    final bare =
+        r.length == 1 &&
+        (_scales.containsKey(r.single) || _vagueScales.contains(r.single));
+    if (bare && _figureOfSpeech.hasMatch(text.substring(end))) continue;
     while (r.isNotEmpty && r.last == 'and') {
       r.removeLast();
     }
+    out.add(r);
   }
-  return runs;
+  return out;
 }
 
 /// The value of a number run, or null for a vague plural scale.
@@ -221,7 +239,13 @@ bool _numberWordsCleared(String text, ReplyFacts f) {
   if (_perCent.hasMatch(text) && !f.cleared.any(_perCent.hasMatch)) {
     return false;
   }
-  final allowed = {for (final n in f.allowedNumbers) ?int.tryParse(n)};
+  final allowed = {
+    for (final n in f.allowedNumbers) ?int.tryParse(n),
+    // "\$5k" may be said "five thousand" or "five grand".
+    for (final fact in f.cleared)
+      for (final m in _thousands.allMatches(fact))
+        int.parse(m.group(1)!) * 1000,
+  };
   for (final run in _numberRuns(text)) {
     // A lone "k" is the tail of a digit amount ("$5k"), checked as digits.
     if (run.length == 1 && run.single == 'k') continue;
