@@ -29,8 +29,10 @@ final LlmRequest warmUpRequest = LlmRequest(
 /// Longest wait for the model to load before giving it up.
 const Duration aiLoadTimeout = Duration(seconds: 180);
 
-/// Longest wait for the warm-up answer before giving the model up.
-const Duration aiWarmUpTimeout = Duration(seconds: 30);
+/// Longest wait for the warm-up answer before giving the model up. The
+/// first call after load is the slowest, and slower still on a phone at the
+/// memory floor than on the Mac it was measured on.
+const Duration aiWarmUpTimeout = Duration(seconds: 60);
 
 /// How far the model's install has got, 0.0–1.0.
 @Riverpod(keepAlive: true)

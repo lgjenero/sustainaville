@@ -31,6 +31,7 @@ class GemmaLlm implements StreamingLlmClient {
   GemmaLlm({
     this.maxTokens = 8192,
     this.preferredBackend = PreferredBackend.gpu,
+    this.constrainedDecoding = false,
     ModelLoader? loadModel,
   }) : _loadModel = loadModel ?? _loadActiveModel;
 
@@ -40,6 +41,14 @@ class GemmaLlm implements StreamingLlmClient {
   /// this; the headroom keeps long conversations from hitting the limit.
   final int maxTokens;
   final PreferredBackend preferredBackend;
+
+  /// Whether answers are decoded under the request's JSON schema. On
+  /// LiteRT-LM, opening a constrained session costs about 0.7 s every call
+  /// (measured on an M1 Max: a whole classification takes 1.3 s with it,
+  /// 0.6 s without, with the same answers), so it is off: the schema in the
+  /// prompt, lenient parsing, validation and the hand-written fallbacks do
+  /// the job.
+  final bool constrainedDecoding;
 
   static bool _engineRegistered = false;
 
@@ -145,9 +154,9 @@ class GemmaLlm implements StreamingLlmClient {
     if (model == null) throw const LlmException('model not loaded');
 
     final format = ResponseFormat.jsonSchema(request.jsonSchema);
-    // Constrained decoding where the engine supports it; otherwise the
-    // schema in the prompt plus lenient parsing does the job.
-    final constrained = model.refusalFor(format) == null;
+    // Constrained decoding only when asked and the engine supports it;
+    // otherwise the schema in the prompt plus lenient parsing does the job.
+    final constrained = constrainedDecoding && model.refusalFor(format) == null;
 
     final session = await model.openSession(
       temperature: request.temperature,

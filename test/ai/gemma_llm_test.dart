@@ -51,6 +51,7 @@ class _FakeModel implements InferenceModel {
   _FakeModel(this.fakeSessions, {this.activeBackend});
   final List<_FakeSession> fakeSessions;
   int opened = 0;
+  final formats = <ResponseFormat?>[];
 
   @override
   final PreferredBackend? activeBackend;
@@ -72,7 +73,10 @@ class _FakeModel implements InferenceModel {
     List<Tool> tools = const [],
     int? maxOutputTokens,
     ResponseFormat? responseFormat,
-  }) async => fakeSessions[opened++];
+  }) async {
+    formats.add(responseFormat);
+    return fakeSessions[opened++];
+  }
 
   @override
   Future<void> close() async {}
@@ -106,6 +110,21 @@ void main() {
     gate.complete();
     await Future.wait([first, second]);
     expect(log, ['start 1', 'end 1', 'close 1', 'start 2', 'end 2', 'close 2']);
+  });
+
+  test('decoding is constrained to the schema only when asked', () async {
+    final plain = _FakeModel([_FakeSession([], 1)]);
+    await GemmaLlm(
+      loadModel: ({required backend, required maxTokens}) async => plain,
+    ).generate(_request);
+    expect(plain.formats, [null], reason: 'off by default: it is slow');
+
+    final strict = _FakeModel([_FakeSession([], 1)]);
+    await GemmaLlm(
+      constrainedDecoding: true,
+      loadModel: ({required backend, required maxTokens}) async => strict,
+    ).generate(_request);
+    expect(strict.formats.single, isNotNull);
   });
 
   test('load falls back to CPU when GPU throws', () async {
