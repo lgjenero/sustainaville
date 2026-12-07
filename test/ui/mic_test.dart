@@ -2,13 +2,16 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/ai/gemma_llm.dart';
 import 'package:sustainaville/ai/llm_client.dart';
 import 'package:sustainaville/ai/llm_provider.dart';
 import 'package:sustainaville/dialogue/move_menu.dart';
 import 'package:sustainaville/game/ai_status.dart';
+import 'package:sustainaville/game/meeting_turn.dart';
 import 'package:sustainaville/game/profile.dart';
 import 'package:sustainaville/game/providers.dart';
 import 'package:sustainaville/game/save_repository.dart';
@@ -84,9 +87,15 @@ void main() {
     WidgetTester tester, {
     AiStatus status = AiStatus.ready,
     bool micOn = true,
+    bool micDenied = false,
+    bool inMeeting = true,
+    Override? turn,
   }) async {
-    final (store, s) = await _inMeeting();
-    if (!micOn) await SaveRepository(store).saveProfile(Profile(micOn: false));
+    final (store, s) = inMeeting
+        ? await _inMeeting()
+        : await savedCareer([const PlayerAction.startWeek()]);
+    await SaveRepository(store)
+        .saveProfile(Profile(micOn: micOn, micDenied: micDenied));
     log = ListenLog();
     engine = FakeListenEngine(log);
     mic = FakeMicrophone(log)..granted = true;
@@ -105,6 +114,7 @@ void main() {
           return engine;
         }),
         microphoneFactoryProvider.overrideWithValue(() => mic),
+        ?turn,
       ],
     );
     addTearDown(c.dispose);
@@ -284,4 +294,132 @@ void main() {
     expect(gemma.classified, hasLength(1));
     handle.dispose();
   });
+
+  testWidgets('leaving the meeting while the mic is held stops the mic', (
+    tester,
+  ) async {
+    await open(tester);
+    final hold = await tester.startGesture(tester.getCenter(_mic));
+    await tester.pump();
+    mic.say();
+    await tester.pump();
+    expect(log.events, isNot(contains('mic off')));
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(log.events, contains('mic off'));
+    expect(engine.disposed, isTrue, reason: 'left the career screen');
+    await hold.up();
+    await tester.pump();
+    expect(gemma.classified, isEmpty);
+  });
+
+  testWidgets('the meeting ending while the mic is held stops the mic', (
+    tester,
+  ) async {
+    final (c, _) = await open(tester);
+    final hold = await tester.startGesture(tester.getCenter(_mic));
+    await tester.pump();
+    mic.say();
+    await tester.pump();
+    await c
+        .read(careerProvider.notifier)
+        .dispatch(const PlayerAction.move(Move.leave()));
+    await settle(tester);
+    expect(find.text('The meeting is over.'), findsOneWidget);
+    expect(log.events, contains('mic off'));
+    expect(c.read(listenProvider).listening, isFalse);
+    await hold.up();
+    await settle(tester);
+    expect(gemma.classified, isEmpty);
+    expect(find.text("Didn't catch that"), findsNothing);
+  });
+
+  testWidgets('a first press cut short by the permission prompt says '
+      'nothing', (tester) async {
+    await open(tester);
+    mic.granted = null;
+    mic.askGate = Completer<void>();
+    final hold = await tester.startGesture(tester.getCenter(_mic));
+    await tester.pump();
+    // The prompt takes the touch away.
+    await hold.cancel();
+    await tester.pump();
+    mic.askGate!.complete();
+    await settle(tester);
+    expect(find.text("Didn't catch that"), findsNothing);
+    expect(gemma.classified, isEmpty);
+    expect(_mic, findsOneWidget, reason: 'allowed: ready for a real press');
+  });
+
+  testWidgets('a refusal from an earlier session keeps the mic hidden', (
+    tester,
+  ) async {
+    await open(tester, micDenied: true);
+    expect(_field, findsOneWidget);
+    expect(_mic, findsNothing);
+    expect(log.events, isNot(contains('loaded')));
+  });
+
+  testWidgets('only the primary button holds the mic', (tester) async {
+    final (c, _) = await open(tester);
+    final right = await tester.startGesture(
+      tester.getCenter(_mic),
+      kind: PointerDeviceKind.mouse,
+      buttons: kSecondaryMouseButton,
+    );
+    await tester.pump();
+    expect(c.read(listenProvider).listening, isFalse);
+    expect(log.events, isNot(contains('mic on')));
+    await right.up();
+    await tester.pump();
+  });
+
+  testWidgets('the recogniser loads when a meeting opens, not with the '
+      'career screen', (tester) async {
+    await open(tester, inMeeting: false);
+    expect(find.byKey(const ValueKey('meeting-text')), findsNothing);
+    expect(log.events, isNot(contains('loaded')));
+  });
+
+  testWidgets('a failure pressing the mic is reported, not thrown', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      turn: meetingTurnProvider.overrideWith((ref) async => _CancelFails(ref)),
+    );
+    final hold = await tester.startGesture(tester.getCenter(_mic));
+    await tester.pump();
+    await hold.up();
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+    expect(
+      find.text("That didn't go through. Try again, or use the chips."),
+      findsOneWidget,
+    );
+    await tester.pump(const Duration(seconds: 5));
+  });
+}
+
+/// A turn runner whose first cancel fails.
+class _CancelFails extends MeetingTurn {
+  _CancelFails(Ref ref)
+    : super(
+        llm: ref.read(gemmaLlmProvider),
+        content: pack,
+        career: ref.read(careerProvider.notifier),
+        dialogue: ref.read(dialogueProvider.notifier),
+        aiStatus: () => ref.read(aiStatusProvider),
+      );
+
+  var _failed = false;
+
+  @override
+  void cancel() {
+    if (_failed) return super.cancel();
+    _failed = true;
+    throw StateError('cancel failed');
+  }
 }

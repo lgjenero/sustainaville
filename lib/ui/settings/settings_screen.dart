@@ -33,11 +33,14 @@ class SettingsScreen extends ConsumerWidget {
           SwitchListTile(
             key: const ValueKey('mic-toggle'),
             title: const Text('Talk by voice'),
-            subtitle: const Text(
+            subtitle: Text(
               'Hold the microphone in a meeting to speak to a character. '
-              'Speech is recognised on your device and never leaves it.',
+              'Speech is recognised on your device and never leaves it.'
+              '${profile.micDenied ? ' Microphone access was refused: turn '
+                        'this on to be asked again, or allow it in the '
+                        "system's privacy settings." : ''}',
             ),
-            value: profile.micOn,
+            value: profile.micOn && !profile.micDenied,
             onChanged: (on) => ref.read(profileProvider.notifier).setMicOn(on),
           ),
           const Section(

@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../game/ai_status.dart';
 import '../game/providers.dart';
 import '../voice/voice_provider.dart';
 import 'listen_engine.dart';
@@ -37,6 +38,28 @@ abstract class ListenState with _$ListenState {
     /// The microphone was refused: typing only.
     @Default(false) bool denied,
   }) = _ListenState;
+}
+
+/// How a listen ended.
+enum ListenEnd {
+  /// Words were heard and returned.
+  heard,
+
+  /// The mic was open but no words were made out.
+  nothingHeard,
+
+  /// Let go (or the touch was taken, as by the permission prompt) before
+  /// the mic was recording.
+  neverStarted,
+
+  /// The microphone was refused.
+  denied,
+
+  /// Dropped: cancelled, the app hidden, the mic turned off or the AI gone.
+  dropped,
+
+  /// The recogniser could not load or failed.
+  failed,
 }
 
 /// How the recogniser is started (overridden in tests).
@@ -77,8 +100,14 @@ class Listen extends _$Listen {
   /// thrown away.
   var _generation = 0;
 
+  /// How the last listen ended (null before the first).
+  ListenEnd? lastEnd;
+
   /// The current listen ends with true (keep the words) or false (drop them).
   Completer<bool>? _end;
+
+  /// What [_end] was completed with.
+  bool? _endKept;
 
   @override
   ListenState build() {
@@ -91,6 +120,14 @@ class Listen extends _$Listen {
         _release();
       }
     });
+    // A refusal forgotten (the mic turned on again in settings).
+    ref.listen(profileProvider.select((p) => p.value?.micDenied), (_, no) {
+      if (no == false && state.denied) state = state.copyWith(denied: false);
+    });
+    // Talking is gone with the model: so is the recogniser's memory.
+    ref.listen(aiStatusProvider, (_, status) {
+      if (status == AiStatus.failed) _release();
+    });
     ref.onDispose(() {
       _disposed = true;
       lifecycle.dispose();
@@ -100,16 +137,24 @@ class Listen extends _$Listen {
     return const ListenState();
   }
 
-  bool get _micOn => ref.read(profileProvider).value?.micOn ?? false;
+  /// The mic is on, not refused, and the model is ready to hear words.
+  bool get _mayListen {
+    final p = ref.read(profileProvider).value;
+    return p != null &&
+        p.micOn &&
+        !p.micDenied &&
+        !state.denied &&
+        ref.read(aiStatusProvider) == AiStatus.ready;
+  }
 
   Microphone get _microphone => _mic ??= ref.read(microphoneFactoryProvider)();
 
-  /// Loads the recogniser in the background if the mic is on and the
-  /// microphone is already allowed; never asks for it. A failure leaves
-  /// typing as the way to talk.
+  /// Loads the recogniser in the background if the mic is on, the model is
+  /// ready and the microphone is already allowed; never asks for it. A
+  /// failure leaves typing as the way to talk.
   Future<void> prepare() async {
     _wanted = true;
-    if (!_micOn || _engine != null) return;
+    if (!_mayListen || _engine != null) return;
     final starting = _starting;
     if (starting != null) return starting;
     try {
@@ -118,7 +163,7 @@ class Listen extends _$Listen {
       log('Microphone permission unknown', error: e, name: 'listen');
       return;
     }
-    if (!_micOn) return;
+    if (!_mayListen) return;
     return _starting ??= _start();
   }
 
@@ -147,11 +192,17 @@ class Listen extends _$Listen {
     }
   }
 
+  /// Frees the recogniser (leaving the career screen); any listen is
+  /// dropped. The next [prepare] or [listen] loads it again.
+  void release() {
+    _wanted = false;
+    _release();
+  }
+
   void _release() {
     _generation++;
     _starting = null;
-    final end = _end;
-    if (end != null && !end.isCompleted) end.complete(false);
+    _complete(false);
     final engine = _engine;
     _engine = null;
     if (!_disposed) {
@@ -160,16 +211,31 @@ class Listen extends _$Listen {
     if (engine != null) unawaited(engine.dispose());
   }
 
+  void _complete(bool keep) {
+    final end = _end;
+    if (end == null || end.isCompleted) return;
+    _endKept = keep;
+    end.complete(keep);
+  }
+
   /// Listens, favouring [hotwords], from the moment the mic is held until
   /// [stop] (let go), [cancel] or [maxListen]. Speech is silenced first.
   ///
-  /// The words heard, tidied; null when nothing was heard, it was
-  /// cancelled, the mic is off, the microphone was refused (then
-  /// [ListenState.denied]), the recogniser could not load, the player let go
-  /// before it was ready, or a listen is already running.
+  /// The words heard, tidied, or null; [lastEnd] says why (nothing heard,
+  /// let go before recording began, refused, dropped, failed). Null without
+  /// a [lastEnd] when a listen is already running.
   Future<String?> listen(List<String> hotwords) async {
-    if (!_micOn || state.listening || _end != null) return null;
+    if (state.listening || _end != null) return null;
+    if (!_mayListen) {
+      lastEnd = ListenEnd.neverStarted;
+      return null;
+    }
     final end = _end = Completer<bool>();
+    _endKept = null;
+    // Ended before the mic was recording: let go, or dropped.
+    ListenEnd early() =>
+        _endKept == false ? ListenEnd.dropped : ListenEnd.neverStarted;
+    var result = ListenEnd.failed;
     Microphone? open;
     try {
       try {
@@ -179,18 +245,40 @@ class Listen extends _$Listen {
       }
       final mic = _microphone;
       if (!await mic.permitted()) {
+        result = ListenEnd.denied;
         state = state.copyWith(denied: true);
+        // Remembered, so the mic stays hidden after a relaunch.
+        try {
+          await ref.read(profileProvider.notifier).setMicDenied(true);
+        } on Object catch (e) {
+          log('Saving the refusal failed', error: e, name: 'listen');
+        }
         return null;
       }
-      if (end.isCompleted) return null;
+      if (end.isCompleted) {
+        result = early();
+        return null;
+      }
       state = state.copyWith(listening: true, partial: '', denied: false);
       _wanted = true;
       await (_starting ??= _start());
       final engine = _engine;
-      if (engine == null || end.isCompleted) return null;
+      if (end.isCompleted) {
+        result = early();
+        return null;
+      }
+      if (engine == null) return null;
       await engine.begin(hotwords.join('\n'));
-      if (end.isCompleted) return null;
+      if (end.isCompleted) {
+        result = early();
+        return null;
+      }
       final audio = await (open = mic).start();
+      // Let go while the mic was opening: closed (below) before any audio.
+      if (end.isCompleted) {
+        result = early();
+        return null;
+      }
       var feeding = Future<void>.value();
       // Null until the listen ends; audio already heard is still fed when
       // the words are kept, so the last of them aren't lost.
@@ -206,14 +294,11 @@ class Listen extends _$Listen {
           } on Object catch (e) {
             // The recogniser failed: end now rather than at the time limit.
             log('Feeding audio failed', error: e, name: 'listen');
-            if (!end.isCompleted) end.complete(true);
+            _complete(true);
           }
         });
       });
-      final limit = Timer(
-        ref.read(listenLimitProvider),
-        () => end.isCompleted ? null : end.complete(true),
-      );
+      final limit = Timer(ref.read(listenLimitProvider), () => _complete(true));
       final keep = kept = await end.future;
       limit.cancel();
       // The mic is released as soon as the player lets go. No audio is
@@ -224,13 +309,19 @@ class Listen extends _$Listen {
       await feeding.catchError(
         (Object e) => log('Feeding audio failed', error: e, name: 'listen'),
       );
-      if (!identical(_engine, engine)) return null;
+      if (!keep || !identical(_engine, engine)) {
+        result = ListenEnd.dropped;
+        return null;
+      }
       final text = tidyHeard(await engine.finish());
-      return keep && text.isNotEmpty ? text : null;
+      result = text.isEmpty ? ListenEnd.nothingHeard : ListenEnd.heard;
+      return text.isEmpty ? null : text;
     } on Object catch (e, s) {
       log('Listening failed', error: e, stackTrace: s, name: 'listen');
+      result = ListenEnd.failed;
       return null;
     } finally {
+      lastEnd = result;
       // Never left recording, whatever went wrong.
       if (open != null) unawaited(open.stop());
       _end = null;
@@ -239,14 +330,8 @@ class Listen extends _$Listen {
   }
 
   /// The player let go: stop listening and keep what was heard.
-  Future<void> stop() async {
-    final end = _end;
-    if (end != null && !end.isCompleted) end.complete(true);
-  }
+  Future<void> stop() async => _complete(true);
 
   /// Stop listening now and drop what was heard.
-  Future<void> cancel() async {
-    final end = _end;
-    if (end != null && !end.isCompleted) end.complete(false);
-  }
+  Future<void> cancel() async => _complete(false);
 }

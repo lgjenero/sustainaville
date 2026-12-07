@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -42,22 +44,26 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
 
   bool _busy = false;
 
+  /// The recogniser, freed on leaving (meetings load it; see MeetingView).
+  late final Listen _listen;
+
   @override
   void initState() {
     super.initState();
+    _listen = ref.read(listenProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _noticeFailure();
       // Meetings speak: start the voice early (a no-op with voices off).
-      if (!mounted) return;
-      final listen = ref.read(listenProvider.notifier);
-      ref.read(voiceProvider.notifier).prepare().whenComplete(() {
-        // Then the recogniser, when talking is possible and the microphone
-        // is already allowed (else it loads on the first hold of the mic).
-        if (mounted && ref.read(aiStatusProvider) == AiStatus.ready) {
-          listen.prepare();
-        }
-      });
+      if (mounted) ref.read(voiceProvider.notifier).prepare();
     });
+  }
+
+  @override
+  void dispose() {
+    // The recogniser's memory goes with the career screen (after the tree
+    // is torn down: providers may not change while it is).
+    scheduleMicrotask(_listen.release);
+    super.dispose();
   }
 
   /// Once a session, tells the player the model could not run.

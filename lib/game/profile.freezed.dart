@@ -19,7 +19,9 @@ mixin _$Profile {
  int get schemaVersion; Set<String> get codexUnlocked; Set<String> get endingsReached; int get careersPlayed;/// Characters speak their lines aloud. Off, the voice is never loaded.
  bool get voicesOn;/// The player may hold the mic to talk in meetings. Off, the recogniser
 /// is never loaded and the mic is never opened.
- bool get micOn;
+ bool get micOn;/// The player refused the microphone: the mic stays hidden, across
+/// launches, until the mic is turned on again in settings.
+ bool get micDenied;
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -33,20 +35,20 @@ $ProfileCopyWith<Profile> get copyWith => _$ProfileCopyWithImpl<Profile>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Profile;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&const DeepCollectionEquality().equals(other.codexUnlocked, _this.codexUnlocked)&&const DeepCollectionEquality().equals(other.endingsReached, _this.endingsReached)&&(identical(other.careersPlayed, _this.careersPlayed) || other.careersPlayed == _this.careersPlayed)&&(identical(other.voicesOn, _this.voicesOn) || other.voicesOn == _this.voicesOn)&&(identical(other.micOn, _this.micOn) || other.micOn == _this.micOn));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&const DeepCollectionEquality().equals(other.codexUnlocked, _this.codexUnlocked)&&const DeepCollectionEquality().equals(other.endingsReached, _this.endingsReached)&&(identical(other.careersPlayed, _this.careersPlayed) || other.careersPlayed == _this.careersPlayed)&&(identical(other.voicesOn, _this.voicesOn) || other.voicesOn == _this.voicesOn)&&(identical(other.micOn, _this.micOn) || other.micOn == _this.micOn)&&(identical(other.micDenied, _this.micDenied) || other.micDenied == _this.micDenied));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Profile;
-  return Object.hash(runtimeType,_this.schemaVersion,const DeepCollectionEquality().hash(_this.codexUnlocked),const DeepCollectionEquality().hash(_this.endingsReached),_this.careersPlayed,_this.voicesOn,_this.micOn);
+  return Object.hash(runtimeType,_this.schemaVersion,const DeepCollectionEquality().hash(_this.codexUnlocked),const DeepCollectionEquality().hash(_this.endingsReached),_this.careersPlayed,_this.voicesOn,_this.micOn,_this.micDenied);
 }
 
 @override
 String toString() {
   final _this = this as Profile;
-  return 'Profile(schemaVersion: ${_this.schemaVersion}, codexUnlocked: ${_this.codexUnlocked}, endingsReached: ${_this.endingsReached}, careersPlayed: ${_this.careersPlayed}, voicesOn: ${_this.voicesOn}, micOn: ${_this.micOn})';
+  return 'Profile(schemaVersion: ${_this.schemaVersion}, codexUnlocked: ${_this.codexUnlocked}, endingsReached: ${_this.endingsReached}, careersPlayed: ${_this.careersPlayed}, voicesOn: ${_this.voicesOn}, micOn: ${_this.micOn}, micDenied: ${_this.micDenied})';
 }
 
 
@@ -57,7 +59,7 @@ abstract mixin class $ProfileCopyWith<$Res>  {
   factory $ProfileCopyWith(Profile value, $Res Function(Profile) _then) = _$ProfileCopyWithImpl;
 @useResult
 $Res call({
- int schemaVersion, Set<String> codexUnlocked, Set<String> endingsReached, int careersPlayed, bool voicesOn, bool micOn
+ int schemaVersion, Set<String> codexUnlocked, Set<String> endingsReached, int careersPlayed, bool voicesOn, bool micOn, bool micDenied
 });
 
 
@@ -74,7 +76,7 @@ class _$ProfileCopyWithImpl<$Res>
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? codexUnlocked = null,Object? endingsReached = null,Object? careersPlayed = null,Object? voicesOn = null,Object? micOn = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? codexUnlocked = null,Object? endingsReached = null,Object? careersPlayed = null,Object? voicesOn = null,Object? micOn = null,Object? micDenied = null,}) {
   return _then(Profile(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,codexUnlocked: null == codexUnlocked ? _self.codexUnlocked : codexUnlocked // ignore: cast_nullable_to_non_nullable
@@ -82,6 +84,7 @@ as Set<String>,endingsReached: null == endingsReached ? _self.endingsReached : e
 as Set<String>,careersPlayed: null == careersPlayed ? _self.careersPlayed : careersPlayed // ignore: cast_nullable_to_non_nullable
 as int,voicesOn: null == voicesOn ? _self.voicesOn : voicesOn // ignore: cast_nullable_to_non_nullable
 as bool,micOn: null == micOn ? _self.micOn : micOn // ignore: cast_nullable_to_non_nullable
+as bool,micDenied: null == micDenied ? _self.micDenied : micDenied // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -167,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed,  bool voicesOn,  bool micOn)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed,  bool voicesOn,  bool micOn,  bool micDenied)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Profile() when $default != null:
-return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed,_that.voicesOn,_that.micOn);case _:
+return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed,_that.voicesOn,_that.micOn,_that.micDenied);case _:
   return orElse();
 
 }
@@ -188,10 +191,10 @@ return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed,  bool voicesOn,  bool micOn)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed,  bool voicesOn,  bool micOn,  bool micDenied)  $default,) {final _that = this;
 switch (_that) {
 case _Profile():
-return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed,_that.voicesOn,_that.micOn);case _:
+return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed,_that.voicesOn,_that.micOn,_that.micDenied);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +211,10 @@ return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed,  bool voicesOn,  bool micOn)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed,  bool voicesOn,  bool micOn,  bool micDenied)?  $default,) {final _that = this;
 switch (_that) {
 case _Profile() when $default != null:
-return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed,_that.voicesOn,_that.micOn);case _:
+return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed,_that.voicesOn,_that.micOn,_that.micDenied);case _:
   return null;
 
 }
@@ -223,7 +226,7 @@ return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_th
 @JsonSerializable()
 
 class _Profile implements Profile {
-  const _Profile({this.schemaVersion = 1,  Set<String> codexUnlocked = const {},  Set<String> endingsReached = const {}, this.careersPlayed = 0, this.voicesOn = true, this.micOn = true}): _codexUnlocked = codexUnlocked,_endingsReached = endingsReached;
+  const _Profile({this.schemaVersion = 1,  Set<String> codexUnlocked = const {},  Set<String> endingsReached = const {}, this.careersPlayed = 0, this.voicesOn = true, this.micOn = true, this.micDenied = false}): _codexUnlocked = codexUnlocked,_endingsReached = endingsReached;
   factory _Profile.fromJson(Map<String, dynamic> json) => _$ProfileFromJson(json);
 
 @override@JsonKey() final  int schemaVersion;
@@ -247,6 +250,9 @@ class _Profile implements Profile {
 /// The player may hold the mic to talk in meetings. Off, the recogniser
 /// is never loaded and the mic is never opened.
 @override@JsonKey() final  bool micOn;
+/// The player refused the microphone: the mic stays hidden, across
+/// launches, until the mic is turned on again in settings.
+@override@JsonKey() final  bool micDenied;
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
@@ -261,18 +267,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&const DeepCollectionEquality().equals(other.codexUnlocked, _codexUnlocked)&&const DeepCollectionEquality().equals(other.endingsReached, _endingsReached)&&(identical(other.careersPlayed, careersPlayed) || other.careersPlayed == careersPlayed)&&(identical(other.voicesOn, voicesOn) || other.voicesOn == voicesOn)&&(identical(other.micOn, micOn) || other.micOn == micOn));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&const DeepCollectionEquality().equals(other.codexUnlocked, _codexUnlocked)&&const DeepCollectionEquality().equals(other.endingsReached, _endingsReached)&&(identical(other.careersPlayed, careersPlayed) || other.careersPlayed == careersPlayed)&&(identical(other.voicesOn, voicesOn) || other.voicesOn == voicesOn)&&(identical(other.micOn, micOn) || other.micOn == micOn)&&(identical(other.micDenied, micDenied) || other.micDenied == micDenied));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,schemaVersion,const DeepCollectionEquality().hash(_codexUnlocked),const DeepCollectionEquality().hash(_endingsReached),careersPlayed,voicesOn,micOn);
+    return Object.hash(runtimeType,schemaVersion,const DeepCollectionEquality().hash(_codexUnlocked),const DeepCollectionEquality().hash(_endingsReached),careersPlayed,voicesOn,micOn,micDenied);
 }
 
 @override
 String toString() {
-    return 'Profile(schemaVersion: $schemaVersion, codexUnlocked: $codexUnlocked, endingsReached: $endingsReached, careersPlayed: $careersPlayed, voicesOn: $voicesOn, micOn: $micOn)';
+    return 'Profile(schemaVersion: $schemaVersion, codexUnlocked: $codexUnlocked, endingsReached: $endingsReached, careersPlayed: $careersPlayed, voicesOn: $voicesOn, micOn: $micOn, micDenied: $micDenied)';
 }
 
 
@@ -283,7 +289,7 @@ abstract mixin class _$ProfileCopyWith<$Res> implements $ProfileCopyWith<$Res> {
   factory _$ProfileCopyWith(_Profile value, $Res Function(_Profile) _then) = __$ProfileCopyWithImpl;
 @override @useResult
 $Res call({
- int schemaVersion, Set<String> codexUnlocked, Set<String> endingsReached, int careersPlayed, bool voicesOn, bool micOn
+ int schemaVersion, Set<String> codexUnlocked, Set<String> endingsReached, int careersPlayed, bool voicesOn, bool micOn, bool micDenied
 });
 
 
@@ -300,7 +306,7 @@ class __$ProfileCopyWithImpl<$Res>
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? codexUnlocked = null,Object? endingsReached = null,Object? careersPlayed = null,Object? voicesOn = null,Object? micOn = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? codexUnlocked = null,Object? endingsReached = null,Object? careersPlayed = null,Object? voicesOn = null,Object? micOn = null,Object? micDenied = null,}) {
   return _then(_Profile(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,codexUnlocked: null == codexUnlocked ? _self._codexUnlocked : codexUnlocked // ignore: cast_nullable_to_non_nullable
@@ -308,6 +314,7 @@ as Set<String>,endingsReached: null == endingsReached ? _self._endingsReached : 
 as Set<String>,careersPlayed: null == careersPlayed ? _self.careersPlayed : careersPlayed // ignore: cast_nullable_to_non_nullable
 as int,voicesOn: null == voicesOn ? _self.voicesOn : voicesOn // ignore: cast_nullable_to_non_nullable
 as bool,micOn: null == micOn ? _self.micOn : micOn // ignore: cast_nullable_to_non_nullable
+as bool,micDenied: null == micDenied ? _self.micDenied : micDenied // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

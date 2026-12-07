@@ -214,7 +214,7 @@ final class ListenProvider extends $NotifierProvider<Listen, ListenState> {
   }
 }
 
-String _$listenHash() => r'c2330c82ce86edf3134df168b9ea4548a56d191a';
+String _$listenHash() => r'cb40dfaf9133292a8475ed6f9132dded10da6bd0';
 
 /// The recogniser and the mic, for push-to-talk.
 ///

@@ -82,4 +82,35 @@ void main() {
   test('profiles saved before the mic toggle load with the mic on', () {
     expect(Profile.fromJson(const {'voicesOn': false}).micOn, isTrue);
   });
+
+  testWidgets('a refused microphone shows the mic toggle off; turning it on '
+      'forgets the refusal', (tester) async {
+    final store = MemorySaveStore();
+    await SaveRepository(store)
+        .saveProfile(const Profile(micOn: true, micDenied: true));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          saveRepositoryProvider.overrideWith(
+            (ref) async => SaveRepository(store),
+          ),
+        ],
+        child: const MaterialApp(home: SettingsScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final mic = find.byKey(const ValueKey('mic-toggle'));
+    expect(tester.widget<SwitchListTile>(mic).value, isFalse);
+    expect(
+      find.textContaining('Microphone access was refused'),
+      findsOneWidget,
+    );
+
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(mic).value, isTrue);
+    final saved = jsonDecode(store.files['profile.json']!) as Map;
+    expect(saved['micOn'], isTrue);
+    expect(saved['micDenied'], isFalse);
+  });
 }

@@ -72,9 +72,17 @@ class ProfileNotifier extends _$ProfileNotifier {
   Future<void> setVoicesOn(bool on) async =>
       save((await future).copyWith(voicesOn: on));
 
-  /// Turns talking by microphone on or off, and saves it.
-  Future<void> setMicOn(bool on) async =>
-      save((await future).copyWith(micOn: on));
+  /// Turns talking by microphone on or off, and saves it. Turning it on
+  /// forgets an earlier refusal of the microphone (asked again on the next
+  /// hold).
+  Future<void> setMicOn(bool on) async {
+    final p = await future;
+    await save(p.copyWith(micOn: on, micDenied: on ? false : p.micDenied));
+  }
+
+  /// Remembers that the player refused the microphone.
+  Future<void> setMicDenied(bool denied) async =>
+      save((await future).copyWith(micDenied: denied));
 }
 
 @Riverpod(keepAlive: true)

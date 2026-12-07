@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/game/ai_status.dart';
 import 'package:sustainaville/game/profile.dart';
 import 'package:sustainaville/game/providers.dart';
 import 'package:sustainaville/listen/listen_provider.dart';
@@ -49,6 +50,7 @@ void main() {
     bool micOn = true,
     bool? granted = true,
     Duration limit = maxListen,
+    AiStatus ai = AiStatus.ready,
   }) async {
     log = ListenLog();
     engine = FakeListenEngine(log);
@@ -70,6 +72,7 @@ void main() {
       ],
     );
     addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(ai);
     await c.read(profileProvider.future);
     return c;
   }
@@ -235,8 +238,10 @@ void main() {
       ],
     );
     addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
     await c.read(profileProvider.future);
     expect(await c.read(listenProvider.notifier).listen(const []), isNull);
+    expect(c.read(listenProvider.notifier).lastEnd, ListenEnd.failed);
     expect(c.read(listenProvider).listening, isFalse);
   });
 
@@ -307,5 +312,113 @@ void main() {
     engine.feedGate!.complete();
     expect(await heard, 'What would it take');
     expect(engine.feeds, 2, reason: 'both pieces of audio were heard');
+  });
+
+  test('the AI failing releases the recogniser, and nothing loads while it '
+      'is failed', () async {
+    final c = await make();
+    await listenOf(c).prepare();
+    expect(c.read(listenProvider).ready, isTrue);
+    c.read(aiStatusProvider.notifier).set(AiStatus.failed);
+    await pumpEventQueue();
+    expect(engine.disposed, isTrue);
+    expect(c.read(listenProvider).ready, isFalse);
+    await listenOf(c).prepare();
+    expect(await listenOf(c).listen(const []), isNull);
+    expect(engines, 1, reason: 'not loaded again while failed');
+  });
+
+  test('nothing loads before the AI is ready', () async {
+    final c = await make(ai: AiStatus.loading);
+    await listenOf(c).prepare();
+    expect(engines, 0);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    await listenOf(c).prepare();
+    expect(engines, 1);
+  });
+
+  test('release frees the recogniser', () async {
+    final c = await make();
+    await listenOf(c).prepare();
+    listenOf(c).release();
+    await pumpEventQueue();
+    expect(engine.disposed, isTrue);
+    expect(c.read(listenProvider).ready, isFalse);
+  });
+
+  test('let go while the permission prompt is up: never started', () async {
+    final c = await make(granted: null);
+    mic.askGate = Completer<void>();
+    final heard = listenOf(c).listen(const []);
+    await pumpEventQueue();
+    await listenOf(c).stop();
+    mic.askGate!.complete();
+    expect(await heard, isNull);
+    expect(listenOf(c).lastEnd, ListenEnd.neverStarted);
+    expect(log.events, isNot(contains('mic on')));
+  });
+
+  test(
+    'let go just as the mic opens: closed before any audio is heard',
+    () async {
+      final c = await make();
+      mic.startGate = Completer<void>();
+      final heard = listenOf(c).listen(const []);
+      await pumpEventQueue();
+      expect(log.events, contains('mic on'));
+      await listenOf(c).stop();
+      mic.startGate!.complete();
+      expect(await heard, isNull);
+      expect(listenOf(c).lastEnd, ListenEnd.neverStarted);
+      expect(log.events, contains('mic off'));
+      expect(log.events, isNot(contains('finish')));
+      expect(engine.feeds, 0);
+    },
+  );
+
+  test('how listens end', () async {
+    final c = await make();
+    var heard = listenOf(c).listen(const []);
+    await pumpEventQueue();
+    await listenOf(c).stop();
+    expect(await heard, 'What would it take');
+    expect(listenOf(c).lastEnd, ListenEnd.heard);
+
+    engine.last = '';
+    heard = listenOf(c).listen(const []);
+    await pumpEventQueue();
+    await listenOf(c).stop();
+    expect(await heard, isNull);
+    expect(listenOf(c).lastEnd, ListenEnd.nothingHeard);
+
+    heard = listenOf(c).listen(const []);
+    await pumpEventQueue();
+    await listenOf(c).cancel();
+    expect(await heard, isNull);
+    expect(listenOf(c).lastEnd, ListenEnd.dropped);
+  });
+
+  test('a refusal is remembered in the profile; turning the mic on again '
+      'clears it', () async {
+    final c = await make(granted: null);
+    mic.answer = false;
+    expect(await listenOf(c).listen(const []), isNull);
+    expect(listenOf(c).lastEnd, ListenEnd.denied);
+    expect(c.read(profileProvider).value!.micDenied, isTrue);
+
+    await c.read(profileProvider.notifier).setMicOn(true);
+    expect(c.read(profileProvider).value!.micDenied, isFalse);
+    expect(c.read(listenProvider).denied, isFalse);
+  });
+
+  test('a refusal remembered from before: nothing loads', () async {
+    final c = await make();
+    await c
+        .read(profileProvider.notifier)
+        .save(c.read(profileProvider).value!.copyWith(micDenied: true));
+    await listenOf(c).prepare();
+    expect(engines, 0);
+    expect(await listenOf(c).listen(const []), isNull);
+    expect(log.events, isNot(contains('mic on')));
   });
 }

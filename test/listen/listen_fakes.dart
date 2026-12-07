@@ -62,6 +62,12 @@ class FakeMicrophone implements Microphone {
 
   /// The player's answer when asked.
   var answer = true;
+
+  /// When set, asking waits for it (the permission prompt is up).
+  Completer<void>? askGate;
+
+  /// When set, starting waits for it (the recorder is opening).
+  Completer<void>? startGate;
   StreamController<Float32List>? audio;
 
   void say() => audio!.add(Float32List(1600));
@@ -70,6 +76,7 @@ class FakeMicrophone implements Microphone {
   Future<bool> permitted({bool ask = true}) async {
     if (granted == null && ask) {
       log.events.add('asked');
+      await askGate?.future;
       granted = answer;
     }
     return granted ?? false;
@@ -78,6 +85,7 @@ class FakeMicrophone implements Microphone {
   @override
   Future<Stream<Float32List>> start() async {
     log.events.add('mic on');
+    await startGate?.future;
     return (audio = StreamController<Float32List>()).stream;
   }
 

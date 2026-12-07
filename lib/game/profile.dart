@@ -18,6 +18,10 @@ abstract class Profile with _$Profile {
     /// The player may hold the mic to talk in meetings. Off, the recogniser
     /// is never loaded and the mic is never opened.
     @Default(true) bool micOn,
+
+    /// The player refused the microphone: the mic stays hidden, across
+    /// launches, until the mic is turned on again in settings.
+    @Default(false) bool micDenied,
   }) = _Profile;
 
   factory Profile.fromJson(Map<String, dynamic> json) =>

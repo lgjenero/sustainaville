@@ -13,6 +13,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:sustainaville/game/ai_status.dart';
 import 'package:sustainaville/game/profile.dart';
 import 'package:sustainaville/game/providers.dart';
 import 'package:sustainaville/listen/hotwords.dart';
@@ -190,6 +191,8 @@ void main() {
         ],
       );
       addTearDown(game.dispose);
+      // Talking needs the model; it is not loaded here.
+      game.read(aiStatusProvider.notifier).set(AiStatus.ready);
       await game.read(profileProvider.future);
       final ptt = game.read(listenProvider.notifier);
       await ptt.prepare();

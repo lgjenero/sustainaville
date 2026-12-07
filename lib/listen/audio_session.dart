@@ -5,8 +5,15 @@
 /// player given its own context resets it for all. So the music, the clicks
 /// and the recorder all use this one: play-and-record (the mic can open
 /// without changing the category under the music), out of the speaker rather
-/// than the earpiece, Bluetooth headsets allowed, mixed with other apps'
-/// audio. Other platforms have no session to set.
+/// than the earpiece, mixed with other apps' audio. Other platforms have no
+/// session to set.
+///
+/// Bluetooth: A2DP only, not `allowBluetooth`. `allowBluetooth` (HFP) lets a
+/// play-and-record session route headphones such as AirPods into hands-free
+/// mode, and since this session is play-and-record all the time, the music
+/// and the voices would play in low-quality mono even when nobody is
+/// talking. With A2DP the headphones keep hi-fi playback; the mic is the
+/// device's own.
 library;
 
 import 'dart:developer';
@@ -19,7 +26,7 @@ import 'package:record/record.dart';
 /// The recorder's iOS options, matching [gameAudioContext].
 const List<IosAudioCategoryOption> recordCategoryOptions = [
   IosAudioCategoryOption.defaultToSpeaker,
-  IosAudioCategoryOption.allowBluetooth,
+  IosAudioCategoryOption.allowBluetoothA2DP,
   IosAudioCategoryOption.mixWithOthers,
 ];
 
@@ -29,7 +36,7 @@ final AudioContext gameAudioContext = AudioContext(
     category: AVAudioSessionCategory.playAndRecord,
     options: const {
       AVAudioSessionOptions.defaultToSpeaker,
-      AVAudioSessionOptions.allowBluetooth,
+      AVAudioSessionOptions.allowBluetoothA2DP,
       AVAudioSessionOptions.mixWithOthers,
     },
   ),
