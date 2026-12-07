@@ -225,6 +225,9 @@ abstract class CareerState with _$CareerState {
     MeetingState? lastMeeting,
     String? currentEventId,
     String? crisisTag,
+
+    /// Events already drawn this career; never drawn again.
+    @Default([]) List<String> seenEventIds,
     Map<String, bool>? playerVote,
     @Default([]) List<LogEntry> log,
     Ending? ending,

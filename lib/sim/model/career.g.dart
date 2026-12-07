@@ -303,6 +303,11 @@ _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
       : MeetingState.fromJson(json['lastMeeting'] as Map<String, dynamic>),
   currentEventId: json['currentEventId'] as String?,
   crisisTag: json['crisisTag'] as String?,
+  seenEventIds:
+      (json['seenEventIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
   playerVote: (json['playerVote'] as Map<String, dynamic>?)?.map(
     (k, e) => MapEntry(k, e as bool),
   ),
@@ -352,6 +357,7 @@ Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
       'lastMeeting': instance.lastMeeting?.toJson(),
       'currentEventId': instance.currentEventId,
       'crisisTag': instance.crisisTag,
+      'seenEventIds': instance.seenEventIds,
       'playerVote': instance.playerVote,
       'log': instance.log.map((e) => e.toJson()).toList(),
       'ending': _$EndingEnumMap[instance.ending],
