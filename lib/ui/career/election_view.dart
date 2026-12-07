@@ -1,0 +1,157 @@
+import 'package:flutter/material.dart';
+
+import '../../sim/content/content.dart';
+import '../../sim/model/action.dart';
+import '../../sim/model/career.dart';
+import '../../sim/rules/election.dart';
+import 'greybox.dart';
+
+/// Election night, before the count. Shows only what the player already
+/// knows; the result is never previewed.
+class ElectionView extends StatelessWidget {
+  const ElectionView({
+    required this.state,
+    required this.content,
+    required this.actions,
+    required this.onHold,
+    super.key,
+  });
+
+  final CareerState state;
+  final ContentPack content;
+  final List<PlayerAction> actions;
+  final ValueChanged<PlayerAction> onHold;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = state;
+    final r = s.resources;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Election night',
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'The town votes on your term. Public opinion, campaign money, '
+              'endorsements and scandals all count.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 12),
+            Text('Public opinion: ${r.publicOpinion}%'),
+            Text('Campaign money: ${money(r.money)}'),
+            Text('Endorsements: ${s.endorsements.length}'),
+            Text('Scandals: ${s.scandals.length}'),
+            const SizedBox(height: 24),
+            for (final a in actions.whereType<HoldElection>())
+              FilledButton(
+                onPressed: () => onHold(a),
+                child: const Text('Count the votes'),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The count, after `holdElection` has run. The breakdown is computed from
+/// [before], the state the election was held from, exactly as the reducer
+/// did; it is only built once [ended] carries an ending.
+class ElectionResultView extends StatefulWidget {
+  const ElectionResultView({
+    required this.before,
+    required this.ended,
+    required this.content,
+    required this.onContinue,
+    super.key,
+  });
+
+  final CareerState before;
+  final CareerState ended;
+  final ContentPack content;
+  final VoidCallback onContinue;
+
+  static const countUp = Duration(seconds: 2);
+
+  @override
+  State<ElectionResultView> createState() => _ElectionResultViewState();
+}
+
+class _ElectionResultViewState extends State<ElectionResultView> {
+  late final ({double share, Map<String, double> breakdown}) _result;
+  bool _counted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.ended.ending == null) {
+      throw StateError('Election result shown before the election');
+    }
+    _result = electionResult(widget.before, widget.content);
+  }
+
+  static String _term(String key) => switch (key) {
+    'base' => 'Starting point',
+    'opinion' => 'Public opinion',
+    'money' => 'Campaign money',
+    'endorsements' => 'Endorsements',
+    'scandals' => 'Scandals',
+    'populist' => 'Populist challenger',
+    'noise' => 'Luck on the night',
+    _ => key,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    final won = widget.ended.ending == Ending.promoted;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Election night', style: tt.headlineMedium),
+            const SizedBox(height: 12),
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: _result.share),
+              duration: ElectionResultView.countUp,
+              onEnd: () => setState(() => _counted = true),
+              builder: (context, v, _) => Text(
+                'Your share: ${v.toStringAsFixed(1)}%',
+                style: tt.headlineSmall,
+              ),
+            ),
+            const SizedBox(height: 12),
+            for (final e in _result.breakdown.entries)
+              if (e.value != 0 || e.key == 'base')
+                Text(
+                  '${_term(e.key)}: '
+                  '${e.key == 'base' ? e.value.toStringAsFixed(0) : signed(double.parse(e.value.toStringAsFixed(1)))}',
+                ),
+            if (_counted) ...[
+              const SizedBox(height: 16),
+              Text(
+                won
+                    ? 'You win. 50% or more carries it.'
+                    : 'You lose. You needed 50%.',
+                style: tt.titleLarge,
+              ),
+              const SizedBox(height: 12),
+              FilledButton(
+                onPressed: widget.onContinue,
+                child: const Text('Continue'),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

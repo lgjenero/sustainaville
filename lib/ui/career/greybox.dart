@@ -1,0 +1,325 @@
+import 'package:flutter/material.dart';
+
+import '../../sim/content/content.dart';
+import '../../sim/model/career.dart';
+import '../../sim/model/move.dart';
+import '../../sim/model/world.dart';
+import '../../sim/rules/lean.dart';
+
+/// Shared greybox helpers: a readable text scale for the existing pixel font,
+/// and the plain-language labels every career screen uses. No final styling.
+
+/// The app theme with body sizes the career screens can lay out with.
+ThemeData greyboxTheme(BuildContext context) {
+  final base = Theme.of(context);
+  final colour = base.textTheme.bodyMedium?.color;
+  TextStyle? s(TextStyle? t, double size) =>
+      t?.copyWith(fontSize: size, color: colour);
+  final tt = base.textTheme;
+  return base.copyWith(
+    textTheme: tt.copyWith(
+      bodySmall: s(tt.bodySmall, 18),
+      bodyMedium: s(tt.bodyMedium, 22),
+      bodyLarge: s(tt.bodyLarge, 24),
+      labelLarge: s(tt.labelLarge, 22),
+      labelMedium: s(tt.labelMedium, 20),
+      titleSmall: s(tt.titleSmall, 22),
+      titleMedium: s(tt.titleMedium, 26),
+      titleLarge: s(tt.titleLarge, 30),
+      headlineSmall: s(tt.headlineSmall, 34),
+      headlineMedium: s(tt.headlineMedium, 40),
+    ),
+  );
+}
+
+/// Wraps [child] in [greyboxTheme].
+class Greybox extends StatelessWidget {
+  const Greybox({required this.child, super.key});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      Theme(data: greyboxTheme(context), child: child);
+}
+
+/// A modal bottom sheet in the greybox theme of [context].
+Future<T?> showGreyboxSheet<T>(BuildContext context, WidgetBuilder builder) {
+  final theme = greyboxTheme(context);
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (ctx) => Theme(
+      data: theme,
+      child: SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(ctx).height * 0.85,
+          ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            child: builder(ctx),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// A titled block on a greybox screen.
+class Section extends StatelessWidget {
+  const Section({required this.title, required this.children, super.key});
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.symmetric(vertical: 6),
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 6),
+          ...children,
+        ],
+      ),
+    ),
+  );
+}
+
+String money(int k) => '\$${k}k';
+
+String signed(num v) {
+  final n = v is double && v != v.roundToDouble()
+      ? v.toStringAsFixed(1)
+      : '${v.abs().round()}';
+  if (v > 0) return '+$n';
+  if (v < 0) return '−${n.replaceFirst('-', '')}';
+  return '0';
+}
+
+String statLabel(Stat s) => switch (s) {
+  Stat.emissions => 'Emissions',
+  Stat.airWater => 'Air & water',
+  Stat.nature => 'Nature',
+  Stat.jobs => 'Jobs',
+  Stat.costOfLiving => 'Cost of living',
+};
+
+/// "Emissions −6 · Jobs +2", in stat order; empty map gives "No effect".
+String effectsText(Map<Stat, double> effects) {
+  final parts = [
+    for (final s in Stat.values)
+      if ((effects[s] ?? 0) != 0) '${statLabel(s)} ${signed(effects[s]!)}',
+  ];
+  return parts.isEmpty ? 'No effect' : parts.join(' · ');
+}
+
+/// Summed effects of [clauseIds].
+Map<Stat, double> sumEffects(ContentPack c, Iterable<String> clauseIds) {
+  final out = <Stat, double>{};
+  for (final id in clauseIds) {
+    c.clause(id).effects.forEach((s, v) => out[s] = (out[s] ?? 0) + v);
+  }
+  return out;
+}
+
+String tagsText(Map<String, int> tags) => tags.isEmpty
+    ? ''
+    : tags.entries.map((e) => '${e.key} ${signed(e.value)}').join(', ');
+
+/// UI thresholds for the fuzzy heat band.
+String heatBand(int heat) {
+  if (heat < 25) return 'cool';
+  if (heat < 50) return 'warm';
+  if (heat < 75) return 'hot';
+  return 'burning';
+}
+
+String leanSymbol(LeanStep step) => switch (step) {
+  LeanStep.strongNo => '✘✘',
+  LeanStep.leanNo => '✘',
+  LeanStep.undecided => '?',
+  LeanStep.leanYes => '✔',
+  LeanStep.strongYes => '✔✔',
+};
+
+String leanWords(LeanStep step) => switch (step) {
+  LeanStep.strongNo => 'strong no',
+  LeanStep.leanNo => 'leans no',
+  LeanStep.undecided => 'undecided',
+  LeanStep.leanYes => 'leans yes',
+  LeanStep.strongYes => 'strong yes',
+};
+
+Color leanColour(LeanStep step) => switch (step) {
+  LeanStep.strongNo => Colors.red.shade800,
+  LeanStep.leanNo => Colors.red.shade400,
+  LeanStep.undecided => Colors.grey.shade600,
+  LeanStep.leanYes => Colors.green.shade500,
+  LeanStep.strongYes => Colors.green.shade800,
+};
+
+bool leansYes(LeanStep step) =>
+    step == LeanStep.leanYes || step == LeanStep.strongYes;
+
+/// A character's lean: the exact step when known this week, otherwise "?"
+/// with the public-profile estimate in a muted style.
+class LeanLabel extends StatelessWidget {
+  const LeanLabel({required this.known, required this.estimate, super.key});
+  final LeanStep? known;
+  final LeanStep estimate;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = known;
+    if (k != null) {
+      return Text(
+        '${leanSymbol(k)} ${leanWords(k)}',
+        style: TextStyle(color: leanColour(k), fontWeight: FontWeight.bold),
+      );
+    }
+    return Text.rich(
+      TextSpan(
+        children: [
+          const TextSpan(
+            text: '? ',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          TextSpan(
+            text: 'looks like ${leanSymbol(estimate)}',
+            style: TextStyle(color: Colors.grey.shade600),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Chip label for a meeting move, in plain speech.
+String moveLabel(Move m, ContentPack c) => switch (m) {
+  MoveAppeal() => 'Make the case',
+  MoveRapport() => 'Small talk',
+  MoveProbe() => 'What would it take?',
+  MoveCutClause(:final clauseId) => 'Drop: ${c.clause(clauseId).title}',
+  MoveAddClause(:final clauseId) => 'Add: ${c.clause(clauseId).title}',
+  MoveOfferRider(:final clauseId) =>
+    'Attach ${c.clause(clauseId).title} for them',
+  MovePromiseFavour() => "I'll owe you one",
+  MoveCallInFavour() => 'You owe me',
+  MoveOfferMoney(:final size) =>
+    'Campaign help (${money(size == 'large' ? c.tunables.moneyLarge : c.tunables.moneySmall)})',
+  MoveAskSupport() => 'Will you endorse me?',
+  MoveLeave() => 'Leave',
+  MoveOutOfLine() => '(out of line)',
+};
+
+/// "Lean ↑ · Trust +5 · Heat +10" from an exchange's deltas.
+String deltaText(Map<String, int> deltas) {
+  final parts = <String>[];
+  final lean = deltas['lean'] ?? 0;
+  if (lean != 0) parts.add(lean > 0 ? 'Lean ↑' : 'Lean ↓');
+  final trust = deltas['trust'] ?? 0;
+  if (trust != 0) parts.add('Trust ${signed(trust)}');
+  final heat = deltas['heat'] ?? 0;
+  if (heat != 0) parts.add('Heat ${signed(heat)}');
+  final m = deltas['money'] ?? 0;
+  if (m != 0) parts.add('Money ${m > 0 ? '+' : '−'}${money(m.abs())}');
+  final iou = deltas['iou'] ?? 0;
+  if (iou > 0) parts.add('They hold an IOU');
+  if (iou < 0) parts.add('IOU called in');
+  return parts.isEmpty ? 'No change' : parts.join(' · ');
+}
+
+/// What a character's price is, once probed.
+String priceText(PriceDef p, ContentPack c) => switch (p.kind) {
+  'cutClauseTag' => 'Wants a ${p.tag} clause dropped',
+  'addClauseTag' => 'Wants a ${p.tag} clause added',
+  'rider' =>
+    p.riderClauseId == null
+        ? 'Wants a rider'
+        : 'Wants ${c.clause(p.riderClauseId!).title} attached',
+  'money' => 'Wants campaign help of ${money(p.amount ?? 0)}',
+  'publicSupport' => 'Wants public support of ${p.threshold ?? 0}%',
+  _ => p.kind,
+};
+
+String fearText(String fear) => switch (fear) {
+  'voters' => 'Fears the voters',
+  'donor' => 'Fears their donor',
+  'secret' => 'Has a secret to keep',
+  _ => 'Fears: $fear',
+};
+
+String sponsorText(String sponsor) => switch (sponsor) {
+  'player' => 'Your bill',
+  'rival' => "Your rival's bill",
+  'crisis' => 'Crisis bill',
+  _ => sponsor,
+};
+
+String endingTitle(Ending e) => switch (e) {
+  Ending.promoted => 'Promoted: the region awaits',
+  Ending.votedOut => 'Voted out',
+  Ending.disgraced => 'Disgraced',
+};
+
+SimCharacter character(CareerState s, String id) =>
+    s.characters.firstWhere((x) => x.id == id);
+
+/// The council in roll-call order: you, then the councillors (rival included).
+List<SimCharacter> council(CareerState s) => [
+  character(s, s.playerId),
+  for (final ch in s.characters)
+    if (ch.role == 'councillor') ch,
+];
+
+String nameWithRole(CareerState s, SimCharacter ch) =>
+    ch.id == s.rivalId ? '${ch.name} (rival)' : ch.name;
+
+/// One plain sentence for a log entry.
+String logText(LogEntry e, CareerState s, ContentPack c) {
+  String who() => e.characterId == null
+      ? 'someone'
+      : s.characters.where((x) => x.id == e.characterId).firstOrNull?.name ??
+            'someone';
+  String clause() {
+    final id = e.data['clauseId'];
+    return id is String ? c.clause(id).title : 'a clause';
+  }
+
+  String bill() {
+    final all = [...s.passedBills, ...s.failedBills];
+    return all.where((b) => b.id == e.billId).firstOrNull?.title ?? 'The bill';
+  }
+
+  final amount = e.data['amount'];
+  return switch (e.kind) {
+    LogKind.billPassed => '${bill()} passed.',
+    LogKind.billFailed => '${bill()} failed.',
+    LogKind.riderAdded => 'You attached ${clause()} for ${who()}.',
+    LogKind.clauseCut => 'You dropped ${clause()} in a meeting with ${who()}.',
+    LogKind.favourPromised => 'You promised ${who()} a favour.',
+    LogKind.favourCalledIn => 'You called in the favour ${who()} owed you.',
+    LogKind.favourBroken => 'You broke your promise to ${who()}.',
+    LogKind.moneyOffered =>
+      'You gave ${who()} ${amount is int ? money(amount) : 'money'} in campaign help.',
+    LogKind.moneyRefused => '${who()} refused your money, and will remember.',
+    LogKind.donorStrings => '${who()} gave money with strings attached.',
+    LogKind.dirtyDonation => 'You took dirty money from ${who()}.',
+    LogKind.wentPublic => () {
+      final id = e.data['campaignId'];
+      return 'You went public: ${id is String ? c.campaign(id).title : 'a campaign'}.';
+    }(),
+    LogKind.scandalPublished => 'The journalist published a story about you.',
+    LogKind.crisis => () {
+      final id = e.data['eventId'];
+      return 'Crisis: ${id is String ? c.event(id).title : 'trouble in town'}.';
+    }(),
+    LogKind.electionWon => 'You won the election.',
+    LogKind.electionLost => 'You lost the election.',
+    LogKind.disgraced => 'The scandals forced you out.',
+  };
+}

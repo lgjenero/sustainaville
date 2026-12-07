@@ -1,11 +1,24 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sustainaville/ui/screens/splash/splash.dart';
 import 'package:sustainaville/utils/constants/colors.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await _lockPhonesToPortrait();
   runApp(const App());
+}
+
+/// iPhones play in portrait; iPads and Macs may rotate freely.
+Future<void> _lockPhonesToPortrait() async {
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return;
+  final view = WidgetsBinding.instance.platformDispatcher.views.first;
+  final size = view.physicalSize / view.devicePixelRatio;
+  if (size.shortestSide < 600) {
+    await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  }
 }
 
 class App extends StatelessWidget {
@@ -18,12 +31,17 @@ class App extends StatelessWidget {
         title: 'Sustainaville: A Democracy Story',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: AppColors.gameBackground),
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: AppColors.gameBackground,
+          ),
           useMaterial3: true,
           fontFamily: 'VT323',
           textTheme: const TextTheme(
             bodySmall: TextStyle(fontSize: 24, color: AppColors.gameForeground),
-            bodyMedium: TextStyle(fontSize: 32, color: AppColors.gameForeground),
+            bodyMedium: TextStyle(
+              fontSize: 32,
+              color: AppColors.gameForeground,
+            ),
             bodyLarge: TextStyle(fontSize: 48, color: AppColors.gameForeground),
           ),
         ),
