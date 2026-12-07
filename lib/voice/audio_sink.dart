@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:sustainaville/listen/audio_session.dart';
 import 'package:sustainaville/voice/clip_files.dart';
 
 abstract class AudioSink {
@@ -43,6 +44,9 @@ class AudioPlayersSink implements AudioSink {
   final _player = AudioPlayer();
   Completer<void>? _playing;
 
+  /// The session context last given to the player.
+  AudioContext? _context;
+
   void _finish() {
     final p = _playing;
     _playing = null;
@@ -62,6 +66,14 @@ class AudioPlayersSink implements AudioSink {
     try {
       final clips = _clips ??= ClipFiles(await getTemporaryDirectory());
       path = await clips.write(wav);
+      // The game's session as it is now (see audio_session.dart): a player
+      // left on an older context would reset it on iOS. Only on a change,
+      // so iOS is not re-asked to set the category every sentence.
+      final ctx = currentGameAudioContext();
+      if (!identical(ctx, _context)) {
+        _context = ctx;
+        await _player.setAudioContext(ctx);
+      }
       await _player.play(DeviceFileSource(path, mimeType: 'audio/wav'));
     } on Object catch (e) {
       debugPrint('voice playback failed: $e');

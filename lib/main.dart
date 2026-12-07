@@ -21,7 +21,9 @@ Future<void> runGame({List<Override> overrides = const []}) async {
     // The game runs without the model; nothing here may stop it starting.
     log('On-device model engine failed to initialise', error: e, stackTrace: s);
   }
-  // Music, voices and the mic share one audio session.
+  // Music, voices and the mic share one audio session: playback (mixed with
+  // other apps) from launch; record-capable only from the first mic hold,
+  // since mic permission is requested only on the first mic tap.
   await configureAudioSession();
   await _lockPhonesToPortrait();
   runApp(App(overrides: overrides));

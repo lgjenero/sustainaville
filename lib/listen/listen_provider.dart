@@ -15,6 +15,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../game/ai_status.dart';
 import '../game/providers.dart';
 import '../voice/voice_provider.dart';
+import 'audio_session.dart';
 import 'listen_engine.dart';
 import 'microphone.dart';
 
@@ -256,6 +257,10 @@ class Listen extends _$Listen {
         }
         return null;
       }
+      // Mic permission is requested only on the first mic tap, so the
+      // session turns record-capable only now that it is granted (it stays
+      // so; see audio_session.dart). Never throws.
+      await ref.read(audioSessionProvider).enableRecording();
       if (end.isCompleted) {
         result = early();
         return null;

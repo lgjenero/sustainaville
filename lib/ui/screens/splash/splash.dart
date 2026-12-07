@@ -28,7 +28,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     super.initState();
     // The game's one audio session (see audio_session.dart), not
     // flame_audio's default, which would reset it on iOS.
-    FlameAudio.bgm.initialize(audioContext: gameAudioContext);
+    FlameAudio.bgm.initialize(audioContext: currentGameAudioContext());
     Future.wait([
       FlameAudio.audioCache.load('music/menu.mp3'),
       FlameAudio.audioCache.load('music/loading.mp3'),

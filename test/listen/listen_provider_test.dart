@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/game/ai_status.dart';
 import 'package:sustainaville/game/profile.dart';
 import 'package:sustainaville/game/providers.dart';
+import 'package:sustainaville/listen/audio_session.dart';
 import 'package:sustainaville/listen/listen_provider.dart';
 import 'package:sustainaville/voice/character_voice.dart';
 import 'package:sustainaville/voice/voice_provider.dart';
@@ -45,6 +47,8 @@ void main() {
   late FakeMicrophone mic;
   Completer<void>? loadGate;
   var engines = 0;
+  late List<AVAudioSessionCategory> categories;
+  late GameAudioSession session;
 
   Future<ProviderContainer> make({
     bool micOn = true,
@@ -57,8 +61,16 @@ void main() {
     mic = FakeMicrophone(log)..granted = granted;
     engines = 0;
     loadGate = null;
+    categories = [];
+    session = GameAudioSession(
+      apply: (ctx) async {
+        categories.add(ctx.iOS.category);
+        log.events.add('session:${ctx.iOS.category.name}');
+      },
+    );
     final c = ProviderContainer(
       overrides: [
+        audioSessionProvider.overrideWithValue(session),
         profileProvider.overrideWith(() => _Settings(micOn)),
         voiceProvider.overrideWith(() => _Voice(log)),
         listenEngineFactoryProvider.overrideWithValue(() async {
@@ -78,6 +90,53 @@ void main() {
   }
 
   Listen listenOf(ProviderContainer c) => c.read(listenProvider.notifier);
+
+  test('no record category is set before the first hold', () async {
+    final c = await make();
+    // Launch: playback, mixed with other apps.
+    await session.configure();
+    await listenOf(c).prepare();
+    await pumpEventQueue();
+    expect(log.events, contains('loaded'), reason: 'preloaded');
+    expect(categories, [AVAudioSessionCategory.playback]);
+    expect(session.context.iOS.category, AVAudioSessionCategory.playback);
+    expect(
+      session.context.iOS.options,
+      contains(AVAudioSessionOptions.mixWithOthers),
+    );
+
+    // The first hold, permission granted: record-capable before the mic.
+    var heard = listenOf(c).listen(const []);
+    await pumpEventQueue();
+    expect(categories.last, AVAudioSessionCategory.playAndRecord);
+    expect(
+      log.events.indexOf('session:playAndRecord'),
+      lessThan(log.events.indexOf('mic on')),
+    );
+    expect(session.context, same(recordAudioContext));
+    await listenOf(c).stop();
+    await heard;
+
+    // It stays: later holds change nothing.
+    heard = listenOf(c).listen(const []);
+    await pumpEventQueue();
+    await listenOf(c).stop();
+    await heard;
+    expect(categories, [
+      AVAudioSessionCategory.playback,
+      AVAudioSessionCategory.playAndRecord,
+    ]);
+  });
+
+  test('a refused mic leaves the session playback-only', () async {
+    final c = await make(granted: null);
+    mic.answer = false;
+    await session.configure();
+    await listenOf(c).listen(const []);
+    expect(listenOf(c).lastEnd, ListenEnd.denied);
+    expect(categories, [AVAudioSessionCategory.playback]);
+    expect(session.context, same(playbackAudioContext));
+  });
 
   test('listening stops speech first', () async {
     final c = await make();
