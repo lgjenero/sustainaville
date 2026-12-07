@@ -4,6 +4,7 @@ import '../model/move.dart';
 import '../rng.dart';
 import 'lean.dart';
 import 'lines.dart';
+import 'money.dart';
 
 /// A bill never holds more than this many non-rider clauses; riders are
 /// separate attachments and do not count.
@@ -236,7 +237,7 @@ bool _isBad(String key) => const {
       log.add(entry(LogKind.favourCalledIn).copyWith(data: {'iouId': iouId}));
     case MoveOfferMoney(:final size):
       final amount = _moneyAmount(c, size);
-      slots['amount'] = '$amount';
+      slots['amount'] = formatMoney(amount);
       final large = size == 'large';
       if (ch.incorruptible) {
         key = 'money_refused';

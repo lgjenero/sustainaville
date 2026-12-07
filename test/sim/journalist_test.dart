@@ -147,7 +147,7 @@ void main() {
       expect(
         scandalHeadline(s, pack, e),
         "TOWN HALL CASH ROW: ${player.name.toUpperCase()} "
-        "'CANNOT RECALL' \$15K PAYMENT",
+        "'CANNOT RECALL' \$15k PAYMENT",
       );
     });
 

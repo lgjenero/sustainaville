@@ -2,6 +2,7 @@ import '../content/content.dart';
 import '../model/career.dart';
 import '../rng.dart';
 import 'lines.dart';
+import 'money.dart';
 
 /// Week-end heat decay and the journalist's chance to publish evidence.
 CareerState journalistRoll(CareerState s, ContentPack c) {
@@ -131,7 +132,7 @@ String scandalHeadline(CareerState s, ContentPack c, LogEntry e) {
     'scandal_headline',
     {
       'name': player.name.toUpperCase(),
-      'amount': amount == null ? 'A' : '\$${amount}K',
+      'amount': amount == null ? 'A' : formatMoney(amount),
       if (clause != null) 'clause': clause.title.toUpperCase(),
     },
     SimRng(s.seed ^ (0x5CA4D1 + index)),

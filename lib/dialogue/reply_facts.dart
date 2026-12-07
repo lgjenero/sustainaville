@@ -5,6 +5,7 @@ library;
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
+import 'package:sustainaville/sim/rules/money.dart';
 
 /// Who is speaking.
 class ReplyPersona {
@@ -149,9 +150,6 @@ String _clauseTitle(ContentPack c, String id) {
   return rest.isEmpty ? title : rest[0].toUpperCase() + rest.substring(1);
 }
 
-/// Money in thousands, as the game shows it.
-String _money(int k) => '\$${k}k';
-
 /// Titles of clauses carrying [tag]: those on [bill] when [onBill], else
 /// those its template could still add.
 List<String> _taggedTitles(
@@ -199,7 +197,7 @@ String _priceFact(ContentPack c, Bill bill, PriceDef p) {
       return 'What you want: your pet project, '
           '${_clauseTitle(c, p.riderClauseId!)}, attached to the bill.';
     case 'money' when p.amount != null:
-      return 'What you want: campaign help worth ${_money(p.amount!)}.';
+      return 'What you want: campaign help worth ${formatMoney(p.amount!)}.';
     case 'publicSupport' when p.threshold != null:
       return 'What you want: at least ${p.threshold} per cent of the public '
           'behind the bill.';
@@ -262,7 +260,9 @@ ReplyFacts buildReplyFacts(
       final amount = size == 'large'
           ? c.tunables.moneyLarge
           : c.tunables.moneySmall;
-      cleared.add('The money offered: campaign help worth ${_money(amount)}.');
+      cleared.add(
+        'The money offered: campaign help worth ${formatMoney(amount)}.',
+      );
     default:
       break;
   }

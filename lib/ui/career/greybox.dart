@@ -5,6 +5,7 @@ import '../../sim/model/career.dart';
 import '../../sim/model/world.dart';
 import '../../sim/rules/journalist.dart';
 import '../../sim/rules/lean.dart';
+import '../../sim/rules/money.dart';
 
 /// Shared greybox helpers: a readable text scale for the existing pixel font,
 /// and the plain-language labels every career screen uses. No final styling.
@@ -89,7 +90,7 @@ class Section extends StatelessWidget {
   );
 }
 
-String money(int k) => '\$${k}k';
+String money(int k) => formatMoney(k);
 
 String signed(num v) {
   final n = v is double && v != v.roundToDouble()

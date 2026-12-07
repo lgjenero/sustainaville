@@ -354,6 +354,27 @@ void main() {
     },
   );
 
+  test('money lines render the amount as \$Nk', () {
+    final lined = pack.copyWith(
+      lines: pack.lines.copyWith(
+        lines: {
+          ...pack.lines.lines,
+          'money_accepted': ['Got {amount}.'],
+          'money_refused': ['Not for {amount}.'],
+        },
+        archetypeOverrides: const {},
+      ),
+    );
+    final taken = applyMove(setup(), lined, const Move.offerMoney('large'));
+    expect(taken.exchanges.first.line, 'Got \$15k.');
+    final refused = applyMove(
+      setup(incorruptible: true),
+      lined,
+      const Move.offerMoney('large'),
+    );
+    expect(refused.exchanges.first.line, 'Not for \$15k.');
+  });
+
   test('money is only offered when affordable and never goes below zero', () {
     final s = setup(money: 6);
     final moves = legalMoves(s, pack);
