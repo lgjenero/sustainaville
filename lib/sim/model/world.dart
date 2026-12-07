@@ -24,12 +24,12 @@ abstract class WorldStats with _$WorldStats {
       _$WorldStatsFromJson(json);
 
   double operator [](Stat s) => switch (s) {
-        Stat.emissions => emissions,
-        Stat.airWater => airWater,
-        Stat.nature => nature,
-        Stat.jobs => jobs,
-        Stat.costOfLiving => costOfLiving,
-      };
+    Stat.emissions => emissions,
+    Stat.airWater => airWater,
+    Stat.nature => nature,
+    Stat.jobs => jobs,
+    Stat.costOfLiving => costOfLiving,
+  };
 
   /// Adds [deltas] to the stats, clamping each to 0..100.
   WorldStats apply(Map<Stat, double> deltas) {

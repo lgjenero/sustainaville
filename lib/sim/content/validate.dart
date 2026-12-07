@@ -49,8 +49,10 @@ List<String> validateContent(ContentPack p) {
       }
     }
     if (b.minClauses < 1 || b.minClauses > b.maxClauses || b.maxClauses > 5) {
-      problems.add('Bill "${b.id}" needs 1 <= minClauses <= maxClauses <= 5 '
-          '(got ${b.minClauses}..${b.maxClauses})');
+      problems.add(
+        'Bill "${b.id}" needs 1 <= minClauses <= maxClauses <= 5 '
+        '(got ${b.minClauses}..${b.maxClauses})',
+      );
     }
   }
 
@@ -63,21 +65,33 @@ List<String> validateContent(ContentPack p) {
 
   for (final d in p.donors) {
     if (!archetypeIds.contains(d.archetypeId)) {
-      problems.add('Donor "${d.id}" references unknown archetype '
-          '"${d.archetypeId}"');
+      problems.add(
+        'Donor "${d.id}" references unknown archetype '
+        '"${d.archetypeId}"',
+      );
     }
   }
 
   for (final a in p.archetypes) {
     range('Archetype "${a.id}" agenda', a.agenda);
-    oneOf('Archetype "${a.id}" role', a.role,
-        {'councillor', 'donor', 'journalist', 'rival', 'chief'});
+    oneOf('Archetype "${a.id}" role', a.role, {
+      'councillor',
+      'donor',
+      'journalist',
+      'rival',
+      'chief',
+    });
     for (final f in a.fears) {
       oneOf('Archetype "${a.id}" fear', f, {'voters', 'donor', 'secret'});
     }
     for (final price in a.prices) {
-      oneOf('Archetype "${a.id}" price kind', price.kind,
-          {'cutClauseTag', 'addClauseTag', 'rider', 'money', 'publicSupport'});
+      oneOf('Archetype "${a.id}" price kind', price.kind, {
+        'cutClauseTag',
+        'addClauseTag',
+        'rider',
+        'money',
+        'publicSupport',
+      });
     }
     if (a.prices.isEmpty) problems.add('Archetype "${a.id}" has no prices');
     if (a.fears.isEmpty) problems.add('Archetype "${a.id}" has no fears');
@@ -88,8 +102,10 @@ List<String> validateContent(ContentPack p) {
       if (rid == null) continue;
       final c = clauseById[rid];
       if (c == null) {
-        problems.add('Archetype "${a.id}" price references unknown clause '
-            '"$rid"');
+        problems.add(
+          'Archetype "${a.id}" price references unknown clause '
+          '"$rid"',
+        );
       } else if (!c.isRider) {
         problems.add('Archetype "${a.id}" price clause "$rid" is not a rider');
       }

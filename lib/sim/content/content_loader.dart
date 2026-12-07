@@ -13,8 +13,9 @@ ContentPack parseContent(Map<String, String> filesByName) {
     return jsonDecode(raw);
   }
 
-  List<T> list<T>(String name, T Function(Map<String, dynamic>) f) =>
-      [for (final e in read(name) as List) f(e as Map<String, dynamic>)];
+  List<T> list<T>(String name, T Function(Map<String, dynamic>) f) => [
+    for (final e in read(name) as List) f(e as Map<String, dynamic>),
+  ];
 
   final rawTunables = read('tunables.json') as Map<String, dynamic>;
   final expected = Tunables().toJson().keys.toSet();
@@ -36,10 +37,12 @@ ContentPack parseContent(Map<String, String> filesByName) {
     codex: list('codex.json', CodexEntry.fromJson),
     lines: LineBank.fromJson(read('lines.json') as Map<String, dynamic>),
     tunables: Tunables.fromJson(rawTunables),
-    tier1Start:
-        WorldStats.fromJson(world['tier1Start'] as Map<String, dynamic>),
-    tier1Target:
-        WorldStats.fromJson(world['tier1Target'] as Map<String, dynamic>),
+    tier1Start: WorldStats.fromJson(
+      world['tier1Start'] as Map<String, dynamic>,
+    ),
+    tier1Target: WorldStats.fromJson(
+      world['tier1Target'] as Map<String, dynamic>,
+    ),
     loadProblems: loadProblems,
   );
 }

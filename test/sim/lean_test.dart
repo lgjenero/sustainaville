@@ -22,11 +22,7 @@ void main() {
   test('riders count and trust adds trust ~/ divisor', () {
     var s = neutralState(pack);
     final id = voterIds(s).first;
-    s = editChar(
-      s,
-      id,
-      (c) => c.copyWith(agenda: {'jobs': 1}, trust: 35),
-    );
+    s = editChar(s, id, (c) => c.copyWith(agenda: {'jobs': 1}, trust: 35));
     s = s.copyWith(
       currentBill: s.currentBill!.copyWith(
         riderClauseIds: [pack.clauses[0].id],
@@ -41,9 +37,7 @@ void main() {
   test('price met adds priceMetBonus', () {
     var s = neutralState(pack);
     final id = voterIds(s).first;
-    s = s.copyWith(
-      currentBill: s.currentBill!.copyWith(priceMetFor: {id}),
-    );
+    s = s.copyWith(currentBill: s.currentBill!.copyWith(priceMetFor: {id}));
     expect(computeLean(s, pack, id), t.priceMetBonus);
   });
 
@@ -70,10 +64,7 @@ void main() {
     final id = voterIds(s).first;
     expect(computeLean(s, cp, id), t.crisisClauseBonus);
     // Non-matching crisis: no bonus.
-    expect(
-      computeLean(s.copyWith(crisisTag: 'drought'), cp, id),
-      0,
-    );
+    expect(computeLean(s.copyWith(crisisTag: 'drought'), cp, id), 0);
     // Anti-nature agenda gets no bonus.
     s = editChar(s, id, (c) => c.copyWith(agenda: {'nature': -1}));
     expect(computeLean(s, cp, id), 0);
@@ -90,10 +81,7 @@ void main() {
 
   test('throws StateError without a bill', () {
     final s = neutralState(pack).copyWith(currentBill: null);
-    expect(
-      () => computeLean(s, pack, voterIds(s).first),
-      throwsStateError,
-    );
+    expect(() => computeLean(s, pack, voterIds(s).first), throwsStateError);
   });
 
   test('step thresholds at ±10 and ±40', () {
@@ -122,11 +110,7 @@ void main() {
   test('estimatedStep uses only the agenda term', () {
     var s = neutralState(pack);
     final id = voterIds(s).first;
-    s = editChar(
-      s,
-      id,
-      (c) => c.copyWith(agenda: {'jobs': 1}, trust: 100),
-    );
+    s = editChar(s, id, (c) => c.copyWith(agenda: {'jobs': 1}, trust: 100));
     s = s.copyWith(
       currentBill: s.currentBill!.copyWith(
         priceMetFor: {id},

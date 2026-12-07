@@ -10,8 +10,11 @@ void main() {
         .where((f) => f.path.endsWith('.dart'));
     expect(files, isNotEmpty);
     for (final f in files) {
-      expect(f.readAsStringSync(), isNot(contains('package:flutter')),
-          reason: f.path);
+      expect(
+        f.readAsStringSync(),
+        isNot(contains('package:flutter')),
+        reason: f.path,
+      );
     }
   });
 }

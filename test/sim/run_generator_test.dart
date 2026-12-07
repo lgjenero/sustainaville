@@ -137,10 +137,21 @@ void main() {
       passedBills: [bill],
       failedBills: [bill],
       ious: [
-        const Iou(id: 'i1', creditorId: 'c1', debtorId: 'player', demandTag: 'green'),
+        const Iou(
+          id: 'i1',
+          creditorId: 'c1',
+          debtorId: 'player',
+          demandTag: 'green',
+        ),
       ],
       evidence: [
-        const Evidence(id: 'e1', kind: 'moneyOffered', characterId: 'c1', severity: 2, week: 1),
+        const Evidence(
+          id: 'e1',
+          kind: 'moneyOffered',
+          characterId: 'c1',
+          severity: 2,
+          week: 1,
+        ),
       ],
       scandals: [const Scandal(evidenceId: 'e1', severity: 2, week: 2)],
       endorsements: {'c1'},

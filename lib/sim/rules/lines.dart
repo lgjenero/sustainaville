@@ -1,0 +1,26 @@
+import '../content/content.dart';
+import '../rng.dart';
+
+/// Picks a line for [outcomeKey]: the archetype's override list if it has one,
+/// else the generic list. Fills `{name}`, `{clause}` and `{amount}` from
+/// [slots]; slots that are not supplied are left as written.
+String renderLine(
+  LineBank bank,
+  String archetypeId,
+  String outcomeKey,
+  Map<String, String> slots,
+  SimRng rng,
+) {
+  final override = bank.archetypeOverrides[archetypeId]?[outcomeKey];
+  final pool = (override != null && override.isNotEmpty)
+      ? override
+      : bank.lines[outcomeKey];
+  if (pool == null || pool.isEmpty) {
+    throw ArgumentError.value(outcomeKey, 'outcomeKey', 'no lines');
+  }
+  var line = rng.pick(pool);
+  for (final e in slots.entries) {
+    line = line.replaceAll('{${e.key}}', e.value);
+  }
+  return line;
+}
