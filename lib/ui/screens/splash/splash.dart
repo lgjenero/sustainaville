@@ -4,7 +4,6 @@ import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sustainaville/services/user/user_service.dart';
 import 'package:sustainaville/ui/screens/menu/menu.dart';
 import 'package:sustainaville/ui/widgets/app_button.dart';
 import 'package:sustainaville/utils/constants/colors.dart';
@@ -19,22 +18,11 @@ class SplashScreen extends ConsumerStatefulWidget {
 }
 
 class _SplashScreenState extends ConsumerState<SplashScreen> {
-  final _userLoaded = Completer<void>();
   final _musicLoaded = Completer<void>();
 
   @override
   void initState() {
     super.initState();
-    ref.listenManual(
-      userServiceProvider.select((e) => e.loaded),
-      (_, loaded) {
-        if (loaded && !_userLoaded.isCompleted) {
-          _userLoaded.complete();
-        }
-      },
-      fireImmediately: true,
-    );
-
     FlameAudio.bgm.initialize();
     Future.wait([
       FlameAudio.audioCache.load('music/menu.mp3'),
@@ -42,7 +30,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       FlameAudio.audioCache.load('music/main_theme.mp3'),
       FlameAudio.audioCache.load('sfx/click.mp3'),
       FlameAudio.audioCache.load('sfx/close.mp3'),
-    ]).then((value) => _musicLoaded.complete());
+    ]).whenComplete(_musicLoaded.complete); // never block the menu on audio
 
     if (!kIsWeb) _menu();
   }
@@ -92,8 +80,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   }
 
   void _menu() async {
-    await _userLoaded.future;
-    if (!mounted) return;
     await _musicLoaded.future;
     if (!mounted) return;
 

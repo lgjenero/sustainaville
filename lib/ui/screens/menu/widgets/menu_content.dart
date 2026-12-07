@@ -1,30 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sustainaville/services/auth/auth_service.dart';
-import 'package:sustainaville/ui/screens/game/overlay/widgets/login_dialog.dart';
-import 'package:sustainaville/ui/screens/game/overlay/widgets/saves_dialog.dart';
 import 'package:sustainaville/ui/widgets/app_button.dart';
 import 'package:sustainaville/utils/constants/colors.dart';
 import 'package:sustainaville/utils/constants/fonts.dart';
 import 'package:sustainaville/utils/widgets/outlined_text.dart';
 import 'package:sustainaville/utils/widgets/size_layout.dart';
 
-class MenuContent extends ConsumerWidget {
-  const MenuContent({this.onStartGame, this.onContinueGame, super.key});
-
-  final void Function()? onStartGame;
-  final void Function(String slot)? onContinueGame;
+class MenuContent extends StatelessWidget {
+  const MenuContent({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return SizeLayoutBuilder(
-      small: (context, child) => _buildLayout(context, ref, SizeLayout.small),
-      medium: (context, child) => _buildLayout(context, ref, SizeLayout.medium),
-      large: (context, child) => _buildLayout(context, ref, SizeLayout.large),
+      small: (context, child) => _buildLayout(context, SizeLayout.small),
+      medium: (context, child) => _buildLayout(context, SizeLayout.medium),
+      large: (context, child) => _buildLayout(context, SizeLayout.large),
     );
   }
 
-  Widget _buildLayout(BuildContext context, WidgetRef ref, SizeLayout size) {
+  Widget _buildLayout(BuildContext context, SizeLayout size) {
     return Padding(
       padding: const EdgeInsets.all(12.0),
       child: Column(
@@ -61,68 +54,23 @@ class MenuContent extends ConsumerWidget {
                   : size == SizeLayout.medium
                       ? 40
                       : 60),
-          _buildButtons(context, ref, size),
+          _buildButtons(context, size),
         ],
       ),
     );
   }
 
-  Widget _buildButtons(BuildContext context, WidgetRef ref, SizeLayout size) {
+  // Stubs until the career flow is wired up (Task 11).
+  Widget _buildButtons(BuildContext context, SizeLayout size) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        AppButton.text(
-          'New Game',
-          onPressed: () => onStartGameTap(context, ref),
-        ),
+        AppButton.text('New career', onPressed: () {}),
         const SizedBox(height: 16),
-        AppButton.text(
-          'Continue Game',
-          onPressed: () => _onContinueGameTap(context),
-        ),
+        AppButton.text('Continue', onPressed: () {}),
+        const SizedBox(height: 16),
+        AppButton.text('Codex', onPressed: () {}),
       ],
     );
-  }
-
-  void _onContinueGameTap(BuildContext context) {
-    showDialog(
-        context: context,
-        builder: (context) {
-          Widget buildDialog(SizeLayout size) => SavesDialog(
-              size: size,
-              showEmpty: false,
-              onBack: () => Navigator.pop(context),
-              onSelect: (slot) {
-                Navigator.pop(context);
-                onContinueGame?.call(slot);
-              });
-
-          return Material(
-            type: MaterialType.transparency,
-            child: Center(
-              child: SizeLayoutBuilder(
-                small: (_, __) => buildDialog(SizeLayout.small),
-                medium: (_, __) => buildDialog(SizeLayout.medium),
-                large: (_, __) => buildDialog(SizeLayout.large),
-              ),
-            ),
-          );
-        });
-  }
-
-  void onStartGameTap(BuildContext context, WidgetRef ref) {
-    final isLoggedIn = ref.read(authServiceProvider).isLoggedIn();
-    if (!isLoggedIn) {
-      LoginDialog.show(
-        context,
-        onLogin: () {
-          Navigator.pop(context);
-          onStartGame?.call();
-        },
-        onBack: () => Navigator.pop(context),
-      );
-    } else {
-      onStartGame?.call();
-    }
   }
 }

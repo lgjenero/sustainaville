@@ -15,10 +15,3 @@ Whether you’re a student, teacher, or just someone curious about how politics 
 ## Getting Started
 
 This project is a starting point for a Flutter application.
-
-**Setup Instructions:**
-To get started, make sure to add an `env` file at the root of the project (note: `env`, not `.env`) with the following values:
-```
-GEMINI_AI_API_KEY_DEV=your_gemini_api_dev_key
-GEMINI_AI_API_KEY_PROD=your_gemini_api_prod_key
-```
