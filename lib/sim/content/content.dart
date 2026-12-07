@@ -223,6 +223,9 @@ abstract class ContentPack with _$ContentPack {
     required Tunables tunables,
     required WorldStats tier1Start,
     required WorldStats tier1Target,
+
+    /// Problems found while loading (unknown/missing tunables keys).
+    @Default([]) List<String> loadProblems,
   }) = _ContentPack;
 
   ClauseDef clause(String id) => clauses.firstWhere((c) => c.id == id);

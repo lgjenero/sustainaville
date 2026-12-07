@@ -2,7 +2,21 @@ import 'content.dart';
 
 /// Returns human-readable problems with [p]; empty means valid.
 List<String> validateContent(ContentPack p) {
-  final problems = <String>[];
+  final problems = <String>[...p.loadProblems];
+
+  void oneOf(String what, String v, Set<String> allowed) {
+    if (!allowed.contains(v)) {
+      problems.add('$what "$v" is not one of ${allowed.join(', ')}');
+    }
+  }
+
+  void range(String what, Map<String, int> tags) {
+    for (final e in tags.entries) {
+      if (e.value < -3 || e.value > 3) {
+        problems.add('$what tag "${e.key}" value ${e.value} is outside -3..3');
+      }
+    }
+  }
 
   void unique(String what, Iterable<String> ids) {
     final seen = <String>{};
@@ -23,7 +37,12 @@ List<String> validateContent(ContentPack p) {
   final archetypeIds = p.archetypes.map((a) => a.id).toSet();
   final billIds = p.bills.map((b) => b.id).toSet();
 
+  for (final c in p.clauses) {
+    range('Clause "${c.id}"', c.tags);
+  }
+
   for (final b in p.bills) {
+    oneOf('Bill "${b.id}" sponsor', b.sponsor, {'player', 'rival', 'crisis'});
     for (final id in b.clausePool) {
       if (!clauseById.containsKey(id)) {
         problems.add('Bill "${b.id}" references unknown clause "$id"');
@@ -50,6 +69,16 @@ List<String> validateContent(ContentPack p) {
   }
 
   for (final a in p.archetypes) {
+    range('Archetype "${a.id}" agenda', a.agenda);
+    oneOf('Archetype "${a.id}" role', a.role,
+        {'councillor', 'donor', 'journalist', 'rival', 'chief'});
+    for (final f in a.fears) {
+      oneOf('Archetype "${a.id}" fear', f, {'voters', 'donor', 'secret'});
+    }
+    for (final price in a.prices) {
+      oneOf('Archetype "${a.id}" price kind', price.kind,
+          {'cutClauseTag', 'addClauseTag', 'rider', 'money', 'publicSupport'});
+    }
     if (a.prices.isEmpty) problems.add('Archetype "${a.id}" has no prices');
     if (a.fears.isEmpty) problems.add('Archetype "${a.id}" has no fears');
     if (a.namePool.isEmpty) problems.add('Archetype "${a.id}" has no names');

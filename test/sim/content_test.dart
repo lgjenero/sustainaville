@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -93,5 +94,56 @@ void main() {
     ]);
     expect(validateContent(low), isNotEmpty);
     expect(validateContent(high), isNotEmpty);
+  });
+
+  test('validator reports unknown and missing tunables keys', () {
+    final files = _load();
+    final t = jsonDecode(files['tunables.json']!) as Map<String, dynamic>;
+    t.remove('appealGood');
+    t['appealGod'] = 8;
+    files['tunables.json'] = jsonEncode(t);
+    final problems = validateContent(parseContent(files)).join('\n');
+    expect(problems, contains('appealGod'));
+    expect(problems, contains('appealGood'));
+  });
+
+  test('validator rejects out-of-range tags', () {
+    final p = _pack();
+    final bad = p.copyWith(
+      clauses: [
+        p.clauses.first.copyWith(tags: {'green': 4}),
+        ...p.clauses.skip(1),
+      ],
+      archetypes: [
+        p.archetypes.first.copyWith(agenda: {'green': -5}),
+        ...p.archetypes.skip(1),
+      ],
+    );
+    final problems = validateContent(bad).join('\n');
+    expect(problems, contains('4'));
+    expect(problems, contains('-5'));
+  });
+
+  test('validator rejects unknown enum strings', () {
+    final p = _pack();
+    final a = p.archetypes.first;
+    final bad = p.copyWith(
+      archetypes: [
+        a.copyWith(
+          role: 'wizard',
+          fears: ['spiders'],
+          prices: [const PriceDef(kind: 'bribe')],
+        ),
+        ...p.archetypes.skip(1),
+      ],
+      bills: [
+        p.bills.first.copyWith(sponsor: 'alien'),
+        ...p.bills.skip(1),
+      ],
+    );
+    final problems = validateContent(bad).join('\n');
+    for (final w in ['wizard', 'spiders', 'bribe', 'alien']) {
+      expect(problems, contains(w));
+    }
   });
 }
