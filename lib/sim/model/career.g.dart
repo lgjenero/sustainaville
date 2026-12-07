@@ -296,6 +296,9 @@ _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
   meeting: json['meeting'] == null
       ? null
       : MeetingState.fromJson(json['meeting'] as Map<String, dynamic>),
+  lastMeeting: json['lastMeeting'] == null
+      ? null
+      : MeetingState.fromJson(json['lastMeeting'] as Map<String, dynamic>),
   currentEventId: json['currentEventId'] as String?,
   crisisTag: json['crisisTag'] as String?,
   playerVote: (json['playerVote'] as Map<String, dynamic>?)?.map(
@@ -344,6 +347,7 @@ Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
       'endorsements': instance.endorsements.toList(),
       'knowledge': instance.knowledge.map((k, e) => MapEntry(k, e.toJson())),
       'meeting': instance.meeting?.toJson(),
+      'lastMeeting': instance.lastMeeting?.toJson(),
       'currentEventId': instance.currentEventId,
       'crisisTag': instance.crisisTag,
       'playerVote': instance.playerVote,

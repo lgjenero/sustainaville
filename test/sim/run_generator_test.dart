@@ -178,6 +178,19 @@ void main() {
           ),
         ],
       ),
+      lastMeeting: const MeetingState(
+        characterId: 'c2',
+        exchanges: 2,
+        patience: 0,
+        probedOnce: true,
+        transcript: [
+          Exchange(
+            move: Move.leave(),
+            outcomeKey: 'patience_out',
+            line: 'Enough.',
+          ),
+        ],
+      ),
       ending: Ending.promoted,
       finalScore: 1.5,
       codexUnlocked: ['a'],

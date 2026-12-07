@@ -45,7 +45,10 @@ void main() {
     return s.copyWith(
       phase: WeekPhase.meeting,
       resources: s.resources.copyWith(money: money, heat: heat),
-      currentBill: s.currentBill!.copyWith(clauseIds: clauses ?? [c0, c1]),
+      currentBill: s.currentBill!.copyWith(
+        clauseIds: clauses ?? [c0, c1],
+        templateId: "clean_energy",
+      ),
       meeting: meeting ?? MeetingState(characterId: id, patience: patience),
     );
   }
@@ -56,7 +59,7 @@ void main() {
   test('appeal on the top agenda tag raises lean', () {
     final s = setup(agenda: {'jobs': 3});
     final r = applyMove(s, pack, const Move.appeal());
-    expect(r.exchange.outcomeKey, 'appeal_good');
+    expect(r.exchanges.first.outcomeKey, 'appeal_good');
     expect(r.state.currentBill!.leanShift[who(s).id], pack.tunables.appealGood);
   });
 
@@ -69,7 +72,7 @@ void main() {
         pack,
         const Move.appeal(),
       );
-      expect(r.exchange.outcomeKey, 'appeal_bad');
+      expect(r.exchanges.first.outcomeKey, 'appeal_bad');
       shifts.add(r.state.currentBill!.leanShift[who(s).id] ?? 0);
     }
     expect(shifts, {0, pack.tunables.appealBad});
@@ -78,25 +81,25 @@ void main() {
   test('rapport builds trust once, then tires', () {
     final s = setup();
     final a = applyMove(s, pack, const Move.rapport());
-    expect(a.exchange.outcomeKey, 'rapport_good');
+    expect(a.exchanges.first.outcomeKey, 'rapport_good');
     expect(who(a.state).trust, pack.tunables.rapportTrust);
     final b = applyMove(a.state, pack, const Move.rapport());
-    expect(b.exchange.outcomeKey, 'rapport_tired');
+    expect(b.exchanges.first.outcomeKey, 'rapport_tired');
     expect(who(b.state).trust, pack.tunables.rapportTrust);
   });
 
   test('probe reveals price, then fear, or refuses without trust', () {
     final s = setup();
     final a = applyMove(s, pack, const Move.probe());
-    expect(a.exchange.outcomeKey, 'probe_price');
+    expect(a.exchanges.first.outcomeKey, 'probe_price');
     expect(a.state.knowledge[who(s).id]!.priceKnown, isTrue);
     final b = applyMove(a.state, pack, const Move.probe());
-    expect(b.exchange.outcomeKey, 'probe_fear');
+    expect(b.exchanges.first.outcomeKey, 'probe_fear');
     expect(b.state.knowledge[who(s).id]!.fearKnown, isTrue);
 
     final cold = applyMove(setup(trust: -10), pack, const Move.probe());
     final refused = applyMove(cold.state, pack, const Move.probe());
-    expect(refused.exchange.outcomeKey, 'probe_refused');
+    expect(refused.exchanges.first.outcomeKey, 'probe_refused');
     expect(refused.state.knowledge[who(s).id]!.fearKnown, isFalse);
   });
 
@@ -106,12 +109,12 @@ void main() {
     );
     final r = applyMove(s, pack, Move.cutClause(c0));
     expect(r.state.currentBill!.clauseIds, [c1]);
-    expect(r.exchange.outcomeKey, 'cut_pleased');
+    expect(r.exchanges.first.outcomeKey, 'cut_pleased');
     expect(r.state.currentBill!.priceMetFor, contains(who(s).id));
     expect(r.state.log.last.kind, LogKind.clauseCut);
     expect(r.state.log.last.billId, 'b');
     final n = applyMove(s, pack, Move.cutClause(c1));
-    expect(n.exchange.outcomeKey, 'cut_neutral');
+    expect(n.exchanges.first.outcomeKey, 'cut_neutral');
     expect(n.state.currentBill!.priceMetFor, isEmpty);
   });
 
@@ -121,7 +124,7 @@ void main() {
       clauses: [c1, c2],
     );
     final r = applyMove(s, pack, Move.addClause(c0));
-    expect(r.exchange.outcomeKey, 'add_pleased');
+    expect(r.exchanges.first.outcomeKey, 'add_pleased');
     expect(r.state.currentBill!.clauseIds, [c1, c2, c0]);
     expect(r.state.currentBill!.priceMetFor, contains(who(s).id));
   });
@@ -146,6 +149,83 @@ void main() {
     );
   });
 
+  test("riders don't count toward the clause cap", () {
+    final four = [for (final cl in pack.clauses.take(4)) cl.id];
+    final s = setup(clauses: four).copyWith(
+      currentBill: setup(clauses: four).currentBill!
+          .copyWith(riderClauseIds: [rider.id]),
+    );
+    expect(legalMoves(s, pack).whereType<MoveAddClause>(), isNotEmpty);
+    final five = [for (final cl in pack.clauses.take(5)) cl.id];
+    expect(
+      legalMoves(setup(clauses: five), pack).whereType<MoveAddClause>(),
+      isEmpty,
+    );
+  });
+
+  test(
+    'appeal to a character who opposes a tag succeeds when the bill cuts it',
+    () {
+      final p = packWith(base, tagsA: const {'growth': -2});
+      final s = setup(agenda: {'growth': -3});
+      final r = applyMove(s, p, const Move.appeal());
+      expect(r.exchanges.first.outcomeKey, 'appeal_good');
+    },
+  );
+
+  test('ended meeting is kept in lastMeeting with full transcript', () {
+    final left = applyMove(
+      applyMove(setup(patience: 9), pack, const Move.rapport()).state,
+      pack,
+      const Move.leave(),
+    ).state;
+    expect(left.meeting, isNull);
+    expect(left.lastMeeting!.transcript.map((e) => e.outcomeKey), [
+      'rapport_good',
+      'leave',
+    ]);
+
+    final out = applyMove(setup(patience: 1), pack, const Move.askSupport());
+    expect(out.state.meeting, isNull);
+    expect(out.state.lastMeeting!.transcript.map((e) => e.outcomeKey), [
+      'support_refused',
+      'patience_out',
+    ]);
+
+    var s = setup(patience: 99);
+    for (var i = 0; i < pack.tunables.maxExchanges; i++) {
+      s = applyMove(s, pack, const Move.probe()).state;
+    }
+    expect(s.meeting, isNull);
+    expect(s.lastMeeting!.transcript, hasLength(pack.tunables.maxExchanges));
+  });
+
+  test('patience-out returns the closing exchange', () {
+    final r = applyMove(setup(patience: 1), pack, const Move.askSupport());
+    expect(r.exchanges.map((e) => e.outcomeKey), [
+      'support_refused',
+      'patience_out',
+    ]);
+    final ok = applyMove(setup(patience: 3), pack, const Move.rapport());
+    expect(ok.exchanges, hasLength(1));
+  });
+
+  test('outOfLine without a bill throws ArgumentError', () {
+    final s = setup().copyWith(currentBill: null);
+    expect(
+      () => applyMove(s, pack, const Move.outOfLine()),
+      throwsArgumentError,
+    );
+  });
+
+  test('unknown template id throws', () {
+    final s = setup();
+    final bad = s.copyWith(
+      currentBill: s.currentBill!.copyWith(templateId: 'nope'),
+    );
+    expect(() => legalMoves(bad, pack), throwsArgumentError);
+  });
+
   test('riders are offered only to rider-price characters', () {
     expect(legalMoves(setup(), pack).whereType<MoveOfferRider>(), isEmpty);
     final s = setup(
@@ -155,7 +235,7 @@ void main() {
     );
     expect(legalMoves(s, pack), contains(Move.offerRider(rider.id)));
     final r = applyMove(s, pack, Move.offerRider(rider.id));
-    expect(r.exchange.outcomeKey, 'rider_accepted');
+    expect(r.exchanges.first.outcomeKey, 'rider_accepted');
     expect(r.state.currentBill!.riderClauseIds, [rider.id]);
     expect(r.state.resources.money, 20 - rider.budgetCost);
     expect(r.state.resources.heat, pack.tunables.heatRider);
@@ -173,7 +253,7 @@ void main() {
     expect(iou.creditorId, who(s).id);
     expect(iou.debtorId, 'player');
     expect(iou.demandTag, 'jobs');
-    expect(r.exchange.deltas['iou'], 1);
+    expect(r.exchanges.first.deltas['iou'], 1);
     expect(
       r.state.currentBill!.leanShift[who(s).id],
       pack.tunables.favourPromisedLean,
@@ -196,9 +276,9 @@ void main() {
       ['iou0'],
     );
     final r = applyMove(s, pack, const Move.callInFavour('iou0'));
-    expect(r.exchange.outcomeKey, 'favour_called');
+    expect(r.exchanges.first.outcomeKey, 'favour_called');
     expect(r.state.ious.first.calledIn, isTrue);
-    expect(r.exchange.deltas['iou'], -1);
+    expect(r.exchanges.first.deltas['iou'], -1);
     expect(r.state.currentBill!.leanShift[id], pack.tunables.favourCalledLean);
     expect(r.state.log.last.kind, LogKind.favourCalledIn);
   });
@@ -208,7 +288,7 @@ void main() {
     () {
       final priced = setup(price: const PriceDef(kind: 'money', amount: 5));
       final r = applyMove(priced, pack, const Move.offerMoney('small'));
-      expect(r.exchange.outcomeKey, 'money_accepted');
+      expect(r.exchanges.first.outcomeKey, 'money_accepted');
       expect(r.state.resources.money, 20 - pack.tunables.moneySmall);
       expect(r.state.resources.heat, pack.tunables.heatMoneySmall);
       expect(r.state.evidence.single.severity, 2);
@@ -242,14 +322,14 @@ void main() {
   test('incorruptible refuses money and heats up', () {
     final s = setup(incorruptible: true, trust: 10);
     final r = applyMove(s, pack, const Move.offerMoney('large'));
-    expect(r.exchange.outcomeKey, 'money_refused');
+    expect(r.exchanges.first.outcomeKey, 'money_refused');
     expect(r.state.resources.money, 20);
     expect(who(r.state).trust, 10 + pack.tunables.incorruptibleRefusalTrust);
     expect(r.state.resources.heat, pack.tunables.heatIncorruptibleRefusal);
     expect(r.state.evidence.single.severity, 3);
     expect(r.state.log.last.kind, LogKind.moneyRefused);
-    expect(r.exchange.deltas.keys, containsAll(['trust', 'heat']));
-    expect(r.exchange.deltas.containsKey('money'), isFalse);
+    expect(r.exchanges.first.deltas.keys, containsAll(['trust', 'heat']));
+    expect(r.exchanges.first.deltas.containsKey('money'), isFalse);
   });
 
   test('clamps trust to -100 and heat to 100', () {
@@ -262,11 +342,11 @@ void main() {
   test('support is given at endorsement trust, refused below', () {
     final warm = setup(trust: pack.tunables.endorsementTrust);
     final r = applyMove(warm, pack, const Move.askSupport());
-    expect(r.exchange.outcomeKey, 'support_given');
+    expect(r.exchanges.first.outcomeKey, 'support_given');
     expect(r.state.endorsements, contains(who(warm).id));
     expect(legalMoves(r.state, pack).whereType<MoveAskSupport>(), isEmpty);
     final cold = applyMove(setup(), pack, const Move.askSupport());
-    expect(cold.exchange.outcomeKey, 'support_refused');
+    expect(cold.exchanges.first.outcomeKey, 'support_refused');
     expect(cold.state.endorsements, isEmpty);
   });
 
@@ -275,7 +355,7 @@ void main() {
     expect(legalMoves(s, pack).whereType<MoveOutOfLine>(), isEmpty);
     expect(legalMoves(s, pack), contains(const Move.leave()));
     final r = applyMove(s, pack, const Move.outOfLine());
-    expect(r.exchange.outcomeKey, 'out_of_line');
+    expect(r.exchanges.first.outcomeKey, 'out_of_line');
     expect(r.state.meeting!.patience, 1);
   });
 
@@ -305,7 +385,7 @@ void main() {
 
   test('a bad outcome costs patience', () {
     final r = applyMove(setup(patience: 5), pack, const Move.askSupport());
-    expect(r.exchange.outcomeKey, 'support_refused');
+    expect(r.exchanges.first.outcomeKey, 'support_refused');
     expect(r.state.meeting!.patience, 4);
   });
 
@@ -328,7 +408,7 @@ void main() {
 
   test('leave ends the meeting', () {
     final r = applyMove(setup(), pack, const Move.leave());
-    expect(r.exchange.outcomeKey, 'leave');
+    expect(r.exchanges.first.outcomeKey, 'leave');
     expect(r.state.meeting, isNull);
     expect(r.state.phase, WeekPhase.actions);
   });
@@ -345,16 +425,16 @@ void main() {
   test('deltas report lean, trust and omit zeros', () {
     final s = setup(agenda: {'jobs': 3}, trust: 0);
     final r = applyMove(s, pack, const Move.rapport());
-    expect(r.exchange.deltas, {'trust': pack.tunables.rapportTrust});
+    expect(r.exchanges.first.deltas, {'trust': pack.tunables.rapportTrust});
     final a = applyMove(s, pack, const Move.appeal());
-    expect(a.exchange.deltas, {'lean': pack.tunables.appealGood});
+    expect(a.exchanges.first.deltas, {'lean': pack.tunables.appealGood});
   });
 
   test('exchange line names the character and is recorded', () {
     final s = setup();
     final r = applyMove(s, pack, const Move.rapport());
-    expect(r.exchange.line, contains(who(s).name));
-    expect(r.state.meeting!.transcript.single, r.exchange);
+    expect(r.exchanges.first.line, contains(who(s).name));
+    expect(r.state.meeting!.transcript.single, r.exchanges.first);
     expect(r.state.rngState, isNot(s.rngState));
   });
 
@@ -382,6 +462,13 @@ void main() {
       expect(
         renderLine(bank, 'a', 'k', {'name': 'Ana'}, SimRng(1)),
         'override Ana',
+      );
+    });
+
+    test('renderLine removes unfilled slots', () {
+      expect(
+        renderLine(bank, 'b', 'k', {'name': 'Ana'}, SimRng(1)),
+        'generic Ana  ',
       );
     });
 

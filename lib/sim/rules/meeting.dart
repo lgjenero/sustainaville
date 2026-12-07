@@ -5,7 +5,8 @@ import '../rng.dart';
 import 'lean.dart';
 import 'lines.dart';
 
-/// A bill never holds more than this many clauses (riders included).
+/// A bill never holds more than this many non-rider clauses; riders are
+/// separate attachments and do not count.
 const _maxBillClauses = 5;
 
 SimCharacter _meetingCharacter(CareerState s) =>
@@ -16,13 +17,14 @@ String _moveType(Move m) => m.toJson()['type']! as String;
 int _moneyAmount(ContentPack c, String size) =>
     size == 'large' ? c.tunables.moneyLarge : c.tunables.moneySmall;
 
-/// Agenda tag with the highest weight (ties broken alphabetically).
+/// Agenda tag with the highest absolute weight (ties alphabetical).
 String? _topTag(SimCharacter ch) {
   String? best;
   for (final e in ch.agenda.entries) {
     if (best == null ||
-        e.value > ch.agenda[best]! ||
-        (e.value == ch.agenda[best] && e.key.compareTo(best) < 0)) {
+        e.value.abs() > ch.agenda[best]!.abs() ||
+        (e.value.abs() == ch.agenda[best]!.abs() &&
+            e.key.compareTo(best) < 0)) {
       best = e.key;
     }
   }
@@ -32,15 +34,12 @@ String? _topTag(SimCharacter ch) {
 List<String> _addPool(CareerState s, ContentPack c) {
   final bill = s.currentBill!;
   final template = c.bills.where((b) => b.id == bill.templateId);
-  final pool = template.isNotEmpty
-      ? template.first.clausePool
-      : [
-          for (final cl in c.clauses)
-            if (!cl.isRider) cl.id,
-        ];
+  if (template.isEmpty) {
+    throw ArgumentError.value(bill.templateId, 'templateId', 'unknown');
+  }
   return [
-    for (final id in pool)
-      if (!bill.clauseIds.contains(id) && !bill.riderClauseIds.contains(id)) id,
+    for (final id in template.first.clausePool)
+      if (!bill.clauseIds.contains(id) && !c.clause(id).isRider) id,
   ];
 }
 
@@ -53,14 +52,13 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
     throw ArgumentError('legalMoves requires a meeting and a current bill');
   }
   final ch = _meetingCharacter(s);
-  final billSize = bill.clauseIds.length + bill.riderClauseIds.length;
   return [
     const Move.appeal(),
     const Move.rapport(),
     const Move.probe(),
     if (bill.clauseIds.length > 1)
       for (final id in bill.clauseIds) Move.cutClause(id),
-    if (billSize < _maxBillClauses)
+    if (bill.clauseIds.length < _maxBillClauses)
       for (final id in _addPool(s, c)) Move.addClause(id),
     if (ch.price.kind == 'rider' &&
         ch.price.riderClauseId != null &&
@@ -84,17 +82,20 @@ bool _isBad(String key) => const {
   'support_refused',
 }.contains(key);
 
-/// Resolves [m] in the open meeting and returns the new state plus the
-/// exchange it produced. When patience runs out, the meeting is closed and a
-/// final `patience_out` exchange is appended to the transcript before it is
-/// dropped; the returned exchange is always the one for [m] itself.
-({CareerState state, Exchange exchange}) applyMove(
+/// Resolves [m] in the open meeting. Returns the new state and the exchanges
+/// produced: the move's own, then a closing `patience_out` exchange if patience
+/// ran out. When the meeting ends (leave, patience, maxExchanges) it is stored
+/// whole in `lastMeeting` and `meeting` becomes null.
+({CareerState state, List<Exchange> exchanges}) applyMove(
   CareerState s,
   ContentPack c,
   Move m,
 ) {
   if (s.meeting == null || s.phase != WeekPhase.meeting) {
     throw ArgumentError('applyMove requires an open meeting');
+  }
+  if (s.currentBill == null) {
+    throw ArgumentError('applyMove requires a current bill');
   }
   if (m is! MoveOutOfLine && !legalMoves(s, c).contains(m)) {
     throw ArgumentError.value(m, 'm', 'not a legal move');
@@ -144,6 +145,7 @@ bool _isBad(String key) => const {
         for (final id in [...bill.clauseIds, ...bill.riderClauseIds]) {
           net += c.clause(id).tags[tag] ?? 0;
         }
+        net *= ch.agenda[tag]!.sign;
       }
       if (net > 0) {
         key = 'appeal_good';
@@ -310,30 +312,30 @@ bool _isBad(String key) => const {
   final transcript = [...meeting.transcript, exchange];
   final exchanges = meeting.exchanges + 1;
   final outOfPatience = patience <= 0;
+  final produced = [exchange];
   if (outOfPatience && m is! MoveLeave) {
-    // The closing exchange is part of the record of this meeting.
-    transcript.add(
-      Exchange(
-        move: m,
-        outcomeKey: 'patience_out',
-        line: renderLine(c.lines, ch.archetypeId, 'patience_out', slots, rng),
-      ),
+    final closing = Exchange(
+      move: m,
+      outcomeKey: 'patience_out',
+      line: renderLine(c.lines, ch.archetypeId, 'patience_out', slots, rng),
     );
+    transcript.add(closing);
+    produced.add(closing);
   }
   final ended = m is MoveLeave || outOfPatience || exchanges >= t.maxExchanges;
 
+  final updated = meeting.copyWith(
+    exchanges: exchanges,
+    patience: patience,
+    transcript: transcript,
+    probedOnce: probedOnce,
+    movesUsed: {...meeting.movesUsed, type},
+  );
   next = next.copyWith(
     rngState: rng.state,
-    meeting: ended
-        ? null
-        : meeting.copyWith(
-            exchanges: exchanges,
-            patience: patience,
-            transcript: transcript,
-            probedOnce: probedOnce,
-            movesUsed: {...meeting.movesUsed, type},
-          ),
+    meeting: ended ? null : updated,
+    lastMeeting: ended ? updated : s.lastMeeting,
     phase: ended ? WeekPhase.actions : s.phase,
   );
-  return (state: next, exchange: exchange);
+  return (state: next, exchanges: produced);
 }

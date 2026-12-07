@@ -3,7 +3,7 @@ import '../rng.dart';
 
 /// Picks a line for [outcomeKey]: the archetype's override list if it has one,
 /// else the generic list. Fills `{name}`, `{clause}` and `{amount}` from
-/// [slots]; slots that are not supplied are left as written.
+/// [slots]; unfilled `{slot}` placeholders are removed.
 String renderLine(
   LineBank bank,
   String archetypeId,
@@ -22,5 +22,5 @@ String renderLine(
   for (final e in slots.entries) {
     line = line.replaceAll('{${e.key}}', e.value);
   }
-  return line;
+  return line.replaceAll(RegExp(r'\{[a-z]+\}'), '');
 }

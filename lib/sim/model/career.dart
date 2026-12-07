@@ -217,6 +217,9 @@ abstract class CareerState with _$CareerState {
     @Default({}) Set<String> endorsements,
     @Default({}) Map<String, Knowledge> knowledge,
     MeetingState? meeting,
+
+    /// The most recent meeting that ended, with its closing exchange.
+    MeetingState? lastMeeting,
     String? currentEventId,
     String? crisisTag,
     Map<String, bool>? playerVote,
