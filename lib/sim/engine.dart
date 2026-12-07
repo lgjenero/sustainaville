@@ -1,3 +1,5 @@
+import 'dart:math' show max;
+
 import 'content/content.dart';
 import 'model/action.dart';
 import 'model/career.dart';
@@ -113,15 +115,21 @@ CareerState _startWeek(CareerState s, ContentPack c) {
 
 CareerState _meet(CareerState s, String characterId) {
   final ch = s.characters.firstWhere((x) => x.id == characterId);
+  // An M1 save has no meeting numbers (both read as 0): never reuse the
+  // number of a meeting already held, whose lines are keyed by it.
+  final ordinal = max(
+    s.meetingsStarted,
+    max(s.meeting?.ordinal ?? -1, s.lastMeeting?.ordinal ?? -1) + 1,
+  );
   return _spendAction(s).copyWith(
     phase: WeekPhase.meeting,
     lastMeeting: null,
     meeting: MeetingState(
       characterId: ch.id,
-      ordinal: s.meetingsStarted,
+      ordinal: ordinal,
       patience: ch.patienceMax,
     ),
-    meetingsStarted: s.meetingsStarted + 1,
+    meetingsStarted: ordinal + 1,
   );
 }
 

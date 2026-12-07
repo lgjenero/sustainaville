@@ -1,3 +1,5 @@
+import 'dart:math' show max;
+
 import '../content/content.dart';
 import '../model/career.dart';
 import '../model/move.dart';
@@ -336,6 +338,9 @@ bool _isBad(String key) => const {
   );
   next = next.copyWith(
     rngState: rng.state,
+    // A meeting from an M1 save is numbered 0 with the counter at 0: move
+    // the counter past it, so no later meeting takes its number.
+    meetingsStarted: max(next.meetingsStarted, meeting.ordinal + 1),
     meeting: ended ? null : updated,
     lastMeeting: ended ? updated : s.lastMeeting,
     phase: ended ? WeekPhase.actions : s.phase,

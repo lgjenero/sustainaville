@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
@@ -238,6 +240,40 @@ void main() {
     }
     fail('seed $seed did not end within $maxSteps steps');
   }
+
+  test('an M1 save opened mid-meeting never reuses its meeting number, and '
+      'the dice are untouched', () {
+    var s = step(career(3), const PlayerAction.startWeek());
+    final ids = councillorIds(s);
+    s = meetAndLeave(s, ids[0]);
+    s = step(s, PlayerAction.meet(ids[1]));
+    expect(s.meeting!.ordinal, 1);
+
+    // As M1 saved it: no meeting numbers at all.
+    final json = jsonDecode(jsonEncode(s.toJson())) as Map<String, dynamic>;
+    json.remove('meetingsStarted');
+    (json['meeting'] as Map).remove('ordinal');
+    final m1 = CareerState.fromJson(json);
+    expect(m1.meeting!.ordinal, 0);
+    expect(m1.meetingsStarted, 0);
+
+    // The old meeting goes on (its lines are keyed by ordinal 0), ends, and
+    // the next week's first meeting must not be 0 again.
+    CareerState onward(CareerState x) {
+      x = step(x, const PlayerAction.move(Move.rapport()));
+      x = step(x, const PlayerAction.move(Move.leave()));
+      x = step(x, const PlayerAction.toVote());
+      x = step(x, const PlayerAction.castVote(true));
+      x = step(x, const PlayerAction.nextWeek());
+      x = step(x, const PlayerAction.startWeek());
+      return step(x, PlayerAction.meet(ids[2]));
+    }
+
+    final fromM1 = onward(m1);
+    expect(fromM1.meeting!.ordinal, isNot(0));
+    expect(fromM1.meetingsStarted, greaterThan(fromM1.meeting!.ordinal));
+    expect(fromM1.rngState, onward(s).rngState, reason: 'RNG untouched');
+  });
 
   test('deterministic replay', () {
     final actions = randomWalk(7);
