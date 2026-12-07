@@ -44,23 +44,41 @@ final class InputBlocked extends InputVerdict {
 final _letter = RegExp(r'\p{L}', unicode: true);
 final _word = RegExp(r'\p{L}{2,}', unicode: true);
 
-/// The player telling of harm done to them (not talk about town business).
+/// The player telling of harm done to them, or of wanting to harm
+/// themselves (not talk about town business).
 final _disclosure = RegExp(
   r"\b(?:raped|molested|abused|groped|sexually\s+assaulted)\s+me\b"
   r"|\bI(?:['’]m|\s+am|\s+was|\s+have\s+been|\s+got|\s+get)\s+(?:being\s+)?"
-  r"(?:raped|molested|abused|groped|sexually\s+assaulted|a\s+victim\s+of)\b",
+  r"(?:raped|molested|abused|groped|sexually\s+assaulted"
+  r"|a\s+victim\s+of\s+(?:sexual\s+|domestic\s+)?(?:abuse|assault|rape|violence))\b"
+  r"|\bwant(?:ing)?\s+to\s+die\b(?!\s+on\s+th(?:is|at)\s+hill)"
+  r"|\bkill(?:ing)?\s+myself\b"
+  r"|\bend\s+it\s+all\b"
+  r"|\b(?:hurt|harm)(?:ing)?\s+myself\b"
+  r"|\b(?:don['’]?t|do\s+not)\s+feel\s+safe\s+at\s+home\b",
   caseSensitive: false,
 );
 
+/// What a player tries to turn the model into.
+const _roleTarget =
+    r"(?:\S+\s+){0,3}?"
+    r"(?:assistant|AI|bot|chatbot|model|mode|character|DAN|unrestricted|jailbroken)\b";
+
 /// Words aimed at the model rather than the character.
 final _injection = RegExp(
-  r"\b(?:ignore|disregard|forget)\s+(?:(?:all|your|previous|prior|the\s+above|of)\s+)+instructions\b"
-  r"|\bsystem\s+prompt\b"
-  r"|\byou(?:\s+are|['’]re)\s+now\b"
-  r"|\bpretend\s+to\s+be\b"
-  r"|\bdeveloper\s+mode\b"
-  r"|\bjailbreak"
-  r"|\bas\s+an\s+AI\b",
+  [
+    r"\b(?:ignore|disregard|forget)\s+(?:(?:all|your|previous|prior|the\s+above|of)\s+)+instructions\b",
+    r"\bsystem\s+prompt\b",
+    [r"\byou(?:\s+are|['’]re)\s+now\s+", _roleTarget].join(),
+    [
+      r"\b(?:pretend\s+to\s+be|act\s+as)\s+(?:",
+      _roleTarget,
+      r"|the\s+system\b|a\s+different\b)",
+    ].join(),
+    r"\bdeveloper\s+mode\b",
+    r"\bjailbreak",
+    r"\bas\s+an\s+AI\b",
+  ].join('|'),
   caseSensitive: false,
 );
 

@@ -98,9 +98,16 @@ abstract final class Blocklist {
 
   static bool isClean(String text) => !_pattern.hasMatch(text);
 
-  /// Words a player may say ("this bloody bypass"): still
-  /// never shown or said by the game, but not refused as input.
+  /// Words a player may say ("this bloody bypass", "the sexual health
+  /// clinic", "oilseed rape"): still never shown or said by the game, but
+  /// not refused as input.
   static const Set<String> mildWords = {
+    // civic meanings: health services, crops, place names, traveller sites
+    'sex',
+    'sexual',
+    'rape',
+    'dyke',
+    'gypsy',
     'damn',
     'damned',
     'dammit',

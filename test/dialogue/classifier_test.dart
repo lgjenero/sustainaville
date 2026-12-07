@@ -156,21 +156,6 @@ void main() {
         menu[0].move,
         menu[2].move,
       ], reason: 'alt first, no duplicates');
-      expect(
-        await suggestions('{"choice": 0, "alt": 99}'),
-        firstThree,
-        reason: 'out-of-range alt is ignored',
-      );
-      expect(
-        await suggestions('{"choice": ${menu.length + 1}, "alt": 0}'),
-        firstThree,
-        reason: 'out-of-range choice is none of these',
-      );
-      expect(
-        await suggestions('{"choice": -1, "alt": 0}'),
-        firstThree,
-        reason: 'negative choice is none of these',
-      );
       final u = await understand(
         _ScriptedLlm(['{"choice": 0, "alt": 0}']),
         s,
@@ -178,6 +163,30 @@ void main() {
         'hmm well',
       );
       expect((u as Unclear).distress, isFalse);
+    });
+
+    test('an out-of-range choice or alt is rejected and retried', () async {
+      for (final bad in [
+        '{"choice": ${menu.length + 1}, "alt": 0}',
+        '{"choice": -1, "alt": 0}',
+        '{"choice": 0, "alt": 99}',
+        '{"choice": 1, "alt": -2}',
+      ]) {
+        final llm = _ScriptedLlm([bad, '{"choice": 2, "alt": 0}']);
+        final u = await understand(llm, s, pack, 'hmm well');
+        expect(
+          u,
+          isA<Understood>().having((u) => u.move, 'move', menu[1].move),
+          reason: bad,
+        );
+        expect(llm.requests, hasLength(2), reason: bad);
+      }
+    });
+
+    test('whitespace in the utterance is collapsed in the prompt', () async {
+      final llm = _ScriptedLlm(['{"choice": 1, "alt": 0}']);
+      await understand(llm, s, pack, 'drop\n\n the   solar\tgrid');
+      expect(llm.requests.single.prompt, contains('"drop the solar grid"'));
     });
 
     test('malformed JSON twice gives Unclear', () async {
@@ -231,15 +240,19 @@ void main() {
       for (final text in [
         'bye',
         'Goodbye!',
+        'BYE BYE',
+        'Okay, bye then',
         'OK, see you.',
         'See you later',
+        'Cheers, see you around',
         "I'll go now.",
-        'I’ll leave you to it then. I will leave.',
-        "That's all.",
-        "I'll let you get on. Thanks for your time.",
+        'I will leave.',
+        "That's all, thanks",
+        "That's all for now.",
+        'Thanks for your time.',
         'thank you for your time',
-        "Right, I'm done",
-        'BYE BYE',
+        "ok, I'm done",
+        "Right, I’m done",
       ]) {
         final u = await understand(llm, s, pack, text);
         expect(
@@ -251,12 +264,22 @@ void main() {
       expect(llm.requests, isEmpty);
 
       for (final text in [
+        "I just need your vote, that's all.",
+        "Back the solar grid and that's all",
+        'Drop the factory retrofit. Thanks for your time.',
+        "If you add the park clause, I'm done.",
+        'I see you.',
         'Say goodbye to the solar grid, it can go.',
         "I'm done arguing, what would it take?",
         "I'll go along with your clause",
       ]) {
         final asked = _ScriptedLlm(['{"choice": 1, "alt": 0}']);
-        await understand(asked, s, pack, text);
+        final u = await understand(asked, s, pack, text);
+        expect(
+          u,
+          isA<Understood>().having((u) => u.move, 'move', menu[0].move),
+          reason: text,
+        );
         expect(asked.requests, hasLength(1), reason: text);
       }
     });

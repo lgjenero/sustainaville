@@ -37,16 +37,17 @@ final class OutOfLineSpeech extends Understanding {
   const OutOfLineSpeech();
 }
 
-/// Leaving the meeting, said as the whole utterance or at its end.
+/// Leaving the meeting, as the whole utterance: optional filler, a
+/// farewell, then optional "then", "for now" or thanks.
 final _goodbye = RegExp(
-  r"(?:^|[\s,.!;:])"
+  r"^(?:(?:ok(?:ay)?|right|well|fine|alright|thanks|thank\s+you|cheers)[\s,.!]+)*"
   r"(?:good\s*bye|bye(?:\s+bye)?"
-  r"|see\s+you(?:\s+(?:later|soon|around|then))?"
-  r"|I(?:['’]ll|\s+will)\s+(?:go|leave)"
+  r"|see\s+you(?:\s+(?:later|soon|around))?"
+  r"|I(?:['’]ll|\s+will)\s+(?:go|leave)(?:\s+now)?"
   r"|that['’]?s\s+all"
   r"|thanks?(?:\s+you)?\s+for\s+your\s+time"
   r"|I(?:['’]m|\s+am)\s+done)"
-  r"(?:\s+(?:then|now|for\s+now))?[\s.!,]*$",
+  r"(?:[\s,.!]+(?:then|for\s+now|thanks|thank\s+you|cheers))*[\s,.!]*$",
   caseSensitive: false,
 );
 
@@ -97,7 +98,7 @@ LlmRequest _request(CareerState s, List<MenuItem> menu, String utterance) {
   }
   prompt
     ..writeln()
-    ..writeln('The player says: "${utterance.replaceAll('"', "'")}"')
+    ..writeln('The player says: "${_oneLine(utterance)}"')
     ..writeln()
     ..write('Which move number is this?');
 
@@ -146,7 +147,9 @@ Future<Understanding> understand(
     llm,
     _request(s, menu, text),
     attempts: 2,
-    accept: (j) => _number(j['choice']) != null,
+    accept: (j) =>
+        _inRange(_number(j['choice']), menu) &&
+        (j['alt'] == null || _inRange(_number(j['alt']), menu)),
   );
   if (json == null) return Unclear(_suggestions(menu));
   final choice = _inMenu(_number(json['choice']), menu);
@@ -154,12 +157,21 @@ Future<Understanding> understand(
   return Unclear(_suggestions(menu, alt: _inMenu(_number(json['alt']), menu)));
 }
 
+/// [text] on one line, whitespace runs collapsed, without double quotes
+/// that would end the quoted utterance early.
+String _oneLine(String text) =>
+    text.replaceAll(RegExp(r'\s+'), ' ').replaceAll('"', "'");
+
 int? _number(Object? v) => switch (v) {
   int() => v,
   double() when v == v.roundToDouble() => v.toInt(),
   String() => int.tryParse(v.trim()),
   _ => null,
 };
+
+/// Whether [n] is 0 ("none of these") or a menu item number.
+bool _inRange(int? n, List<MenuItem> menu) =>
+    n != null && n >= 0 && n <= menu.length;
 
 /// [n] when it names a menu item (1..length), else null.
 int? _inMenu(int? n, List<MenuItem> menu) =>
