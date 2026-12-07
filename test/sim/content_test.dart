@@ -73,6 +73,20 @@ void main() {
     expect(problems, contains('leave'));
   });
 
+  test('validator requires 4 councillors, a chief and a journalist', () {
+    final p = _pack();
+    final bad = p.copyWith(
+      archetypes: [
+        for (final a in p.archetypes)
+          if (a.role != 'chief' && a.role != 'journalist') a,
+      ].where((a) => a.id != 'rural_councillor').toList(),
+    );
+    final problems = validateContent(bad).join('\n');
+    expect(problems, contains('4 councillor'));
+    expect(problems, contains('chief'));
+    expect(problems, contains('journalist'));
+  });
+
   test('validator rejects codex entries with fewer than 2 sources', () {
     final p = _pack();
     final bad = p.copyWith(codex: [

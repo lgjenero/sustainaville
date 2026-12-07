@@ -96,6 +96,16 @@ List<String> validateContent(ContentPack p) {
     }
   }
 
+  final councillors = p.archetypes.where((a) => a.role == 'councillor').length;
+  if (councillors < 4) {
+    problems.add('Need at least 4 councillor archetypes (found $councillors)');
+  }
+  for (final role in ['chief', 'journalist']) {
+    if (!p.archetypes.any((a) => a.role == role)) {
+      problems.add('Need at least 1 $role archetype');
+    }
+  }
+
   for (final k in outcomeKeys) {
     if ((p.lines.lines[k] ?? const []).isEmpty) {
       problems.add('Outcome key "$k" has no lines');

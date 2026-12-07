@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 
 import 'fixture.dart';
@@ -97,15 +98,78 @@ void main() {
     expect(generateCareer(content: pack, seed: 5).rngState, isNot(5));
   });
 
+  test('every Move case round-trips through JSON', () {
+    const moves = <Move>[
+      Move.appeal(),
+      Move.rapport(),
+      Move.probe(),
+      Move.cutClause('x'),
+      Move.addClause('y'),
+      Move.offerRider('r'),
+      Move.promiseFavour(),
+      Move.callInFavour('iou1'),
+      Move.offerMoney('small'),
+      Move.askSupport(),
+      Move.leave(),
+      Move.outOfLine(),
+    ];
+    expect(moves.length, 12);
+    for (final m in moves) {
+      expect(Move.fromJson(m.toJson()), m);
+      expect(Move.fromJson(jsonDecode(jsonEncode(m.toJson()))), m);
+    }
+  });
+
   test('career JSON round-trips', () {
+    const bill = Bill(
+      id: 'b1',
+      templateId: 'bill_a',
+      title: 'A bill',
+      sponsor: 'player',
+      clauseIds: ['k1', 'k2'],
+      riderClauseIds: ['rider_park'],
+      publicSupport: 55,
+      leanShift: {'c1': 10},
+      priceMetFor: {'c2'},
+    );
     final s = generateCareer(content: pack, seed: 42).copyWith(
+      currentBill: bill,
+      passedBills: [bill],
+      failedBills: [bill],
+      ious: [
+        const Iou(id: 'i1', creditorId: 'c1', debtorId: 'player', demandTag: 'green'),
+      ],
+      evidence: [
+        const Evidence(id: 'e1', kind: 'moneyOffered', characterId: 'c1', severity: 2, week: 1),
+      ],
+      scandals: [const Scandal(evidenceId: 'e1', severity: 2, week: 2)],
       endorsements: {'c1'},
+      playerVote: {'b1': true},
+      log: [
+        const LogEntry(
+          kind: LogKind.billPassed,
+          week: 1,
+          billId: 'b1',
+          data: {'yes': 3, 'note': 'x', 'flag': true, 'none': null},
+        ),
+      ],
       meeting: const MeetingState(
         characterId: 'c1',
-        exchanges: 0,
+        exchanges: 1,
         patience: 3,
-        movesUsed: {'probe'},
+        movesUsed: {'cutClause'},
+        transcript: [
+          Exchange(
+            move: Move.cutClause('x'),
+            outcomeKey: 'cut_pleased',
+            line: 'Fine.',
+            deltas: {'lean': 10},
+          ),
+        ],
       ),
+      ending: Ending.promoted,
+      finalScore: 1.5,
+      codexUnlocked: ['a'],
     );
     expect(CareerState.fromJson(s.toJson()), s);
     expect(CareerState.fromJson(jsonDecode(jsonEncode(s.toJson()))), s);
