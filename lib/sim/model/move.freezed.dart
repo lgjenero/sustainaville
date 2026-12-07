@@ -64,6 +64,22 @@ Move _$MoveFromJson(
           return MoveOutOfLine.fromJson(
             json
           );
+                case 'threaten':
+          return MoveThreaten.fromJson(
+            json
+          );
+                case 'offerToBury':
+          return MoveOfferToBury.fromJson(
+            json
+          );
+                case 'feedDirt':
+          return MoveFeedDirt.fromJson(
+            json
+          );
+                case 'payJournalist':
+          return MovePayJournalist.fromJson(
+            json
+          );
         
           default:
             throw CheckedFromJsonException(
@@ -122,7 +138,7 @@ extension MovePatterns on Move {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( MoveAppeal value)?  appeal,TResult Function( MoveRapport value)?  rapport,TResult Function( MoveProbe value)?  probe,TResult Function( MoveCutClause value)?  cutClause,TResult Function( MoveAddClause value)?  addClause,TResult Function( MoveOfferRider value)?  offerRider,TResult Function( MovePromiseFavour value)?  promiseFavour,TResult Function( MoveCallInFavour value)?  callInFavour,TResult Function( MoveOfferMoney value)?  offerMoney,TResult Function( MoveAskSupport value)?  askSupport,TResult Function( MoveLeave value)?  leave,TResult Function( MoveOutOfLine value)?  outOfLine,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( MoveAppeal value)?  appeal,TResult Function( MoveRapport value)?  rapport,TResult Function( MoveProbe value)?  probe,TResult Function( MoveCutClause value)?  cutClause,TResult Function( MoveAddClause value)?  addClause,TResult Function( MoveOfferRider value)?  offerRider,TResult Function( MovePromiseFavour value)?  promiseFavour,TResult Function( MoveCallInFavour value)?  callInFavour,TResult Function( MoveOfferMoney value)?  offerMoney,TResult Function( MoveAskSupport value)?  askSupport,TResult Function( MoveLeave value)?  leave,TResult Function( MoveOutOfLine value)?  outOfLine,TResult Function( MoveThreaten value)?  threaten,TResult Function( MoveOfferToBury value)?  offerToBury,TResult Function( MoveFeedDirt value)?  feedDirt,TResult Function( MovePayJournalist value)?  payJournalist,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case MoveAppeal() when appeal != null:
@@ -137,7 +153,11 @@ return callInFavour(_that);case MoveOfferMoney() when offerMoney != null:
 return offerMoney(_that);case MoveAskSupport() when askSupport != null:
 return askSupport(_that);case MoveLeave() when leave != null:
 return leave(_that);case MoveOutOfLine() when outOfLine != null:
-return outOfLine(_that);case _:
+return outOfLine(_that);case MoveThreaten() when threaten != null:
+return threaten(_that);case MoveOfferToBury() when offerToBury != null:
+return offerToBury(_that);case MoveFeedDirt() when feedDirt != null:
+return feedDirt(_that);case MovePayJournalist() when payJournalist != null:
+return payJournalist(_that);case _:
   return orElse();
 
 }
@@ -155,7 +175,7 @@ return outOfLine(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( MoveAppeal value)  appeal,required TResult Function( MoveRapport value)  rapport,required TResult Function( MoveProbe value)  probe,required TResult Function( MoveCutClause value)  cutClause,required TResult Function( MoveAddClause value)  addClause,required TResult Function( MoveOfferRider value)  offerRider,required TResult Function( MovePromiseFavour value)  promiseFavour,required TResult Function( MoveCallInFavour value)  callInFavour,required TResult Function( MoveOfferMoney value)  offerMoney,required TResult Function( MoveAskSupport value)  askSupport,required TResult Function( MoveLeave value)  leave,required TResult Function( MoveOutOfLine value)  outOfLine,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( MoveAppeal value)  appeal,required TResult Function( MoveRapport value)  rapport,required TResult Function( MoveProbe value)  probe,required TResult Function( MoveCutClause value)  cutClause,required TResult Function( MoveAddClause value)  addClause,required TResult Function( MoveOfferRider value)  offerRider,required TResult Function( MovePromiseFavour value)  promiseFavour,required TResult Function( MoveCallInFavour value)  callInFavour,required TResult Function( MoveOfferMoney value)  offerMoney,required TResult Function( MoveAskSupport value)  askSupport,required TResult Function( MoveLeave value)  leave,required TResult Function( MoveOutOfLine value)  outOfLine,required TResult Function( MoveThreaten value)  threaten,required TResult Function( MoveOfferToBury value)  offerToBury,required TResult Function( MoveFeedDirt value)  feedDirt,required TResult Function( MovePayJournalist value)  payJournalist,}){
 final _that = this;
 switch (_that) {
 case MoveAppeal():
@@ -170,7 +190,11 @@ return callInFavour(_that);case MoveOfferMoney():
 return offerMoney(_that);case MoveAskSupport():
 return askSupport(_that);case MoveLeave():
 return leave(_that);case MoveOutOfLine():
-return outOfLine(_that);}
+return outOfLine(_that);case MoveThreaten():
+return threaten(_that);case MoveOfferToBury():
+return offerToBury(_that);case MoveFeedDirt():
+return feedDirt(_that);case MovePayJournalist():
+return payJournalist(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -184,7 +208,7 @@ return outOfLine(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( MoveAppeal value)?  appeal,TResult? Function( MoveRapport value)?  rapport,TResult? Function( MoveProbe value)?  probe,TResult? Function( MoveCutClause value)?  cutClause,TResult? Function( MoveAddClause value)?  addClause,TResult? Function( MoveOfferRider value)?  offerRider,TResult? Function( MovePromiseFavour value)?  promiseFavour,TResult? Function( MoveCallInFavour value)?  callInFavour,TResult? Function( MoveOfferMoney value)?  offerMoney,TResult? Function( MoveAskSupport value)?  askSupport,TResult? Function( MoveLeave value)?  leave,TResult? Function( MoveOutOfLine value)?  outOfLine,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( MoveAppeal value)?  appeal,TResult? Function( MoveRapport value)?  rapport,TResult? Function( MoveProbe value)?  probe,TResult? Function( MoveCutClause value)?  cutClause,TResult? Function( MoveAddClause value)?  addClause,TResult? Function( MoveOfferRider value)?  offerRider,TResult? Function( MovePromiseFavour value)?  promiseFavour,TResult? Function( MoveCallInFavour value)?  callInFavour,TResult? Function( MoveOfferMoney value)?  offerMoney,TResult? Function( MoveAskSupport value)?  askSupport,TResult? Function( MoveLeave value)?  leave,TResult? Function( MoveOutOfLine value)?  outOfLine,TResult? Function( MoveThreaten value)?  threaten,TResult? Function( MoveOfferToBury value)?  offerToBury,TResult? Function( MoveFeedDirt value)?  feedDirt,TResult? Function( MovePayJournalist value)?  payJournalist,}){
 final _that = this;
 switch (_that) {
 case MoveAppeal() when appeal != null:
@@ -199,7 +223,11 @@ return callInFavour(_that);case MoveOfferMoney() when offerMoney != null:
 return offerMoney(_that);case MoveAskSupport() when askSupport != null:
 return askSupport(_that);case MoveLeave() when leave != null:
 return leave(_that);case MoveOutOfLine() when outOfLine != null:
-return outOfLine(_that);case _:
+return outOfLine(_that);case MoveThreaten() when threaten != null:
+return threaten(_that);case MoveOfferToBury() when offerToBury != null:
+return offerToBury(_that);case MoveFeedDirt() when feedDirt != null:
+return feedDirt(_that);case MovePayJournalist() when payJournalist != null:
+return payJournalist(_that);case _:
   return null;
 
 }
@@ -216,7 +244,7 @@ return outOfLine(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  appeal,TResult Function()?  rapport,TResult Function()?  probe,TResult Function( String clauseId)?  cutClause,TResult Function( String clauseId)?  addClause,TResult Function( String clauseId)?  offerRider,TResult Function()?  promiseFavour,TResult Function( String iouId)?  callInFavour,TResult Function( String size)?  offerMoney,TResult Function()?  askSupport,TResult Function()?  leave,TResult Function()?  outOfLine,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  appeal,TResult Function()?  rapport,TResult Function()?  probe,TResult Function( String clauseId)?  cutClause,TResult Function( String clauseId)?  addClause,TResult Function( String clauseId)?  offerRider,TResult Function()?  promiseFavour,TResult Function( String iouId)?  callInFavour,TResult Function( String size)?  offerMoney,TResult Function()?  askSupport,TResult Function()?  leave,TResult Function()?  outOfLine,TResult Function()?  threaten,TResult Function()?  offerToBury,TResult Function( String targetId)?  feedDirt,TResult Function()?  payJournalist,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case MoveAppeal() when appeal != null:
 return appeal();case MoveRapport() when rapport != null:
@@ -230,7 +258,11 @@ return callInFavour(_that.iouId);case MoveOfferMoney() when offerMoney != null:
 return offerMoney(_that.size);case MoveAskSupport() when askSupport != null:
 return askSupport();case MoveLeave() when leave != null:
 return leave();case MoveOutOfLine() when outOfLine != null:
-return outOfLine();case _:
+return outOfLine();case MoveThreaten() when threaten != null:
+return threaten();case MoveOfferToBury() when offerToBury != null:
+return offerToBury();case MoveFeedDirt() when feedDirt != null:
+return feedDirt(_that.targetId);case MovePayJournalist() when payJournalist != null:
+return payJournalist();case _:
   return orElse();
 
 }
@@ -248,7 +280,7 @@ return outOfLine();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  appeal,required TResult Function()  rapport,required TResult Function()  probe,required TResult Function( String clauseId)  cutClause,required TResult Function( String clauseId)  addClause,required TResult Function( String clauseId)  offerRider,required TResult Function()  promiseFavour,required TResult Function( String iouId)  callInFavour,required TResult Function( String size)  offerMoney,required TResult Function()  askSupport,required TResult Function()  leave,required TResult Function()  outOfLine,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  appeal,required TResult Function()  rapport,required TResult Function()  probe,required TResult Function( String clauseId)  cutClause,required TResult Function( String clauseId)  addClause,required TResult Function( String clauseId)  offerRider,required TResult Function()  promiseFavour,required TResult Function( String iouId)  callInFavour,required TResult Function( String size)  offerMoney,required TResult Function()  askSupport,required TResult Function()  leave,required TResult Function()  outOfLine,required TResult Function()  threaten,required TResult Function()  offerToBury,required TResult Function( String targetId)  feedDirt,required TResult Function()  payJournalist,}) {final _that = this;
 switch (_that) {
 case MoveAppeal():
 return appeal();case MoveRapport():
@@ -262,7 +294,11 @@ return callInFavour(_that.iouId);case MoveOfferMoney():
 return offerMoney(_that.size);case MoveAskSupport():
 return askSupport();case MoveLeave():
 return leave();case MoveOutOfLine():
-return outOfLine();}
+return outOfLine();case MoveThreaten():
+return threaten();case MoveOfferToBury():
+return offerToBury();case MoveFeedDirt():
+return feedDirt(_that.targetId);case MovePayJournalist():
+return payJournalist();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -276,7 +312,7 @@ return outOfLine();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  appeal,TResult? Function()?  rapport,TResult? Function()?  probe,TResult? Function( String clauseId)?  cutClause,TResult? Function( String clauseId)?  addClause,TResult? Function( String clauseId)?  offerRider,TResult? Function()?  promiseFavour,TResult? Function( String iouId)?  callInFavour,TResult? Function( String size)?  offerMoney,TResult? Function()?  askSupport,TResult? Function()?  leave,TResult? Function()?  outOfLine,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  appeal,TResult? Function()?  rapport,TResult? Function()?  probe,TResult? Function( String clauseId)?  cutClause,TResult? Function( String clauseId)?  addClause,TResult? Function( String clauseId)?  offerRider,TResult? Function()?  promiseFavour,TResult? Function( String iouId)?  callInFavour,TResult? Function( String size)?  offerMoney,TResult? Function()?  askSupport,TResult? Function()?  leave,TResult? Function()?  outOfLine,TResult? Function()?  threaten,TResult? Function()?  offerToBury,TResult? Function( String targetId)?  feedDirt,TResult? Function()?  payJournalist,}) {final _that = this;
 switch (_that) {
 case MoveAppeal() when appeal != null:
 return appeal();case MoveRapport() when rapport != null:
@@ -290,7 +326,11 @@ return callInFavour(_that.iouId);case MoveOfferMoney() when offerMoney != null:
 return offerMoney(_that.size);case MoveAskSupport() when askSupport != null:
 return askSupport();case MoveLeave() when leave != null:
 return leave();case MoveOutOfLine() when outOfLine != null:
-return outOfLine();case _:
+return outOfLine();case MoveThreaten() when threaten != null:
+return threaten();case MoveOfferToBury() when offerToBury != null:
+return offerToBury();case MoveFeedDirt() when feedDirt != null:
+return feedDirt(_that.targetId);case MovePayJournalist() when payJournalist != null:
+return payJournalist();case _:
   return null;
 
 }
@@ -938,6 +978,198 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'Move.outOfLine()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+@JsonSerializable()
+
+class MoveThreaten implements Move {
+  const MoveThreaten({ String? $type}): $type = $type ?? 'threaten';
+  factory MoveThreaten.fromJson(Map<String, dynamic> json) => _$MoveThreatenFromJson(json);
+
+
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+
+@override
+Map<String, dynamic> toJson() {
+  return _$MoveThreatenToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MoveThreaten);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'Move.threaten()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+@JsonSerializable()
+
+class MoveOfferToBury implements Move {
+  const MoveOfferToBury({ String? $type}): $type = $type ?? 'offerToBury';
+  factory MoveOfferToBury.fromJson(Map<String, dynamic> json) => _$MoveOfferToBuryFromJson(json);
+
+
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+
+@override
+Map<String, dynamic> toJson() {
+  return _$MoveOfferToBuryToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MoveOfferToBury);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'Move.offerToBury()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+@JsonSerializable()
+
+class MoveFeedDirt implements Move {
+  const MoveFeedDirt(this.targetId, { String? $type}): $type = $type ?? 'feedDirt';
+  factory MoveFeedDirt.fromJson(Map<String, dynamic> json) => _$MoveFeedDirtFromJson(json);
+
+ final  String targetId;
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+/// Create a copy of Move
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MoveFeedDirtCopyWith<MoveFeedDirt> get copyWith => _$MoveFeedDirtCopyWithImpl<MoveFeedDirt>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$MoveFeedDirtToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MoveFeedDirt&&(identical(other.targetId, targetId) || other.targetId == targetId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,targetId);
+}
+
+@override
+String toString() {
+    return 'Move.feedDirt(targetId: $targetId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MoveFeedDirtCopyWith<$Res> implements $MoveCopyWith<$Res> {
+  factory $MoveFeedDirtCopyWith(MoveFeedDirt value, $Res Function(MoveFeedDirt) _then) = _$MoveFeedDirtCopyWithImpl;
+@useResult
+$Res call({
+ String targetId
+});
+
+
+
+
+}
+/// @nodoc
+class _$MoveFeedDirtCopyWithImpl<$Res>
+    implements $MoveFeedDirtCopyWith<$Res> {
+  _$MoveFeedDirtCopyWithImpl(this._self, this._then);
+
+  final MoveFeedDirt _self;
+  final $Res Function(MoveFeedDirt) _then;
+
+/// Create a copy of Move
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? targetId = null,}) {
+  return _then(MoveFeedDirt(
+null == targetId ? _self.targetId : targetId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class MovePayJournalist implements Move {
+  const MovePayJournalist({ String? $type}): $type = $type ?? 'payJournalist';
+  factory MovePayJournalist.fromJson(Map<String, dynamic> json) => _$MovePayJournalistFromJson(json);
+
+
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+
+@override
+Map<String, dynamic> toJson() {
+  return _$MovePayJournalistToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MovePayJournalist);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'Move.payJournalist()';
 }
 
 

@@ -94,6 +94,7 @@ _Tunables _$TunablesFromJson(Map<String, dynamic> json) => _Tunables(
   threatSeverity: (json['threatSeverity'] as num?)?.toInt() ?? 3,
   threatLeakChance: (json['threatLeakChance'] as num?)?.toDouble() ?? 0.25,
   buryTrust: (json['buryTrust'] as num?)?.toInt() ?? 15,
+  dirtJournalistTrust: (json['dirtJournalistTrust'] as num?)?.toInt() ?? 10,
   journalistTrustFactor:
       (json['journalistTrustFactor'] as num?)?.toDouble() ?? 0.004,
   journalistTierBase:
@@ -197,6 +198,7 @@ Map<String, dynamic> _$TunablesToJson(_Tunables instance) => <String, dynamic>{
   'threatSeverity': instance.threatSeverity,
   'threatLeakChance': instance.threatLeakChance,
   'buryTrust': instance.buryTrust,
+  'dirtJournalistTrust': instance.dirtJournalistTrust,
   'journalistTrustFactor': instance.journalistTrustFactor,
   'journalistTierBase': instance.journalistTierBase,
   'factionTieChance': instance.factionTieChance,

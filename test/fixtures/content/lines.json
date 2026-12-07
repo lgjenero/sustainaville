@@ -111,6 +111,30 @@
     "event_news": [
       "event_news: {name} on {clause} ({amount}).",
       "event_news alt: {name}."
+    ],
+    "threaten_works": [
+      "threaten_works: {name} on {clause} ({amount}).",
+      "threaten_works alt: {name}."
+    ],
+    "threaten_backfires": [
+      "threaten_backfires: {name} on {clause} ({amount}).",
+      "threaten_backfires alt: {name}."
+    ],
+    "bury_accepted": [
+      "bury_accepted: {name} on {clause} ({amount}).",
+      "bury_accepted alt: {name}."
+    ],
+    "dirt_taken": [
+      "dirt_taken: {name} on {clause} ({amount}).",
+      "dirt_taken alt: {name}."
+    ],
+    "journalist_paid": [
+      "journalist_paid: {name} on {clause} ({amount}).",
+      "journalist_paid alt: {name}."
+    ],
+    "journalist_refuses": [
+      "journalist_refuses: {name} on {clause} ({amount}).",
+      "journalist_refuses alt: {name}."
     ]
   },
   "archetypeOverrides": {

@@ -218,6 +218,7 @@ String deltaText(Map<String, int> deltas, {int? heatAfter}) {
   final iou = deltas['iou'] ?? 0;
   if (iou > 0) parts.add('They hold an IOU');
   if (iou < 0) parts.add('IOU called in');
+  if ((deltas['owed'] ?? 0) > 0) parts.add('They owe you');
   return parts.isEmpty ? 'No change' : parts.join(' · ');
 }
 
@@ -383,5 +384,17 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
     LogKind.digFailed => 'Your digging on ${who()} turned up nothing.',
     LogKind.secretLeaked => 'You leaked ${who()}\'s secret to the press.',
     LogKind.rivalDestroyed => '${who()} was finished by the leak.',
+    LogKind.threatened => 'You threatened ${who()} with what you know.',
+    LogKind.secretBuried =>
+      'You offered to keep ${who()}\'s secret quiet; they owe you.',
+    LogKind.dirtFed => () {
+      final id = e.data['targetId'];
+      final target = id is String
+          ? s.characters.where((x) => x.id == id).firstOrNull?.name
+          : null;
+      return 'You gave ${who()} a story about ${target ?? 'someone'}.';
+    }(),
+    LogKind.paidJournalist =>
+      'You paid ${who()} ${amount is int ? money(amount) : 'money'} to drop a story.',
   };
 }

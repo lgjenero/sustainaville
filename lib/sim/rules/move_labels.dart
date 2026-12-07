@@ -20,6 +20,12 @@ String moveLabel(Move m, CareerState s, ContentPack c) => switch (m) {
   MoveAskSupport() => 'Will you endorse me?',
   MoveLeave() => 'Leave',
   MoveOutOfLine() => 'Say something out of line',
+  MoveThreaten() => 'Use what I know about them',
+  MoveOfferToBury() => 'I can keep this quiet',
+  MoveFeedDirt(:final targetId) =>
+    "I've got a story for you: ${s.characters.firstWhere((x) => x.id == targetId).name}",
+  MovePayJournalist() =>
+    'Make the story go away (\$${c.tunables.payJournalistCost}k)',
 };
 
 /// "You owe me", numbered when the same character owes the player more than

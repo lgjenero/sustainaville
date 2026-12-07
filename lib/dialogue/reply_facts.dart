@@ -124,6 +124,24 @@ const Map<String, String> outcomeSentences = {
   'scandal_headline': 'A scandal about the Councillor has made the news.',
   'event_news':
       'Something has happened in town that everyone is talking about.',
+  'threaten_works':
+      'The Councillor threatened to make public something you would rather '
+      'keep quiet, and you give in, furious.',
+  'threaten_backfires':
+      'The Councillor threatened to make public something you would rather '
+      'keep quiet, and you will make sure people hear about the threat.',
+  'bury_accepted':
+      'The Councillor offered to keep quiet about something you would rather '
+      'nobody knew, and you accept, now in their debt.',
+  'dirt_taken':
+      'The Councillor gave you a story about someone else, something they '
+      'would rather keep quiet, and you will run it.',
+  'journalist_paid':
+      'The Councillor paid you to drop a story about them, and you take the '
+      'money.',
+  'journalist_refuses':
+      'The Councillor offered you money to drop a story, and you refuse it, '
+      'and will remember it.',
 };
 
 /// [deltas] (Exchange.deltas) as plain sentences: never numbers, and heat
@@ -138,6 +156,7 @@ List<String> _deltaSentences(Map<String, int> deltas) {
     if (d('heat') > 0) 'This will be noticed.',
     if (d('iou') > 0) 'The Councillor now owes you a favour.',
     if (d('iou') < 0) 'You have repaid a favour you owed the Councillor.',
+    if (d('owed') > 0) 'You now owe the Councillor a favour.',
   ];
 }
 
@@ -291,6 +310,11 @@ ReplyFacts buildReplyFacts(
           : c.tunables.moneySmall;
       cleared.add(
         'The money offered: campaign help worth ${formatMoney(amount)}.',
+      );
+    case MovePayJournalist():
+      cleared.add(
+        'The money offered: '
+        '${formatMoney(c.tunables.payJournalistCost)} to drop the story.',
       );
     default:
       break;

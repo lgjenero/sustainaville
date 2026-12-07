@@ -94,6 +94,9 @@ abstract class Tunables with _$Tunables {
     // Bury.
     @Default(15) int buryTrust,
 
+    // Feeding dirt: the journalist's trust gain.
+    @Default(10) int dirtJournalistTrust,
+
     // Journalist.
     @Default(0.004) double journalistTrustFactor,
 

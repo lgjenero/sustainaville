@@ -49,6 +49,10 @@ String _moveWords(Move m) => switch (m) {
   MoveAskSupport() => 'asked for your endorsement',
   MoveLeave() => 'said goodbye',
   MoveOutOfLine() => 'said something out of line',
+  MoveThreaten() => 'threatened to tell what they know about you',
+  MoveOfferToBury() => 'offered to keep your secret quiet',
+  MoveFeedDirt() => 'gave you a story about someone else',
+  MovePayJournalist() => 'offered you money to drop a story',
 };
 
 /// [line] as speech for the prompt: a narrated line ("Dennis Pyle lowers

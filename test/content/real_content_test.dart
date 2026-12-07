@@ -98,6 +98,16 @@ void main() {
     for (final k in outcomeKeys) {
       expect(p.lines.lines[k]!.length, greaterThanOrEqualTo(3), reason: k);
     }
+    for (final k in const [
+      'threaten_works',
+      'threaten_backfires',
+      'bury_accepted',
+      'dirt_taken',
+      'journalist_paid',
+      'journalist_refuses',
+    ]) {
+      expect(p.lines.lines[k]!.length, greaterThanOrEqualTo(4), reason: k);
+    }
     expect(p.lines.archetypeOverrides.length, greaterThanOrEqualTo(4));
 
     for (final a in p.archetypes) {

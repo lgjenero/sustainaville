@@ -165,6 +165,42 @@
       "FRONT PAGE: The town wakes up to the news.",
       "THIS WEEK IN SUSTAINAVILLE: All eyes on the town hall.",
       "LOCAL NEWS: Council under pressure as the story spreads."
+    ],
+    "threaten_works": [
+      "You wouldn't dare. No, I can see that you would. Fine, you have my vote.",
+      "That's low, Councillor. Very low. All right, I'll back the bill.",
+      "I'll remember this long after the vote. But you win, this time.",
+      "{name} goes pale. 'Keep your voice down. I'll vote your way.'"
+    ],
+    "threaten_backfires": [
+      "Go on, then. And I'll make sure the papers hear how you asked.",
+      "Is that a threat? I'll be sure to tell people you made it.",
+      "You think you're the only one who can talk? We'll see who talks first.",
+      "{name} stands up. 'Say that again, louder, so the whole hall can hear.'"
+    ],
+    "bury_accepted": [
+      "You'd keep that quiet? Then I owe you one. I won't forget it.",
+      "That's decent of you. Not many would. Consider me in your debt.",
+      "Let's never speak of it again. And yes, I know what that's worth.",
+      "{name} lets out a long breath. 'Thank you. I'll pay you back.'"
+    ],
+    "dirt_taken": [
+      "Now that is a story. I'll have it on the front page by Friday.",
+      "Where did you get this? Never mind. Don't tell me. I'll run it.",
+      "My editor is going to love you. Well, love this, anyway.",
+      "{name} is already writing. 'Off the record, you never gave me this.'"
+    ],
+    "journalist_paid": [
+      "What story? I can't think what you mean.",
+      "{amount} buys a lot of silence. For now, anyway.",
+      "Some stories just don't make the paper. This is one of them.",
+      "{name} folds the envelope away. 'We never had this talk.'"
+    ],
+    "journalist_refuses": [
+      "You're trying to buy the press? Now that's a story.",
+      "{amount} to bury it? I'll put that in the piece as well.",
+      "Put your money away. I don't sell the front page.",
+      "{name} reaches for a notebook. 'Say that again, slowly.'"
     ]
   },
   "archetypeOverrides": {

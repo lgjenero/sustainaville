@@ -13,7 +13,9 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
 
   Evidence? target;
   for (final e in out.evidence) {
-    if (!e.published && (target == null || e.severity > target.severity)) {
+    if (!e.published &&
+        !e.buried &&
+        (target == null || e.severity > target.severity)) {
       target = e;
     }
   }

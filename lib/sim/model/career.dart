@@ -48,6 +48,10 @@ enum LogKind {
   digFailed,
   secretLeaked,
   rivalDestroyed,
+  threatened,
+  secretBuried,
+  dirtFed,
+  paidJournalist,
 }
 
 @freezed
@@ -136,6 +140,13 @@ abstract class Evidence with _$Evidence {
 
     /// The tier the deal was made at; with [week] it names the moment.
     @Default(1) int tier,
+
+    /// Already in someone's hands: the journalist ignores the heat floor
+    /// for it (Task 5).
+    @Default(false) bool leaked,
+
+    /// Paid away: never published.
+    @Default(false) bool buried,
   }) = _Evidence;
 
   factory Evidence.fromJson(Map<String, dynamic> json) =>

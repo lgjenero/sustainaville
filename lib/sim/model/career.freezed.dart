@@ -975,7 +975,10 @@ mixin _$Evidence {
  String get id;/// A `LogKind` name.
  String get kind; String? get characterId;/// 1..3
  int get severity; int get week; bool get published;/// The tier the deal was made at; with [week] it names the moment.
- int get tier;
+ int get tier;/// Already in someone's hands: the journalist ignores the heat floor
+/// for it (Task 5).
+ bool get leaked;/// Paid away: never published.
+ bool get buried;
 /// Create a copy of Evidence
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -989,20 +992,20 @@ $EvidenceCopyWith<Evidence> get copyWith => _$EvidenceCopyWithImpl<Evidence>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as Evidence;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Evidence&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.characterId, _this.characterId) || other.characterId == _this.characterId)&&(identical(other.severity, _this.severity) || other.severity == _this.severity)&&(identical(other.week, _this.week) || other.week == _this.week)&&(identical(other.published, _this.published) || other.published == _this.published)&&(identical(other.tier, _this.tier) || other.tier == _this.tier));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Evidence&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.characterId, _this.characterId) || other.characterId == _this.characterId)&&(identical(other.severity, _this.severity) || other.severity == _this.severity)&&(identical(other.week, _this.week) || other.week == _this.week)&&(identical(other.published, _this.published) || other.published == _this.published)&&(identical(other.tier, _this.tier) || other.tier == _this.tier)&&(identical(other.leaked, _this.leaked) || other.leaked == _this.leaked)&&(identical(other.buried, _this.buried) || other.buried == _this.buried));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Evidence;
-  return Object.hash(runtimeType,_this.id,_this.kind,_this.characterId,_this.severity,_this.week,_this.published,_this.tier);
+  return Object.hash(runtimeType,_this.id,_this.kind,_this.characterId,_this.severity,_this.week,_this.published,_this.tier,_this.leaked,_this.buried);
 }
 
 @override
 String toString() {
   final _this = this as Evidence;
-  return 'Evidence(id: ${_this.id}, kind: ${_this.kind}, characterId: ${_this.characterId}, severity: ${_this.severity}, week: ${_this.week}, published: ${_this.published}, tier: ${_this.tier})';
+  return 'Evidence(id: ${_this.id}, kind: ${_this.kind}, characterId: ${_this.characterId}, severity: ${_this.severity}, week: ${_this.week}, published: ${_this.published}, tier: ${_this.tier}, leaked: ${_this.leaked}, buried: ${_this.buried})';
 }
 
 
@@ -1013,7 +1016,7 @@ abstract mixin class $EvidenceCopyWith<$Res>  {
   factory $EvidenceCopyWith(Evidence value, $Res Function(Evidence) _then) = _$EvidenceCopyWithImpl;
 @useResult
 $Res call({
- String id, String kind, String? characterId, int severity, int week, bool published, int tier
+ String id, String kind, String? characterId, int severity, int week, bool published, int tier, bool leaked, bool buried
 });
 
 
@@ -1030,7 +1033,7 @@ class _$EvidenceCopyWithImpl<$Res>
 
 /// Create a copy of Evidence
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? characterId = freezed,Object? severity = null,Object? week = null,Object? published = null,Object? tier = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? characterId = freezed,Object? severity = null,Object? week = null,Object? published = null,Object? tier = null,Object? leaked = null,Object? buried = null,}) {
   return _then(Evidence(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -1039,7 +1042,9 @@ as String?,severity: null == severity ? _self.severity : severity // ignore: cas
 as int,week: null == week ? _self.week : week // ignore: cast_nullable_to_non_nullable
 as int,published: null == published ? _self.published : published // ignore: cast_nullable_to_non_nullable
 as bool,tier: null == tier ? _self.tier : tier // ignore: cast_nullable_to_non_nullable
-as int,
+as int,leaked: null == leaked ? _self.leaked : leaked // ignore: cast_nullable_to_non_nullable
+as bool,buried: null == buried ? _self.buried : buried // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -1124,10 +1129,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published,  int tier)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published,  int tier,  bool leaked,  bool buried)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Evidence() when $default != null:
-return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published,_that.tier);case _:
+return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published,_that.tier,_that.leaked,_that.buried);case _:
   return orElse();
 
 }
@@ -1145,10 +1150,10 @@ return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published,  int tier)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published,  int tier,  bool leaked,  bool buried)  $default,) {final _that = this;
 switch (_that) {
 case _Evidence():
-return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published,_that.tier);case _:
+return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published,_that.tier,_that.leaked,_that.buried);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1165,10 +1170,10 @@ return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published,  int tier)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published,  int tier,  bool leaked,  bool buried)?  $default,) {final _that = this;
 switch (_that) {
 case _Evidence() when $default != null:
-return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published,_that.tier);case _:
+return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published,_that.tier,_that.leaked,_that.buried);case _:
   return null;
 
 }
@@ -1180,7 +1185,7 @@ return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,
 @JsonSerializable()
 
 class _Evidence implements Evidence {
-  const _Evidence({required this.id, required this.kind, this.characterId, required this.severity, required this.week, this.published = false, this.tier = 1});
+  const _Evidence({required this.id, required this.kind, this.characterId, required this.severity, required this.week, this.published = false, this.tier = 1, this.leaked = false, this.buried = false});
   factory _Evidence.fromJson(Map<String, dynamic> json) => _$EvidenceFromJson(json);
 
 @override final  String id;
@@ -1193,6 +1198,11 @@ class _Evidence implements Evidence {
 @override@JsonKey() final  bool published;
 /// The tier the deal was made at; with [week] it names the moment.
 @override@JsonKey() final  int tier;
+/// Already in someone's hands: the journalist ignores the heat floor
+/// for it (Task 5).
+@override@JsonKey() final  bool leaked;
+/// Paid away: never published.
+@override@JsonKey() final  bool buried;
 
 /// Create a copy of Evidence
 /// with the given fields replaced by the non-null parameter values.
@@ -1207,18 +1217,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Evidence&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.characterId, characterId) || other.characterId == characterId)&&(identical(other.severity, severity) || other.severity == severity)&&(identical(other.week, week) || other.week == week)&&(identical(other.published, published) || other.published == published)&&(identical(other.tier, tier) || other.tier == tier));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Evidence&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.characterId, characterId) || other.characterId == characterId)&&(identical(other.severity, severity) || other.severity == severity)&&(identical(other.week, week) || other.week == week)&&(identical(other.published, published) || other.published == published)&&(identical(other.tier, tier) || other.tier == tier)&&(identical(other.leaked, leaked) || other.leaked == leaked)&&(identical(other.buried, buried) || other.buried == buried));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,kind,characterId,severity,week,published,tier);
+    return Object.hash(runtimeType,id,kind,characterId,severity,week,published,tier,leaked,buried);
 }
 
 @override
 String toString() {
-    return 'Evidence(id: $id, kind: $kind, characterId: $characterId, severity: $severity, week: $week, published: $published, tier: $tier)';
+    return 'Evidence(id: $id, kind: $kind, characterId: $characterId, severity: $severity, week: $week, published: $published, tier: $tier, leaked: $leaked, buried: $buried)';
 }
 
 
@@ -1229,7 +1239,7 @@ abstract mixin class _$EvidenceCopyWith<$Res> implements $EvidenceCopyWith<$Res>
   factory _$EvidenceCopyWith(_Evidence value, $Res Function(_Evidence) _then) = __$EvidenceCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String kind, String? characterId, int severity, int week, bool published, int tier
+ String id, String kind, String? characterId, int severity, int week, bool published, int tier, bool leaked, bool buried
 });
 
 
@@ -1246,7 +1256,7 @@ class __$EvidenceCopyWithImpl<$Res>
 
 /// Create a copy of Evidence
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? characterId = freezed,Object? severity = null,Object? week = null,Object? published = null,Object? tier = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? characterId = freezed,Object? severity = null,Object? week = null,Object? published = null,Object? tier = null,Object? leaked = null,Object? buried = null,}) {
   return _then(_Evidence(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -1255,7 +1265,9 @@ as String?,severity: null == severity ? _self.severity : severity // ignore: cas
 as int,week: null == week ? _self.week : week // ignore: cast_nullable_to_non_nullable
 as int,published: null == published ? _self.published : published // ignore: cast_nullable_to_non_nullable
 as bool,tier: null == tier ? _self.tier : tier // ignore: cast_nullable_to_non_nullable
-as int,
+as int,leaked: null == leaked ? _self.leaked : leaked // ignore: cast_nullable_to_non_nullable
+as bool,buried: null == buried ? _self.buried : buried // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

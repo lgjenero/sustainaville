@@ -101,6 +101,14 @@ String _hint(Move m) => switch (m) {
   MoveAskSupport() => 'ask for their vote, support or endorsement',
   MoveLeave() => 'leave the meeting',
   MoveOutOfLine() => 'none of these',
+  MoveThreaten() =>
+    'use what the player knows about them: hint they could make it public '
+        'unless they help',
+  MoveOfferToBury() =>
+    'offer to keep what the player knows about them quiet, so they owe the '
+        'player',
+  MoveFeedDirt() => 'tell the reporter what the player knows about this person',
+  MovePayJournalist() => 'pay the reporter to drop a story about the player',
 };
 
 /// The classification request for [utterance] (already through the input

@@ -36,6 +36,12 @@ const outcomeKeys = [
   'public_campaign',
   'scandal_headline',
   'event_news',
+  'threaten_works',
+  'threaten_backfires',
+  'bury_accepted',
+  'dirt_taken',
+  'journalist_paid',
+  'journalist_refuses',
 ];
 
 /// Names of the `LogKind` enum values (Task 4); codex triggers must be one.
@@ -61,6 +67,10 @@ const logKindNames = [
   'digFailed',
   'secretLeaked',
   'rivalDestroyed',
+  'threatened',
+  'secretBuried',
+  'dirtFed',
+  'paidJournalist',
 ];
 
 @freezed

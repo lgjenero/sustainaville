@@ -300,6 +300,31 @@ void main() {
       final rapport = _facts(s, pack, const Move.rapport()).facts;
       expect(rapport.outcome, contains('warm to the Councillor'));
     });
+
+    test('a buried secret puts them in the Councillor\'s debt, in words', () {
+      final t2 = s.copyWith(
+        tier: 2,
+        characters: [
+          for (final c in s.characters)
+            c.id == ch.id ? c.copyWith(secretId: pack.secrets.first.id) : c,
+        ],
+        knowledge: {ch.id: const Knowledge(secretKnown: true)},
+      );
+      final f = _facts(t2, pack, const Move.offerToBury()).facts;
+      expect(f.outcome, contains(outcomeSentences['bury_accepted']));
+      expect(f.outcome, contains('You now owe the Councillor a favour.'));
+      expect(f.outcome, isNot(matches(RegExp(r'\d'))));
+      expect(f.outcome, isNot(contains(pack.secrets.first.text)));
+    });
+
+    test('paying the journalist clears the amount paid', () {
+      final j = s.copyWith(
+        tier: 2,
+        meeting: MeetingState(characterId: s.journalistId, patience: 3),
+      );
+      final f = _facts(j, pack, const Move.payJournalist()).facts;
+      expect(f.allowedNumbers, {'${pack.tunables.payJournalistCost}'});
+    });
   });
 
   group('buildReplyRequest', () {
@@ -389,12 +414,13 @@ void main() {
       );
     });
 
-    test('every outcomeKey in content has an outcome sentence', () {
+    test('every outcome key has lines and a reply sentence', () {
       final tags = {
         for (final c in [...pack.clauses, ...loadFixturePack().clauses])
           ...c.tags.keys,
       };
       for (final k in outcomeKeys) {
+        expect(pack.lines.lines[k], isNotEmpty, reason: k);
         final sentence = outcomeSentences[k];
         expect(sentence, isNotNull, reason: k);
         expect(sentence, isNotEmpty, reason: k);

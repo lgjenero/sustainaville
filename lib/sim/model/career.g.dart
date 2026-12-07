@@ -112,6 +112,8 @@ _Evidence _$EvidenceFromJson(Map<String, dynamic> json) => _Evidence(
   week: (json['week'] as num).toInt(),
   published: json['published'] as bool? ?? false,
   tier: (json['tier'] as num?)?.toInt() ?? 1,
+  leaked: json['leaked'] as bool? ?? false,
+  buried: json['buried'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$EvidenceToJson(_Evidence instance) => <String, dynamic>{
@@ -122,6 +124,8 @@ Map<String, dynamic> _$EvidenceToJson(_Evidence instance) => <String, dynamic>{
   'week': instance.week,
   'published': instance.published,
   'tier': instance.tier,
+  'leaked': instance.leaked,
+  'buried': instance.buried,
 };
 
 _Scandal _$ScandalFromJson(Map<String, dynamic> json) => _Scandal(
@@ -256,6 +260,10 @@ const _$LogKindEnumMap = {
   LogKind.digFailed: 'digFailed',
   LogKind.secretLeaked: 'secretLeaked',
   LogKind.rivalDestroyed: 'rivalDestroyed',
+  LogKind.threatened: 'threatened',
+  LogKind.secretBuried: 'secretBuried',
+  LogKind.dirtFed: 'dirtFed',
+  LogKind.paidJournalist: 'paidJournalist',
 };
 
 _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
