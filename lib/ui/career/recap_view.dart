@@ -33,10 +33,22 @@ class RecapView extends StatelessWidget {
       now: s.world,
       target: s.worldTarget,
     );
+    // The bill's own outcome has its section above.
     final happened = [
       for (final e in s.log)
-        if (e.week == s.week) logText(e, s, c),
+        if (e.week == s.week &&
+            !(e.billId == bill?.id &&
+                (e.kind == LogKind.billPassed || e.kind == LogKind.billFailed)))
+          e,
     ];
+    final record = s.log
+        .where(
+          (e) =>
+              e.billId == bill?.id &&
+              (e.kind == LogKind.billPassed || e.kind == LogKind.billFailed),
+        )
+        .lastOrNull
+        ?.data['opinionDelta'];
     return SingleChildScrollView(
       padding: const EdgeInsets.all(12),
       child: Column(
@@ -55,13 +67,19 @@ class RecapView extends StatelessWidget {
                       ? 'Applied to the town: ${effectsText(sumEffects(c, [...bill.clauseIds, ...bill.riderClauseIds]))}'
                       : 'Nothing in the bill takes effect.',
                 ),
+                if (record is int)
+                  Text(
+                    passed
+                        ? 'Your bill passed — ${opinionText(record)}'
+                        : 'Your bill failed — ${opinionText(record)}',
+                  ),
               ],
             ),
           Section(
             title: 'This week',
             children: [
               if (happened.isEmpty) const Text('A quiet week.'),
-              for (final line in happened) Text('• $line'),
+              for (final e in happened) LogLine(entry: e, state: s, content: c),
             ],
           ),
           Section(

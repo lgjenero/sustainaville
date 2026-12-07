@@ -30,6 +30,15 @@ class MeetingView extends StatelessWidget {
   /// Called to leave an ended meeting.
   final VoidCallback? onLeave;
 
+  /// Heat right after exchange [i]: today's heat less every later change.
+  int _heatAfter(int i) {
+    var heat = state.resources.heat;
+    for (final e in meeting.transcript.skip(i + 1)) {
+      heat -= e.deltas['heat'] ?? 0;
+    }
+    return heat;
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = state;
@@ -53,8 +62,13 @@ class MeetingView extends StatelessWidget {
                     padding: const EdgeInsets.all(12),
                     child: Text('${ch.name} is waiting for you to speak.'),
                   ),
-                for (final e in meeting.transcript)
-                  _ExchangeTile(exchange: e, content: c, speaker: ch.name),
+                for (final (i, e) in meeting.transcript.indexed)
+                  _ExchangeTile(
+                    exchange: e,
+                    content: c,
+                    speaker: ch.name,
+                    heatAfter: _heatAfter(i),
+                  ),
               ],
             ),
           ),
@@ -149,11 +163,13 @@ class _ExchangeTile extends StatelessWidget {
     required this.exchange,
     required this.content,
     required this.speaker,
+    required this.heatAfter,
   });
 
   final Exchange exchange;
   final ContentPack content;
   final String speaker;
+  final int heatAfter;
 
   @override
   Widget build(BuildContext context) {
@@ -186,7 +202,7 @@ class _ExchangeTile extends StatelessWidget {
           ),
           if (!closing || e.deltas.isNotEmpty)
             Text(
-              deltaText(e.deltas),
+              deltaText(e.deltas, heatAfter: heatAfter),
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
         ],

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
+import '../../sim/rules/actions.dart';
 import 'greybox.dart';
 
 /// Campaigns the player can afford; pops with the chosen [GoPublic].
@@ -34,6 +35,8 @@ class GoPublicSheet extends StatelessWidget {
 
   Widget _campaign(BuildContext context, GoPublic a) {
     final camp = content.campaign(a.campaignId);
+    final gain = campaignGain(state, content, a.campaignId);
+    final reduced = gain < camp.opinionDelta;
     return Section(
       title: camp.title,
       children: [
@@ -41,7 +44,8 @@ class GoPublicSheet extends StatelessWidget {
           [
             'Costs ${money(camp.cost)}',
             if (camp.opinionDelta != 0)
-              'public opinion ${signed(camp.opinionDelta)}',
+              'public opinion ${signed(gain)}'
+                  "${reduced ? " (they've heard it before)" : ''}",
             if (camp.billSupportDelta != 0)
               "support for this week's bill ${signed(camp.billSupportDelta)}",
           ].join(' · '),

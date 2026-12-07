@@ -15,7 +15,6 @@ const _deals = {
   LogKind.moneyRefused,
   LogKind.donorStrings,
   LogKind.dirtyDonation,
-  LogKind.scandalPublished,
 };
 
 /// Career recap: the ending, the score, the deals that mattered and the
@@ -35,6 +34,10 @@ class EndingView extends StatelessWidget {
     final deals = [
       for (final e in s.log)
         if (_deals.contains(e.kind)) e,
+    ];
+    final stories = [
+      for (final e in s.log)
+        if (e.kind == LogKind.scandalPublished) e,
     ];
     final codex = [
       for (final id in s.codexUnlocked)
@@ -57,6 +60,21 @@ class EndingView extends StatelessWidget {
               'The stories added up and you had to step down.',
             null => '',
           }),
+          if (stories.isNotEmpty)
+            Section(
+              title: ending == Ending.disgraced
+                  ? 'The stories that added up'
+                  : 'Stories the Courier ran',
+              children: [
+                for (final e in stories)
+                  LogLine(
+                    entry: e,
+                    state: s,
+                    content: c,
+                    prefix: 'Week ${e.week}: ',
+                  ),
+              ],
+            ),
           Section(
             title: 'World fixed: ${(s.finalScore ?? 0).round()}%',
             children: [

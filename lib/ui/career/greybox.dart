@@ -4,6 +4,7 @@ import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
 import '../../sim/model/move.dart';
 import '../../sim/model/world.dart';
+import '../../sim/rules/journalist.dart';
 import '../../sim/rules/lean.dart';
 
 /// Shared greybox helpers: a readable text scale for the existing pixel font,
@@ -216,15 +217,20 @@ String moveLabel(Move m, ContentPack c) => switch (m) {
   MoveOutOfLine() => '(out of line)',
 };
 
-/// "Lean ↑ · Trust +5 · Heat +10" from an exchange's deltas.
-String deltaText(Map<String, int> deltas) {
+/// "Lean ↑ · Trust +5 · Heat ↑ — now warm" from an exchange's deltas. Heat
+/// is never shown as a number: only its direction, and its band after the
+/// change when [heatAfter] is given.
+String deltaText(Map<String, int> deltas, {int? heatAfter}) {
   final parts = <String>[];
   final lean = deltas['lean'] ?? 0;
   if (lean != 0) parts.add(lean > 0 ? 'Lean ↑' : 'Lean ↓');
   final trust = deltas['trust'] ?? 0;
   if (trust != 0) parts.add('Trust ${signed(trust)}');
   final heat = deltas['heat'] ?? 0;
-  if (heat != 0) parts.add('Heat ${signed(heat)}');
+  if (heat != 0) {
+    final dir = heat > 0 ? 'Heat ↑' : 'Heat ↓';
+    parts.add(heatAfter == null ? dir : '$dir — now ${heatBand(heatAfter)}');
+  }
   final m = deltas['money'] ?? 0;
   if (m != 0) parts.add('Money ${m > 0 ? '+' : '−'}${money(m.abs())}');
   final iou = deltas['iou'] ?? 0;
@@ -279,6 +285,73 @@ List<SimCharacter> council(CareerState s) => [
 String nameWithRole(CareerState s, SimCharacter ch) =>
     ch.id == s.rivalId ? '${ch.name} (rival)' : ch.name;
 
+/// "public opinion +4", or "public opinion unchanged" for 0.
+String opinionText(int delta) =>
+    delta == 0 ? 'public opinion unchanged' : 'public opinion ${signed(delta)}';
+
+/// Which deal a published scandal exposed, e.g. "The Courier ran a story on
+/// the $15k you gave Victor Lamb."
+String scandalText(LogEntry e, CareerState s, ContentPack c) {
+  final ev = scandalEvidence(s, e);
+  if (ev == null) return 'The Courier ran a story about you.';
+  final name =
+      s.characters.where((x) => x.id == ev.characterId).firstOrNull?.name ??
+      'someone';
+  final amount = scandalDealAmount(s, c, ev);
+  final sum = amount == null ? 'money' : money(amount);
+  final clauseId = scandalDealEntry(s, ev)?.data['clauseId'];
+  final rider = clauseId is String
+      ? c.clauses.where((x) => x.id == clauseId).firstOrNull?.title
+      : null;
+  final deal = switch (ev.kind) {
+    'moneyOffered' => 'the $sum you gave $name',
+    'moneyRefused' => 'the $sum you offered $name, who turned it down',
+    'dirtyDonation' => 'the dirty money ($sum) you took from $name',
+    'riderAdded' =>
+      rider == null
+          ? 'the rider you attached for $name'
+          : 'the rider ($rider) you attached for $name',
+    _ => 'your dealings with $name',
+  };
+  return 'The Courier ran a story on $deal.';
+}
+
+/// A log line as a widget: a published scandal gets its Courier headline in
+/// bold above the plain sentence.
+class LogLine extends StatelessWidget {
+  const LogLine({
+    required this.entry,
+    required this.state,
+    required this.content,
+    this.prefix = '• ',
+    super.key,
+  });
+
+  final LogEntry entry;
+  final CareerState state;
+  final ContentPack content;
+  final String prefix;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Text('$prefix${logText(entry, state, content)}');
+    if (entry.kind != LogKind.scandalPublished) return text;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            scandalHeadline(state, content, entry),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          text,
+        ],
+      ),
+    );
+  }
+}
+
 /// One plain sentence for a log entry.
 String logText(LogEntry e, CareerState s, ContentPack c) {
   String who() => e.characterId == null
@@ -296,9 +369,11 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
   }
 
   final amount = e.data['amount'];
+  final opinion = e.data['opinionDelta'];
+  final opinionPart = opinion is int ? ' — ${opinionText(opinion)}' : '';
   return switch (e.kind) {
-    LogKind.billPassed => '${bill()} passed.',
-    LogKind.billFailed => '${bill()} failed.',
+    LogKind.billPassed => '${bill()} passed$opinionPart.',
+    LogKind.billFailed => '${bill()} failed$opinionPart.',
     LogKind.riderAdded => 'You attached ${clause()} for ${who()}.',
     LogKind.clauseCut => 'You dropped ${clause()} in a meeting with ${who()}.',
     LogKind.favourPromised => 'You promised ${who()} a favour.',
@@ -311,9 +386,9 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
     LogKind.dirtyDonation => 'You took dirty money from ${who()}.',
     LogKind.wentPublic => () {
       final id = e.data['campaignId'];
-      return 'You went public: ${id is String ? c.campaign(id).title : 'a campaign'}.';
+      return 'You went public: ${id is String ? c.campaign(id).title : 'a campaign'}$opinionPart.';
     }(),
-    LogKind.scandalPublished => 'The journalist published a story about you.',
+    LogKind.scandalPublished => scandalText(e, s, c),
     LogKind.crisis => () {
       final id = e.data['eventId'];
       return 'Crisis: ${id is String ? c.event(id).title : 'trouble in town'}.';
