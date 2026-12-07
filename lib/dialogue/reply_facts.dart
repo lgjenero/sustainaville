@@ -48,12 +48,12 @@ class ReplyFacts {
   final String gist;
 
   /// Other facts the reply may mention: the bill, any clause touched, the
-  /// price or fear this turn revealed, the money offered.
+  /// price and fear once the player knows them, the money offered.
   final List<String> cleared;
 
   /// Lower-case words a capitalised word in the reply may be: the speaker's
-  /// name, title and bio, the Councillor, the town, and every word of the
-  /// cleared facts (so the bill and clause titles with their place names).
+  /// name, title and bio, the Councillor, the town, the words of the gist,
+  /// and every word of the cleared facts (so the bill and clause titles with their place names).
   final Set<String> allowedNames;
 
   /// Digit runs the reply may contain.
@@ -213,11 +213,12 @@ String _fearFact(String fear) => switch (fear) {
   _ => 'What worries you: losing your seat.',
 };
 
-final _word = RegExp(r"[A-Za-z]+(?:['’][A-Za-z]+)*");
+/// A word: letters in any script, with inner apostrophes ("I'm", "Zoë's").
+final wordPattern = RegExp(r"\p{L}+(?:['’]\p{L}+)*", unicode: true);
 
 /// Lower-case words of [text], possessive endings removed.
 Iterable<String> nameWords(String text) =>
-    _word.allMatches(text).map((m) => normaliseNameWord(m.group(0)!));
+    wordPattern.allMatches(text).map((m) => normaliseNameWord(m.group(0)!));
 
 /// [word] lower-cased, curly apostrophes straightened, "'s" dropped.
 String normaliseNameWord(String word) {
@@ -266,10 +267,11 @@ ReplyFacts buildReplyFacts(
     default:
       break;
   }
-  if (ex.outcomeKey == 'probe_price') {
+  final know = after.knowledge[ch.id];
+  if (know?.priceKnown ?? false) {
     cleared.add(_priceFact(c, before.currentBill ?? bill, ch.price));
   }
-  if (ex.outcomeKey == 'probe_fear') cleared.add(_fearFact(ch.fear));
+  if (know?.fearKnown ?? false) cleared.add(_fearFact(ch.fear));
 
   final outcome = [
     outcomeSentences[ex.outcomeKey] ??
@@ -288,6 +290,7 @@ ReplyFacts buildReplyFacts(
       ...nameWords(ch.name),
       ...nameWords(title),
       ...nameWords(ch.bio),
+      ...nameWords(ex.line),
       for (final f in cleared) ...nameWords(f),
     },
     allowedNumbers: {

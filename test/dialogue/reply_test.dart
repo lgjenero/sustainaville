@@ -229,14 +229,30 @@ void main() {
       expect(h.cleared.join(' '), isNot(contains('Rider:')));
     });
 
-    test('the price stays hidden unless this turn revealed it', () {
+    test('the price and fear stay hidden until the player knows them', () {
       final money = _meeting(
         pack,
         price: const PriceDef(kind: 'money', amount: 15),
       );
       final f = _facts(money, pack, const Move.appeal()).facts;
       expect(f.cleared.join(' '), isNot(contains('15')));
+      expect(f.cleared.join(' '), isNot(contains('worries')));
       expect(f.allowedNumbers, isEmpty);
+
+      final known = money.copyWith(
+        knowledge: {ch.id: const Knowledge(priceKnown: true, fearKnown: true)},
+      );
+      final g = _facts(known, pack, const Move.appeal()).facts;
+      expect(g.cleared.join(' '), contains('What you want'));
+      expect(g.cleared.join(' '), contains('What worries you'));
+      expect(g.allowedNumbers, {'15'});
+    });
+
+    test('the gist\'s own words may be capitalised in the reply', () {
+      final f = _facts(s, pack, const Move.rapport()).facts;
+      final named = nameWords(f.gist).toList();
+      expect(named, isNotEmpty);
+      expect(f.allowedNames, containsAll(named));
     });
 
     test('offered money clears its amount', () {
@@ -322,6 +338,22 @@ void main() {
       );
       expect(r.prompt, contains('You said: "Don\'t tell anyone."'));
       expect(r.prompt, isNot(contains('lowers their voice')));
+
+      final apostrophe = buildReplyRequest(
+        ReplyFacts(
+          persona: f.persona,
+          outcome: f.outcome,
+          gist: "${ch.name}'s eyes narrow. 'Not a chance, Councillor.'",
+          cleared: f.cleared,
+          allowedNames: f.allowedNames,
+          allowedNumbers: f.allowedNumbers,
+        ),
+        const [],
+      );
+      expect(
+        apostrophe.prompt,
+        contains('The gist of what you say: Not a chance, Councillor.'),
+      );
     });
 
     test('every outcomeKey in content has an outcome sentence', () {

@@ -47,19 +47,154 @@ const Set<String> _alwaysAllowed = {
 final _outOfCharacter = RegExp(
   r"\b(?:as an ai|an ai\b|language model|artificial intelligence|chatbot"
   r"|i (?:cannot|can['’]t) assist|my instructions|my programming"
+  r"|(?:mr|mrs|ms|miss|mister|sir|madam)\.?\s*,?\s*councillor"
   r"|sir|madam|ma['’]am)\b",
   caseSensitive: false,
 );
 
-/// Stage directions and markdown, which a voice would read aloud.
-final _notSpeech = RegExp(r'[*(\[#]');
+/// Stage directions, markdown and bullets, which a voice would read aloud,
+/// and pound signs, which code never clears (money is shown as "$Nk").
+final _notSpeech = RegExp(r'[*(\[#_£]|(?:^|\n)\s*[-•–]\s');
 
 final _digits = RegExp(r'\d+');
-final _word = RegExp(r"[A-Za-z]+(?:['’][A-Za-z]+)*");
 
 /// Ends of what may come before a sentence's first word: nothing, or a
 /// sentence end, then any closing marks, space and opening quotes.
 final _sentenceStart = RegExp(r'''(?:^|[.!?]["'”’)]*\s)\s*["'“‘]*$''');
+
+/// A title's full stop, which does not end a sentence.
+final _titleStop = RegExp(
+  r'\b(?:mr|mrs|ms|dr|st|prof)\.\s*$',
+  caseSensitive: false,
+);
+
+const Map<String, int> _smallNumbers = {
+  'zero': 0,
+  'one': 1,
+  'two': 2,
+  'three': 3,
+  'four': 4,
+  'five': 5,
+  'six': 6,
+  'seven': 7,
+  'eight': 8,
+  'nine': 9,
+  'ten': 10,
+  'eleven': 11,
+  'twelve': 12,
+  'thirteen': 13,
+  'fourteen': 14,
+  'fifteen': 15,
+  'sixteen': 16,
+  'seventeen': 17,
+  'eighteen': 18,
+  'nineteen': 19,
+  'twenty': 20,
+  'thirty': 30,
+  'forty': 40,
+  'fifty': 50,
+  'sixty': 60,
+  'seventy': 70,
+  'eighty': 80,
+  'ninety': 90,
+};
+
+const Map<String, int> _scales = {
+  'hundred': 100,
+  'thousand': 1000,
+  'grand': 1000,
+  'k': 1000,
+  'million': 1000000,
+  'billion': 1000000000,
+};
+
+/// Plural scales: a quantity with no value code could have cleared.
+const Set<String> _vagueScales = {
+  'hundreds',
+  'thousands',
+  'millions',
+  'billions',
+};
+
+final _perCent = RegExp(r'\bper\s*cent\b', caseSensitive: false);
+
+/// Only whitespace or a hyphen between two words of one number.
+final _numberGap = RegExp(r'^[\s-]*$');
+
+bool _isNumeric(String w) =>
+    _smallNumbers.containsKey(w) ||
+    _scales.containsKey(w) ||
+    _vagueScales.contains(w);
+
+/// Words that make a run a spelled-out number worth checking: anything past
+/// ten, or a scale. "One of these days" is not a number claim.
+bool _isNumberWord(String w) =>
+    (_smallNumbers[w] ?? 0) > 10 ||
+    _scales.containsKey(w) ||
+    _vagueScales.contains(w);
+
+/// Spelled-out number runs in [text] ("fifty thousand", "a hundred",
+/// "twenty-five"), lower-cased, with joining "and"s inside.
+List<List<String>> _numberRuns(String text) {
+  final words = wordPattern.allMatches(text).toList();
+  final runs = <List<String>>[];
+  List<String>? run;
+  for (var i = 0; i < words.length; i++) {
+    final w = words[i].group(0)!.toLowerCase();
+    final joined =
+        run != null &&
+        _numberGap.hasMatch(text.substring(words[i - 1].end, words[i].start));
+    if (_isNumeric(w) || (w == 'and' && joined)) {
+      if (!joined) runs.add(run = []);
+      run.add(w);
+    } else {
+      run = null;
+    }
+  }
+  for (final r in runs) {
+    while (r.isNotEmpty && r.last == 'and') {
+      r.removeLast();
+    }
+  }
+  return runs;
+}
+
+/// The value of a number run, or null for a vague plural scale.
+int? _value(List<String> run) {
+  var total = 0;
+  var current = 0;
+  for (final w in run) {
+    if (_vagueScales.contains(w)) return null;
+    final small = _smallNumbers[w];
+    final scale = _scales[w];
+    if (small != null) {
+      current += small;
+    } else if (scale == 100) {
+      current = (current == 0 ? 1 : current) * 100;
+    } else if (scale != null) {
+      total += (current == 0 ? 1 : current) * scale;
+      current = 0;
+    }
+  }
+  return total + current;
+}
+
+/// Whether every spelled-out number in [text] has a value code cleared, and
+/// any "per cent" comes with a cleared percentage.
+bool _numberWordsCleared(String text, ReplyFacts f) {
+  if (_perCent.hasMatch(text) && !f.cleared.any(_perCent.hasMatch)) {
+    return false;
+  }
+  final allowed = {for (final n in f.allowedNumbers) ?int.tryParse(n)};
+  for (final run in _numberRuns(text)) {
+    // A lone "k" is the tail of a digit amount ("$5k"), checked as digits.
+    if (run.length == 1 && run.single == 'k') continue;
+    if (!run.any(_isNumberWord)) continue;
+    final value = _value(run);
+    if (value == null || !allowed.contains(value)) return false;
+  }
+  return true;
+}
 
 /// Whether [cumulative] (everything said so far, this sentence included) may
 /// be said for the reply described by [f].
@@ -71,10 +206,14 @@ bool allowsReply(String cumulative, ReplyFacts f) {
   for (final m in _digits.allMatches(cumulative)) {
     if (!f.allowedNumbers.contains(m.group(0))) return false;
   }
-  for (final m in _word.allMatches(cumulative)) {
+  if (!_numberWordsCleared(cumulative, f)) return false;
+  for (final m in wordPattern.allMatches(cumulative)) {
     final word = m.group(0)!;
     if (!_isCapitalised(word)) continue;
-    if (_sentenceStart.hasMatch(cumulative.substring(0, m.start))) continue;
+    final before = cumulative.substring(0, m.start);
+    if (_sentenceStart.hasMatch(before) && !_titleStop.hasMatch(before)) {
+      continue;
+    }
     final w = normaliseNameWord(word);
     if (!_alwaysAllowed.contains(w) && !f.allowedNames.contains(w)) {
       return false;

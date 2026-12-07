@@ -7,11 +7,15 @@ const _facts = ReplyFacts(
     name: 'Dennis Pyle',
     title: 'Union Steward',
     bio: 'Thirty years on the Rivermill shop floor.',
-    style: "blunt, warm, calls people 'love'",
+    style: 'blunt, warm, Northern turns of phrase',
   ),
   outcome: 'The Councillor dropped a clause.',
   gist: 'That keeps the drivers safe.',
-  cleared: ['The clause: Bus lanes on Mill Road.', 'Campaign help: \$5k.'],
+  cleared: [
+    'The clause: Bus lanes on Mill Road.',
+    'Campaign help: \$5k.',
+    'What you want: at least 60 per cent of the public behind the bill.',
+  ],
   allowedNames: {
     'dennis',
     'pyle',
@@ -23,7 +27,7 @@ const _facts = ReplyFacts(
     'councillor',
     'sustainaville',
   },
-  allowedNumbers: {'5'},
+  allowedNumbers: {'5', '60'},
 );
 
 bool _ok(String text) => allowsReply(text, _facts);
@@ -33,12 +37,16 @@ void main() {
     for (final text in [
       'Good, then. That keeps the drivers safe, Councillor.',
       "I'm glad. I'll tell the lads, and I've no complaints.",
-      "Fine by me, love. I'd say it's OK.",
+      "Fine by me. I'd say it's OK.",
       'Dennis Pyle keeps his word. Ask anyone on Mill Road.',
       "That's Dennis's view, and it won't change by Friday or in March.",
       'We will see in Sustainaville, Councillor, as God is my witness.',
       '"Right," I said. "Mill Road it is."',
-      'Five thousand is not nothing, but \$5k is what was offered.',
+      'Five is plenty, and \$5k is what was offered.',
+      'Sixty per cent behind it, or 60 percent, and I am yours.',
+      'One of these days, Councillor.',
+      'Ask Mr Pyle, or Dr Pyle for that matter.',
+      'Zoë Pyle would agree.',
     ]) {
       expect(_ok(text), isTrue, reason: text);
     }
@@ -56,6 +64,12 @@ void main() {
       'The Rivermill lot will not like it.',
       'Fine. Ask Harriet.',
       'As an old friend of Sarah, I agree.',
+      'Talk to Mr. Smith, Councillor.',
+      'Ask Dr. Jones.',
+      'Ask St. Clare about it.',
+      'Ask Mayor Smith.',
+      'Well, Zoë will not like it.',
+      'Ask Prof. Ødegaard.',
     ]) {
       expect(_ok(text), isFalse, reason: text);
     }
@@ -71,6 +85,22 @@ void main() {
       expect(_ok(text), isFalse, reason: text);
     }
     expect(_ok('Make it 5 and we are done.'), isTrue);
+  });
+
+  test('uncleared number words are rejected', () {
+    for (final text in [
+      "I'd want fifty thousand for that.",
+      'Fifty grand and it is yours.',
+      'Five thousand is not nothing, but \$5k is what was offered.',
+      'Give me twenty per cent of the budget.',
+      'There are fifteen of us.',
+      'A hundred families live there.',
+      'That costs millions.',
+      'I want a twenty percent cut.',
+      'Fifteen k, Councillor.',
+    ]) {
+      expect(_ok(text), isFalse, reason: text);
+    }
   });
 
   test('stepping out of character is rejected', () {
@@ -91,6 +121,9 @@ void main() {
       '[pauses] Fine.',
       '# Reply\nFine.',
       '**Fine.**',
+      '- Fine.\n- Done.',
+      'That is _quite_ enough.',
+      'Fine. That is £5k.',
     ]) {
       expect(_ok(text), isFalse, reason: text);
     }
@@ -101,6 +134,11 @@ void main() {
       'Favours do not change the law, sir.',
       'Thank you, madam.',
       "Right you are, ma'am.",
+      'Thank you, Mr Councillor.',
+      'Well, Mrs Councillor, we shall see.',
+      'Madam Councillor, no.',
+      'Sir, I disagree.',
+      'Thank you, Mr. Councillor.',
     ]) {
       expect(_ok(text), isFalse, reason: text);
     }

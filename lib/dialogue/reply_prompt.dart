@@ -56,7 +56,7 @@ String _oneLine(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
 /// model is not led into narrating itself.
 String _spoken(String line, String name) {
   final narrated = RegExp(
-    '^${RegExp.escape(name)}\\b[^\'‘"“]*[.,:]\\s*[\'‘"“](.+?)[\'’"”]?\$',
+    '^${RegExp.escape(name)}\\b.*?[.,:]\\s+[\'‘"“](.+?)[\'’"”]?\$',
   ).firstMatch(line.trim());
   return _oneLine(narrated?.group(1) ?? line);
 }
