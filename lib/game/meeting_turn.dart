@@ -255,7 +255,8 @@ class MeetingTurn {
   }
 
   /// Says and stores the line for the first exchange [after] gained over
-  /// [before]; a closing line after it stays hand-written. Returns the line
+  /// [before], and stores the player's [utterance] for it; a closing line
+  /// after it stays hand-written and only its speech is said. Returns the line
   /// to show, or null when the move produced no exchange.
   Future<String?> _reply(
     CareerState before,
@@ -280,9 +281,28 @@ class MeetingTurn {
       (c) => c.id == open.characterId,
     );
 
+    // The player's words belong to the move, now applied: kept even if the
+    // reply is cut off, so the transcript still shows "You: <words>".
+    if (utterance != null) {
+      await dialogue.put({
+        playerWordsKey(key): utterance,
+      }, generation: generation);
+    }
+    // A closing exchange (patience ran out) is shown from the transcript;
+    // its speech is said after the reply.
+    final closing = meeting.transcript.length > index + 1
+        ? meeting.transcript[index + 1]
+        : null;
+    void sayClosing() {
+      if (closing == null || token.cancelled) return;
+      final said = spokenPart(closing.line, speaker.name);
+      if (said != null) speech?.say(said, speaker);
+    }
+
     if (token.cancelled) return ex.line;
     if (aiStatus() != AiStatus.ready) {
       _emit(ex.line, speaker, handWritten: true);
+      sayClosing();
       return ex.line;
     }
     final line = await writeReply(
@@ -295,11 +315,9 @@ class MeetingTurn {
       },
     );
     if (token.cancelled) return ex.line;
+    sayClosing();
     if (identical(_inFlight, token)) _inFlight = null;
-    await dialogue.put({
-      key: line,
-      playerWordsKey(key): ?utterance,
-    }, generation: generation);
+    await dialogue.put({key: line}, generation: generation);
     return line;
   }
 

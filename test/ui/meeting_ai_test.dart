@@ -539,7 +539,8 @@ void main() {
     );
   });
 
-  testWidgets('leaving mid-reply stores nothing and shows the written line', (
+  testWidgets('leaving mid-reply stores no reply, keeps the words, and shows '
+      'the written line', (
     tester,
   ) async {
     final (store, s) = await _inMeeting();
@@ -579,11 +580,17 @@ void main() {
     final key = exchangeKey(s.meeting!.ordinal, 0);
     final dialogue = c.read(dialogueProvider).requireValue;
     expect(dialogue[key], isNull);
-    expect(dialogue[playerWordsKey(key)], isNull);
-    expect(store.files.containsKey('dialogue.json'), isFalse);
+    expect(
+      dialogue[playerWordsKey(key)],
+      'This bill is exactly what you care about',
+    );
 
     await tapVisible(tester, find.text('Open'));
     expect(find.text(ex.line), findsOneWidget);
+    expect(
+      find.text('You: This bill is exactly what you care about'),
+      findsOneWidget,
+    );
     expect(find.text('That does speak to me, Councillor.'), findsNothing);
   });
 }
