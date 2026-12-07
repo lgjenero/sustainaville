@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/ai/llm_client.dart';
 import 'package:sustainaville/dialogue/move_menu.dart';
 import 'package:sustainaville/game/ai_status.dart';
+import 'package:sustainaville/game/dialogue_store.dart';
 import 'package:sustainaville/game/meeting_turn.dart';
 import 'package:sustainaville/game/providers.dart';
 import 'package:sustainaville/game/save_repository.dart';
@@ -55,6 +56,26 @@ class _HangingLlm implements StreamingLlmClient {
       onCancel: () => streamCancelled = true,
     );
     return controller.stream;
+  }
+}
+
+/// Holds the reply stream open until the test writes to [reply].
+class _HeldReplyLlm implements StreamingLlmClient {
+  final replyStarted = Completer<void>();
+  late final reply = StreamController<String>(onListen: replyStarted.complete);
+
+  @override
+  Future<String> generate(LlmRequest request) =>
+      throw const LlmException('unused');
+
+  @override
+  Stream<String> generateStream(LlmRequest request) => reply.stream;
+}
+
+/// Lets queued async work run.
+Future<void> _settle() async {
+  for (var i = 0; i < 20; i++) {
+    await Future<void>.delayed(Duration.zero);
   }
 }
 
@@ -128,7 +149,7 @@ void main() {
     expect(outcome.line, _reply);
     final after = c.read(careerProvider).requireValue!;
     expect(_firstExchange(after).move, const Move.appeal());
-    final key = 'w${before.week}:${before.meeting!.characterId}:0';
+    final key = exchangeKey(before.meeting!.ordinal, 0);
     final dialogue = c.read(dialogueProvider).requireValue;
     expect(dialogue[key], _reply);
     expect(dialogue['you:$key'], words);
@@ -199,18 +220,20 @@ void main() {
       turn.cancel(); // The player leaves mid-reply.
     });
 
-    await turn.say('This bill is exactly what you care about');
+    final outcome = await turn.say('This bill is exactly what you care about');
 
     expect(said, [_reply]);
     expect(llm.streamCancelled, isTrue);
     final after = c1.read(careerProvider).requireValue!;
+    expect(outcome.line, _firstExchange(after).line);
+    expect(store.files.containsKey('dialogue.json'), isFalse);
     turn.dispose();
     c1.dispose();
 
     final c2 = _container(store, pack);
     addTearDown(c2.dispose);
     expect(await c2.read(careerProvider.future), after);
-    final key = 'w${before.week}:${before.meeting!.characterId}:0';
+    final key = exchangeKey(before.meeting!.ordinal, 0);
     final dialogue = await c2.read(dialogueProvider.future);
     expect(dialogue[key], isNull);
     expect(dialogue['you:$key'], isNull);
@@ -238,7 +261,7 @@ void main() {
     final ex = _firstExchange(after);
     expect(ex.move, const Move.appeal());
     expect(said, [ex.line]);
-    final key = 'w${before.week}:${before.meeting!.characterId}:0';
+    final key = exchangeKey(before.meeting!.ordinal, 0);
     final dialogue = c.read(dialogueProvider).requireValue;
     expect(dialogue[key], isNull);
     expect(dialogue.displayLine(ex, key), ex.line);
@@ -297,4 +320,92 @@ void main() {
     expect(store.files.containsKey('career.json'), isFalse);
     expect((await c.read(dialogueProvider.future)).lines, isEmpty);
   });
+
+  test(
+    'meeting the same councillor twice in a week keeps lines apart',
+    () async {
+      final store = MemorySaveStore();
+      final c = _container(store, pack);
+      addTearDown(c.dispose);
+      final first = await _openMeeting(c, pack);
+      final who = first.meeting!.characterId;
+      final status = c.read(aiStatusProvider.notifier)..set(AiStatus.ready);
+      final turn = _turn(c, _ScriptedLlm([_replyJson(_reply)]), pack);
+      addTearDown(turn.dispose);
+      await turn.chip(const Move.appeal());
+      final key1 = exchangeKey(first.meeting!.ordinal, 0);
+      expect(c.read(dialogueProvider).requireValue[key1], _reply);
+
+      status.set(AiStatus.off);
+      final n = c.read(careerProvider.notifier);
+      if (c.read(careerProvider).requireValue!.meeting != null) {
+        await turn.chip(const Move.leave());
+      }
+      await n.dispatch(PlayerAction.meet(who));
+      final second = c.read(careerProvider).requireValue!;
+      await turn.chip(const Move.appeal());
+
+      expect(first.meeting!.ordinal, 0);
+      expect(second.meeting!.ordinal, 1);
+      final key2 = exchangeKey(second.meeting!.ordinal, 0);
+      expect(key2, isNot(key1));
+      final ex2 = _firstExchange(c.read(careerProvider).requireValue!);
+      expect(
+        c.read(dialogueProvider).requireValue.displayLine(ex2, key2),
+        ex2.line,
+      );
+    },
+  );
+
+  test('a chip during classification drops the classified move', () async {
+    final store = MemorySaveStore();
+    final c = _container(store, pack);
+    addTearDown(c.dispose);
+    final before = await _openMeeting(c, pack);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    final release = Completer<String>();
+    final llm = _ScriptedLlm([() => release.future, _replyJson(_reply)]);
+    final turn = _turn(c, llm, pack);
+    addTearDown(turn.dispose);
+
+    final saying = turn.say('This bill is exactly what you care about');
+    await _settle();
+    expect(llm.requests, hasLength(1));
+    await turn.chip(const Move.rapport());
+    release.complete(_choice(_menuNumber(before, pack, const Move.appeal())));
+    final outcome = await saying;
+
+    expect(outcome.understood, isNull);
+    expect(outcome.suggestions, isEmpty);
+    final after = c.read(careerProvider).requireValue!;
+    final transcript = (after.meeting ?? after.lastMeeting)!.transcript;
+    expect(transcript, hasLength(1));
+    expect(transcript.single.move, const Move.rapport());
+  });
+
+  for (final restart in ['abandon', 'newCareer']) {
+    test('a reply finishing after $restart is not stored', () async {
+      final store = MemorySaveStore();
+      final c = _container(store, pack);
+      addTearDown(c.dispose);
+      await _openMeeting(c, pack);
+      c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+      final llm = _HeldReplyLlm();
+      final turn = _turn(c, llm, pack);
+      addTearDown(turn.dispose);
+
+      final chipping = turn.chip(const Move.appeal());
+      await llm.replyStarted.future;
+      final n = c.read(careerProvider.notifier);
+      // The same seed: only the career generation tells them apart.
+      await (restart == 'abandon' ? n.abandon() : n.newCareer(seed: 3));
+      llm.reply.add(_replyJson(_reply));
+      await llm.reply.close();
+      await chipping;
+      await _settle();
+
+      expect(store.files.containsKey('dialogue.json'), isFalse);
+      expect((await c.read(dialogueProvider.future)).lines, isEmpty);
+    });
+  }
 }

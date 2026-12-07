@@ -163,6 +163,10 @@ abstract class Exchange with _$Exchange {
 abstract class MeetingState with _$MeetingState {
   const factory MeetingState({
     required String characterId,
+
+    /// This meeting's number in the career, from 0: tells apart meetings
+    /// with the same character in one week.
+    @Default(0) int ordinal,
     @Default(0) int exchanges,
     required int patience,
     @Default([]) List<Exchange> transcript,
@@ -220,6 +224,9 @@ abstract class CareerState with _$CareerState {
     @Default({}) Set<String> endorsements,
     @Default({}) Map<String, Knowledge> knowledge,
     MeetingState? meeting,
+
+    /// Meetings opened so far this career; the next meeting's ordinal.
+    @Default(0) int meetingsStarted,
 
     /// The most recent meeting that ended, with its closing exchange.
     MeetingState? lastMeeting,

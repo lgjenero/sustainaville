@@ -155,7 +155,7 @@ final class CareerNotifierProvider
   CareerNotifier create() => CareerNotifier();
 }
 
-String _$careerNotifierHash() => r'36ff068984cabf71401537487e035b3964a9640e';
+String _$careerNotifierHash() => r'a3f7e63b199e8d944ee346cbd2d56a57da2374d5';
 
 abstract class _$CareerNotifier extends $AsyncNotifier<CareerState?> {
   FutureOr<CareerState?> build();

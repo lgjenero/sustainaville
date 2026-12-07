@@ -81,6 +81,11 @@ class CareerNotifier extends _$CareerNotifier {
 
   Future<void> _tail = Future.value();
 
+  /// Bumped when a career starts or is abandoned, so work begun for one
+  /// career (a late AI reply) can tell it no longer applies.
+  int get generation => _generation;
+  int _generation = 0;
+
   /// Runs [job] after every previously queued job has finished, so state
   /// reads and disk writes never interleave. A failing job doesn't block
   /// later ones.
@@ -99,6 +104,7 @@ class CareerNotifier extends _$CareerNotifier {
           seed: seed ?? DateTime.now().microsecondsSinceEpoch,
           backgroundId: backgroundId,
         );
+        _generation++;
         await repo.clearDialogue();
         ref.invalidate(dialogueProvider);
         state = AsyncData(s);
@@ -145,6 +151,7 @@ class CareerNotifier extends _$CareerNotifier {
   });
 
   Future<void> abandon() => _enqueue(() async {
+    _generation++;
     final repo = await ref.read(saveRepositoryProvider.future);
     await repo.clearCareer();
     ref.invalidate(dialogueProvider);
@@ -162,18 +169,23 @@ class DialogueNotifier extends _$DialogueNotifier {
     return repo.loadDialogue();
   }
 
-  /// Adds [entries] for the career seeded [seed] and saves them. Runs on
-  /// the career's queue, so it never races a clear; dropped when that
-  /// career is no longer the active one.
-  Future<void> put(Map<String, String> entries, {required int seed}) =>
-      ref.read(careerProvider.notifier)._enqueue(() async {
-        final career = await ref.read(careerProvider.future);
-        if (career == null || career.ending != null || career.seed != seed) {
-          return;
-        }
-        final repo = await ref.read(saveRepositoryProvider.future);
-        final next = (await future).withLines(entries);
-        await repo.saveDialogue(next);
-        state = AsyncData(next);
-      });
+  /// Adds [entries] for the career of [generation]
+  /// ([CareerNotifier.generation]) and saves them. Runs on the career's
+  /// queue, so it never races a clear; dropped when that career is no
+  /// longer the active one.
+  Future<void> put(Map<String, String> entries, {required int generation}) {
+    final career = ref.read(careerProvider.notifier);
+    return career._enqueue(() async {
+      final current = await career.loaded;
+      if (current == null ||
+          current.ending != null ||
+          career.generation != generation) {
+        return;
+      }
+      final repo = await ref.read(saveRepositoryProvider.future);
+      final next = (await future).withLines(entries);
+      await repo.saveDialogue(next);
+      state = AsyncData(next);
+    });
+  }
 }

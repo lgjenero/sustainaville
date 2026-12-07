@@ -116,7 +116,12 @@ CareerState _meet(CareerState s, String characterId) {
   return _spendAction(s).copyWith(
     phase: WeekPhase.meeting,
     lastMeeting: null,
-    meeting: MeetingState(characterId: ch.id, patience: ch.patienceMax),
+    meeting: MeetingState(
+      characterId: ch.id,
+      ordinal: s.meetingsStarted,
+      patience: ch.patienceMax,
+    ),
+    meetingsStarted: s.meetingsStarted + 1,
   );
 }
 

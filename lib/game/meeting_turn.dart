@@ -67,16 +67,25 @@ class MeetingTurn {
   Stream<String> get sentences => _sentences.stream;
 
   /// The player's own words: classified, checked against the current state,
-  /// dispatched, replied to. Unclear words and distress dispatch nothing.
+  /// dispatched, replied to. Unclear words and distress dispatch nothing,
+  /// and neither does a turn cancelled before its move is dispatched.
   Future<TurnOutcome> say(String utterance) async {
     if (aiStatus() != AiStatus.ready) throw StateError('AI not ready');
     final token = _begin();
+    final generation = career.generation;
     final current = await career.loaded;
     if (current == null || current.meeting == null) {
       throw StateError('No open meeting');
     }
+    final understanding = await understand(
+      _CancellableLlm(llm, token),
+      current,
+      content,
+      utterance,
+    );
+    if (token.cancelled) return const TurnOutcome();
     final Move move;
-    switch (await understand(llm, current, content, utterance)) {
+    switch (understanding) {
       case Unclear(:final suggestions, :final distress):
         return TurnOutcome(suggestions: suggestions, distress: distress);
       case OutOfLineSpeech():
@@ -84,13 +93,18 @@ class MeetingTurn {
       case Understood(move: final m):
         move = m;
     }
-    // The state may have moved on while the model was classifying.
+    // The turn may have been cancelled, or the state moved on, while the
+    // model was classifying; checked in the career's queue.
     final result = await career.dispatchWithResult(
       PlayerAction.move(move),
       precondition: (s) =>
-          s.meeting != null && legalMoves(s, content).contains(move),
+          !token.cancelled &&
+          career.generation == generation &&
+          s.meeting != null &&
+          legalMoves(s, content).contains(move),
     );
     if (result == null) {
+      if (token.cancelled) return const TurnOutcome();
       final now = await career.loaded;
       return TurnOutcome(
         suggestions: now?.meeting == null
@@ -108,19 +122,24 @@ class MeetingTurn {
       result.$1,
       result.$2,
       token,
+      generation,
       utterance: utterance.trim(),
     );
     return TurnOutcome(understood: move, line: line);
   }
 
   /// A chip: dispatched as is, then replied to like [say]. With the model
-  /// not ready, the hand-written line is said.
+  /// not ready, the hand-written line is said. Ignored when the career it
+  /// was tapped in has since been replaced.
   Future<void> chip(Move m) async {
     final token = _begin();
-    final (before, after) = (await career.dispatchWithResult(
+    final generation = career.generation;
+    final result = await career.dispatchWithResult(
       PlayerAction.move(m),
-    ))!;
-    await _reply(before, after, token);
+      precondition: (_) => career.generation == generation,
+    );
+    if (result == null) return;
+    await _reply(result.$1, result.$2, token, generation);
   }
 
   /// Cancels the turn in flight and starts a new one.
@@ -129,8 +148,8 @@ class MeetingTurn {
     return _inFlight = _Cancellation();
   }
 
-  /// Stops the reply in flight; nothing is stored for it. A move already
-  /// classified is still dispatched, with its hand-written line.
+  /// Stops the turn in flight. A spoken move not yet dispatched is dropped;
+  /// a reply being written stops, and nothing is stored for it.
   void cancel() {
     _inFlight?.cancel();
     _inFlight = null;
@@ -147,7 +166,8 @@ class MeetingTurn {
   Future<String?> _reply(
     CareerState before,
     CareerState after,
-    _Cancellation token, {
+    _Cancellation token,
+    int generation, {
     String? utterance,
   }) async {
     final open = before.meeting!;
@@ -161,7 +181,7 @@ class MeetingTurn {
     }
     final index = earlier.length;
     final ex = meeting.transcript[index];
-    final key = exchangeKey(before.week, open.characterId, index);
+    final key = exchangeKey(open.ordinal, index);
 
     if (token.cancelled) return ex.line;
     if (aiStatus() != AiStatus.ready) {
@@ -181,7 +201,7 @@ class MeetingTurn {
     await dialogue.put({
       key: line,
       playerWordsKey(key): ?utterance,
-    }, seed: before.seed);
+    }, generation: generation);
     return line;
   }
 

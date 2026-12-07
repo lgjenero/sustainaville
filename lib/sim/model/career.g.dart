@@ -173,6 +173,7 @@ Map<String, dynamic> _$ExchangeToJson(_Exchange instance) => <String, dynamic>{
 _MeetingState _$MeetingStateFromJson(Map<String, dynamic> json) =>
     _MeetingState(
       characterId: json['characterId'] as String,
+      ordinal: (json['ordinal'] as num?)?.toInt() ?? 0,
       exchanges: (json['exchanges'] as num?)?.toInt() ?? 0,
       patience: (json['patience'] as num).toInt(),
       transcript:
@@ -191,6 +192,7 @@ _MeetingState _$MeetingStateFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$MeetingStateToJson(_MeetingState instance) =>
     <String, dynamic>{
       'characterId': instance.characterId,
+      'ordinal': instance.ordinal,
       'exchanges': instance.exchanges,
       'patience': instance.patience,
       'transcript': instance.transcript.map((e) => e.toJson()).toList(),
@@ -298,6 +300,7 @@ _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
   meeting: json['meeting'] == null
       ? null
       : MeetingState.fromJson(json['meeting'] as Map<String, dynamic>),
+  meetingsStarted: (json['meetingsStarted'] as num?)?.toInt() ?? 0,
   lastMeeting: json['lastMeeting'] == null
       ? null
       : MeetingState.fromJson(json['lastMeeting'] as Map<String, dynamic>),
@@ -364,6 +367,7 @@ Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
       'endorsements': instance.endorsements.toList(),
       'knowledge': instance.knowledge.map((k, e) => MapEntry(k, e.toJson())),
       'meeting': instance.meeting?.toJson(),
+      'meetingsStarted': instance.meetingsStarted,
       'lastMeeting': instance.lastMeeting?.toJson(),
       'currentEventId': instance.currentEventId,
       'crisisTag': instance.crisisTag,

@@ -1,9 +1,8 @@
 import '../sim/model/career.dart';
 
-/// The key of the exchange at [index] of the transcript of the meeting with
-/// [characterId] in [week].
-String exchangeKey(int week, String characterId, int index) =>
-    'w$week:$characterId:$index';
+/// The key of the exchange at [index] of the transcript of the meeting
+/// numbered [ordinal] (`MeetingState.ordinal`).
+String exchangeKey(int ordinal, int index) => 'm$ordinal:$index';
 
 /// The key of the player's own words for the exchange keyed [exchangeKey].
 String playerWordsKey(String exchangeKey) => 'you:$exchangeKey';
