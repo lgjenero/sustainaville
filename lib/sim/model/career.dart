@@ -46,6 +46,9 @@ abstract class SimCharacter with _$SimCharacter {
     @Default(false) bool incorruptible,
     @Default(0) int trust,
     @Default(3) int patienceMax,
+
+    /// The `DonorDef` id for donor characters.
+    String? donorId,
   }) = _SimCharacter;
 
   factory SimCharacter.fromJson(Map<String, dynamic> json) =>

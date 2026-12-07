@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SimCharacter {
 
- String get id; String get archetypeId; String get name; String get bio; String get role; Map<String, int> get agenda; PriceDef get price; String get fear; bool get incorruptible; int get trust; int get patienceMax;
+ String get id; String get archetypeId; String get name; String get bio; String get role; Map<String, int> get agenda; PriceDef get price; String get fear; bool get incorruptible; int get trust; int get patienceMax;/// The `DonorDef` id for donor characters.
+ String? get donorId;
 /// Create a copy of SimCharacter
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +31,20 @@ $SimCharacterCopyWith<SimCharacter> get copyWith => _$SimCharacterCopyWithImpl<S
 @override
 bool operator ==(Object other) {
   final _this = this as SimCharacter;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SimCharacter&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.archetypeId, _this.archetypeId) || other.archetypeId == _this.archetypeId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.bio, _this.bio) || other.bio == _this.bio)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.agenda, _this.agenda)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.fear, _this.fear) || other.fear == _this.fear)&&(identical(other.incorruptible, _this.incorruptible) || other.incorruptible == _this.incorruptible)&&(identical(other.trust, _this.trust) || other.trust == _this.trust)&&(identical(other.patienceMax, _this.patienceMax) || other.patienceMax == _this.patienceMax));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SimCharacter&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.archetypeId, _this.archetypeId) || other.archetypeId == _this.archetypeId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.bio, _this.bio) || other.bio == _this.bio)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.agenda, _this.agenda)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.fear, _this.fear) || other.fear == _this.fear)&&(identical(other.incorruptible, _this.incorruptible) || other.incorruptible == _this.incorruptible)&&(identical(other.trust, _this.trust) || other.trust == _this.trust)&&(identical(other.patienceMax, _this.patienceMax) || other.patienceMax == _this.patienceMax)&&(identical(other.donorId, _this.donorId) || other.donorId == _this.donorId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as SimCharacter;
-  return Object.hash(runtimeType,_this.id,_this.archetypeId,_this.name,_this.bio,_this.role,const DeepCollectionEquality().hash(_this.agenda),_this.price,_this.fear,_this.incorruptible,_this.trust,_this.patienceMax);
+  return Object.hash(runtimeType,_this.id,_this.archetypeId,_this.name,_this.bio,_this.role,const DeepCollectionEquality().hash(_this.agenda),_this.price,_this.fear,_this.incorruptible,_this.trust,_this.patienceMax,_this.donorId);
 }
 
 @override
 String toString() {
   final _this = this as SimCharacter;
-  return 'SimCharacter(id: ${_this.id}, archetypeId: ${_this.archetypeId}, name: ${_this.name}, bio: ${_this.bio}, role: ${_this.role}, agenda: ${_this.agenda}, price: ${_this.price}, fear: ${_this.fear}, incorruptible: ${_this.incorruptible}, trust: ${_this.trust}, patienceMax: ${_this.patienceMax})';
+  return 'SimCharacter(id: ${_this.id}, archetypeId: ${_this.archetypeId}, name: ${_this.name}, bio: ${_this.bio}, role: ${_this.role}, agenda: ${_this.agenda}, price: ${_this.price}, fear: ${_this.fear}, incorruptible: ${_this.incorruptible}, trust: ${_this.trust}, patienceMax: ${_this.patienceMax}, donorId: ${_this.donorId})';
 }
 
 
@@ -54,7 +55,7 @@ abstract mixin class $SimCharacterCopyWith<$Res>  {
   factory $SimCharacterCopyWith(SimCharacter value, $Res Function(SimCharacter) _then) = _$SimCharacterCopyWithImpl;
 @useResult
 $Res call({
- String id, String archetypeId, String name, String bio, String role, Map<String, int> agenda, PriceDef price, String fear, bool incorruptible, int trust, int patienceMax
+ String id, String archetypeId, String name, String bio, String role, Map<String, int> agenda, PriceDef price, String fear, bool incorruptible, int trust, int patienceMax, String? donorId
 });
 
 
@@ -71,7 +72,7 @@ class _$SimCharacterCopyWithImpl<$Res>
 
 /// Create a copy of SimCharacter
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? archetypeId = null,Object? name = null,Object? bio = null,Object? role = null,Object? agenda = null,Object? price = null,Object? fear = null,Object? incorruptible = null,Object? trust = null,Object? patienceMax = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? archetypeId = null,Object? name = null,Object? bio = null,Object? role = null,Object? agenda = null,Object? price = null,Object? fear = null,Object? incorruptible = null,Object? trust = null,Object? patienceMax = null,Object? donorId = freezed,}) {
   return _then(SimCharacter(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,archetypeId: null == archetypeId ? _self.archetypeId : archetypeId // ignore: cast_nullable_to_non_nullable
@@ -84,7 +85,8 @@ as PriceDef,fear: null == fear ? _self.fear : fear // ignore: cast_nullable_to_n
 as String,incorruptible: null == incorruptible ? _self.incorruptible : incorruptible // ignore: cast_nullable_to_non_nullable
 as bool,trust: null == trust ? _self.trust : trust // ignore: cast_nullable_to_non_nullable
 as int,patienceMax: null == patienceMax ? _self.patienceMax : patienceMax // ignore: cast_nullable_to_non_nullable
-as int,
+as int,donorId: freezed == donorId ? _self.donorId : donorId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 /// Create a copy of SimCharacter
@@ -178,10 +180,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax,  String? donorId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SimCharacter() when $default != null:
-return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax);case _:
+return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax,_that.donorId);case _:
   return orElse();
 
 }
@@ -199,10 +201,10 @@ return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax,  String? donorId)  $default,) {final _that = this;
 switch (_that) {
 case _SimCharacter():
-return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax);case _:
+return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax,_that.donorId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -219,10 +221,10 @@ return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax,  String? donorId)?  $default,) {final _that = this;
 switch (_that) {
 case _SimCharacter() when $default != null:
-return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax);case _:
+return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax,_that.donorId);case _:
   return null;
 
 }
@@ -234,7 +236,7 @@ return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that
 @JsonSerializable()
 
 class _SimCharacter implements SimCharacter {
-  const _SimCharacter({required this.id, required this.archetypeId, required this.name, required this.bio, required this.role,  Map<String, int> agenda = const {}, required this.price, required this.fear, this.incorruptible = false, this.trust = 0, this.patienceMax = 3}): _agenda = agenda;
+  const _SimCharacter({required this.id, required this.archetypeId, required this.name, required this.bio, required this.role,  Map<String, int> agenda = const {}, required this.price, required this.fear, this.incorruptible = false, this.trust = 0, this.patienceMax = 3, this.donorId}): _agenda = agenda;
   factory _SimCharacter.fromJson(Map<String, dynamic> json) => _$SimCharacterFromJson(json);
 
 @override final  String id;
@@ -254,6 +256,8 @@ class _SimCharacter implements SimCharacter {
 @override@JsonKey() final  bool incorruptible;
 @override@JsonKey() final  int trust;
 @override@JsonKey() final  int patienceMax;
+/// The `DonorDef` id for donor characters.
+@override final  String? donorId;
 
 /// Create a copy of SimCharacter
 /// with the given fields replaced by the non-null parameter values.
@@ -268,18 +272,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SimCharacter&&(identical(other.id, id) || other.id == id)&&(identical(other.archetypeId, archetypeId) || other.archetypeId == archetypeId)&&(identical(other.name, name) || other.name == name)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.agenda, _agenda)&&(identical(other.price, price) || other.price == price)&&(identical(other.fear, fear) || other.fear == fear)&&(identical(other.incorruptible, incorruptible) || other.incorruptible == incorruptible)&&(identical(other.trust, trust) || other.trust == trust)&&(identical(other.patienceMax, patienceMax) || other.patienceMax == patienceMax));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SimCharacter&&(identical(other.id, id) || other.id == id)&&(identical(other.archetypeId, archetypeId) || other.archetypeId == archetypeId)&&(identical(other.name, name) || other.name == name)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.agenda, _agenda)&&(identical(other.price, price) || other.price == price)&&(identical(other.fear, fear) || other.fear == fear)&&(identical(other.incorruptible, incorruptible) || other.incorruptible == incorruptible)&&(identical(other.trust, trust) || other.trust == trust)&&(identical(other.patienceMax, patienceMax) || other.patienceMax == patienceMax)&&(identical(other.donorId, donorId) || other.donorId == donorId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,archetypeId,name,bio,role,const DeepCollectionEquality().hash(_agenda),price,fear,incorruptible,trust,patienceMax);
+    return Object.hash(runtimeType,id,archetypeId,name,bio,role,const DeepCollectionEquality().hash(_agenda),price,fear,incorruptible,trust,patienceMax,donorId);
 }
 
 @override
 String toString() {
-    return 'SimCharacter(id: $id, archetypeId: $archetypeId, name: $name, bio: $bio, role: $role, agenda: $agenda, price: $price, fear: $fear, incorruptible: $incorruptible, trust: $trust, patienceMax: $patienceMax)';
+    return 'SimCharacter(id: $id, archetypeId: $archetypeId, name: $name, bio: $bio, role: $role, agenda: $agenda, price: $price, fear: $fear, incorruptible: $incorruptible, trust: $trust, patienceMax: $patienceMax, donorId: $donorId)';
 }
 
 
@@ -290,7 +294,7 @@ abstract mixin class _$SimCharacterCopyWith<$Res> implements $SimCharacterCopyWi
   factory _$SimCharacterCopyWith(_SimCharacter value, $Res Function(_SimCharacter) _then) = __$SimCharacterCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String archetypeId, String name, String bio, String role, Map<String, int> agenda, PriceDef price, String fear, bool incorruptible, int trust, int patienceMax
+ String id, String archetypeId, String name, String bio, String role, Map<String, int> agenda, PriceDef price, String fear, bool incorruptible, int trust, int patienceMax, String? donorId
 });
 
 
@@ -307,7 +311,7 @@ class __$SimCharacterCopyWithImpl<$Res>
 
 /// Create a copy of SimCharacter
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? archetypeId = null,Object? name = null,Object? bio = null,Object? role = null,Object? agenda = null,Object? price = null,Object? fear = null,Object? incorruptible = null,Object? trust = null,Object? patienceMax = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? archetypeId = null,Object? name = null,Object? bio = null,Object? role = null,Object? agenda = null,Object? price = null,Object? fear = null,Object? incorruptible = null,Object? trust = null,Object? patienceMax = null,Object? donorId = freezed,}) {
   return _then(_SimCharacter(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,archetypeId: null == archetypeId ? _self.archetypeId : archetypeId // ignore: cast_nullable_to_non_nullable
@@ -320,7 +324,8 @@ as PriceDef,fear: null == fear ? _self.fear : fear // ignore: cast_nullable_to_n
 as String,incorruptible: null == incorruptible ? _self.incorruptible : incorruptible // ignore: cast_nullable_to_non_nullable
 as bool,trust: null == trust ? _self.trust : trust // ignore: cast_nullable_to_non_nullable
 as int,patienceMax: null == patienceMax ? _self.patienceMax : patienceMax // ignore: cast_nullable_to_non_nullable
-as int,
+as int,donorId: freezed == donorId ? _self.donorId : donorId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

@@ -23,6 +23,7 @@ _SimCharacter _$SimCharacterFromJson(Map<String, dynamic> json) =>
       incorruptible: json['incorruptible'] as bool? ?? false,
       trust: (json['trust'] as num?)?.toInt() ?? 0,
       patienceMax: (json['patienceMax'] as num?)?.toInt() ?? 3,
+      donorId: json['donorId'] as String?,
     );
 
 Map<String, dynamic> _$SimCharacterToJson(_SimCharacter instance) =>
@@ -38,6 +39,7 @@ Map<String, dynamic> _$SimCharacterToJson(_SimCharacter instance) =>
       'incorruptible': instance.incorruptible,
       'trust': instance.trust,
       'patienceMax': instance.patienceMax,
+      'donorId': instance.donorId,
     };
 
 _Bill _$BillFromJson(Map<String, dynamic> json) => _Bill(

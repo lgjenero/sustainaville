@@ -1,0 +1,171 @@
+import '../content/content.dart';
+import '../model/career.dart';
+
+SimCharacter _donorCharacter(CareerState s, String donorId) =>
+    s.characters.firstWhere((c) => c.donorId == donorId);
+
+/// Takes the donor's money. Strings add an IOU owed to the donor; dirty money
+/// adds heat and evidence. Does not charge an action.
+CareerState fundraise(CareerState s, ContentPack c, String donorId) {
+  final matches = c.donors.where((d) => d.id == donorId);
+  if (matches.isEmpty) {
+    throw ArgumentError.value(donorId, 'donorId', 'unknown donor');
+  }
+  final d = matches.first;
+  final ch = _donorCharacter(s, donorId);
+  final t = c.tunables;
+  var heat = s.resources.heat;
+  final log = <LogEntry>[];
+  var ious = s.ious;
+  var evidence = s.evidence;
+  if (d.strings) {
+    ious = [
+      ...ious,
+      Iou(
+        id: 'iou${ious.length}',
+        creditorId: ch.id,
+        debtorId: 'player',
+        demandTag: d.demandTag,
+      ),
+    ];
+    log.add(
+      LogEntry(
+        kind: LogKind.donorStrings,
+        week: s.week,
+        characterId: ch.id,
+        data: {'donorId': donorId},
+      ),
+    );
+  }
+  if (d.dirty) {
+    heat = (heat + t.dirtyDonationHeat).clamp(0, 100);
+    evidence = [
+      ...evidence,
+      Evidence(
+        id: 'ev${evidence.length}',
+        kind: LogKind.dirtyDonation.name,
+        characterId: ch.id,
+        severity: t.dirtyDonationSeverity,
+        week: s.week,
+      ),
+    ];
+    log.add(
+      LogEntry(
+        kind: LogKind.dirtyDonation,
+        week: s.week,
+        characterId: ch.id,
+        data: {'donorId': donorId},
+      ),
+    );
+  }
+  return s.copyWith(
+    resources: s.resources.copyWith(
+      money: s.resources.money + d.amount,
+      heat: heat,
+    ),
+    ious: ious,
+    evidence: evidence,
+    log: [...s.log, ...log],
+  );
+}
+
+/// Spends money on a campaign. Does not charge an action.
+CareerState goPublic(CareerState s, ContentPack c, String campaignId) {
+  final matches = c.campaigns.where((x) => x.id == campaignId);
+  if (matches.isEmpty) {
+    throw ArgumentError.value(campaignId, 'campaignId', 'unknown campaign');
+  }
+  final camp = matches.first;
+  final bill = s.currentBill;
+  if (bill == null) {
+    throw ArgumentError('goPublic requires a current bill');
+  }
+  if (s.resources.money < camp.cost) {
+    throw ArgumentError.value(campaignId, 'campaignId', 'not enough money');
+  }
+  return s.copyWith(
+    resources: s.resources.copyWith(
+      money: s.resources.money - camp.cost,
+      publicOpinion: (s.resources.publicOpinion + camp.opinionDelta).clamp(
+        0,
+        100,
+      ),
+    ),
+    currentBill: bill.copyWith(
+      publicSupport: (bill.publicSupport + camp.billSupportDelta).clamp(0, 100),
+    ),
+    log: [
+      ...s.log,
+      LogEntry(
+        kind: LogKind.wentPublic,
+        week: s.week,
+        billId: bill.id,
+        data: {'campaignId': campaignId},
+      ),
+    ],
+  );
+}
+
+/// Net weight of the current bill (clauses and riders) on [tag].
+int _netWeight(CareerState s, ContentPack c, String tag) {
+  final bill = s.currentBill!;
+  var net = 0;
+  for (final id in [...bill.clauseIds, ...bill.riderClauseIds]) {
+    net += c.clause(id).tags[tag] ?? 0;
+  }
+  return net;
+}
+
+/// First uncalled IOU the player owes whose tag the current bill touches.
+Iou? demandForBill(CareerState s, ContentPack c) {
+  if (s.currentBill == null) return null;
+  for (final iou in s.ious) {
+    final tag = iou.demandTag;
+    if (!iou.calledIn &&
+        iou.debtorId == 'player' &&
+        tag != null &&
+        _netWeight(s, c, tag) != 0) {
+      return iou;
+    }
+  }
+  return null;
+}
+
+/// Settles the player's vote against any demand: keeping the promise clears
+/// the IOU; breaking it costs the creditor's trust (and opinion for donors).
+CareerState resolvePlayerVote(CareerState s, ContentPack c, bool playerYes) {
+  final iou = demandForBill(s, c);
+  if (iou == null) return s;
+  final wantsYes = _netWeight(s, c, iou.demandTag!) > 0;
+  final called = [
+    for (final i in s.ious) i.id == iou.id ? i.copyWith(calledIn: true) : i,
+  ];
+  if (wantsYes == playerYes) return s.copyWith(ious: called);
+  final t = c.tunables;
+  final creditor = s.characters.firstWhere((x) => x.id == iou.creditorId);
+  final opinion = creditor.role == 'donor'
+      ? (s.resources.publicOpinion + t.brokenDonorPromiseOpinion).clamp(0, 100)
+      : s.resources.publicOpinion;
+  return s.copyWith(
+    ious: called,
+    characters: [
+      for (final x in s.characters)
+        x.id == creditor.id
+            ? x.copyWith(
+                trust: (x.trust + t.brokenPromiseTrust).clamp(-100, 100),
+              )
+            : x,
+    ],
+    resources: s.resources.copyWith(publicOpinion: opinion),
+    log: [
+      ...s.log,
+      LogEntry(
+        kind: LogKind.favourBroken,
+        week: s.week,
+        characterId: creditor.id,
+        billId: s.currentBill!.id,
+        data: {'iouId': iou.id},
+      ),
+    ],
+  );
+}

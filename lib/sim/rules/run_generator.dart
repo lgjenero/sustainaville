@@ -39,7 +39,8 @@ CareerState generateCareer({
   final chief = draw(rng.pick(byRole('chief')));
   final journalist = draw(rng.pick(byRole('journalist')));
   final donors = [
-    for (final d in content.donors) draw(content.archetype(d.archetypeId)),
+    for (final d in content.donors)
+      draw(content.archetype(d.archetypeId)).copyWith(donorId: d.id),
   ];
 
   const player = SimCharacter(
