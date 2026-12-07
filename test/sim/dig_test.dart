@@ -4,6 +4,7 @@ import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rules/dig.dart';
 import 'package:sustainaville/sim/rules/election.dart';
+import 'package:sustainaville/sim/rules/journalist.dart';
 import 'package:sustainaville/sim/rules/promotion.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 
@@ -134,7 +135,7 @@ void main() {
       expect(n.resources.money, s.resources.money - 10);
       expect(n.actionsLeft, s.actionsLeft - 1);
       // Nobody else learns it, and nothing is published.
-      expect(n.leakedSecretIds, isEmpty);
+      expect(n.leakedCharacterIds, isEmpty);
       for (final e in n.knowledge.entries) {
         if (e.key != id) {
           expect(e.value.secretKnown, s.knowledge[e.key]?.secretKnown ?? false);
@@ -174,7 +175,7 @@ void main() {
       final before = s.characters.firstWhere((x) => x.id == id).trust;
       final n = reduce(s, pack, PlayerAction.leak(id));
       expect(n.actionsLeft, s.actionsLeft - 1);
-      expect(n.leakedSecretIds, {'secret_t2'});
+      expect(n.leakedCharacterIds, {id});
       expect(n.scandals.single.subjectId, id);
       expect(n.scandals.single.tier, 2);
       expect(n.playerScandals, isEmpty);
@@ -231,5 +232,67 @@ void main() {
     final s = withSecret(s0, rid, secret: 'secret_t3');
     final n = publishSecret(publishSecret(s, pack, rid), pack, rid);
     expect(n.log.where((x) => x.kind == LogKind.rivalDestroyed), hasLength(1));
+  });
+
+  test('two characters sharing one secret can both be leaked', () {
+    final s0 = tier2(1);
+    final ids = [
+      for (final x in s0.characters)
+        if (x.role == 'councillor') x.id,
+    ].take(2).toList();
+    var s = s0.copyWith(
+      characters: [
+        for (final ch in s0.characters)
+          ids.contains(ch.id) ? ch.copyWith(secretId: 'secret_t2') : ch,
+      ],
+      knowledge: {for (final id in ids) id: const Knowledge(secretKnown: true)},
+    );
+    for (final id in ids) {
+      expect(legalActions(s, pack), contains(PlayerAction.leak(id)));
+      s = reduce(s, pack, PlayerAction.leak(id));
+    }
+    expect(s.leakedCharacterIds, ids.toSet());
+    expect(s.scandals.map((x) => x.subjectId), ids);
+    // Publishing again changes nothing.
+    expect(publishSecret(s, pack, ids.first), s);
+  });
+
+  test('disgrace total ignores scandals about others', () {
+    final s0 = tier2(1);
+    final hit = pack.copyWith(
+      tunables: t.copyWith(
+        journalistBase: 1,
+        journalistMax: 1,
+        journalistHeatFloor: 0,
+      ),
+    );
+    final s = s0.copyWith(
+      resources: s0.resources.copyWith(heat: 50),
+      evidence: const [
+        Evidence(id: 'e', kind: 'dirtyDonation', severity: 1, week: 1),
+      ],
+      scandals: [
+        Scandal(
+          evidenceId: 'x',
+          severity: t.disgraceSeverity,
+          week: 1,
+          tier: 2,
+          subjectId: s0.rivalId,
+        ),
+      ],
+    );
+    final n = journalistRoll(s, hit);
+    expect(n.scandals, hasLength(2));
+    expect(n.ending, isNull);
+    expect(n.playerScandals, hasLength(1));
+  });
+
+  test('dig is deterministic and advances the dice', () {
+    final s = tier2(1);
+    final id = s.rivalId;
+    final a = reduce(s, pack, PlayerAction.dig(id, 5));
+    final b = reduce(s, pack, PlayerAction.dig(id, 5));
+    expect(a, b);
+    expect(a.rngState, isNot(s.rngState));
   });
 }

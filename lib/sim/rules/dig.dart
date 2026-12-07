@@ -2,12 +2,6 @@ import '../content/content.dart';
 import '../model/career.dart';
 import '../rng.dart';
 
-/// What the player may spend on one dig, in k.
-const digSpends = [0, 5, 10];
-
-/// A character's trust at which their faction or party mates help a dig.
-const _tieTrust = 30;
-
 SimCharacter _character(CareerState s, String id) =>
     s.characters.firstWhere((x) => x.id == id);
 
@@ -21,7 +15,7 @@ double digChance(CareerState s, ContentPack c, String characterId, int spend) {
         x.id != target.id &&
         x.id != s.playerId &&
         x.role != 'retired' &&
-        x.trust >= _tieTrust &&
+        x.trust >= c.tunables.digTieTrust &&
         ((target.factionId != null && x.factionId == target.factionId) ||
             (target.partyId != null && x.partyId == target.partyId)),
   );
@@ -67,12 +61,13 @@ bool canLeak(CareerState s, SimCharacter ch) =>
     ch.id != s.playerId &&
     ch.secretId != null &&
     (s.knowledge[ch.id]?.secretKnown ?? false) &&
-    !s.leakedSecretIds.contains(ch.secretId);
+    !s.leakedCharacterIds.contains(ch.id);
 
 /// Publishes [characterId]'s secret as a scandal on them (not the
 /// player's): marks it leaked, costs their trust (`leakTrust`), and
 /// finishes the rival if it is bad enough. The caller pays any action.
 CareerState publishSecret(CareerState s, ContentPack c, String characterId) {
+  if (s.leakedCharacterIds.contains(characterId)) return s;
   final t = c.tunables;
   final ch = _character(s, characterId);
   final secret = c.secrets.firstWhere((x) => x.id == ch.secretId);
@@ -91,7 +86,7 @@ CareerState publishSecret(CareerState s, ContentPack c, String characterId) {
         subjectId: characterId,
       ),
     ],
-    leakedSecretIds: {...s.leakedSecretIds, secret.id},
+    leakedCharacterIds: {...s.leakedCharacterIds, characterId},
     characters: [
       for (final x in s.characters)
         x.id == characterId

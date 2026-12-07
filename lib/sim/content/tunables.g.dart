@@ -81,6 +81,12 @@ _Tunables _$TunablesFromJson(Map<String, dynamic> json) => _Tunables(
   digTierPenalty: (json['digTierPenalty'] as num?)?.toDouble() ?? 0.1,
   digTieBonus: (json['digTieBonus'] as num?)?.toDouble() ?? 0.15,
   digMaxChance: (json['digMaxChance'] as num?)?.toDouble() ?? 0.85,
+  digSpends:
+      (json['digSpends'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList() ??
+      const [0, 5, 10],
+  digTieTrust: (json['digTieTrust'] as num?)?.toInt() ?? 30,
   leakTrust: (json['leakTrust'] as num?)?.toInt() ?? -30,
   leakOpinion: (json['leakOpinion'] as num?)?.toInt() ?? 2,
   threatLean: (json['threatLean'] as num?)?.toInt() ?? 60,
@@ -182,6 +188,8 @@ Map<String, dynamic> _$TunablesToJson(_Tunables instance) => <String, dynamic>{
   'digTierPenalty': instance.digTierPenalty,
   'digTieBonus': instance.digTieBonus,
   'digMaxChance': instance.digMaxChance,
+  'digSpends': instance.digSpends,
+  'digTieTrust': instance.digTieTrust,
   'leakTrust': instance.leakTrust,
   'leakOpinion': instance.leakOpinion,
   'threatLean': instance.threatLean,

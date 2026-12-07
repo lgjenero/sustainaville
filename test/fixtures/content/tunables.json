@@ -64,6 +64,12 @@
   "digTierPenalty": 0.1,
   "digTieBonus": 0.15,
   "digMaxChance": 0.85,
+  "digSpends": [
+    0,
+    5,
+    10
+  ],
+  "digTieTrust": 30,
   "leakTrust": -30,
   "leakOpinion": 2,
   "threatLean": 60,

@@ -61,7 +61,7 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
           if (s.tier >= 2)
             for (final ch in _digTargets(s)) ...[
               if (!(s.knowledge[ch.id]?.secretKnown ?? false))
-                for (final spend in digSpends)
+                for (final spend in c.tunables.digSpends)
                   if (s.resources.money >= spend)
                     PlayerAction.dig(ch.id, spend),
               if (canLeak(s, ch)) PlayerAction.leak(ch.id),

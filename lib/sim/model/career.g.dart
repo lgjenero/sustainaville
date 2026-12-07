@@ -371,8 +371,8 @@ _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
           ?.map((e) => e as String)
           .toList() ??
       const [],
-  leakedSecretIds:
-      (json['leakedSecretIds'] as List<dynamic>?)
+  leakedCharacterIds:
+      (json['leakedCharacterIds'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toSet() ??
       const {},
@@ -424,7 +424,7 @@ Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
       'playerPartyId': instance.playerPartyId,
       'rivalDestroyed': instance.rivalDestroyed,
       'retiredIds': instance.retiredIds,
-      'leakedSecretIds': instance.leakedSecretIds.toList(),
+      'leakedCharacterIds': instance.leakedCharacterIds.toList(),
     };
 
 const _$WeekPhaseEnumMap = {

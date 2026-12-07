@@ -315,8 +315,8 @@ abstract class CareerState with _$CareerState {
     /// Characters who left a chamber, in the order they left.
     @Default([]) List<String> retiredIds,
 
-    /// `SecretDef` ids already published, so each leaks once.
-    @Default({}) Set<String> leakedSecretIds,
+    /// Characters whose secret is already published, so each leaks once.
+    @Default({}) Set<String> leakedCharacterIds,
   }) = _CareerState;
 
   factory CareerState.fromJson(Map<String, dynamic> json) =>
