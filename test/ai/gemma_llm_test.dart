@@ -1,0 +1,134 @@
+import 'dart:async';
+
+import 'package:flutter_edge_ai/flutter_edge_ai.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/ai/gemma_llm.dart';
+import 'package:sustainaville/ai/llm_client.dart';
+
+class _FakeSession implements InferenceModelSession {
+  _FakeSession(this.log, this.id, {this.responseGate, this.chunks = const ['{"reply": "hi"}']});
+  final List<String> log;
+  final int id;
+  final Future<void>? responseGate;
+  final List<String> chunks;
+  bool closed = false;
+
+  @override
+  Future<void> addQueryChunk(Message message) async {}
+
+  @override
+  Future<String> getResponse() async {
+    log.add('start $id');
+    await responseGate;
+    log.add('end $id');
+    return '{"reply": "hi"}';
+  }
+
+  @override
+  Stream<String> getResponseAsync() async* {
+    for (final chunk in chunks) {
+      await Future<void>.delayed(Duration.zero);
+      yield chunk;
+    }
+  }
+
+  @override
+  Future<void> close() async {
+    closed = true;
+    log.add('close $id');
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeModel implements InferenceModel {
+  _FakeModel(this.fakeSessions);
+  final List<_FakeSession> fakeSessions;
+  int opened = 0;
+
+  @override
+  ResponseFormatUnsupportedException? refusalFor(ResponseFormat format) => null;
+
+  @override
+  Future<InferenceModelSession> openSession({
+    double? temperature,
+    int? randomSeed,
+    int? topK,
+    double? topP,
+    String? loraPath,
+    bool? enableVisionModality,
+    bool? enableAudioModality,
+    String? systemInstruction,
+    bool enableThinking = false,
+    List<Tool> tools = const [],
+    int? maxOutputTokens,
+    ResponseFormat? responseFormat,
+  }) async => fakeSessions[opened++];
+
+  @override
+  Future<void> close() async {}
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+const _request = LlmRequest(system: 's', prompt: 'p', jsonSchema: {'type': 'object'});
+
+void main() {
+  test('calls run one at a time', () async {
+    final log = <String>[];
+    final gate = Completer<void>();
+    final model = _FakeModel([_FakeSession(log, 1, responseGate: gate.future), _FakeSession(log, 2)]);
+    final llm = GemmaLlm(loadModel: ({required backend, required maxTokens}) async => model);
+
+    final first = llm.generate(_request);
+    final second = llm.generate(_request);
+    await pumpEventQueue();
+    expect(log, ['start 1'], reason: 'the second call waits for the first');
+    gate.complete();
+    await Future.wait([first, second]);
+    expect(log, ['start 1', 'end 1', 'close 1', 'start 2', 'end 2', 'close 2']);
+  });
+
+  test('load falls back to CPU when GPU throws', () async {
+    final backends = <PreferredBackend>[];
+    final llm = GemmaLlm(
+      loadModel: ({required backend, required maxTokens}) async {
+        backends.add(backend);
+        if (backend == PreferredBackend.gpu) throw StateError('no gpu');
+        return _FakeModel([]);
+      },
+    );
+    await llm.load();
+    expect(backends, [PreferredBackend.gpu, PreferredBackend.cpu]);
+    await llm.load();
+    expect(backends, hasLength(2), reason: 'load is idempotent');
+  });
+
+  test('a CPU-only load failure is rethrown', () async {
+    final llm = GemmaLlm(
+      preferredBackend: PreferredBackend.cpu,
+      loadModel: ({required backend, required maxTokens}) async => throw StateError('broken'),
+    );
+    await expectLater(llm.load(), throwsStateError);
+  });
+
+  test('cancelling the stream closes the session', () async {
+    final log = <String>[];
+    final session = _FakeSession(log, 1, chunks: ['a', 'b', 'c', 'd']);
+    final llm = GemmaLlm(loadModel: ({required backend, required maxTokens}) async => _FakeModel([session]));
+    final received = <String>[];
+    final done = Completer<void>();
+    late StreamSubscription<String> sub;
+    sub = llm.generateStream(_request).listen((chunk) {
+      received.add(chunk);
+      sub.cancel();
+      done.complete();
+    });
+    await done.future;
+    await pumpEventQueue(times: 50);
+    expect(received, ['a']);
+    expect(session.closed, isTrue);
+  });
+}

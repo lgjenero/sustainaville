@@ -1,5 +1,4 @@
-/// On-device Gemma 4 E2B via flutter_edge_ai (the successor of flutter_gemma,
-/// as used by my-private-health-record) and its LiteRT-LM engine.
+/// On-device Gemma 4 E2B via flutter_edge_ai and its LiteRT-LM engine.
 ///
 /// The model ships inside the app (`assets/models/`); the first launch copies
 /// it into app storage, after which it loads from there.
@@ -14,10 +13,19 @@ import 'package:sustainaville/ai/llm_client.dart';
 
 const String gemmaModelAssetPath = 'assets/models/gemma-4-E2B-it.litertlm';
 
-class GemmaLlm implements StreamingLlmClient {
-  GemmaLlm({this.maxTokens = 8192, this.preferredBackend = PreferredBackend.gpu});
+/// Loads the active model on [backend]. Replaced in tests.
+typedef ModelLoader = Future<InferenceModel> Function({required PreferredBackend backend, required int maxTokens});
 
-  /// Context window (prompt + reply). Interrogation prompts stay well below
+Future<InferenceModel> _loadActiveModel({required PreferredBackend backend, required int maxTokens}) =>
+    FlutterEdgeAi.getActiveModel(maxTokens: maxTokens, preferredBackend: backend);
+
+class GemmaLlm implements StreamingLlmClient {
+  GemmaLlm({this.maxTokens = 8192, this.preferredBackend = PreferredBackend.gpu, ModelLoader? loadModel})
+    : _loadModel = loadModel ?? _loadActiveModel;
+
+  final ModelLoader _loadModel;
+
+  /// Context window (prompt + reply). Prompts stay well below
   /// this; the headroom keeps long conversations from hitting the limit.
   final int maxTokens;
   final PreferredBackend preferredBackend;
@@ -51,11 +59,11 @@ class GemmaLlm implements StreamingLlmClient {
   Future<void> _load() async {
     if (_model != null) return;
     try {
-      _model = await FlutterEdgeAi.getActiveModel(maxTokens: maxTokens, preferredBackend: preferredBackend);
+      _model = await _loadModel(backend: preferredBackend, maxTokens: maxTokens);
     } on Object catch (e) {
       if (preferredBackend == PreferredBackend.cpu) rethrow;
       log('Gemma GPU load failed (${e.runtimeType}); retrying on CPU');
-      _model = await FlutterEdgeAi.getActiveModel(maxTokens: maxTokens, preferredBackend: PreferredBackend.cpu);
+      _model = await _loadModel(backend: PreferredBackend.cpu, maxTokens: maxTokens);
     }
   }
 

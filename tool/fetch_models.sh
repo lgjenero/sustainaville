@@ -3,12 +3,15 @@
 #
 #   sh tool/fetch_models.sh            # copy from $WD, else download
 #   WD=/path/to/whodunit sh tool/fetch_models.sh
+#   sh tool/fetch_models.sh --verify   # also re-hash Gemma when it exists
 #
 # Idempotent: a file that already exists with the right size is skipped.
 # Gemma is verified against its pinned sha256 (see tool/README.md).
 # Voice and listen models are copied from $WD only (their upstream conversion
 # steps live in whodunit's tool/voice and tool/listen).
 set -e
+VERIFY=0
+[ "$1" = "--verify" ] && VERIFY=1
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WD="${WD:-/Users/luko/work/private/whodunit/whodunit/.claude/worktrees/voice-output}"
 
@@ -42,22 +45,30 @@ copy_dir() {
 }
 
 # Gemma
+verify_gemma() {
+  actual="$(shasum -a 256 "$1" | cut -d' ' -f1)"
+  if [ "$actual" != "$GEMMA_SHA256" ]; then
+    echo "sha256 mismatch for $1: $actual" >&2
+    return 1
+  fi
+  echo "sha256 ok"
+}
+
 dest="$ROOT/assets/models/$GEMMA"
 if [ -f "$dest" ] && [ "$(size_of "$dest")" = "$GEMMA_SIZE" ]; then
   echo "skip   $dest"
+  [ "$VERIFY" = 1 ] && verify_gemma "$dest"
 else
   mkdir -p "$ROOT/assets/models"
+  tmp="$dest.part"
   if [ -f "$WD/assets/models/$GEMMA" ]; then
-    copy_file "$WD/assets/models/$GEMMA" "$dest"
+    cp "$WD/assets/models/$GEMMA" "$tmp"
   else
-    curl -L -o "$dest" "$GEMMA_URL"
+    curl -fL -o "$tmp" "$GEMMA_URL" || { rm -f "$tmp"; exit 1; }
   fi
-  actual="$(shasum -a 256 "$dest" | cut -d' ' -f1)"
-  if [ "$actual" != "$GEMMA_SHA256" ]; then
-    echo "sha256 mismatch for $dest: $actual" >&2
-    exit 1
-  fi
-  echo "sha256 ok"
+  verify_gemma "$tmp" || { rm -f "$tmp"; exit 1; }
+  mv "$tmp" "$dest"
+  echo "installed $dest"
 fi
 
 # Voice (Piper en_GB-vctk-medium): copy only; see whodunit tool/voice.

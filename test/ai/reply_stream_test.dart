@@ -10,8 +10,8 @@ void main() {
 
     test('decodes the reply string as it streams, escapes split across chunks', () {
       expect(
-        feed(['{"re', 'ply": "I was', ' in the \\"study\\".', ' Mr. Hale ', 'saw me.\\u00e', '9!", "suspicion": 3}']),
-        'I was in the "study". Mr. Hale saw me.é!',
+        feed(['{"re', 'ply": "I was', ' in the \\"chamber\\".', ' Mr. Hale ', 'saw me.\\u00e', '9!", "suspicion": 3}']),
+        'I was in the "chamber". Mr. Hale saw me.é!',
       );
     });
 
@@ -25,13 +25,13 @@ void main() {
     });
 
     test('a raw emoji split across chunks comes out whole', () {
-      const emoji = '\u{1F575}';
+      const emoji = '\u{1F600}';
       final text = feed(['{"reply": "Me ', emoji.substring(0, 1), emoji.substring(1), ' too."}']);
       expect(text, 'Me $emoji too.');
     });
 
     test('an escaped surrogate pair split across chunks comes out whole', () {
-      expect(feed(['{"reply": "\\ud83d', '\\udd75 ok"}']), '\u{1F575} ok');
+      expect(feed(['{"reply": "\\ud83d', '\\ude00 ok"}']), '\u{1F600} ok');
     });
 
     test('a stream without a reply yields nothing', () {
@@ -53,13 +53,13 @@ void main() {
 
     test('emits complete sentences, the last on flush', () {
       final s = SentenceSplitter();
-      expect(s.add('I was in the "study". Mr. Hale saw'), ['I was in the "study".']);
+      expect(s.add('I was in the "chamber". Mr. Hale saw'), ['I was in the "chamber".']);
       expect(s.add(' me.é!'), isEmpty, reason: 'not followed by whitespace yet');
       expect(s.flush(), ['Mr. Hale saw me.é!']);
     });
 
     test('titles and Latin abbreviations do not end a sentence', () {
-      expect(split(['Col. Mustard said so. Yes.']), ['Col. Mustard said so.', 'Yes.']);
+      expect(split(['Prof. Hale said so. Yes.']), ['Prof. Hale said so.', 'Yes.']);
       expect(split(['I saw Mrs. Moss, e.g. at dinner. Then Dr. Hale left!']), [
         'I saw Mrs. Moss, e.g. at dinner.',
         'Then Dr. Hale left!',

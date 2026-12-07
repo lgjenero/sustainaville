@@ -8,17 +8,17 @@ part of 'llm_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The on-device model, shared by case generation and interrogations.
+/// The on-device model, shared by the move classifier and character replies.
 
 @ProviderFor(gemmaLlm)
 final gemmaLlmProvider = GemmaLlmProvider._();
 
-/// The on-device model, shared by case generation and interrogations.
+/// The on-device model, shared by the move classifier and character replies.
 
 final class GemmaLlmProvider
     extends $FunctionalProvider<GemmaLlm, GemmaLlm, GemmaLlm>
     with $Provider<GemmaLlm> {
-  /// The on-device model, shared by case generation and interrogations.
+  /// The on-device model, shared by the move classifier and character replies.
   GemmaLlmProvider._()
     : super(
         from: null,

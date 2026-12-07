@@ -1,4 +1,4 @@
-/// Streaming helpers: the suspect's reply text out of the model's JSON as it
+/// Streaming helpers: the character's reply text out of the model's JSON as it
 /// is written, and complete sentences out of that text.
 library;
 

@@ -1,6 +1,6 @@
 /// The seam between game logic and the language model.
 ///
-/// Case generation and interrogations only see [LlmClient], so they run
+/// Game logic only sees [LlmClient], so it runs
 /// against the on-device Gemma model in the app and against scripted fakes in
 /// unit tests.
 library;

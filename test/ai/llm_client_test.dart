@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/ai/llm_client.dart';
 
@@ -26,6 +28,36 @@ void main() {
     test('returns null when there is no object', () {
       expect(extractJsonObject('no braces here'), isNull);
       expect(extractJsonObject('} backwards {'), isNull);
+    });
+
+    test('repairs an unescaped inner quote that jsonDecode rejects', () {
+      const raw = '{"mood": "calm", "reply": "He said "stop" twice.", "n": "1"}';
+      expect(() => jsonDecode(raw), throwsFormatException);
+      final json = extractJsonObject(raw);
+      expect(json, isNotNull);
+      expect(json!['mood'], 'calm');
+      expect(json['reply'], isA<String>());
+      expect(json['n'], '1');
+    });
+
+    test('repairs a list missing its closing bracket', () {
+      const raw = '{"mood": "calm", "names": ["a", "b", "n": "1"}';
+      expect(() => jsonDecode(raw), throwsFormatException);
+      expect(extractJsonObject(raw), {
+        'mood': 'calm',
+        'names': ['a', 'b'],
+        'n': '1',
+      });
+    });
+
+    test('repairs a list missing its opening bracket', () {
+      const raw = '{"mood": "calm", "names": "a", "b"], "n": "1"}';
+      expect(() => jsonDecode(raw), throwsFormatException);
+      expect(extractJsonObject(raw), {
+        'mood': 'calm',
+        'names': ['a', 'b'],
+        'n': '1',
+      });
     });
   });
 

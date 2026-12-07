@@ -39,21 +39,21 @@ class _PlainLlm implements LlmClient {
 
 void main() {
   test('sentences are handed over as they complete, before the reply finishes', () async {
-    final llm = _StreamingLlm(['{"reply": "I was in the study. ', 'Nobody saw me.", "x": 1}'])..holdLast = true;
+    final llm = _StreamingLlm(['{"reply": "I was in the chamber. ', 'Nobody saw me.", "x": 1}'])..holdLast = true;
     final spoken = <String>[];
     final result = speakStreamed(llm, _request, onSentence: spoken.add, allows: (_) => true, breakOffLine: _breakOff);
     await pumpEventQueue();
-    expect(spoken, ['I was in the study.']);
+    expect(spoken, ['I was in the chamber.']);
     llm.release.complete();
     final r = await result;
-    expect(spoken, ['I was in the study.', 'Nobody saw me.']);
-    expect(r.text, 'I was in the study. Nobody saw me.');
+    expect(spoken, ['I was in the chamber.', 'Nobody saw me.']);
+    expect(r.text, 'I was in the chamber. Nobody saw me.');
     expect(r.brokeOff, isFalse);
     expect(r.json?['x'], 1);
   });
 
   test('a sentence failing allows is never emitted and breakOffLine fires', () async {
-    final llm = _StreamingLlm(['{"reply": "I was in the study. Oh damn it all. Look in the desk."}']);
+    final llm = _StreamingLlm(['{"reply": "I was in the chamber. Oh damn it all. Check the ledger."}']);
     final spoken = <String>[];
     final r = await speakStreamed(
       llm,
@@ -62,8 +62,8 @@ void main() {
       allows: (cumulative) => !cumulative.contains('damn'),
       breakOffLine: _breakOff,
     );
-    expect(spoken, ['I was in the study.', _breakOff]);
-    expect(r.text, 'I was in the study. $_breakOff');
+    expect(spoken, ['I was in the chamber.', _breakOff]);
+    expect(r.text, 'I was in the chamber. $_breakOff');
     expect(r.brokeOff, isTrue);
     expect(r.json, isNull);
   });
@@ -94,10 +94,10 @@ void main() {
   });
 
   test('broken JSON after speech keeps what was said, without json', () async {
-    final llm = _StreamingLlm(['{"reply": "I was in the study. And then', ' — oh']);
+    final llm = _StreamingLlm(['{"reply": "I was in the chamber. And then', ' — oh']);
     final spoken = <String>[];
     final r = await speakStreamed(llm, _request, onSentence: spoken.add, allows: (_) => true, breakOffLine: _breakOff);
-    expect(spoken.first, 'I was in the study.');
+    expect(spoken.first, 'I was in the chamber.');
     expect(r.json, isNull);
     expect(r.brokeOff, isFalse);
   });
