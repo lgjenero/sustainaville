@@ -1,0 +1,261 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/sim/engine.dart';
+import 'package:sustainaville/sim/model/action.dart';
+import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
+import 'package:sustainaville/sim/model/world.dart';
+import 'package:sustainaville/sim/rng.dart';
+import 'package:sustainaville/sim/rules/run_generator.dart';
+
+import 'fixture.dart';
+
+void main() {
+  final pack = loadFixturePack();
+
+  CareerState career(int seed) => generateCareer(content: pack, seed: seed);
+
+  List<String> councillorIds(CareerState s) => [
+    for (final c in s.characters)
+      if (c.role == 'councillor') c.id,
+  ];
+
+  CareerState step(CareerState s, PlayerAction a) => reduce(s, pack, a);
+
+  /// Meets [id] and leaves at once.
+  CareerState meetAndLeave(CareerState s, String id) {
+    s = step(s, PlayerAction.meet(id));
+    return step(s, const PlayerAction.move(Move.leave()));
+  }
+
+  test('full scripted career reaches an ending', () {
+    var s = career(1);
+    final weeks = pack.tunables.weeksTier1;
+    for (var w = 1; w <= weeks && s.phase != WeekPhase.ended; w++) {
+      expect(s.phase, WeekPhase.briefing);
+      expect(s.week, w);
+      s = step(s, const PlayerAction.startWeek());
+      expect(s.currentBill, isNotNull);
+      expect(s.actionsLeft, pack.tunables.actionsPerWeek);
+      s = step(s, PlayerAction.meet(councillorIds(s).first));
+      expect(s.phase, WeekPhase.meeting);
+      for (final m in const [Move.rapport(), Move.appeal(), Move.leave()]) {
+        if (s.phase != WeekPhase.meeting) break;
+        s = step(s, PlayerAction.move(m));
+      }
+      expect(s.phase, WeekPhase.actions);
+      expect(s.lastMeeting, isNotNull);
+      s = step(s, const PlayerAction.toVote());
+      s = step(s, const PlayerAction.castVote(true));
+      expect(s.playerVote!['player'], isTrue);
+      expect(s.playerVote!.length, 5);
+      if (s.phase == WeekPhase.ended) break;
+      expect(s.phase, WeekPhase.recap);
+      s = step(s, const PlayerAction.nextWeek());
+    }
+    if (s.phase == WeekPhase.election) {
+      s = step(s, const PlayerAction.holdElection());
+      expect(s.resources.money, 0);
+    }
+    expect(s.phase, WeekPhase.ended);
+    expect(s.ending, isNotNull);
+    expect(s.finalScore, isNotNull);
+    expect(s.passedBills.length + s.failedBills.length, weeks);
+    expect(legalActions(s, pack), isEmpty);
+  });
+
+  test('illegal action throws', () {
+    final s = career(1);
+    expect(
+      () => step(s, const PlayerAction.toVote()),
+      throwsA(isA<IllegalAction>()),
+    );
+    expect(
+      () => step(s, const PlayerAction.castVote(true)),
+      throwsA(isA<IllegalAction>()),
+    );
+    final a = step(s, const PlayerAction.startWeek());
+    expect(
+      () => step(a, PlayerAction.meet(a.journalistId)),
+      throwsA(isA<IllegalAction>()),
+    );
+    expect(
+      () => step(a, const PlayerAction.move(Move.leave())),
+      throwsA(isA<IllegalAction>()),
+    );
+  });
+
+  test('actions run out then only toVote', () {
+    var s = step(career(1), const PlayerAction.startWeek());
+    final id = councillorIds(s).first;
+    for (var i = 0; i < pack.tunables.actionsPerWeek; i++) {
+      expect(legalActions(s, pack), contains(PlayerAction.meet(id)));
+      s = meetAndLeave(s, id); // re-meeting the same person is allowed
+    }
+    expect(s.actionsLeft, 0);
+    expect(legalActions(s, pack), [const PlayerAction.toVote()]);
+  });
+
+  test('fundraise and goPublic cost an action; donors give once', () {
+    var s = step(career(1), const PlayerAction.startWeek());
+    final donorId = pack.donors.first.id;
+    final money = s.resources.money;
+    s = step(s, PlayerAction.fundraise(donorId));
+    expect(s.actionsLeft, pack.tunables.actionsPerWeek - 1);
+    expect(s.resources.money, money + pack.donors.first.amount);
+    expect(s.donorsTapped, {donorId});
+    expect(
+      legalActions(s, pack),
+      isNot(contains(PlayerAction.fundraise(donorId))),
+    );
+    final camp = pack.campaigns.first;
+    s = step(s, PlayerAction.goPublic(camp.id));
+    expect(s.actionsLeft, pack.tunables.actionsPerWeek - 2);
+    final broke = s.copyWith(resources: s.resources.copyWith(money: 0));
+    expect(legalActions(broke, pack).whereType<GoPublic>(), isEmpty);
+  });
+
+  test('passed bill changes the world', () {
+    var s = step(career(1), const PlayerAction.startWeek());
+    s = step(s, const PlayerAction.toVote());
+    final bill = s.currentBill!;
+    // Every voter strongly yes.
+    s = s.copyWith(
+      currentBill: bill.copyWith(
+        leanShift: {for (final id in councillorIds(s)) id: 500},
+      ),
+    );
+    final deltas = <Stat, double>{};
+    for (final id in [...bill.clauseIds, ...bill.riderClauseIds]) {
+      pack.clause(id).effects.forEach((k, v) {
+        deltas[k] = (deltas[k] ?? 0) + v;
+      });
+    }
+    final before = s.world;
+    s = step(s, const PlayerAction.castVote(true));
+    expect(s.world, before.apply(deltas));
+    expect(deltas, isNotEmpty);
+    expect(s.world, isNot(before));
+    expect(s.passedBills.single.id, bill.id);
+    expect(s.log.any((e) => e.kind == LogKind.billPassed), isTrue);
+    expect(s.playerVote!.values.every((v) => v), isTrue);
+  });
+
+  test('failed bill leaves the world alone', () {
+    var s = step(career(1), const PlayerAction.startWeek());
+    s = step(s, const PlayerAction.toVote());
+    s = s.copyWith(
+      currentBill: s.currentBill!.copyWith(
+        leanShift: {for (final id in councillorIds(s)) id: -500},
+      ),
+    );
+    final before = s.world;
+    s = step(s, const PlayerAction.castVote(true));
+    expect(s.world, before);
+    expect(s.failedBills.single.id, 'bill_w1');
+    expect(s.log.any((e) => e.kind == LogKind.billFailed), isTrue);
+  });
+
+  List<PlayerAction> randomWalk(int seed, {int maxSteps = 400}) {
+    final rng = SimRng(seed);
+    var s = career(seed);
+    final actions = <PlayerAction>[];
+    for (var i = 0; i < maxSteps; i++) {
+      final legal = legalActions(s, pack);
+      if (s.phase == WeekPhase.ended) {
+        expect(legal, isEmpty);
+        return actions;
+      }
+      expect(legal, isNotEmpty, reason: 'seed $seed step $i ${s.phase}');
+      final a = rng.pick(legal);
+      actions.add(a);
+      s = reduce(s, pack, a);
+    }
+    fail('seed $seed did not end within $maxSteps steps');
+  }
+
+  test('deterministic replay', () {
+    final actions = randomWalk(7);
+    CareerState play() {
+      var s = career(7);
+      for (final a in actions) {
+        s = reduce(s, pack, a);
+      }
+      return s;
+    }
+
+    final a = play();
+    final b = play();
+    expect(a.phase, WeekPhase.ended);
+    expect(b, a);
+    // Actions survive a JSON round trip.
+    expect([
+      for (final x in actions) PlayerAction.fromJson(x.toJson()),
+    ], actions);
+  });
+
+  test('legalActions never empty until career ends', () {
+    for (var seed = 0; seed < 500; seed++) {
+      randomWalk(seed);
+    }
+  });
+
+  test('codex unlocks on every ending including disgrace', () {
+    final base = career(1);
+    final election = base.copyWith(
+      phase: WeekPhase.election,
+      week: pack.tunables.weeksTier1,
+      log: const [LogEntry(kind: LogKind.billPassed, week: 1)],
+    );
+    for (final (opinion, ending) in [
+      (100, Ending.promoted),
+      (0, Ending.votedOut),
+    ]) {
+      final s = reduce(
+        election.copyWith(
+          resources: election.resources.copyWith(publicOpinion: opinion),
+        ),
+        pack,
+        const PlayerAction.holdElection(),
+      );
+      expect(s.ending, ending);
+      expect(s.phase, WeekPhase.ended);
+      expect(s.codexUnlocked, ['cap_and_trade']);
+      expect(
+        s.log.last.kind,
+        ending == Ending.promoted ? LogKind.electionWon : LogKind.electionLost,
+      );
+    }
+
+    // Disgrace: the journalist always publishes, and one story is enough.
+    final sure = pack.copyWith(
+      tunables: pack.tunables.copyWith(
+        journalistBase: 1,
+        journalistMax: 1,
+        journalistHeatFloor: 0,
+      ),
+    );
+    var s = reduce(base, sure, const PlayerAction.startWeek());
+    s = reduce(s, sure, const PlayerAction.toVote());
+    s = s.copyWith(
+      resources: s.resources.copyWith(heat: 80),
+      evidence: [
+        Evidence(
+          id: 'ev0',
+          kind: 'dirtyDonation',
+          severity: sure.tunables.disgraceSeverity,
+          week: 1,
+        ),
+      ],
+      log: [
+        ...s.log,
+        const LogEntry(kind: LogKind.donorStrings, week: 1),
+      ],
+    );
+    s = reduce(s, sure, const PlayerAction.castVote(false));
+    expect(s.ending, Ending.disgraced);
+    expect(s.phase, WeekPhase.ended);
+    expect(s.finalScore, isNotNull);
+    expect(s.codexUnlocked, contains('lobbying'));
+    expect(legalActions(s, sure), isEmpty);
+  });
+}

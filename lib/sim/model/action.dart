@@ -1,0 +1,40 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import 'move.dart';
+
+part 'action.freezed.dart';
+part 'action.g.dart';
+
+/// Everything the player can do to a career; fed to `reduce`.
+@Freezed(unionKey: 'type')
+sealed class PlayerAction with _$PlayerAction {
+  /// briefing -> actions: draws the event and builds the week's bill.
+  const factory PlayerAction.startWeek() = StartWeek;
+
+  /// Opens a meeting with a council member. Costs 1 action.
+  const factory PlayerAction.meet(String characterId) = Meet;
+
+  /// A move in the open meeting.
+  const factory PlayerAction.move(Move move) = MakeMove;
+
+  /// Takes a donor's money. Costs 1 action.
+  const factory PlayerAction.fundraise(String donorId) = Fundraise;
+
+  /// Runs a campaign. Costs 1 action.
+  const factory PlayerAction.goPublic(String campaignId) = GoPublic;
+
+  /// actions -> vote, allowed with actions left.
+  const factory PlayerAction.toVote() = ToVote;
+
+  /// vote -> recap.
+  const factory PlayerAction.castVote(bool yes) = CastVote;
+
+  /// recap -> next briefing, or election after the last week.
+  const factory PlayerAction.nextWeek() = NextWeek;
+
+  /// election -> ended.
+  const factory PlayerAction.holdElection() = HoldElection;
+
+  factory PlayerAction.fromJson(Map<String, dynamic> json) =>
+      _$PlayerActionFromJson(json);
+}

@@ -1,0 +1,197 @@
+import 'content/content.dart';
+import 'model/action.dart';
+import 'model/career.dart';
+import 'model/world.dart';
+import 'rng.dart';
+import 'rules/actions.dart' as actions;
+import 'rules/codex.dart';
+import 'rules/election.dart';
+import 'rules/events.dart';
+import 'rules/journalist.dart';
+import 'rules/meeting.dart';
+import 'rules/score.dart';
+import 'rules/vote.dart';
+
+/// Thrown by [reduce] for an action not in [legalActions].
+class IllegalAction implements Exception {
+  IllegalAction(this.action, this.phase);
+
+  final PlayerAction action;
+  final WeekPhase phase;
+
+  @override
+  String toString() => 'IllegalAction: $action in phase ${phase.name}';
+}
+
+/// Council members the player can meet: the councillors (the rival is one).
+Iterable<SimCharacter> _councillors(CareerState s) =>
+    s.characters.where((c) => c.role == 'councillor');
+
+/// Every action the player may take now. Empty iff the career has ended.
+List<PlayerAction> legalActions(CareerState s, ContentPack c) {
+  switch (s.phase) {
+    case WeekPhase.briefing:
+      return const [PlayerAction.startWeek()];
+    case WeekPhase.actions:
+      return [
+        if (s.actionsLeft > 0) ...[
+          for (final ch in _councillors(s)) PlayerAction.meet(ch.id),
+          for (final d in c.donors)
+            if (!s.donorsTapped.contains(d.id)) PlayerAction.fundraise(d.id),
+          for (final camp in c.campaigns)
+            if (s.resources.money >= camp.cost) PlayerAction.goPublic(camp.id),
+        ],
+        const PlayerAction.toVote(),
+      ];
+    case WeekPhase.meeting:
+      return [for (final m in legalMoves(s, c)) PlayerAction.move(m)];
+    case WeekPhase.vote:
+      return const [PlayerAction.castVote(true), PlayerAction.castVote(false)];
+    case WeekPhase.recap:
+      return const [PlayerAction.nextWeek()];
+    case WeekPhase.election:
+      return const [PlayerAction.holdElection()];
+    case WeekPhase.ended:
+      return const [];
+  }
+}
+
+/// Applies [a] to [s]. Throws [IllegalAction] unless [a] is in
+/// [legalActions] (by equality).
+CareerState reduce(CareerState s, ContentPack c, PlayerAction a) {
+  if (!legalActions(s, c).contains(a)) throw IllegalAction(a, s.phase);
+  return switch (a) {
+    StartWeek() => _startWeek(s, c),
+    Meet(:final characterId) => _meet(s, characterId),
+    MakeMove(:final move) => applyMove(s, c, move).state,
+    Fundraise(:final donorId) => _spendAction(
+      actions.fundraise(s, c, donorId),
+    ).copyWith(donorsTapped: {...s.donorsTapped, donorId}),
+    GoPublic(:final campaignId) => _spendAction(
+      actions.goPublic(s, c, campaignId),
+    ),
+    ToVote() => s.copyWith(phase: WeekPhase.vote),
+    CastVote(:final yes) => _castVote(s, c, yes),
+    NextWeek() => _nextWeek(s, c),
+    HoldElection() => _holdElection(s, c),
+  };
+}
+
+CareerState _spendAction(CareerState s) =>
+    s.copyWith(actionsLeft: s.actionsLeft - 1);
+
+CareerState _startWeek(CareerState s, ContentPack c) {
+  var out = drawWeekEvent(s, c);
+  final resolved = resolveWeekBillTemplate(out, c);
+  final template = c.bill(resolved.templateId);
+  final rng = SimRng(resolved.rngState);
+  final pool = [
+    for (final id in template.clausePool)
+      if (!c.clause(id).isRider) id,
+  ];
+  final n =
+      template.minClauses +
+      rng.nextInt(template.maxClauses - template.minClauses + 1);
+  final clauseIds = rng.sample(pool, n < pool.length ? n : pool.length);
+  out = out.copyWith(
+    rngState: rng.state,
+    currentBill: Bill(
+      id: 'bill_w${s.week}',
+      templateId: template.id,
+      title: template.title,
+      sponsor: template.sponsor,
+      clauseIds: clauseIds,
+      publicSupport: template.publicSupport,
+    ),
+    phase: WeekPhase.actions,
+    actionsLeft: c.tunables.actionsPerWeek,
+    lastMeeting: null,
+    playerVote: null,
+  );
+  return out;
+}
+
+CareerState _meet(CareerState s, String characterId) {
+  final ch = s.characters.firstWhere((x) => x.id == characterId);
+  return _spendAction(s).copyWith(
+    phase: WeekPhase.meeting,
+    lastMeeting: null,
+    meeting: MeetingState(characterId: ch.id, patience: ch.patienceMax),
+  );
+}
+
+CareerState _castVote(CareerState s, ContentPack c, bool yes) {
+  var out = actions.resolvePlayerVote(s, c, yes);
+  final tally = tallyVote(out, c, playerYes: yes);
+  final bill = out.currentBill!;
+  if (tally.passed) {
+    final deltas = <Stat, double>{};
+    for (final id in [...bill.clauseIds, ...bill.riderClauseIds]) {
+      c.clause(id).effects.forEach((stat, v) {
+        deltas[stat] = (deltas[stat] ?? 0) + v;
+      });
+    }
+    out = out.copyWith(
+      world: out.world.apply(deltas),
+      passedBills: [...out.passedBills, bill],
+    );
+  } else {
+    out = out.copyWith(failedBills: [...out.failedBills, bill]);
+  }
+  out = out.copyWith(
+    phase: WeekPhase.recap,
+    playerVote: tally.votes,
+    log: [
+      ...out.log,
+      LogEntry(
+        kind: tally.passed ? LogKind.billPassed : LogKind.billFailed,
+        week: out.week,
+        billId: bill.id,
+      ),
+    ],
+  );
+  out = journalistRoll(out, c);
+  return out.phase == WeekPhase.ended ? _endCareer(out, c) : out;
+}
+
+CareerState _nextWeek(CareerState s, ContentPack c) {
+  if (s.week >= c.tunables.weeksTier1) {
+    return s.copyWith(phase: WeekPhase.election);
+  }
+  return s.copyWith(
+    week: s.week + 1,
+    phase: WeekPhase.briefing,
+    currentBill: null,
+    crisisTag: null,
+    currentEventId: null,
+  );
+}
+
+CareerState _holdElection(CareerState s, ContentPack c) {
+  final won = electionResult(s, c).share >= 50;
+  return _endCareer(
+    s.copyWith(
+      phase: WeekPhase.ended,
+      ending: won ? Ending.promoted : Ending.votedOut,
+      resources: s.resources.copyWith(money: 0),
+      log: [
+        ...s.log,
+        LogEntry(
+          kind: won ? LogKind.electionWon : LogKind.electionLost,
+          week: s.week,
+        ),
+      ],
+    ),
+    c,
+  );
+}
+
+/// Final score and Codex unlocks, for every ending.
+CareerState _endCareer(CareerState s, ContentPack c) => s.copyWith(
+  finalScore: worldFixed(
+    start: s.worldStart,
+    now: s.world,
+    target: s.worldTarget,
+  ),
+  codexUnlocked: {...s.codexUnlocked, ...unlockCodex(s, c)}.toList(),
+);

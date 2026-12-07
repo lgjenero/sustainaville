@@ -229,6 +229,9 @@ abstract class CareerState with _$CareerState {
     /// Events already drawn this career; never drawn again.
     @Default([]) List<String> seenEventIds,
     Map<String, bool>? playerVote,
+
+    /// Donor ids already fundraised from; each donor gives once per career.
+    @Default({}) Set<String> donorsTapped,
     @Default([]) List<LogEntry> log,
     Ending? ending,
     double? finalScore,

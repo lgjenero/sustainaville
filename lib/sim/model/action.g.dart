@@ -1,0 +1,76 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'action.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+StartWeek _$StartWeekFromJson(Map<String, dynamic> json) =>
+    StartWeek($type: json['type'] as String?);
+
+Map<String, dynamic> _$StartWeekToJson(StartWeek instance) => <String, dynamic>{
+  'type': instance.$type,
+};
+
+Meet _$MeetFromJson(Map<String, dynamic> json) =>
+    Meet(json['characterId'] as String, $type: json['type'] as String?);
+
+Map<String, dynamic> _$MeetToJson(Meet instance) => <String, dynamic>{
+  'characterId': instance.characterId,
+  'type': instance.$type,
+};
+
+MakeMove _$MakeMoveFromJson(Map<String, dynamic> json) => MakeMove(
+  Move.fromJson(json['move'] as Map<String, dynamic>),
+  $type: json['type'] as String?,
+);
+
+Map<String, dynamic> _$MakeMoveToJson(MakeMove instance) => <String, dynamic>{
+  'move': instance.move.toJson(),
+  'type': instance.$type,
+};
+
+Fundraise _$FundraiseFromJson(Map<String, dynamic> json) =>
+    Fundraise(json['donorId'] as String, $type: json['type'] as String?);
+
+Map<String, dynamic> _$FundraiseToJson(Fundraise instance) => <String, dynamic>{
+  'donorId': instance.donorId,
+  'type': instance.$type,
+};
+
+GoPublic _$GoPublicFromJson(Map<String, dynamic> json) =>
+    GoPublic(json['campaignId'] as String, $type: json['type'] as String?);
+
+Map<String, dynamic> _$GoPublicToJson(GoPublic instance) => <String, dynamic>{
+  'campaignId': instance.campaignId,
+  'type': instance.$type,
+};
+
+ToVote _$ToVoteFromJson(Map<String, dynamic> json) =>
+    ToVote($type: json['type'] as String?);
+
+Map<String, dynamic> _$ToVoteToJson(ToVote instance) => <String, dynamic>{
+  'type': instance.$type,
+};
+
+CastVote _$CastVoteFromJson(Map<String, dynamic> json) =>
+    CastVote(json['yes'] as bool, $type: json['type'] as String?);
+
+Map<String, dynamic> _$CastVoteToJson(CastVote instance) => <String, dynamic>{
+  'yes': instance.yes,
+  'type': instance.$type,
+};
+
+NextWeek _$NextWeekFromJson(Map<String, dynamic> json) =>
+    NextWeek($type: json['type'] as String?);
+
+Map<String, dynamic> _$NextWeekToJson(NextWeek instance) => <String, dynamic>{
+  'type': instance.$type,
+};
+
+HoldElection _$HoldElectionFromJson(Map<String, dynamic> json) =>
+    HoldElection($type: json['type'] as String?);
+
+Map<String, dynamic> _$HoldElectionToJson(HoldElection instance) =>
+    <String, dynamic>{'type': instance.$type};
