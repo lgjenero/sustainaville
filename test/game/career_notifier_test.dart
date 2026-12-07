@@ -59,7 +59,9 @@ void main() {
     await c.read(careerProvider.future);
     final n = c.read(careerProvider.notifier);
     await n.newCareer(seed: 11);
+    var steps = 0;
     while (c.read(careerProvider).requireValue!.ending == null) {
+      if (++steps > 500) fail('career did not end within 500 steps');
       final s = c.read(careerProvider).requireValue!;
       final acts = legalActions(s, pack);
       // Prefer progressing actions to finish quickly.
@@ -81,6 +83,63 @@ void main() {
     expect(profile.codexUnlocked, end.codexUnlocked.toSet());
     expect(store.files.containsKey('career.json'), isFalse);
     expect(store.files.containsKey('profile.json'), isTrue);
+  });
+
+  test('concurrent dispatches apply in order', () async {
+    final store = MemorySaveStore();
+    final pack = loadFixturePack();
+    final c = makeContainer(store);
+    addTearDown(c.dispose);
+    await c.read(careerProvider.future);
+    final n = c.read(careerProvider.notifier);
+    await n.newCareer(seed: 5);
+    final start = c.read(careerProvider).requireValue!;
+    final afterStart = reduce(start, pack, const PlayerAction.startWeek());
+    final meet = legalActions(afterStart, pack).whereType<Meet>().first;
+    final expected = reduce(afterStart, pack, meet);
+
+    final f1 = n.dispatch(const PlayerAction.startWeek());
+    final f2 = n.dispatch(meet);
+    await Future.wait([f1, f2]);
+
+    expect(c.read(careerProvider).requireValue, expected);
+    final saved = await SaveRepository(store).loadCareer();
+    expect(saved, expected);
+  });
+
+  test('dispatch after ending throws and does not touch profile', () async {
+    final store = MemorySaveStore();
+    final pack = loadFixturePack();
+    final c = makeContainer(store);
+    addTearDown(c.dispose);
+    await c.read(careerProvider.future);
+    final n = c.read(careerProvider.notifier);
+    await n.newCareer(seed: 11);
+    var steps = 0;
+    while (c.read(careerProvider).requireValue!.ending == null) {
+      if (++steps > 500) fail('career did not end within 500 steps');
+      final s = c.read(careerProvider).requireValue!;
+      final acts = legalActions(s, pack);
+      await n.dispatch(
+        acts.firstWhere(
+          (a) =>
+              a is ToVote ||
+              a is CastVote ||
+              a is NextWeek ||
+              a is HoldElection ||
+              a is StartWeek,
+          orElse: () => acts.first,
+        ),
+      );
+    }
+    final profileBefore = await c.read(profileProvider.future);
+    expect(profileBefore.careersPlayed, 1);
+    await expectLater(
+      n.dispatch(const PlayerAction.startWeek()),
+      throwsA(isA<StateError>()),
+    );
+    expect((await c.read(profileProvider.future)).careersPlayed, 1);
+    expect(store.files.containsKey('career.json'), isFalse);
   });
 
   test('abandon clears the career', () async {

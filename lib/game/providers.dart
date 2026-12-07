@@ -75,45 +75,61 @@ class CareerNotifier extends _$CareerNotifier {
     return repo.loadCareer();
   }
 
-  Future<void> newCareer({int? seed, String backgroundId = 'activist'}) async {
-    final content = await ref.read(contentPackProvider.future);
-    final repo = await ref.read(saveRepositoryProvider.future);
-    final s = generateCareer(
-      content: content,
-      seed: seed ?? DateTime.now().microsecondsSinceEpoch,
-      backgroundId: backgroundId,
-    );
-    state = AsyncData(s);
-    await repo.saveCareer(s);
+  Future<void> _tail = Future.value();
+
+  /// Runs [job] after every previously queued job has finished, so state
+  /// reads and disk writes never interleave. A failing job doesn't block
+  /// later ones.
+  Future<void> _enqueue(Future<void> Function() job) {
+    final run = _tail.then((_) => job());
+    _tail = run.then((_) {}, onError: (_) {});
+    return run;
   }
 
-  Future<void> dispatch(PlayerAction a) async {
+  Future<void> newCareer({int? seed, String backgroundId = 'activist'}) =>
+      _enqueue(() async {
+        final content = await ref.read(contentPackProvider.future);
+        final repo = await ref.read(saveRepositoryProvider.future);
+        final s = generateCareer(
+          content: content,
+          seed: seed ?? DateTime.now().microsecondsSinceEpoch,
+          backgroundId: backgroundId,
+        );
+        state = AsyncData(s);
+        await repo.saveCareer(s);
+      });
+
+  Future<void> dispatch(PlayerAction a) => _enqueue(() async {
     final current = await future;
     if (current == null) throw StateError('No active career');
+    if (current.ending != null) throw StateError('Career has ended');
     final content = await ref.read(contentPackProvider.future);
     final repo = await ref.read(saveRepositoryProvider.future);
     final next = reduce(current, content, a);
     state = AsyncData(next);
-    await repo.saveCareer(next);
     final ending = next.ending;
-    if (ending != null) {
-      final profile = await ref.read(profileProvider.future);
-      await ref
-          .read(profileProvider.notifier)
-          .save(
-            profile.copyWith(
-              codexUnlocked: {...profile.codexUnlocked, ...next.codexUnlocked},
-              endingsReached: {...profile.endingsReached, ending.name},
-              careersPlayed: profile.careersPlayed + 1,
-            ),
-          );
-      await repo.clearCareer();
+    if (ending == null) {
+      await repo.saveCareer(next);
+      return;
     }
-  }
+    // Profile first, then clear the career: a crash in between leaves the
+    // last pre-ending save, never a lost ending.
+    final profile = await ref.read(profileProvider.future);
+    await ref
+        .read(profileProvider.notifier)
+        .save(
+          profile.copyWith(
+            codexUnlocked: {...profile.codexUnlocked, ...next.codexUnlocked},
+            endingsReached: {...profile.endingsReached, ending.name},
+            careersPlayed: profile.careersPlayed + 1,
+          ),
+        );
+    await repo.clearCareer();
+  });
 
-  Future<void> abandon() async {
+  Future<void> abandon() => _enqueue(() async {
     final repo = await ref.read(saveRepositoryProvider.future);
     await repo.clearCareer();
     state = const AsyncData(null);
-  }
+  });
 }
