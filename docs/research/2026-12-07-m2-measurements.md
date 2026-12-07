@@ -47,25 +47,35 @@ happened during it. Run 2 found the model already installed.
 | STT model loaded | TODO (Task 9) | TODO (Task 9) |
 
 Run 2 is the representative steady state. The model adds about **0.5 GB** after load and about
-**1.1 GB** after 20 calls, over a baseline of about 350 MB. Resident memory grows by roughly 30–50 MB
-per call across the 20 calls, and the host footprint grows the same way (1.16 GB to 1.46 GB). That
+**1.1 GB** after 20 calls, over a baseline of about 350 MB. In run 2, resident memory grows by about
+**+44 MB per call over the 10 classifications** (825 → 1,262 MB) and about **+19 MB per call over the
+10 replies** (1,262 → 1,452 MB). The host footprint grows the same way (1.16 GB to 1.46 GB). That
 could be a KV or GPU cache warming up, or a per-session leak. Task 7 should watch it over a long
-career, because a career makes hundreds of calls.
+career, because a career makes hundreds of calls. Run 1 is not comparable: there, RSS *fell* after
+load (5,310 → 4,226 → 2,097 MB) as the Dart heap released the in-memory install copy (see caveats).
 
 ## Gate verdicts (on this Mac)
 
 | Target | Measured | Verdict |
 |---|---|---|
-| Classification ≤ 1.5 s | p50 1.19 s, p90 1.22 s; first call after load 1.39 s (run 2) and 1.61 s (run 1) | **PASS on the Mac**, with about 0.3 s of headroom. The first call after load can miss. |
-| First audio ≤ 3 s, as the brief defines it (first sentence + 0.3 s TTS) | p50 1.60 s, p90 1.71 s, max 1.89 s | **PASS** |
-| First audio, end to end (classify, then reply's first sentence, then 0.3 s TTS) | p50 1.19 + 1.30 + 0.3 = **2.79 s**; p90 1.22 + 1.41 + 0.3 = **2.93 s** | **Marginal.** It is under 3 s, but with almost no headroom, and it leaves out STT finalisation. |
-| Memory headroom | ~1.5 GB process total in steady state, plus Piper and STT still to come | **PASS on the Mac**. iPhone pending. |
+| Classification ≤ 1.5 s | p50 1.19 s, p90 1.22 s (run 2); first call after load 1.39 s (run 2) and 1.61 s (run 1) | **PASS at p50/p90; the first call after load FAILED in run 1 (1.61 s).** |
+| First audio ≤ 3 s, as the brief defines it (reply's first sentence + 0.3 s TTS, assumed) | p50 1.60 s, p90 1.71 s, max 1.89 s | **PASS** for the reply alone. This is not the player-facing latency (next row). |
+| First audio, end to end (classify, then reply's first sentence, then 0.3 s TTS, assumed) | Worst-case pairing from the data: run 2 1.389 + 1.593 + 0.3 ≈ **3.28 s**; run 1 1.612 + 1.519 + 0.3 ≈ **3.43 s**. Typical: run 2 p50s 1.19 + 1.30 + 0.3 ≈ 2.79 s. | **MISSED on this Mac on the first turn after load; only marginal at steady state.** STT finalisation is excluded, so the real figure is higher. |
+| Memory headroom | ~1.5 GB process total in steady state, without Piper or STT | **Not assessable on a 64 GB Mac.** ~1.5 GB steady state without Piper/STT; the iPhone run decides it. |
 | iPhone (8 GB floor, and an iPhone 15 with 6 GB as a stress probe) | not run | **Pending owner device run** |
 
-**Gate reading.** On a fast Mac, free speech works as the primary path. Classification and the reply
-both fit their budgets, and the classifier picked correctly 10/10 on the draft menu. But the two
-calls run back to back on the serial queue, and together they nearly use up the 3-second
-first-audio budget, even on an M1 Max. A device at the 8 GB floor will very likely be slower, so the
+How the end-to-end row is computed: the test does not run classify-then-reply as paired turns (the
+10 classifications and 10 replies use different inputs), so there are no paired per-turn totals.
+Summing p90s does not give the p90 of the sum, so the row reports the worst pairing the data allows
+(slowest classification plus slowest first sentence) next to a typical p50 sum. The **0.3 s TTS
+figure is an assumption, not a measurement**: it is Piper's first-audio time from the whodunit
+survey (Pixel 9a), since the voice engine is not ported yet (Task 8). **STT finalisation is
+excluded** from every first-audio figure.
+
+**Gate reading.** Individually, classification and the reply mostly fit their budgets on a fast Mac,
+and the classifier picked correctly 10/10 on the draft menu. But the two calls run back to back on
+the serial queue, and together they **miss** the 3-second first-audio target on the first turn after
+load and only just meet it at steady state, even on an M1 Max. A device at the 8 GB floor will very likely be slower, so the
 iPhone run decides the gate. If classification goes over 1.5 s there, the spec §4.5 fallback applies:
 chips first, typed and spoken input optional, a ledger ruling, and no redesign of the sim. A cheap
 mitigation worth testing in Task 4 or 5 is to play a hand-written acknowledgement line, keyed to the
@@ -123,8 +133,9 @@ Problems seen with the draft prompts, for lib/dialogue to fix:
   directions.
 - It assumes the player's gender ("sir"). The prompt should give the player's form of address, or
   forbid one.
-- The internal tag word "growth clause" leaked into the reply. Only player-facing clause names
-  should reach the prompt.
+- "growth clause" in a reply came from the test's own outcome text ("cut the growth clause"), not
+  from the model inventing it: a prompt-authoring issue. Only player-facing clause names should
+  reach the prompt.
 
 ## Caveats
 
@@ -144,7 +155,7 @@ Problems seen with the draft prompts, for lib/dialogue to fix:
   RSS here.
 - **Voice and STT memory are not measured yet.** Those engines arrive in Tasks 8 and 9. Re-run this
   test with them loaded before calling the memory gate.
-- **First call after load** is about 0.2–0.4 s slower than the rest. A throwaway warm-up call during
-  the "preparing your town" screen would hide it.
+- **First call after load** is about 0.2–0.4 s slower than the rest. An untested mitigation: a throwaway warm-up call during
+  the "preparing your town" screen might hide it (not measured).
 - **Ten samples per measure** give rough percentiles. p90 of 10 is effectively the second-worst
   call.
