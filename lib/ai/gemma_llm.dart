@@ -1,7 +1,8 @@
 /// On-device Gemma 4 E2B via flutter_edge_ai and its LiteRT-LM engine.
 ///
-/// The model ships inside the app (`assets/models/`); the first launch copies
-/// it into app storage, after which it loads from there.
+/// The model ships inside the app (`assets/models/`). On iOS and macOS it
+/// loads from the bundle in place; elsewhere the first launch copies it into
+/// app storage, after which it loads from there.
 library;
 
 import 'dart:async';
@@ -10,6 +11,7 @@ import 'dart:developer';
 import 'package:flutter_edge_ai/flutter_edge_ai.dart';
 import 'package:flutter_edge_ai_litertlm/flutter_edge_ai_litertlm.dart';
 import 'package:sustainaville/ai/llm_client.dart';
+import 'package:sustainaville/voice/model_install.dart';
 
 const String gemmaModelAssetPath = 'assets/models/gemma-4-E2B-it.litertlm';
 
@@ -66,15 +68,25 @@ class GemmaLlm implements StreamingLlmClient {
     _engineRegistered = true;
   }
 
-  /// Copies the bundled model into app storage (skipped when already there)
-  /// and makes it the active model. [onProgress] receives 0.0–1.0.
+  /// Makes the bundled model the active one. On iOS and macOS the bundle
+  /// holds it as a plain file, which is registered where it is (no copy:
+  /// 2.6 GB of storage saved, and on macOS no whole-file read into memory);
+  /// LiteRT-LM keeps its caches in app support, never beside the model, so
+  /// a read-only bundle is fine. Elsewhere, or with no such file, it is
+  /// copied into app storage (skipped when already there). The builder
+  /// treats a new path as a new source, so the bundle moving on an app
+  /// update re-registers it, and it deletes an earlier copy of its own once
+  /// the file is active. [onProgress] receives 0.0–1.0.
   Future<void> install({void Function(double progress)? onProgress}) async {
     await initializeEngine();
-    await FlutterEdgeAi.installModel(
-          modelType: ModelType.gemma4,
-          fileType: ModelFileType.litertlm,
-        )
-        .fromAsset(gemmaModelAssetPath)
+    final builder = FlutterEdgeAi.installModel(
+      modelType: ModelType.gemma4,
+      fileType: ModelFileType.litertlm,
+    );
+    final inPlace = bundledAssetFile(gemmaModelAssetPath);
+    await (inPlace != null
+            ? builder.fromFile(inPlace)
+            : builder.fromAsset(gemmaModelAssetPath))
         .withProgress((percent) => onProgress?.call(percent / 100.0))
         .install();
   }

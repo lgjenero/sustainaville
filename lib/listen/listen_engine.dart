@@ -44,7 +44,8 @@ class SherpaListenEngine implements ListenEngine {
     'bpe.vocab',
   ];
 
-  /// Bump when the bundled model changes, so it is copied again.
+  /// Bump when the bundled model changes, so a copy is made again (where
+  /// it is not read in place; see installModelFiles).
   static const _modelVersion = 'zipformer-en-2023-06-26-int8';
 
   final WorkerClient _worker;

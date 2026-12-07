@@ -37,12 +37,13 @@ class SherpaVoiceEngine implements VoiceEngine {
     'en_GB-vctk-medium.onnx.json',
   ];
 
-  /// Bump when the bundled voice changes, so it is copied again.
+  /// Bump when the bundled voice changes, so a copy is made again.
   static const _modelVersion = 'piper-vctk-medium@613b6e5';
 
   final WorkerClient _worker;
 
-  /// Copies the voice to app storage if needed, then starts the worker.
+  /// Finds the voice (in the bundle in place, else copied to app storage if
+  /// needed; see installModelFiles), then starts the worker.
   static Future<SherpaVoiceEngine> start() async {
     final dir = await install(
       Directory('${(await getApplicationSupportDirectory()).path}/voice'),
