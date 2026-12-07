@@ -352,3 +352,65 @@ up most of the rest. The bundle holds no `*.part` files and only the expected mo
 
 The device playthrough (`integration_test/career_device_test.dart`, macOS) passes with these
 changes: `DEVICE_RESULT electionShown=true`.
+
+# Final fix wave: on-device storage footprint
+
+Date: 2026-12-07. macOS measured (M1 Max); iOS from the release build and the package source.
+
+## Before: every model stored twice
+
+The model, the voice and the recogniser were bundled as Flutter assets **and** copied into app
+storage on first launch: `GemmaLlm.install` used `installModel(...).fromAsset(...)`, and
+`installModelFiles` copied the Piper and Zipformer files into `Application Support/voice` and
+`/listen`. Measured in the macOS container before the fix
+(`~/Library/Containers/co.cococode.sustainaville/Data/Library/Application Support/co.cococode.sustainaville`):
+**3.3 GB** — the 2.4 GB model copy (`flutter_gemma/gemma-4-E2B-it.litertlm`, 2,588,147,712 bytes),
+listen 68 MB, voice 73 MB, and LiteRT-LM's GPU caches (weight cache 741 MB, program cache 33 MB).
+With the 2.7 GB bundle that was about **6.0 GB** on disk on the Mac (bundle + copies + GPU cache);
+the ~5.4 GB figure in the review is the bundle plus the copies, without the GPU cache.
+
+## Evidence that in-place loading works
+
+- **flutter_edge_ai 2.8.0** has `InferenceInstallationBuilder.fromFile(path)`, handled by
+  `FileSourceHandler` ("No copying (uses external path directly)": it registers the path, protects
+  it from cleanup and records its size). `install()` treats a file from another path as a new
+  source and re-registers it, so the iOS bundle path changing on every app update is handled, and
+  "core's earlier copy of it is deleted once the new file is active … never a file the app
+  installed with `fromFile`".
+- **flutter_edge_ai_litertlm 1.23.1** passes `cacheDir` = app support (`LiteRtLmEngineHost`,
+  `applicationSupportDirectoryPath`) to `EngineConfig`; nothing is written beside the model, so a
+  read-only bundle path is fine.
+- **sherpa-onnx** takes plain file paths for the Piper and Zipformer models (`OfflineTtsConfig`,
+  `OnlineTransducerModelConfig`) and only reads them.
+- **The files are real.** iOS: `Runner.app/Frameworks/App.framework/flutter_assets/assets/...`;
+  macOS: `X.app/Contents/Frameworks/App.framework/Resources/flutter_assets/assets/...`
+  (checked in `build/ios/iphoneos/Runner.app` and the macOS release `.app`; the model is the full
+  2,588,147,712 bytes in both). `flutterAssetsDir()` derives these from
+  `Platform.resolvedExecutable`.
+- **Run on macOS** (throwaway integration check, debug build): `bundledAssetFile` found the model in
+  the `.app`; `install` took **222 ms** (registration, no copy); `load` on **GPU**; a generate
+  call answered; the Zipformer and Piper engines started from the bundle. Afterwards the
+  container held **780 MB**: the GPU weight cache (777 MB) and program cache (35 MB) only. The
+  builder deleted its old 2.4 GB copy (`flutter_gemma/` empty) and `installModelFiles` deleted
+  the old `listen/` and `voice/` copies.
+
+## After
+
+| | Before | After |
+|---|---|---|
+| App bundle (macOS release, `du`) | 2.7 GB | 2.7 GB |
+| App bundle (iOS release, `du`) | 2.6 GB | 2.6 GB |
+| Model copy in app storage | 2.4 GB | **0** (read in place) |
+| Voice + listen copies | 141 MB | **0** (read in place) |
+| LiteRT-LM GPU caches (app support) | 0.8 GB | 0.8 GB (written on first GPU load) |
+| **Total on device** | ~6.0 GB | **~3.5 GB** |
+
+The GPU cache figure is from the Mac (Metal via LiteRT-LM's ML Drift); the iPhone's is expected to
+be similar but is **not measured** — the owner's device run should note app storage in Settings →
+General → iPhone Storage after the first meeting. On a CPU-only load no GPU weight cache is written.
+
+Fallbacks: Android (assets live inside the APK), `flutter test`, or a bundle file that is missing or
+empty fall back to the copy as before. A macOS fallback copy still reads the whole asset into the
+Dart heap (flutter_edge_ai's desktop path; no streaming copy is reachable without the bundle path,
+and with the bundle path the copy is skipped altogether), so in practice the macOS heap spike is
+gone.
