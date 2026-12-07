@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../game/providers.dart';
-import '../../voice/voice_provider.dart';
 import '../career/greybox.dart';
+import 'licenses.dart';
 
-/// Player settings, and the credits the bundled voice requires.
+/// Player settings, and the credits and notices the bundled models require.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -43,12 +43,27 @@ class SettingsScreen extends ConsumerWidget {
             value: profile.micOn && !profile.micDenied,
             onChanged: (on) => ref.read(profileProvider.notifier).setMicOn(on),
           ),
-          const Section(
+          Section(
             title: 'Credits',
             children: [
-              Text(voiceCredits),
-              SizedBox(height: 6),
-              Text(speechEngineCredits),
+              for (final credit in modelCredits) ...[
+                Text(credit),
+                const SizedBox(height: 6),
+              ],
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  key: const ValueKey('licences'),
+                  onPressed: () {
+                    registerGameLicenses();
+                    showLicensePage(
+                      context: context,
+                      applicationName: 'Sustainaville',
+                    );
+                  },
+                  child: const Text('All licences'),
+                ),
+              ),
             ],
           ),
         ],

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:sustainaville/ai/gemma_llm.dart';
 import 'package:sustainaville/listen/audio_session.dart';
 import 'package:sustainaville/ui/screens/splash/splash.dart';
+import 'package:sustainaville/ui/settings/licenses.dart';
 import 'package:sustainaville/utils/constants/colors.dart';
 
 Future<void> main() => runGame();
@@ -15,6 +16,7 @@ Future<void> main() => runGame();
 /// Starts the game with [overrides] (device tests turn the model off here).
 Future<void> runGame({List<Override> overrides = const []}) async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerGameLicenses();
   try {
     await GemmaLlm.initializeEngine();
   } on Object catch (e, s) {

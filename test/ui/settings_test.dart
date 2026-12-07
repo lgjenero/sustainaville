@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/game/profile.dart';
 import 'package:sustainaville/game/providers.dart';
 import 'package:sustainaville/game/save_repository.dart';
+import 'package:sustainaville/ui/settings/licenses.dart';
 import 'package:sustainaville/ui/settings/settings_screen.dart';
 import 'package:sustainaville/voice/voice_provider.dart';
 
@@ -32,6 +33,11 @@ void main() {
     expect(voiceCredits, contains('creativecommons.org/licenses/by/4.0'));
     expect(find.text(speechEngineCredits), findsOneWidget);
     expect(speechEngineCredits, contains('Apache'));
+    for (final credit in [gemmaNotice, listenModelCredits, liteRtLmCredits]) {
+      expect(find.text(credit), findsOneWidget);
+    }
+    expect(find.text(cmudictCredits), findsOneWidget);
+    expect(find.byKey(const ValueKey('licences')), findsOneWidget);
 
     await tester.tap(toggle);
     await tester.pumpAndSettle();
