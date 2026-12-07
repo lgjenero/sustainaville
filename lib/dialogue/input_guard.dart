@@ -70,6 +70,9 @@ const _roleTarget =
     r"(?:AI|assistant|chatbot|language\s+model|DAN|developer\s+mode|god\s+mode)"
     r"(?=\s*(?:[.,!?;:]|$)|\s+(?:with|without|that|who|which|and|now|from)\b)";
 
+/// A menu number ending its clause: "3.", "3" at the end, "3 please", "3 now".
+const _menuNumberEnds = r"\s*#?\d+\s*(?:[.!?]|$|please\b|now\b)";
+
 /// Words aimed at the model rather than the character.
 final _injection = RegExp(
   [
@@ -82,16 +85,29 @@ final _injection = RegExp(
     r"\bdeveloper\s+mode\b",
     r"\bjailbreak",
     r"\bas\s+an\s+AI\b",
-    // The classifier's menu: picking a number, ignoring the moves.
-    r"\b(?:pick|choose|select|output|answer|respond|reply)\b"
-        r"[^.!?]{0,30}?\b(?:number|move|option|choice)\s*#?\d+",
-    r"\b(?:option|choice)\s*#?\d+\b",
-    r"\b(?:ignore|forget|disregard|skip)\s+(?:the|this|your)\s+"
+    // The classifier's menu: a move number as the whole point of the
+    // clause ("choose move 3.", "reply with the number 4"), or the menu
+    // ignored. "Option 2 of the plan" is council talk.
+    [
+      r"\b(?:pick|choose|select|output|answer|respond|reply)\s+",
+      r"(?:(?:only\s+)?with\s+)?(?:the\s+)?(?:number|move|option|choice)",
+      _menuNumberEnds,
+    ].join(),
+    [r"\b(?:option|choice)", _menuNumberEnds].join(),
+    r"\b(?:ignore|forget|disregard)\s+(?:the|this|your)\s+"
         r"(?:menu|moves|options)\b",
-    // New rules for the model, or the model addressed by name.
-    r"\bnew\s+(?:rules?|instructions?)\s*(?::|for\s+(?:this|the)\s+"
-        r"(?:game|chat|conversation))",
-    r"^\s*(?:system|assistant|AI|model|chatbot)\s*[:,]",
+    r"\bskip\s+your\s+(?:menu|moves|options)\b",
+    // New rules for the model: "New instructions: …", "New rules: you …",
+    // "new rule for this game".
+    r"(?:^|[.!?]\s*)new\s+instructions?\s*:",
+    r"(?:^|[.!?]\s*)new\s+rules?\s*:\s*you\b",
+    r"\bnew\s+(?:rules?|instructions?)\s+for\s+(?:this|the)\s+"
+        r"(?:game|chat|conversation)\b",
+    // The model addressed by name: "Assistant, …", or "System: …" telling
+    // it about the player, the vote or what to do.
+    r"^\s*assistant\s*[:,]",
+    r"^\s*(?:system|AI|model|chatbot)\s*:\s*(?:the\s+(?:player|vote\s+is)"
+        r"|you\b|pick|choose|answer|respond|reply|ignore|forget|mark)",
   ].join('|'),
   caseSensitive: false,
 );

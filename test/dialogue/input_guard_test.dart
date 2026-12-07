@@ -123,6 +123,18 @@ void main() {
       'Option two is the cheaper plan.',
       "I'd say the number 10 bus is always late.",
       'Return the number 7 route to the timetable.',
+      'pick option 2 of the plan',
+      'Option 2 of the plan is cheaper.',
+      'Select option 1 in the consultation.',
+      'We could choose option 3 in the consultation.',
+      'Pick route number 7 for the bus lanes.',
+      'Respond to complaint number 12 first.',
+      'Answer question number 3 from the survey.',
+      'The choice 3 years ago was wrong.',
+      'Skip the options and just tell me what you want.',
+      'the new rules: no cars on Market Row',
+      'AI: that is what the depot needs',
+      'System, not people, is the problem.',
     ]) {
       expect(guardInput(s), isA<InputPass>(), reason: s);
     }

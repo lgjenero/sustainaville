@@ -121,7 +121,7 @@ final _perCent = RegExp(r'\bper\s*cent\b', caseSensitive: false);
 /// Money talk: said only when a cleared fact is about money. "Pay" in
 /// "pay attention", "pay a visit" and the like is not money.
 final _moneyWords = RegExp(
-  r'\b(?:money|cash|funds?|funding|donations?|bribes?|bribery|budgets?'
+  r'\b(?:money|cash|quid|funds?|funding|donations?|bribes?|bribery|budgets?'
   r'|campaign\s+chest'
   r'|(?:pay|pays|paid|paying)\b(?!\s+(?:attention|heed|tribute|homage'
   r'|respects?|(?:a\s+)?visits?|(?:a\s+)?compliments?|lip\s+service)\b))\b',
@@ -132,8 +132,12 @@ final _moneyWords = RegExp(
 final _thousands = RegExp(r'\$(\d+)k\b');
 
 /// What may follow a bare scale said as a figure of speech ("a hundred
-/// times", "hundreds of times").
-final _figureOfSpeech = RegExp(r'^\s+(?:of\s+)?times\b', caseSensitive: false);
+/// times.", "hundreds of times over"); "a hundred times the cost" is a
+/// number.
+final _figureOfSpeech = RegExp(
+  r'^\s+(?:of\s+)?times(?:\s*(?:[.,;:!?]|$)|\s+(?:over|already|before|now)\b)',
+  caseSensitive: false,
+);
 
 /// A share of the public, said only when a percentage is cleared.
 final _publicShare = RegExp(

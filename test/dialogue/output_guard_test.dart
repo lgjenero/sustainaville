@@ -135,6 +135,8 @@ void main() {
     }
     expect(allowsReply('A hundred families live there.', _bare), isFalse);
     expect(allowsReply('Fifteen times the cost.', _bare), isFalse);
+    expect(allowsReply('A hundred times the cost.', _bare), isFalse);
+    expect(allowsReply('I have said so a thousand times over.', _bare), isTrue);
   });
 
   test('stepping out of character is rejected', () {
@@ -195,6 +197,7 @@ void main() {
       'Fill my campaign chest.',
       'That would be a bribe, Councillor.',
       'Find it in the budget.',
+      'A few quid would help.',
     ]) {
       expect(allowsReply(text, _bare), isFalse, reason: text);
       expect(_ok(text), isTrue, reason: '$text (money cleared)');
