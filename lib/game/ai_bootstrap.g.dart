@@ -197,7 +197,7 @@ final class AiBootstrapProvider
   }
 }
 
-String _$aiBootstrapHash() => r'1c565307ccac42e3fddc7051a188b8f4ff814115';
+String _$aiBootstrapHash() => r'27ab98f70351683256610b1cd0bb552d17c4b76e';
 
 /// Whether the player has been told this session that talking is
 /// unavailable (told once).

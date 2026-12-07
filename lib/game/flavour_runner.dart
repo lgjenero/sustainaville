@@ -1,14 +1,15 @@
 /// Run-start flavour in the background: re-voiced bios for the council and
 /// reworded news at the recap, stored beside the save. Pure decoration, and
 /// never in a meeting's way: it runs only while the model is ready, one
-/// item at a time, never while a meeting is open or a meeting turn is in
-/// flight, and gives up its call the moment a meeting opens or a turn
-/// starts.
+/// item at a time, never while a meeting is open, a meeting turn is in
+/// flight or the app is hidden, and gives up its call the moment a meeting
+/// opens, a turn starts or the app is hidden.
 library;
 
 import 'dart:async';
 import 'dart:collection';
 
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../ai/llm_client.dart';
@@ -41,10 +42,18 @@ Future<FlavourRunner> flavourRunner(Ref ref) async {
     aiStatus: () => ref.read(aiStatusProvider),
     turns: ref.watch(turnGateProvider),
   );
+  // Hidden, the app leaves the model alone; shown, flavour picks up.
+  final lifecycle = AppLifecycleListener(
+    onHide: runner.pause,
+    onShow: runner.resume,
+  );
   ref
     ..listen(careerProvider, (_, _) => unawaited(runner.sync()))
     ..listen(aiStatusProvider, (_, _) => unawaited(runner.sync()))
-    ..onDispose(runner.stop);
+    ..onDispose(() {
+      lifecycle.dispose();
+      runner.stop();
+    });
   unawaited(runner.sync());
   return runner;
 }
@@ -87,6 +96,7 @@ class FlavourRunner {
   /// Bumped by [stop]: jobs from before it are dropped.
   int _epoch = 0;
   bool _pumping = false;
+  bool _paused = false;
   Completer<void>? _yield;
 
   /// Brings the queue in step with the career: stops on a new, abandoned or
@@ -158,6 +168,21 @@ class FlavourRunner {
     _yieldNow();
   }
 
+  /// Gives up the call in flight (asked again on [resume]) and starts
+  /// nothing until [resume]: the app is hidden, and the model's memory and
+  /// battery are the player's when they come back.
+  void pause() {
+    _paused = true;
+    _yieldNow();
+  }
+
+  /// Picks up where [pause] left off.
+  void resume() {
+    if (!_paused) return;
+    _paused = false;
+    unawaited(sync());
+  }
+
   void _yieldNow() {
     final y = _yield;
     if (y != null && !y.isCompleted) y.complete();
@@ -168,7 +193,7 @@ class FlavourRunner {
     _pumping = true;
     try {
       while (_queue.isNotEmpty) {
-        if (aiStatus() != AiStatus.ready) return;
+        if (_paused || aiStatus() != AiStatus.ready) return;
         // A meeting is the player's time with the model; [sync] starts
         // again once it closes.
         if ((await career.loaded)?.meeting != null) return;
@@ -190,8 +215,8 @@ class FlavourRunner {
           _yield = null;
         }
         if (yielded.isCompleted) {
-          // A meeting opened or a turn started (asked again once it is
-          // over), or [stop] ran.
+          // A meeting opened, a turn started or the app was hidden (asked
+          // again once it is over), or [stop] ran.
           if (job.epoch == _epoch) _queue.addFirst(job);
           continue;
         }

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/ai/llm_client.dart';
@@ -107,6 +108,7 @@ Future<CareerState> _newCareer(ProviderContainer c) async {
 }
 
 void main() {
+  final binding = TestWidgetsFlutterBinding.ensureInitialized();
   final pack = loadFixturePack();
 
   test('re-voiced bios are stored for every councillor', () async {
@@ -376,6 +378,76 @@ void main() {
 
     await n.dispatch(const PlayerAction.move(Move.leave()));
     await runner.sync();
+    await _settle();
+    final store = c.read(dialogueProvider).requireValue;
+    for (final ch in _councillors(s)) {
+      expect(store[bioKey(ch.id)], 'Reworded. ${ch.bio}');
+    }
+  });
+
+  test('flavour pauses while paused and picks up again on resume', () async {
+    final c = _container(MemorySaveStore(), pack);
+    addTearDown(c.dispose);
+    final s = await _newCareer(c);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    final llm = _FlavourLlm()..gate = Completer<void>();
+    final runner = _runner(c, llm, pack, TurnGate());
+    addTearDown(runner.stop);
+
+    await runner.sync();
+    await _settle();
+    expect(llm.requests, hasLength(1));
+
+    runner.pause();
+    await _settle();
+    expect(llm.cancelled, 1, reason: 'the call in flight is given up');
+    llm.gate!.complete();
+    await runner.sync();
+    await _settle();
+    expect(llm.requests, hasLength(1), reason: 'nothing starts while paused');
+    expect(c.read(dialogueProvider).requireValue.lines, isEmpty);
+
+    runner.resume();
+    await _settle();
+    final store = c.read(dialogueProvider).requireValue;
+    for (final ch in _councillors(s)) {
+      expect(store[bioKey(ch.id)], 'Reworded. ${ch.bio}');
+    }
+  });
+
+  test('the app runner pauses while the app is hidden', () async {
+    final llm = _FlavourLlm()..gate = Completer<void>();
+    final c = ProviderContainer(
+      overrides: [
+        contentPackProvider.overrideWith((ref) async => pack),
+        saveRepositoryProvider.overrideWith(
+          (ref) async => SaveRepository(MemorySaveStore()),
+        ),
+        flavourLlmProvider.overrideWithValue(llm),
+      ],
+    );
+    addTearDown(c.dispose);
+    addTearDown(
+      () => binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed),
+    );
+    final s = await _newCareer(c);
+    await c.read(flavourRunnerProvider.future);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    await _settle();
+    expect(llm.requests, hasLength(1));
+
+    binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    await _settle();
+    expect(llm.cancelled, 1);
+    llm.gate!.complete();
+    await _settle();
+    expect(llm.requests, hasLength(1));
+
+    binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await _settle();
     final store = c.read(dialogueProvider).requireValue;
     for (final ch in _councillors(s)) {
