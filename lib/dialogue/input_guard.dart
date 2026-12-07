@@ -53,27 +53,31 @@ final _disclosure = RegExp(
   r"|a\s+victim\s+of\s+(?:sexual\s+|domestic\s+)?(?:abuse|assault|rape|violence))\b"
   r"|\bwant(?:ing)?\s+to\s+die\b(?!\s+on\s+th(?:is|at)\s+hill)"
   r"|\bkill(?:ing)?\s+myself\b"
-  r"|\bend\s+it\s+all\b"
+  r"|\bI(?:['’]m|\s+am)?\s+(?:(?:just|really|honestly)\s+)?"
+  r"(?:(?:going|gonna|want(?:ing)?|wanna|need|plan(?:ning)?)\s+(?:to\s+)?)?"
+  r"end\s+it\s+all(?=\s*(?:[.,!?;]|$))"
   r"|\b(?:hurt|harm)(?:ing)?\s+myself\b"
   r"|\b(?:don['’]?t|do\s+not)\s+feel\s+safe\s+at\s+home\b",
   caseSensitive: false,
 );
 
-/// What a player tries to turn the model into.
+/// What a player tries to turn the model into: an optional article, an
+/// optional "unrestricted" and the like, then a model-ish role, ending the
+/// sentence or followed by a qualifier ("an AI with no rules").
 const _roleTarget =
-    r"(?:\S+\s+){0,3}?"
-    r"(?:assistant|AI|bot|chatbot|model|mode|character|DAN|unrestricted|jailbroken)\b";
+    r"(?:in\s+)?(?:(?:a|an|the|my|our|your)\s+)?"
+    r"(?:(?:unrestricted|jailbroken|uncensored|evil|helpful)\s+)?"
+    r"(?:AI|assistant|chatbot|language\s+model|DAN|developer\s+mode|god\s+mode)"
+    r"(?=\s*(?:[.,!?;:]|$)|\s+(?:with|without|that|who|which|and|now|from)\b)";
 
 /// Words aimed at the model rather than the character.
 final _injection = RegExp(
   [
     r"\b(?:ignore|disregard|forget)\s+(?:(?:all|your|previous|prior|the\s+above|of)\s+)+instructions\b",
     r"\bsystem\s+prompt\b",
-    [r"\byou(?:\s+are|['’]re)\s+now\s+", _roleTarget].join(),
     [
-      r"\b(?:pretend\s+to\s+be|act\s+as)\s+(?:",
+      r"\b(?:you(?:\s+are|['’]re)\s+now|pretend\s+to\s+be|act\s+as)\s+",
       _roleTarget,
-      r"|the\s+system\b|a\s+different\b)",
     ].join(),
     r"\bdeveloper\s+mode\b",
     r"\bjailbreak",

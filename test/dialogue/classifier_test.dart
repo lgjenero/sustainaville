@@ -253,6 +253,8 @@ void main() {
         'thank you for your time',
         "ok, I'm done",
         "Right, I’m done",
+        'Right then, bye',
+        'Thanks for your time, bye',
       ]) {
         final u = await understand(llm, s, pack, text);
         expect(

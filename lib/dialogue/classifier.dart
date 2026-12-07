@@ -38,16 +38,16 @@ final class OutOfLineSpeech extends Understanding {
 }
 
 /// Leaving the meeting, as the whole utterance: optional filler, a
-/// farewell, then optional "then", "for now" or thanks.
+/// farewell, then optional "then", "for now", thanks or "bye".
 final _goodbye = RegExp(
-  r"^(?:(?:ok(?:ay)?|right|well|fine|alright|thanks|thank\s+you|cheers)[\s,.!]+)*"
+  r"^(?:(?:ok(?:ay)?|right|well|fine|alright|then|thanks|thank\s+you|cheers)[\s,.!]+)*"
   r"(?:good\s*bye|bye(?:\s+bye)?"
   r"|see\s+you(?:\s+(?:later|soon|around))?"
   r"|I(?:['’]ll|\s+will)\s+(?:go|leave)(?:\s+now)?"
   r"|that['’]?s\s+all"
   r"|thanks?(?:\s+you)?\s+for\s+your\s+time"
   r"|I(?:['’]m|\s+am)\s+done)"
-  r"(?:[\s,.!]+(?:then|for\s+now|thanks|thank\s+you|cheers))*[\s,.!]*$",
+  r"(?:[\s,.!]+(?:then|for\s+now|thanks|thank\s+you|cheers|good\s*bye|bye))*[\s,.!]*$",
   caseSensitive: false,
 );
 
