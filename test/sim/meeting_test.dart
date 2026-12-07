@@ -279,6 +279,18 @@ void main() {
     expect(r.state.log.last.kind, LogKind.riderAdded);
   });
 
+  test("riders aren't offered when the player can't pay for them", () {
+    final price = PriceDef(kind: 'rider', riderClauseId: rider.id);
+    final broke = setup(price: price, money: rider.budgetCost - 1);
+    expect(legalMoves(broke, pack).whereType<MoveOfferRider>(), isEmpty);
+    expect(
+      () => applyMove(broke, pack, Move.offerRider(rider.id)),
+      throwsArgumentError,
+    );
+    final exact = setup(price: price, money: rider.budgetCost);
+    expect(legalMoves(exact, pack), contains(Move.offerRider(rider.id)));
+  });
+
   test('promising a favour creates an IOU owed by the player', () {
     final s = setup(agenda: {'jobs': 2, 'nature': 1});
     final r = applyMove(s, pack, const Move.promiseFavour());

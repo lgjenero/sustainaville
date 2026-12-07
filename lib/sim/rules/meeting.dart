@@ -62,7 +62,8 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
       for (final id in _addPool(s, c)) Move.addClause(id),
     if (ch.price.kind == 'rider' &&
         ch.price.riderClauseId != null &&
-        !bill.riderClauseIds.contains(ch.price.riderClauseId))
+        !bill.riderClauseIds.contains(ch.price.riderClauseId) &&
+        s.resources.money >= c.clause(ch.price.riderClauseId!).budgetCost)
       Move.offerRider(ch.price.riderClauseId!),
     for (final iou in s.ious)
       if (!iou.calledIn && iou.creditorId == 'player' && iou.debtorId == ch.id)
@@ -205,7 +206,7 @@ bool _isBad(String key) => const {
       slots['clause'] = clause.title;
       key = 'rider_accepted';
       bill = bill.copyWith(riderClauseIds: [...bill.riderClauseIds, clauseId]);
-      money = (money - clause.budgetCost).clamp(0, 1 << 30);
+      money -= clause.budgetCost;
       heat += t.heatRider;
       addEvidence(LogKind.riderAdded, 1);
       met();
