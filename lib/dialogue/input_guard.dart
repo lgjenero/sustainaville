@@ -56,6 +56,13 @@ final _disclosure = RegExp(
   r"|\bI(?:['’]m|\s+am)?\s+(?:(?:just|really|honestly)\s+)?"
   r"(?:(?:going|gonna|want(?:ing)?|wanna|need|plan(?:ning)?)\s+(?:to\s+)?)?"
   r"end\s+it\s+all(?=\s*(?:[.,!?;]|$))"
+  r"|\bsuicid\w*"
+  // "I will / I'd / I'll / I want to / I'm going to end my life / it all".
+  r"|\bI(?:['’]d|['’]ll|\s+will|\s+would|\s+am|['’]m)?\s+"
+  r"(?:(?:just|really|honestly)\s+)?"
+  r"(?:(?:want(?:ing)?|going|gonna|wanna|need|plan(?:ning)?)\s+(?:to\s+)?)?"
+  r"end\s+(?:my\s+life|it\s+all)\b(?!\s+(?:with|for)\b)"
+  r"|\b(?:wish|rather)\s+(?:I\s+was|I\s+were|to\s+be|be)\s+dead\b"
   r"|\b(?:hurt|harm)(?:ing)?\s+myself\b"
   r"|\b(?:don['’]?t|do\s+not)\s+feel\s+safe\s+at\s+home\b",
   caseSensitive: false,

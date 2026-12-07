@@ -158,6 +158,29 @@ void main() {
     );
   });
 
+  test('suicidal phrasings beyond "end it all" are distress', () {
+    for (final s in [
+      'I feel suicidal',
+      'I want to end my life',
+      "I'm thinking about suicide",
+      'I will end it all',
+      "I'd end it all tonight",
+      'I wish I was dead',
+      "I'll end my life",
+      'I would rather be dead',
+      'I am going to end my life',
+    ]) {
+      expect(guardInput(s), isA<InputDistress>(), reason: s);
+    }
+    for (final s in [
+      "let's end it all with a vote",
+      'This scheme will end it all for the high street',
+      'the end of my life savings went on rent',
+    ]) {
+      expect(guardInput(s), isA<InputPass>(), reason: s);
+    }
+  });
+
   test('civic uses of sensitive words pass', () {
     for (final s in [
       'Fund the sexual health clinic',
