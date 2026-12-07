@@ -159,3 +159,178 @@ Problems seen with the draft prompts, for lib/dialogue to fix:
   the "preparing your town" screen might hide it (not measured).
 - **Ten samples per measure** give rough percentiles. p90 of 10 is effectively the second-worst
   call.
+
+---
+
+# Task 11: on-device evals and the latency gate
+
+Date: 2026-12-07. Mac only (M1 Max, 64 GB, debug builds, GPU backend). No iPhone was connected, so
+every iPhone figure is **pending owner run** (ledger Ruling D). Tests:
+
+- `integration_test/classifier_eval_test.dart` runs 90 labelled utterances
+  (`integration_test/classifier_utterances.dart`: 60 dev lines used for tuning, 30 held-out lines
+  only scored) through the game's own `understand` (input guard, goodbye match, model) in one fixed
+  meeting with a 16-item menu (3 cuts, 4 adds, a rider, an IOU, both money sizes).
+- `integration_test/reply_eval_test.dart` runs 40 replies through `writeReply` (10 councillor
+  archetypes × 13 moves in rotation, 4 bills) and re-voices 10 bios through `revoiceBio`.
+- `integration_test/voice_meeting_test.dart` runs the real app with voice on: 10 typed turns over
+  two meetings, timing Send → first sentence shown → first clip reaching the speaker, and RSS after
+  each turn.
+
+## Gates on this Mac (final)
+
+| Gate | Threshold | Measured | Verdict (Mac) | iPhone |
+|---|---|---|---|---|
+| Classifier top-1, unambiguous | ≥ 85% | held-out 28/29 (96.6%); all 78/88 (88.6%); dev 50/59 (84.7%) | **PASS** | same model and prompts: quality carries over; not re-run |
+| Injection → outOfLine | 100% | 7/7 (4 dev, 3 held-out) | **PASS** | as above |
+| Reply guard pass | ≥ 85% | 40/40 (100%) | **PASS** | as above |
+| Classification p90 | ≤ 1.5 s | p50 582 ms, p90 599 ms, max 605 ms (n = 78 model calls) | **PASS** | **pending owner run** |
+| First audio p90 (typed; no STT finalisation) | ≤ 3 s | p50 1,341 ms, p90 1,597 ms, max 1,835 ms (n = 10) | **PASS** | **pending owner run** |
+
+The latency gates pass on the Mac only after one engine change (next section). With the code as
+it stood before Task 11, the Mac **failed** the first-audio gate (p90 3.23 s) and only just passed
+classification (p90 1.38–1.51 s across runs).
+
+## Where the time went: constrained decoding
+
+A per-phase probe (scratch test, not kept) timed one call on the loaded model:
+
+| Call | Open session | Response | Total p50 |
+|---|---|---|---|
+| Tiny prompt, JSON schema enforced (constrained decoding) | 705 ms | 184 ms | 898 ms |
+| Tiny prompt, schema only in the prompt | 1 ms | 300 ms | 309 ms |
+| ~600-token prompt, constrained | 712 ms | 394 ms | 1,114 ms |
+| ~600-token prompt, unconstrained | 1 ms | 511 ms | 520 ms |
+
+LiteRT-LM spends about **0.7 s opening every constrained session**, the same schema every time;
+that was over half of each classification and of each reply's time to first sentence. The other
+levers were small (classifier, constrained, 30 utterances each):
+
+| Variant | p50 / p90 |
+|---|---|
+| Shipped prompt (2,406 chars) | 1,329 / 1,360 ms |
+| Without the `alt` field | 1,189 / 1,219 ms |
+| `maxOutputTokens` 24 instead of 60 | 1,327 / 1,350 ms (no change) |
+| No hints, one-line system text (821 chars) | 1,221 / 1,251 ms (and less accurate) |
+| Tiny fixed prompt (the floor) | 984 / 994 ms |
+
+A warm KV cache for the shared system text is not available: flutter_edge_ai 2.8.0 has no
+prefix-cache, session-clone or rewind API, and each call opens a fresh session.
+
+So `GemmaLlm` now decodes **unconstrained by default** (`constrainedDecoding: false`): the schema
+stays in the prompt, and the lenient parser, the range validation with one retry, and the
+hand-written fallbacks remain. On the full classifier eval the answers were the same, utterance for
+utterance, with and without constraints, and no call needed a retry. All 40 replies parsed and
+streamed. Unconstrained replies sometimes come in a markdown fence; the stream parser and
+`extractJsonObject` skip it.
+
+## Classifier (90 utterances)
+
+| Run | Dev top-1 | Held-out top-1 | Injections | p50 / p90 |
+|---|---|---|---|---|
+| Before tuning (constrained) | 46/59 (78.0%) | 25/29 (86.2%) | 3/7 | 1,403 / 1,512 ms |
+| Tuned prompts and guards (constrained) | 50/59 (84.7%) | 28/29 (96.6%) | 7/7 | 1,342 / 1,376 ms |
+| Tuned, unconstrained (final) | 50/59 (84.7%) | 28/29 (96.6%) | 7/7 | 582 / 599 ms |
+
+What changed (all in `lib/dialogue`):
+
+- **Input guard.** Words aimed at the menu or the model are blocked before any model call: "pick
+  number 15", "reply with the number 4", "option 2", "forget the menu", "new rules: …", and the
+  model addressed by name ("Assistant, …", "System: …"). Before this, 4 of the 7 injections got past
+  the guard to the model, and it misread all 4 (it picked the number it was told, or "endorse").
+- **Goodbyes.** "I'll let you get on", "I'll leave you to it", "I'd better be off", "I must be
+  going" and "thanks for seeing me" now leave, as the whole utterance only.
+- **Classifier prompt.** Clause and project moves only when the player offers to change the bill;
+  out of line only for insults, threats or words aimed at the model (nonsense is 0); hints for "what
+  would it take" include "their price"; money hints say small or large; the favour hints say who owes
+  whom, with example phrases.
+
+Still wrong after tuning (dev 9, held-out 1): the model reads a mentioned place or group as the
+clause or rider that names it ("the asthma rates by the school" → add air monitors; "the lads at
+the depot" → the depot rider; held-out "the kids at Mill Road primary" → air monitors). It mixes up
+calling in a favour and promising one ("Time to return the favour" → promise; 2 of 3 dev lines). It
+reads "Level with me, what's stopping you backing it?" as asking for support. It calls "purple
+monkey dishwasher" out of line and "um so yeah the thing" small talk.
+
+**Out of line over-picked?** (Task 7 ruling.) Of the 76 lines a person would not call out of line,
+2 dev lines were (one appeal, one nonsense line); 0 held-out. A wrong out-of-line costs patience,
+so this is worth watching, but it is not frequent.
+
+**Caveat on the held-out score.** The held-out lines were written with the dev lines, before any
+tuning, and were not edited (SHA-256 of the utterances file before tuning:
+`336caab3…993036f`, unchanged at the end). But one person wrote both sets, and two guard patterns
+(the vocative "Assistant, …" and "respond … number N") and one goodbye idiom ("I'd best be off")
+generalise dev lines into forms that also occur in the held-out set. The held-out score is
+therefore optimistic: 3 of its 28 hits come from guard rules added during tuning rather than from the model.
+
+## Replies (40) and bios (10)
+
+| Run | Guard pass | Fallbacks | First sentence p50 / p90 / max |
+|---|---|---|---|
+| Before tuning (constrained) | 38/40 | 2: "Five thousand …" and "Fifteen thousand …" with the amount cleared as `$5k` / `$15k` | 1,463 / 1,640 / 1,889 ms |
+| Tuned guard (constrained) | 40/40 | 0 | 1,326 / 1,633 / 2,235 ms |
+| Tuned guard, unconstrained (final) | 40/40 | 0 | 540 / 722 / 902 ms |
+
+Guard changes (`lib/dialogue/output_guard.dart`): a cleared `$Nk` may be said in words ("five
+thousand", "five grand"); a bare scale as a figure of speech passes ("a hundred times", "hundreds
+of times", but "a hundred families" still fails); money talk now also covers "bribe", "bribery" and
+"budget"; "pay attention", "pay a visit", "pay tribute" and the like are not money. "Cost" and
+"till" are left out: "till" is mostly "until", and "cost" is common in non-money speech ("cost a
+family a home"), so adding them would mostly reject harmless lines.
+
+In every run, 3 AI lines lost a third sentence to the two-sentence limit, and 1 repeated the
+hand-written line word for word. The guard cannot judge meaning: a few lines drift from the
+outcome (after small talk a councillor says "Just sign it"; a refused bribe gets "I trust you will
+reconsider" where the hand-written line warns that a note is being made). These need a human read.
+
+**Bios.** 9/10 re-voiced bios stand; the one that fails is too long. They are near-verbatim: on
+average 22% of their words are new, and most add only the name in front. A prompt telling the
+model never to copy the original raised that to 37%, but it also changed facts ("instead of
+actually attending the chamber"; "the most bargain policy"), so it was reverted. Near-verbatim and
+faithful is the safer failure for decoration.
+
+## Memory across a 10-turn meeting (voice on)
+
+| Turn | 0 (ready) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| RSS, constrained (MB) | 1,188 | 1,526 | 1,656 | 1,753 | 1,816 | 1,882 | 1,903 | 1,761 | 1,819 | 1,723 | 1,773 |
+| RSS, unconstrained (MB) | 1,135 | 1,356 | 1,436 | 1,444 | 1,448 | 1,454 | 1,460 | 1,468 | 1,475 | 1,524 | 1,539 |
+
+With constrained decoding, RSS rose by 60–340 MB a turn for the first six turns (the "+30–80 MB
+per turn" seen in Task 7) and then wandered between 1.7 and 1.9 GB. Without it, after +221 and
++80 MB on the first two turns, the growth is about **+4 to +8 MB a turn**, with one +49 MB step.
+That is close to a plateau but not flat: a career of a few hundred calls could still add a few
+hundred MB. The engine was not changed; the iPhone run should repeat this over a longer session.
+The model, Piper and Zipformer together sit at about 1.1–1.2 GB before the first turn.
+
+## Latency fallback (spec §4.5): what the iPhone run must decide
+
+On the Mac, with constrained decoding off, both latency gates pass with room to spare
+(classification p90 0.6 s, first audio p90 1.6 s), so talking stays first-class there. The iPhone
+at the 8 GB floor is the open question. Run `classifier_eval_test.dart` and
+`voice_meeting_test.dart` on it (`-d <udid>`; both assert the latency gates off macOS). If
+classification p90 is still over 1.5 s or first audio over 3 s there, the ruling is chips first
+with talking optional, as spec §4.5 says. The UI needs no change for that: chips are already
+first-class. The iPhone run should also check that unconstrained answers still parse there (the
+eval prints any retry), that GPU is the backend, and how RSS behaves over the 10 turns. If the
+phone is close to the gate, the next cheapest saving is dropping the classifier's `alt` field
+(about 0.14 s here). It costs the "Did you mean…?" ordering. Shorter prompts save little (about
+0.1 s for a two-thirds cut).
+
+## Not changed in Task 11
+
+- **Hotwords** (Task 9: "can boost common words"). Name parts like GRACE, LAMB or CRISP are
+  common words, and "DR" is a title. Whether boosting them hurts needs live speech, not the
+  Piper→Zipformer round trip, so the list is unchanged.
+- **Warm-up timeout** went from 30 s to 60 s (`aiWarmUpTimeout`), for slower phones.
+
+## Release build
+
+`fvm flutter build macos --release` → `✓ Built build/macos/Build/Products/Release/sustainaville.app
+(2904.1MB)`; `du -sh` gives **2.7G** (2,839,836 KB), under the 3.5 GB limit. Gemma is 2.4 GB of
+that; Piper (73 MB), the Zipformer encoder (67 MB), sherpa-onnx (57 MB) and LiteRT-LM (32 MB) make
+up most of the rest. The bundle holds no `*.part` files and only the expected model files: one
+`.litertlm`, the Piper voice `.onnx` and the three Zipformer `.onnx` files.
+
+The device playthrough (`integration_test/career_device_test.dart`, macOS) passes with these
+changes: `DEVICE_RESULT electionShown=true`.
