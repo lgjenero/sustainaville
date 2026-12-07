@@ -107,6 +107,22 @@ void main() {
 
   group('writeReply', () {
     test(
+      'unconstrained prose instead of JSON falls back to the gist',
+      () async {
+        for (final raw in [
+          '```\nFine, Councillor. I will back it.\n```',
+          'Reply: Fine, Councillor. I will back it.',
+          'reply: "Fine," she says, \'and that is that.\'',
+          'He said "no {reply} " and left. Then: "reply": "x"',
+        ]) {
+          final r = await _write(_ScriptedLlm([raw]), cut.facts);
+          expect(r.line, cut.exchange.line, reason: raw);
+          expect(r.said, [cut.exchange.line], reason: raw);
+        }
+      },
+    );
+
+    test(
       'reply naming an uncleared person falls back to the hand-written line',
       () async {
         for (final bad in [

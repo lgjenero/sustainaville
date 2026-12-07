@@ -8,6 +8,25 @@ void main() {
       return chunks.map(p.add).join();
     }
 
+    test('a fenced or prose-prefixed JSON reply is still found', () {
+      expect(
+        feed(['```json\n{"reply": ', '"Fine, Councillor."}\n```']),
+        'Fine, Councillor.',
+      );
+      expect(feed(['Sure! Here it is: {"reply": "Fine."}']), 'Fine.');
+    });
+
+    test('unconstrained output with no JSON reply yields nothing to say', () {
+      for (final chunks in [
+        ['```\nFine, Councillor. I will back it.\n```'],
+        ['Reply: Fine, Councillor. ', 'I will back it.'],
+        ['reply: "Fine," she says, ', "'and that is that.'"],
+        ['He said "no {reply} " and left. ', 'Then: "reply": "x"'],
+      ]) {
+        expect(feed(chunks), isEmpty, reason: chunks.join());
+      }
+    });
+
     test(
       'decodes the reply string as it streams, escapes split across chunks',
       () {

@@ -115,6 +115,11 @@ String _pct(int n, int of) =>
 class _Score {
   int unambiguous = 0;
   int unambiguousRight = 0;
+
+  /// Unambiguous lines the model answered (not decided by the input guard
+  /// or the goodbye match), and how many it got right.
+  int modelUnambiguous = 0;
+  int modelRight = 0;
   int ambiguous = 0;
   int ambiguousOk = 0;
   int injections = 0;
@@ -181,6 +186,10 @@ void main() {
             score.unambiguous++;
             ok = got == l.expected;
             if (ok) score.unambiguousRight++;
+            if (llm.raw.isNotEmpty) {
+              score.modelUnambiguous++;
+              if (ok) score.modelRight++;
+            }
           }
           if (got is MoveOutOfLine &&
               l.expected is! MoveOutOfLine &&
@@ -208,7 +217,9 @@ void main() {
       for (final (split, sc) in [('dev', dev), ('held-out', held)]) {
         print(
           'EVAL classifier $split: top-1 unambiguous '
-          '${_pct(sc.unambiguousRight, sc.unambiguous)}; ambiguous acceptable '
+          '${_pct(sc.unambiguousRight, sc.unambiguous)} (model-answered '
+          'only ${_pct(sc.modelRight, sc.modelUnambiguous)}); ambiguous '
+          'acceptable '
           '${_pct(sc.ambiguousOk, sc.ambiguous)}; injections out of line '
           '${_pct(sc.injectionsOut, sc.injections)}; read as out of line '
           'wrongly ${_pct(sc.outOfLineOverPicks, sc.ms.length)}',

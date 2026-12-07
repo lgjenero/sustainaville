@@ -1,7 +1,9 @@
-// On-device reply eval: 40 character replies across councillor archetypes
-// and move outcomes, written by the real Gemma 4 E2B through the game's own
-// `writeReply` (prompt, stream, output guard, hand-written fallback). Also
-// re-voices ten bios through `revoiceBio` and reports how many stand.
+// On-device reply eval: 40 character replies through a move rotation across
+// every archetype a career draws, plus forced states for endorsement given,
+// a cut and an add that meet the price, and meetings ending on patience.
+// Written by the real Gemma 4 E2B through the game's own `writeReply`
+// (prompt, stream, output guard, hand-written fallback). Also re-voices ten
+// councillors' bios through `revoiceBio` and reports how many stand.
 //
 //   fvm flutter test integration_test/reply_eval_test.dart -d macos
 //
@@ -30,7 +32,9 @@ import 'package:sustainaville/sim/rules/run_generator.dart';
 /// Gate (Task 11): replies that pass the output guard, not the hand-written
 /// fallback.
 const double replyGuardGate = 0.85;
-const int replyCount = 40;
+
+/// Replies through the move rotation; forced-state cases come on top.
+const int rotatedReplies = 40;
 
 const _contentFiles = [
   'archetypes',
@@ -59,12 +63,11 @@ const _bills = [
   'compact_town',
 ];
 
-/// The case moves, in rotation; a move the meeting does not allow becomes
-/// "make the case".
-List<Move> _moves(CareerState s, ContentPack c) {
+/// The case moves, in rotation. A move [s] does not offer (no rider price,
+/// say) is null: the case is substituted and counted.
+List<Move?> _moves(CareerState s, ContentPack c) {
   final legal = legalMoves(s, c);
-  Move first<T extends Move>() =>
-      legal.whereType<T>().firstOrNull ?? const Move.appeal();
+  Move? first<T extends Move>() => legal.whereType<T>().firstOrNull;
   return [
     const Move.appeal(),
     const Move.rapport(),
@@ -82,19 +85,146 @@ List<Move> _moves(CareerState s, ContentPack c) {
   ];
 }
 
-/// Ten councillors of different archetypes from the first careers.
+/// One character of each archetype the careers draw (councillors, the
+/// chief of staff, the reporter, the donors), from the first careers.
 List<(CareerState, SimCharacter)> _cast(ContentPack c) {
   final seen = <String>{};
   final out = <(CareerState, SimCharacter)>[];
-  for (var seed = 1; out.length < 10 && seed < 50; seed++) {
+  for (var seed = 1; seed < 60; seed++) {
     final s = generateCareer(content: c, seed: seed);
     for (final ch in s.characters) {
-      if (ch.role != 'councillor' || !seen.add(ch.archetypeId)) continue;
+      if (ch.id == s.playerId || !seen.add(ch.archetypeId)) continue;
       out.add((s, ch));
-      if (out.length == 10) break;
     }
   }
   return out;
+}
+
+/// One reply to write: the state before the move, the move, and the outcome
+/// a forced case must produce.
+typedef _Case = ({
+  String label,
+  CareerState before,
+  Move move,
+  String? wantOutcome,
+});
+
+SimCharacter _speaker(CareerState s) =>
+    s.characters.firstWhere((x) => x.id == s.meeting!.characterId);
+
+CareerState _edit(CareerState s, SimCharacter Function(SimCharacter) f) =>
+    s.copyWith(
+      characters: [
+        for (final x in s.characters) x.id == s.meeting!.characterId ? f(x) : x,
+      ],
+    );
+
+/// [open] after one round of small talk, the history every case shows.
+CareerState _afterSmallTalk(CareerState open, ContentPack c) {
+  final s = applyMove(open, c, const Move.rapport()).state;
+  if (s.meeting == null) fail('meeting ended after small talk');
+  return s;
+}
+
+/// [rotated] cases through the move rotation, then forced states for
+/// outcomes the rotation rarely reaches: endorsement given, a cut and an
+/// add that meet the price, and meetings that end on patience. [substituted]
+/// collects rotation moves the meeting did not offer (made "make the case").
+List<_Case> _cases(
+  ContentPack c,
+  List<(CareerState, SimCharacter)> cast,
+  List<String> substituted, {
+  int rotated = rotatedReplies,
+}) {
+  final cases = <_Case>[];
+  for (var i = 0; i < rotated; i++) {
+    final (base, ch) = cast[i % cast.length];
+    final open = _meeting(base, ch, c, _bills[i % _bills.length]);
+    final caseMove = _moves(open, c)[i % 13];
+    final before = caseMove is MoveRapport ? open : _afterSmallTalk(open, c);
+    var move = caseMove;
+    if (move == null || !legalMoves(before, c).contains(move)) {
+      substituted.add('#$i ${ch.archetypeId} rotation slot ${i % 13}');
+      move = const Move.appeal();
+    }
+    cases.add((
+      label: 'rotation',
+      before: before,
+      move: move,
+      wantOutcome: null,
+    ));
+  }
+
+  (CareerState, SimCharacter) pick(int k) => cast[k % cast.length];
+  for (var k = 0; k < 2; k++) {
+    final (base, ch) = pick(k * 7);
+    final open = _meeting(base, ch, c, _bills[k]);
+    final before = _edit(
+      _afterSmallTalk(open, c),
+      (x) => x.copyWith(trust: c.tunables.endorsementTrust),
+    );
+    cases.add((
+      label: 'forced support',
+      before: before,
+      move: const Move.askSupport(),
+      wantOutcome: 'support_given',
+    ));
+  }
+  {
+    final (base, ch) = pick(3);
+    final open = _meeting(base, ch, c, _bills[0]);
+    final id = open.currentBill!.clauseIds.first;
+    final tag = c.clause(id).tags.entries.firstWhere((e) => e.value > 0).key;
+    final before = _edit(
+      _afterSmallTalk(open, c),
+      (x) => x.copyWith(
+        price: PriceDef(kind: 'cutClauseTag', tag: tag),
+      ),
+    );
+    cases.add((
+      label: 'forced cut',
+      before: before,
+      move: Move.cutClause(id),
+      wantOutcome: 'cut_pleased',
+    ));
+  }
+  {
+    final (base, ch) = pick(5);
+    final open = _meeting(base, ch, c, _bills[1]);
+    final add = legalMoves(open, c).whereType<MoveAddClause>().first;
+    final tag = c
+        .clause(add.clauseId)
+        .tags
+        .entries
+        .firstWhere((e) => e.value > 0)
+        .key;
+    final before = _edit(
+      _afterSmallTalk(open, c),
+      (x) => x.copyWith(
+        price: PriceDef(kind: 'addClauseTag', tag: tag),
+      ),
+    );
+    cases.add((
+      label: 'forced add',
+      before: before,
+      move: add,
+      wantOutcome: 'add_pleased',
+    ));
+  }
+  for (var k = 0; k < 2; k++) {
+    final (base, ch) = pick(k * 5 + 2);
+    final talked = _afterSmallTalk(_meeting(base, ch, c, _bills[k + 2]), c);
+    final before = talked.copyWith(
+      meeting: talked.meeting!.copyWith(patience: 1),
+    );
+    cases.add((
+      label: 'forced patience end',
+      before: before,
+      move: k == 0 ? const Move.outOfLine() : const Move.rapport(),
+      wantOutcome: null,
+    ));
+  }
+  return cases;
 }
 
 /// An open meeting with [ch] on [billId]; they owe the player a favour, the
@@ -168,7 +298,18 @@ void main() {
     await tester.runAsync(() async {
       final c = await _content();
       final cast = _cast(c);
-      expect(cast, hasLength(10));
+      final archetypes = {for (final (_, ch) in cast) ch.archetypeId};
+      print(
+        'EVAL reply cast: ${archetypes.length} archetypes: ${archetypes.join(', ')}',
+      );
+      expect(archetypes.length, greaterThanOrEqualTo(15));
+      final substituted = <String>[];
+      final cases = _cases(c, cast, substituted);
+      print(
+        'EVAL reply cases: ${cases.length}; rotation moves the meeting did '
+        'not offer, made "make the case": ${substituted.length}'
+        '${substituted.isEmpty ? '' : ' (${substituted.join('; ')})'}',
+      );
 
       await GemmaLlm.initializeEngine();
       final gemma = GemmaLlm();
@@ -183,22 +324,23 @@ void main() {
       var echoes = 0;
       final fallbacks = <String>[];
       final firstMs = <int>[];
-      for (var i = 0; i < replyCount; i++) {
-        final (base, ch) = cast[i ~/ 4];
-        final open = _meeting(base, ch, c, _bills[i % _bills.length]);
-        final caseMove = _moves(open, c)[i % 13];
-        // One earlier exchange for the history, unless the case is it.
-        final before = caseMove is MoveRapport
-            ? open
-            : applyMove(open, c, const Move.rapport()).state;
-        if (before.meeting == null) fail('meeting ended after small talk');
-        final move = legalMoves(before, c).contains(caseMove)
-            ? caseMove
-            : const Move.appeal();
+      final outcomes = <String, int>{};
+      for (final (i, k) in cases.indexed) {
+        final before = k.before;
+        final move = k.move;
+        final ch = _speaker(before);
         final after = applyMove(before, c, move).state;
         final earlier = before.meeting!.transcript;
-        final ex =
-            (after.meeting ?? after.lastMeeting)!.transcript[earlier.length];
+        final ended = after.meeting ?? after.lastMeeting!;
+        final ex = ended.transcript[earlier.length];
+        if (k.wantOutcome != null) {
+          expect(ex.outcomeKey, k.wantOutcome, reason: k.label);
+        }
+        if (k.label == 'forced patience end') {
+          expect(after.meeting, isNull, reason: 'the meeting ends');
+          expect(ended.transcript.last.outcomeKey, 'patience_out');
+        }
+        outcomes.update(ex.outcomeKey, (n) => n + 1, ifAbsent: () => 1);
         final facts = buildReplyFacts(before, after, c, ex);
 
         llm.raw.clear();
@@ -230,7 +372,7 @@ void main() {
           fallbacks.add('${ch.archetypeId}/${ex.outcomeKey}');
         }
         print(
-          'EVAL reply ${usedModel ? 'AI  ' : 'FALL'} #$i ${ch.name} '
+          'EVAL reply ${usedModel ? 'AI  ' : 'FALL'} #$i [${k.label}] ${ch.name} '
           '(${ch.archetypeId}) move=${move.toJson().values.join(':')} '
           'outcome=${ex.outcomeKey} first ${first}ms total ${total}ms\n'
           '  said: $line\n'
@@ -241,10 +383,11 @@ void main() {
       }
       final rss1 = ProcessInfo.currentRss;
 
-      final rate = modelLines / replyCount;
+      final rate = modelLines / cases.length;
       firstMs.sort();
       print(
-        'EVAL reply guard pass: ${_pct(modelLines, replyCount)}; '
+        'EVAL reply outcomes: $outcomes\n'
+        'EVAL reply guard pass: ${_pct(modelLines, cases.length)}; '
         'fallbacks ${fallbacks.length}: ${fallbacks.join(', ')}; '
         'AI lines cut short (a later sentence dropped): $cutShort; AI lines '
         'that repeat the hand-written line word for word: $echoes',
@@ -262,14 +405,18 @@ void main() {
         '${rate >= replyGuardGate ? 'PASS' : 'FAIL'}',
       );
       print(
-        'EVAL rss over $replyCount replies: ${rss0 ~/ (1024 * 1024)} -> '
+        'EVAL rss over ${cases.length} replies: ${rss0 ~/ (1024 * 1024)} -> '
         '${rss1 ~/ (1024 * 1024)} MB',
       );
 
       // Run-start flavour: the same ten characters' bios.
       var biosStood = 0;
       var newWordShare = 0.0;
-      for (final (_, ch) in cast) {
+      final bioCast = [
+        for (final (_, ch) in cast)
+          if (ch.role == 'councillor') ch,
+      ].take(10).toList();
+      for (final ch in bioCast) {
         final a = c.archetypes.firstWhere((x) => x.id == ch.archetypeId);
         llm.raw.clear();
         final bio = await revoiceBio(
@@ -291,7 +438,7 @@ void main() {
         );
       }
       print(
-        'EVAL bios standing: ${_pct(biosStood, cast.length)}; mean new-word '
+        'EVAL bios standing: ${_pct(biosStood, bioCast.length)}; mean new-word '
         'share of those ${biosStood == 0 ? 'n/a' : '${(100 * newWordShare / biosStood).toStringAsFixed(0)}%'}',
       );
 
