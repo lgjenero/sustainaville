@@ -367,18 +367,30 @@ void _validateTiers(ContentPack p, List<String> problems) {
     }
   }
 
-  final factionIds = p.factions.map((f) => f.id).toSet();
+  final factionById = {for (final f in p.factions) f.id: f};
   final partyIds = p.parties.map((x) => x.id).toSet();
   for (final d in p.donors) {
     final id = d.factionId;
-    if (id != null && !factionIds.contains(id)) {
+    if (id == null) continue;
+    final f = factionById[id];
+    if (f == null) {
       problems.add('Donor "${d.id}" references unknown faction "$id"');
+    } else if (!f.donorIds.contains(d.id)) {
+      problems.add(
+        'Donor "${d.id}" is in faction "$id" but not in its donorIds',
+      );
     }
   }
   for (final f in p.factions) {
     for (final id in f.donorIds) {
-      if (!donorById.containsKey(id)) {
+      final d = donorById[id];
+      if (d == null) {
         problems.add('Faction "${f.id}" references unknown donor "$id"');
+      } else if (d.factionId != f.id) {
+        problems.add(
+          'Faction "${f.id}" lists donor "$id" whose factionId is '
+          '"${d.factionId}"',
+        );
       }
     }
   }

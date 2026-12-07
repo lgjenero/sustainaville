@@ -569,4 +569,131 @@ void main() {
     final t = _pack().tunables;
     expect([t.weeksFor(1), t.weeksFor(2), t.weeksFor(3)], [4, 5, 6]);
   });
+
+  test('validator requires faction and donor links to agree', () {
+    final p = _pack();
+    final f = p.factions.first;
+    final d = p.donor(f.donorIds.first);
+    final unlisted = p.copyWith(
+      factions: [
+        f.copyWith(donorIds: f.donorIds.skip(1).toList()),
+        ...p.factions.skip(1),
+      ],
+    );
+    expect(
+      validateContent(unlisted).join('\n'),
+      contains('Donor "${d.id}" is in faction "${f.id}" but not in its'),
+    );
+    final unclaimed = p.copyWith(
+      donors: [
+        for (final x in p.donors)
+          x.id == d.id ? x.copyWith(factionId: null) : x,
+      ],
+    );
+    expect(
+      validateContent(unclaimed).join('\n'),
+      contains('Faction "${f.id}" lists donor "${d.id}"'),
+    );
+  });
+
+  test('validator rejects a tier with no faction donor', () {
+    final p = _pack();
+    final t3 = {for (final d in p.donorsFor(3)) d.id};
+    final bad = p.copyWith(
+      donors: [
+        for (final d in p.donors)
+          if (!t3.contains(d.id)) d,
+      ],
+      factions: [
+        for (final f in p.factions)
+          f.copyWith(
+            donorIds: [
+              for (final id in f.donorIds)
+                if (!t3.contains(id)) id,
+            ],
+          ),
+      ],
+    );
+    final problems = validateContent(bad).join('\n');
+    expect(problems, contains('Tier 3 needs at least 1 faction'));
+    expect(problems, isNot(contains('Tier 2 needs at least 1 faction')));
+  });
+
+  test('validator requires player and rival bills per tier', () {
+    final p = _pack();
+    ContentPack without(int tier, String sponsor) => p.copyWith(
+      bills: [
+        for (final b in p.bills)
+          if (!(b.tiers.contains(tier) && b.sponsor == sponsor)) b,
+      ],
+    );
+    expect(
+      validateContent(without(2, 'player')).join('\n'),
+      contains('Tier 2 needs at least 1 player bill'),
+    );
+    expect(
+      validateContent(without(3, 'rival')).join('\n'),
+      contains('Tier 3 needs at least 1 rival bill'),
+    );
+    expect(
+      validateContent(without(3, 'rival')).join('\n'),
+      isNot(contains('Tier 1 needs')),
+    );
+  });
+
+  test('validator requires an event per tier', () {
+    final p = _pack();
+    final bad = p.copyWith(
+      events: [
+        for (final e in p.events)
+          if (!e.tiers.contains(2)) e,
+      ],
+    );
+    final problems = validateContent(bad).join('\n');
+    expect(problems, contains('Tier 2 needs at least 1 event'));
+    expect(problems, isNot(contains('Tier 3 needs at least 1 event')));
+  });
+
+  test('validator requires a tier-3 moderator', () {
+    final p = _pack();
+    final bad = p.copyWith(
+      archetypes: [
+        for (final a in p.archetypes)
+          if (a.role != 'moderator') a,
+      ],
+    );
+    expect(
+      validateContent(bad).join('\n'),
+      contains('Tier 3 needs at least 1 moderator'),
+    );
+  });
+
+  test('loader rejects an old-shape or out-of-range world.json', () {
+    Matcher namesWorld = throwsA(
+      isA<FormatException>().having(
+        (e) => e.message,
+        'message',
+        contains('world.json'),
+      ),
+    );
+    final files = _load();
+    final world = jsonDecode(files['world.json']!) as Map<String, dynamic>;
+    final tiers = world['tiers'] as Map<String, dynamic>;
+
+    files['world.json'] = jsonEncode({
+      'tier1Start': tiers['1']['start'],
+      'tier1Target': tiers['1']['target'],
+    });
+    expect(() => parseContent(files), namesWorld);
+
+    files['world.json'] = jsonEncode({
+      'tiers': {...tiers, '4': tiers['1']},
+    });
+    expect(() => parseContent(files), namesWorld);
+
+    files['world.json'] = jsonEncode({
+      'tiers': {...tiers, 'x': tiers['1']},
+    });
+    expect(() => parseContent(files), namesWorld);
+  });
 }

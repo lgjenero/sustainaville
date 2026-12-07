@@ -49,9 +49,21 @@ ContentPack parseContent(Map<String, String> filesByName) {
     start: WorldStats.fromJson(w['start'] as Map<String, dynamic>),
     target: WorldStats.fromJson(w['target'] as Map<String, dynamic>),
   );
-  final worldTiers =
-      (read('world.json') as Map<String, dynamic>)['tiers']
-          as Map<String, dynamic>;
+  final worldJson = read('world.json');
+  final worldTiers = worldJson is Map<String, dynamic>
+      ? worldJson['tiers']
+      : null;
+  if (worldTiers is! Map<String, dynamic>) {
+    throw const FormatException(
+      'world.json must be {"tiers": {"1": {"start", "target"}, ...}}',
+    );
+  }
+  for (final key in worldTiers.keys) {
+    final tier = int.tryParse(key);
+    if (tier == null || tier < 1 || tier > 3) {
+      throw FormatException('world.json has tier key "$key"; must be 1..3');
+    }
+  }
   return ContentPack(
     archetypes: list('archetypes.json', Archetype.fromJson),
     clauses: list('clauses.json', ClauseDef.fromJson),
