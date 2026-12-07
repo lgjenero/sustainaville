@@ -50,3 +50,7 @@ env
 
 # FVM Version Cache
 .fvm/
+# On-device model binaries (fetched by tool/fetch_models.sh)
+assets/models/*.litertlm
+assets/voice/model/*.onnx
+assets/listen/model/*.onnx

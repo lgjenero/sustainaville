@@ -4,6 +4,8 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   audioplayers_windows
+  connectivity_plus
+  flutter_edge_ai
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

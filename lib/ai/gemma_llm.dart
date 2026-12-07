@@ -1,0 +1,141 @@
+/// On-device Gemma 4 E2B via flutter_edge_ai (the successor of flutter_gemma,
+/// as used by my-private-health-record) and its LiteRT-LM engine.
+///
+/// The model ships inside the app (`assets/models/`); the first launch copies
+/// it into app storage, after which it loads from there.
+library;
+
+import 'dart:async';
+import 'dart:developer';
+
+import 'package:flutter_edge_ai/flutter_edge_ai.dart';
+import 'package:flutter_edge_ai_litertlm/flutter_edge_ai_litertlm.dart';
+import 'package:sustainaville/ai/llm_client.dart';
+
+const String gemmaModelAssetPath = 'assets/models/gemma-4-E2B-it.litertlm';
+
+class GemmaLlm implements StreamingLlmClient {
+  GemmaLlm({this.maxTokens = 8192, this.preferredBackend = PreferredBackend.gpu});
+
+  /// Context window (prompt + reply). Interrogation prompts stay well below
+  /// this; the headroom keeps long conversations from hitting the limit.
+  final int maxTokens;
+  final PreferredBackend preferredBackend;
+
+  static bool _engineRegistered = false;
+
+  InferenceModel? _model;
+  Future<void>? _loading;
+  Future<void> _tail = Future<void>.value();
+
+  /// Registers the LiteRT-LM engine. Call once before anything else.
+  static Future<void> initializeEngine() async {
+    if (_engineRegistered) return;
+    await FlutterEdgeAi.initialize(inferenceEngines: const [LiteRtLmEngine()]);
+    _engineRegistered = true;
+  }
+
+  /// Copies the bundled model into app storage (skipped when already there)
+  /// and makes it the active model. [onProgress] receives 0.0–1.0.
+  Future<void> install({void Function(double progress)? onProgress}) async {
+    await initializeEngine();
+    await FlutterEdgeAi.installModel(
+      modelType: ModelType.gemma4,
+      fileType: ModelFileType.litertlm,
+    ).fromAsset(gemmaModelAssetPath).withProgress((percent) => onProgress?.call(percent / 100.0)).install();
+  }
+
+  /// Loads the model into memory (GPU first, CPU if the GPU path fails).
+  Future<void> load() => _loading ??= _load().whenComplete(() => _loading = null);
+
+  Future<void> _load() async {
+    if (_model != null) return;
+    try {
+      _model = await FlutterEdgeAi.getActiveModel(maxTokens: maxTokens, preferredBackend: preferredBackend);
+    } on Object catch (e) {
+      if (preferredBackend == PreferredBackend.cpu) rethrow;
+      log('Gemma GPU load failed (${e.runtimeType}); retrying on CPU');
+      _model = await FlutterEdgeAi.getActiveModel(maxTokens: maxTokens, preferredBackend: PreferredBackend.cpu);
+    }
+  }
+
+  @override
+  Future<String> generate(LlmRequest request) => _serialized(() async {
+    final session = await _openSession(request);
+    try {
+      return await session.getResponse();
+    } on StructuredOutputException catch (e) {
+      throw LlmException('structured output failed: ${e.runtimeType}');
+    } finally {
+      await session.close();
+    }
+  });
+
+  @override
+  Stream<String> generateStream(LlmRequest request) {
+    // Cancelling (a reply cut off by the output check) ends the session, so
+    // the model stops generating text nobody will hear.
+    var cancelled = false;
+    final controller = StreamController<String>(onCancel: () => cancelled = true);
+    _serialized(() async {
+      try {
+        final session = await _openSession(request);
+        try {
+          await for (final chunk in session.getResponseAsync()) {
+            if (cancelled) break;
+            controller.add(chunk);
+          }
+        } finally {
+          await session.close();
+        }
+      } on StructuredOutputException catch (e) {
+        controller.addError(LlmException('structured output failed: ${e.runtimeType}'));
+      } catch (e, s) {
+        controller.addError(e, s);
+      } finally {
+        await controller.close();
+      }
+    });
+    return controller.stream;
+  }
+
+  /// A session with [request]'s settings, its query already added.
+  Future<InferenceModelSession> _openSession(LlmRequest request) async {
+    await load();
+    final model = _model;
+    if (model == null) throw const LlmException('model not loaded');
+
+    final format = ResponseFormat.jsonSchema(request.jsonSchema);
+    // Constrained decoding where the engine supports it; otherwise the
+    // schema in the prompt plus lenient parsing does the job.
+    final constrained = model.refusalFor(format) == null;
+
+    final session = await model.openSession(
+      temperature: request.temperature,
+      randomSeed: request.seed,
+      systemInstruction: request.system,
+      maxOutputTokens: request.maxOutputTokens,
+      responseFormat: constrained ? format : null,
+    );
+    final prompt =
+        '${request.prompt}\n\n'
+        'Reply with ONLY one JSON object, no markdown, in this shape:\n'
+        '${describeSchema(request.jsonSchema)}';
+    await session.addQueryChunk(Message.text(text: prompt, isUser: true));
+    return session;
+  }
+
+  /// One inference at a time: the engine is not reentrant.
+  Future<T> _serialized<T>(Future<T> Function() action) {
+    final previous = _tail;
+    final done = Completer<void>();
+    _tail = done.future;
+    return previous.then((_) => action()).whenComplete(done.complete);
+  }
+
+  Future<void> close() async {
+    final model = _model;
+    _model = null;
+    await model?.close();
+  }
+}

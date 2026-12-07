@@ -2,28 +2,59 @@ PODS:
   - audioplayers_darwin (0.0.1):
     - Flutter
     - FlutterMacOS
+  - background_downloader (0.0.1):
+    - Flutter
+  - connectivity_plus (0.0.1):
+    - Flutter
   - Flutter (1.0.0)
+  - flutter_edge_ai (2.8.0):
+    - Flutter
   - integration_test (0.0.1):
     - Flutter
+  - large_file_handler (0.5.0):
+    - Flutter
+  - shared_preferences_foundation (0.0.1):
+    - Flutter
+    - FlutterMacOS
 
 DEPENDENCIES:
   - audioplayers_darwin (from `.symlinks/plugins/audioplayers_darwin/darwin`)
+  - background_downloader (from `.symlinks/plugins/background_downloader/ios`)
+  - connectivity_plus (from `.symlinks/plugins/connectivity_plus/ios`)
   - Flutter (from `Flutter`)
+  - flutter_edge_ai (from `.symlinks/plugins/flutter_edge_ai/ios`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
+  - large_file_handler (from `.symlinks/plugins/large_file_handler/ios`)
+  - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
 
 EXTERNAL SOURCES:
   audioplayers_darwin:
     :path: ".symlinks/plugins/audioplayers_darwin/darwin"
+  background_downloader:
+    :path: ".symlinks/plugins/background_downloader/ios"
+  connectivity_plus:
+    :path: ".symlinks/plugins/connectivity_plus/ios"
   Flutter:
     :path: Flutter
+  flutter_edge_ai:
+    :path: ".symlinks/plugins/flutter_edge_ai/ios"
   integration_test:
     :path: ".symlinks/plugins/integration_test/ios"
+  large_file_handler:
+    :path: ".symlinks/plugins/large_file_handler/ios"
+  shared_preferences_foundation:
+    :path: ".symlinks/plugins/shared_preferences_foundation/darwin"
 
 SPEC CHECKSUMS:
   audioplayers_darwin: 835ced6edd4c9fc8ebb0a7cc9e294a91d99917d5
+  background_downloader: b664d3ff27f7aaba1d1785637d45e356e79aa727
+  connectivity_plus: cb623214f4e1f6ef8fe7403d580fdad517d2f7dd
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+  flutter_edge_ai: 82fdea23e6892d60f501c72e8ef3eee3469029fb
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
+  large_file_handler: 0a9dfa3e7c1f2eececae5d2d938ad31be10250ae
+  shared_preferences_foundation: a7c3904f2dedb3701dd1903cb152ef5e7df92422
 
-PODFILE CHECKSUM: 978dd492a93a8ef4ec2dc2b3631de447af34068a
+PODFILE CHECKSUM: 1a013d0b4fc8b08fa31773d0edd5551d7805495c
 
 COCOAPODS: 1.17.0
