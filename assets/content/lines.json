@@ -181,10 +181,6 @@
         "Good riddance to {clause}. The river thanks you.",
         "Without {clause} this is nearly a bill I could be proud of."
       ],
-      "rider_accepted": [
-        "{clause} isn't pork. It's the only clause in here with a heartbeat.",
-        "Fine, attach {clause}. I'll tell myself it's for the otters."
-      ],
       "money_accepted": [
         "{amount} for the campaign? It's for the river, I'll keep telling myself.",
         "I hate that this is how it works. Give me the {amount}."
@@ -236,7 +232,7 @@
         "You're asking me to pay for your conscience out of my till."
       ],
       "cut_pleased": [
-        "No {clause}? Then my customers can still park, so it's a deal.",
+        "No {clause}? Then Market Row might see the year out. Deal.",
         "That's one less thing for the high street to survive."
       ],
       "rider_accepted": [
@@ -278,12 +274,20 @@
     },
     "town_doctor": {
       "appeal_good": [
-        "Fewer inhalers. That's the only metric I care about. Yes.",
+        "Fewer inhalers is the only metric I care about. Yes.",
         "I'll be honest: that would empty half my waiting room."
       ],
       "money_refused": [
         "I prescribe things for a living. Bribes aren't on the list.",
         "Put the {amount} away. I'd rather lose the vote than my licence."
+      ],
+      "appeal_bad": [
+        "Jobs? My patients can find new jobs. They can't find new lungs.",
+        "If it keeps one chimney smoking, I'm against it, and I don't need to read the rest."
+      ],
+      "cut_pleased": [
+        "Good. {clause} had a factory in it somewhere, I could smell it.",
+        "Without {clause} I can sign it with a clear conscience. Whose job it costs is not my department."
       ]
     },
     "local_reporter": {
@@ -294,6 +298,24 @@
       "money_refused": [
         "Did you just try to pay off the press? That's tomorrow's front page sorted.",
         "{amount}? I'll quote you on that."
+      ]
+    },
+    "climate_youth": {
+      "appeal_good": [
+        "Yes! Hold on, say that again, I want to clip it.",
+        "That's the energy. My followers are going to love this."
+      ],
+      "appeal_bad": [
+        "That's such a boomer take. No offence. Some offence.",
+        "Cool, I'll let the comments decide what they think of that."
+      ],
+      "rapport_good": [
+        "Okay, you're actually kind of fun. Can I tag you?",
+        "Selfie for the stream? It'll make you look relatable."
+      ],
+      "support_refused": [
+        "Endorse you? My audience would eat me alive.",
+        "I can't be seen with you until you've done something worth posting."
       ]
     }
   }

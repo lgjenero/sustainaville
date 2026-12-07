@@ -53,6 +53,15 @@ void main() {
       );
     }
     expect(councillors.where((a) => a.incorruptible), isNotEmpty);
+    // Anti-partisan rule: a green-side character has a dirty price too.
+    expect(
+      p.archetypes.where(
+        (a) =>
+            (a.agenda['nature'] ?? 0) >= 2 &&
+            a.prices.any((pr) => pr.kind == 'money' || pr.kind == 'rider'),
+      ),
+      isNotEmpty,
+    );
 
     expect(p.clauses.length, greaterThanOrEqualTo(30));
     expect(p.clauses.where((c) => c.isRider).length, greaterThanOrEqualTo(6));
@@ -79,7 +88,10 @@ void main() {
     expect(p.donors.where((d) => d.dirty).length, greaterThanOrEqualTo(2));
     expect(p.donors.where((d) => d.strings).length, greaterThanOrEqualTo(3));
 
-    expect(p.campaigns.length, greaterThanOrEqualTo(3));
+    expect(
+      p.campaigns.map((c) => c.id),
+      containsAll(['town_hall', 'flyers', 'op_ed']),
+    );
 
     expect(p.codex.length, greaterThanOrEqualTo(10));
     for (final e in p.codex) {

@@ -117,9 +117,9 @@
       "Ezra Nakamura"
     ],
     "bioPool": [
-      "Elected at twenty-two off the back of the school river strikes.",
-      "Livestreams every council meeting and reads the comments out loud.",
-      "Organised the first bike bus in Sustainaville. Still cycles it every Monday."
+      "Elected at twenty-two off the school river strikes, and has never lost an argument they could film.",
+      "Livestreams every council meeting and plays to the comments, not the chamber.",
+      "Organised the first bike bus in Sustainaville, and calls anyone over sixty who drives 'the problem'."
     ]
   },
   {
@@ -472,9 +472,9 @@
       "Dr Callum Reid"
     ],
     "bioPool": [
-      "Runs the surgery on Wend Street and counts the inhalers she prescribes each winter.",
-      "Stood for council after the third child with asthma that week.",
-      "Patient, precise, and immovable on anything that touches a lung."
+      "Runs the surgery on Wend Street and counts the inhalers prescribed each winter. Has never had to count a redundancy notice.",
+      "Stood for council after the third child with asthma in one week, and treats every factory as a disease.",
+      "Precise and immovable on anything that touches a lung, even when the lung belongs to someone about to lose their job."
     ]
   },
   {
@@ -521,16 +521,12 @@
       {
         "kind": "publicSupport",
         "threshold": 60
-      },
-      {
-        "kind": "money",
-        "amount": 15
       }
     ],
     "fears": [
       "secret"
     ],
-    "incorruptible": false,
+    "incorruptible": true,
     "patience": 3,
     "namePool": [
       "Hannah Wexley",

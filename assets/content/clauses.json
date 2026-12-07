@@ -25,12 +25,13 @@
     "effects": {
       "emissions": -3,
       "airWater": 2,
-      "nature": 1
+      "nature": 1,
+      "jobs": -1
     },
     "tags": {
       "transit": 2,
       "health": 1,
-      "business": -1,
+      "business": -2,
       "tax": 1
     },
     "budgetCost": 2,
@@ -123,7 +124,8 @@
     "tags": {
       "health": 2,
       "air": 2,
-      "tax": 1
+      "tax": 1,
+      "business": -1
     },
     "budgetCost": 1,
     "isRider": false,
@@ -153,7 +155,7 @@
     "text": "Grants covering half the cost of a heat pump for any home in the borough.",
     "effects": {
       "emissions": -5,
-      "costOfLiving": -1,
+      "costOfLiving": 1,
       "jobs": 1
     },
     "tags": {
@@ -171,12 +173,12 @@
     "text": "Free loft and wall insulation, starting with the coldest streets.",
     "effects": {
       "emissions": -3,
-      "costOfLiving": -2,
+      "costOfLiving": -1,
       "jobs": 2
     },
     "tags": {
       "housing": 2,
-      "tax": 1,
+      "tax": 2,
       "jobs": 1,
       "health": 1
     },
@@ -191,7 +193,8 @@
     "effects": {
       "emissions": -4,
       "jobs": 1,
-      "airWater": 1
+      "airWater": 1,
+      "costOfLiving": 1
     },
     "tags": {
       "air": 1,
@@ -295,7 +298,8 @@
     "text": "A per-hectare payment for hedges, ponds and unploughed field edges.",
     "effects": {
       "nature": 5,
-      "emissions": -1
+      "emissions": -1,
+      "jobs": -1
     },
     "tags": {
       "farming": 2,
@@ -313,11 +317,12 @@
     "effects": {
       "airWater": 5,
       "nature": 2,
-      "emissions": -2
+      "emissions": -2,
+      "costOfLiving": 1
     },
     "tags": {
       "health": 2,
-      "tax": 2,
+      "tax": 3,
       "nature": 1
     },
     "budgetCost": 3,
@@ -335,9 +340,9 @@
     "tags": {
       "nature": 2,
       "health": 1,
-      "tax": 1
+      "tax": 2
     },
-    "budgetCost": 1,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": "heatwave"
   },

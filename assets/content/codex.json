@@ -38,7 +38,7 @@
   {
     "id": "bell_california",
     "title": "The salaries of Bell, California",
-    "body": "In July 2010 the Los Angeles Times reported that officials in Bell, a small working-class city near Los Angeles, were paying themselves extraordinary salaries. The city manager, Robert Rizzo, was earning about $787,000 a year, and most members of the part-time city council were paid close to $100,000. Residents packed council meetings, and in 2011 they voted the council out in a recall election. Prosecutors charged Rizzo and other officials with corruption, and several, including Rizzo, were convicted and jailed. The two reporters behind the story helped the Times win the 2011 Pulitzer Prize for Public Service.",
+    "body": "In July 2010 the Los Angeles Times reported that officials in Bell, a small working-class city near Los Angeles, were paying themselves extraordinary salaries. The city manager, Robert Rizzo, was earning about $787,000 a year, and most members of the part-time city council were paid close to $100,000. Residents packed council meetings, and in March 2011 they recalled most of the remaining council members. Prosecutors charged Rizzo and other officials with corruption, and several, including Rizzo, were convicted and jailed. The two reporters behind the story helped the Times win the 2011 Pulitzer Prize for Public Service.",
     "sources": [
       "https://www.pulitzer.org/winners/los-angeles-times-4",
       "https://www.npr.org/2011/04/19/135533137/-la-times-story-wins-pulitzer-community-applause",
@@ -66,7 +66,7 @@
     "sources": [
       "https://landscapeperformance.org/case-study-briefs/cheonggyecheon-stream-restoration",
       "https://en.wikipedia.org/wiki/Cheonggyecheon",
-      "https://leekuanyewworldcityprize.gov.sg/case-studies/cheonggyecheon/"
+      "https://www.development.asia/case-study/revitalizing-city-reviving-stream"
     ],
     "trigger": "billPassed",
     "reviewed": false
@@ -98,7 +98,7 @@
   {
     "id": "axe_the_tax",
     "title": "Australia's carbon price and the ballot box",
-    "body": "In July 2012 Australia introduced a carbon price. Large emitters paid for each tonne of carbon dioxide they released, and many households were compensated through tax cuts and payments. The opposition campaigned against it as a \"carbon tax\" that raised electricity bills, with the slogan \"axe the tax\". It won the September 2013 federal election, though many issues shaped that result. In July 2014 Parliament repealed the scheme, and Australia became the first country to abolish a carbon price. Supporters and critics still argue over how much it cut emissions and how much it cost households.",
+    "body": "In July 2012 Australia introduced a carbon price. Large emitters paid for each tonne of carbon dioxide they released, and many households were compensated through tax cuts and payments. The opposition campaigned against it as a \"carbon tax\" that raised electricity bills, with the slogan \"axe the tax\". It won the September 2013 federal election, though many issues shaped that result. In July 2014 Parliament repealed the scheme, and Australia became the first developed country to abolish a carbon price. Supporters and critics still argue over how much it cut emissions and how much it cost households.",
     "sources": [
       "https://www.npr.org/sections/thetwo-way/2014/07/17/332251967/australia-repeals-an-unpopular-tax-on-carbon-emissions",
       "https://www.nature.com/articles/511392a",
