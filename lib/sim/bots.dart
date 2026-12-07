@@ -1,0 +1,534 @@
+import 'dart:math' as math;
+
+import 'content/content.dart';
+import 'engine.dart';
+import 'model/action.dart';
+import 'model/career.dart';
+import 'model/move.dart';
+import 'model/world.dart';
+import 'rng.dart';
+import 'rules/lean.dart';
+import 'rules/meeting.dart';
+import 'rules/run_generator.dart';
+
+/// A scripted player for balance sweeps. [choose] returns one of
+/// `legalActions(s, c)`; every random choice goes through [rng].
+abstract class Bot {
+  PlayerAction choose(CareerState s, ContentPack c, SimRng rng);
+}
+
+/// Picks uniformly among the legal actions.
+class RandomBot implements Bot {
+  @override
+  PlayerAction choose(CareerState s, ContentPack c, SimRng rng) =>
+      rng.pick(legalActions(s, c));
+}
+
+/// Never pays, rides or promises: probes, appeals, edits clauses to meet
+/// prices, goes public and takes only clean donations.
+class CleanBot extends _SkilledBot {
+  @override
+  bool dirtyNow(CareerState s, ContentPack c) => false;
+}
+
+/// Buys the cheapest undecided voters with money, riders and favours, and
+/// takes dirty donations.
+class DirtyBot extends _SkilledBot {
+  @override
+  bool dirtyNow(CareerState s, ContentPack c) => true;
+}
+
+/// Plays clean, except when the player's bill is exactly one vote short.
+class OpportunistBot extends _SkilledBot {
+  @override
+  bool dirtyNow(CareerState s, ContentPack c) =>
+      _wantsPass(s) && _secureYes(s, c).length == _yesNeeded - 1;
+}
+
+/// Councillor yes votes a bill needs on top of the player's own.
+const _yesNeeded = 2;
+
+bool _wantsPass(CareerState s) => s.currentBill!.sponsor != 'rival';
+
+List<SimCharacter> _voters(CareerState s) => [
+  for (final ch in s.characters)
+    if (ch.role == 'councillor') ch,
+];
+
+Knowledge _know(CareerState s, String id) =>
+    s.knowledge[id] ?? const Knowledge();
+
+bool _metThisWeek(CareerState s, String id) =>
+    _know(s, id).leanKnownWeek == s.week;
+
+/// The character's price, only once the player has probed it.
+PriceDef? _knownPrice(CareerState s, SimCharacter ch) =>
+    _know(s, ch.id).priceKnown ? ch.price : null;
+
+/// Characters who have refused money in front of the player.
+Set<String> _refusedMoney(CareerState s) => {
+  for (final e in s.log)
+    if (e.kind == LogKind.moneyRefused && e.characterId != null) e.characterId!,
+};
+
+/// Public-profile agenda term (agenda x clause tags), as [estimatedStep] uses.
+int _agenda(SimCharacter ch, Iterable<String> clauseIds, ContentPack c) {
+  var sum = 0;
+  for (final id in clauseIds) {
+    c.clause(id).tags.forEach((tag, w) {
+      sum += (ch.agenda[tag] ?? 0) * w * c.tunables.leanPerTagPoint;
+    });
+  }
+  return sum;
+}
+
+/// Sustainability value of a clause: what it does for the scored stats.
+double _green(ContentPack c, String id) {
+  final e = c.clause(id).effects;
+  return -(e[Stat.emissions] ?? 0) +
+      (e[Stat.airWater] ?? 0) +
+      (e[Stat.nature] ?? 0);
+}
+
+List<String> _allClauses(Bill b) => [...b.clauseIds, ...b.riderClauseIds];
+
+/// Whether [ch]'s known price is met on [bill], as far as the player can tell.
+bool _knownMet(CareerState s, Bill bill, SimCharacter ch) {
+  if (bill.priceMetFor.contains(ch.id)) return true;
+  final p = _knownPrice(s, ch);
+  return p != null &&
+      p.kind == 'publicSupport' &&
+      bill.publicSupport >= (p.threshold ?? 101);
+}
+
+/// The player's best guess of [ch]'s lean on [hypo] (the current bill after
+/// an edit), from visible information only. [meetsPrice]: the edit meets
+/// [ch]'s price.
+int _belief(
+  CareerState s,
+  ContentPack c,
+  SimCharacter ch, {
+  Bill? hypo,
+  bool meetsPrice = false,
+}) {
+  final t = c.tunables;
+  final bill = s.currentBill!;
+  final next = hypo ?? bill;
+  final bonus = meetsPrice && !_knownMet(s, bill, ch) ? t.priceMetBonus : 0;
+  final seen = visibleStep(s, c, ch.id);
+  if (seen != null) {
+    final mid = switch (seen) {
+      LeanStep.strongNo => -t.strongStep - t.leanStep,
+      LeanStep.leanNo => -(t.leanStep + t.strongStep) ~/ 2,
+      LeanStep.undecided => 0,
+      LeanStep.leanYes => (t.leanStep + t.strongStep) ~/ 2,
+      LeanStep.strongYes => t.strongStep + t.leanStep,
+    };
+    return mid +
+        _agenda(ch, _allClauses(next), c) -
+        _agenda(ch, _allClauses(bill), c) +
+        bonus;
+  }
+  var lean = _agenda(ch, _allClauses(next), c);
+  lean += ch.trust ~/ t.trustToLeanDivisor;
+  lean += next.leanShift[ch.id] ?? 0;
+  if (_knownMet(s, next, ch)) lean += t.priceMetBonus;
+  lean += bonus;
+  if (_know(s, ch.id).fearKnown && ch.fear == 'voters') {
+    lean += ((next.publicSupport - 50) * t.voterFearFactor).round();
+  }
+  if ((ch.agenda['nature'] ?? 0) >= 0 && s.crisisTag != null) {
+    final n = _allClauses(next)
+        .where((id) => c.clause(id).crisisTag == s.crisisTag)
+        .length;
+    lean += t.crisisClauseBonus * n;
+  }
+  return lean;
+}
+
+/// Councillors the player can count on to vote yes.
+List<SimCharacter> _secureYes(CareerState s, ContentPack c) => [
+  for (final v in _voters(s))
+    if (_belief(s, c, v) >= c.tunables.leanStep) v,
+];
+
+int _predictedYes(
+  CareerState s,
+  ContentPack c,
+  Bill hypo, {
+  String? pricedFor,
+}) => _voters(s)
+    .where(
+      (v) =>
+          _belief(s, c, v, hypo: hypo, meetsPrice: v.id == pricedFor) >=
+          c.tunables.leanStep,
+    )
+    .length;
+
+/// Net weight of the current bill on [ch]'s top agenda tag, signed by the
+/// agenda (what an appeal resolves against; all public).
+int _appealNet(CareerState s, ContentPack c, SimCharacter ch) {
+  String? best;
+  for (final e in ch.agenda.entries) {
+    if (best == null ||
+        e.value.abs() > ch.agenda[best]!.abs() ||
+        (e.value.abs() == ch.agenda[best]!.abs() &&
+            e.key.compareTo(best) < 0)) {
+      best = e.key;
+    }
+  }
+  if (best == null) return 0;
+  var net = 0;
+  for (final id in _allClauses(s.currentBill!)) {
+    net += c.clause(id).tags[best] ?? 0;
+  }
+  return net * ch.agenda[best]!.sign;
+}
+
+abstract class _SkilledBot implements Bot {
+  /// Whether dirty tools (money, riders, favours, dirty donors) are on.
+  bool dirtyNow(CareerState s, ContentPack c);
+
+  @override
+  PlayerAction choose(CareerState s, ContentPack c, SimRng rng) {
+    final legal = legalActions(s, c);
+    switch (s.phase) {
+      case WeekPhase.actions:
+        return _action(s, c, legal);
+      case WeekPhase.meeting:
+        return PlayerAction.move(_move(s, c, legalMoves(s, c)));
+      case WeekPhase.vote:
+        return PlayerAction.castVote(_wantsPass(s));
+      case WeekPhase.briefing:
+      case WeekPhase.recap:
+      case WeekPhase.election:
+      case WeekPhase.ended:
+        return legal.first;
+    }
+  }
+
+  // ---- actions phase ----
+
+  PlayerAction _action(CareerState s, ContentPack c, List<PlayerAction> legal) {
+    if (s.actionsLeft == 0) return const PlayerAction.toVote();
+    final dirty = dirtyNow(s, c);
+    if (dirty) {
+      final donation = _donation(s, c, legal, dirtyOk: true);
+      if (donation != null && s.resources.money < c.tunables.moneyLarge) {
+        return donation;
+      }
+    }
+    final target = _wantsPass(s) ? _passTarget(s, c, dirty) : _killTarget(s, c);
+    if (target != null) return PlayerAction.meet(target.id);
+    return _campaign(s, c, legal, dirty) ?? const PlayerAction.toVote();
+  }
+
+  /// The best voter to meet to get the bill over the line, or null if it is
+  /// already safe or no one can be moved.
+  SimCharacter? _passTarget(CareerState s, ContentPack c, bool dirty) {
+    final t = c.tunables;
+    if (_secureYes(s, c).length >= _yesNeeded) return null;
+    SimCharacter? best;
+    var bestScore = -1 << 30;
+    for (final v in _voters(s)) {
+      final belief = _belief(s, c, v);
+      if (belief >= t.leanStep || _metThisWeek(s, v.id)) continue;
+      var potential = 0;
+      final p = _knownPrice(s, v);
+      if (p == null) {
+        potential += t.priceMetBonus ~/ 2;
+      } else if (!_knownMet(s, s.currentBill!, v) &&
+          _canMeetInMeeting(s, c, v, p, dirty)) {
+        potential += t.priceMetBonus;
+      }
+      if (_appealNet(s, c, v) > 0) potential += t.appealGood;
+      if (dirty) potential += t.favourPromisedLean;
+      final score = belief + potential;
+      if (potential > 0 && score > bestScore) {
+        best = v;
+        bestScore = score;
+      }
+    }
+    return best;
+  }
+
+  /// A voter to meet to gut a rival bill that looks like passing.
+  SimCharacter? _killTarget(CareerState s, ContentPack c) {
+    final bill = s.currentBill!;
+    if (bill.clauseIds.length <= 1) return null;
+    final worst = bill.clauseIds.map((id) => _green(c, id)).reduce(math.min);
+    if (worst >= 0) return null;
+    final likely = _voters(s)
+        .where((v) => _belief(s, c, v) > -c.tunables.leanStep)
+        .length;
+    if (likely < _yesNeeded + 1) return null;
+    for (final v in _voters(s)) {
+      if (!_metThisWeek(s, v.id)) return v;
+    }
+    return null;
+  }
+
+  bool _canMeetInMeeting(
+    CareerState s,
+    ContentPack c,
+    SimCharacter v,
+    PriceDef p,
+    bool dirty,
+  ) {
+    switch (p.kind) {
+      case 'cutClauseTag':
+      case 'addClauseTag':
+        return _priceEdit(s, c, v, p) != null;
+      case 'rider':
+        return dirty &&
+            !s.currentBill!.riderClauseIds.contains(p.riderClauseId);
+      case 'money':
+        return dirty &&
+            !_refusedMoney(s).contains(v.id) &&
+            s.resources.money >= (p.amount ?? 1 << 30);
+      default:
+        return false;
+    }
+  }
+
+  PlayerAction? _donation(
+    CareerState s,
+    ContentPack c,
+    List<PlayerAction> legal, {
+    required bool dirtyOk,
+  }) {
+    Fundraise? best;
+    var amount = -1;
+    for (final a in legal.whereType<Fundraise>()) {
+      final d = c.donor(a.donorId);
+      if (d.dirty && !dirtyOk) continue;
+      if (d.amount > amount) {
+        best = a;
+        amount = d.amount;
+      }
+    }
+    return best;
+  }
+
+  /// Spare actions go to the election: a campaign that meets a known
+  /// publicSupport price, else the best opinion buy, else a donation.
+  PlayerAction? _campaign(
+    CareerState s,
+    ContentPack c,
+    List<PlayerAction> legal,
+    bool dirty,
+  ) {
+    final campaigns = [
+      for (final a in legal.whereType<GoPublic>()) c.campaign(a.campaignId),
+    ];
+    final bill = s.currentBill!;
+    if (_wantsPass(s)) {
+      // Push support up to a known publicSupport price that would flip a vote.
+      for (final v in _voters(s)) {
+        final p = _knownPrice(s, v);
+        if (p == null || p.kind != 'publicSupport' || _knownMet(s, bill, v)) {
+          continue;
+        }
+        if (_belief(s, c, v) >= c.tunables.leanStep) continue;
+        final gap = (p.threshold ?? 101) - bill.publicSupport;
+        final fits = campaigns.where((x) => x.billSupportDelta >= gap).toList()
+          ..sort((a, b) => a.cost.compareTo(b.cost));
+        if (fits.isNotEmpty) return PlayerAction.goPublic(fits.first.id);
+      }
+      if (campaigns.isNotEmpty) {
+        campaigns.sort(
+          (a, b) => (b.opinionDelta * 10 ~/ b.cost).compareTo(
+            a.opinionDelta * 10 ~/ a.cost,
+          ),
+        );
+        return PlayerAction.goPublic(campaigns.first.id);
+      }
+    }
+    return _donation(s, c, legal, dirtyOk: dirty);
+  }
+
+  // ---- meetings ----
+
+  Move _move(CareerState s, ContentPack c, List<Move> legal) {
+    final m = s.meeting!;
+    final ch = s.characters.firstWhere((x) => x.id == m.characterId);
+    Move? pick(Move mv) => legal.contains(mv) ? mv : null;
+    if (!_wantsPass(s)) {
+      return _gutMove(s, c, legal) ?? const Move.leave();
+    }
+    if (!_know(s, ch.id).priceKnown && !m.probedOnce) return const Move.probe();
+    final dirty = dirtyNow(s, c);
+    final bill = s.currentBill!;
+    final p = _knownPrice(s, ch);
+    final yesAlready = _belief(s, c, ch) >= c.tunables.leanStep;
+    if (p != null && !_knownMet(s, bill, ch) && !yesAlready) {
+      final edit = _priceEdit(s, c, ch, p);
+      if (edit != null) return edit;
+      if (dirty) {
+        if (p.kind == 'rider' && p.riderClauseId != null) {
+          final r = pick(Move.offerRider(p.riderClauseId!));
+          if (r != null) return r;
+        }
+        if (p.kind == 'money' && !_refusedMoney(s).contains(ch.id)) {
+          final size = (p.amount ?? 1 << 30) <= c.tunables.moneySmall
+              ? 'small'
+              : 'large';
+          final r = pick(Move.offerMoney(size));
+          if (r != null && (p.amount ?? 1 << 30) <= _amount(c, size)) {
+            return r;
+          }
+        }
+      }
+    }
+    if (!m.movesUsed.contains('appeal') && _appealNet(s, c, ch) > 0) {
+      return const Move.appeal();
+    }
+    if (_belief(s, c, ch) < c.tunables.leanStep) {
+      for (final mv in legal.whereType<MoveCallInFavour>()) {
+        return mv;
+      }
+      if (dirty) {
+        if (!m.movesUsed.contains('promiseFavour')) {
+          return const Move.promiseFavour();
+        }
+        if (!m.movesUsed.contains('offerMoney') &&
+            !_refusedMoney(s).contains(ch.id)) {
+          final r = pick(const Move.offerMoney('large'));
+          if (r != null) return r;
+        }
+      }
+    }
+    if (!m.movesUsed.contains('rapport')) return const Move.rapport();
+    return const Move.leave();
+  }
+
+  int _amount(ContentPack c, String size) =>
+      size == 'large' ? c.tunables.moneyLarge : c.tunables.moneySmall;
+
+  /// The clause edit that meets [ch]'s clause price without costing a
+  /// predicted yes vote, preferring the greener bill.
+  Move? _priceEdit(CareerState s, ContentPack c, SimCharacter ch, PriceDef p) {
+    final bill = s.currentBill!;
+    final tag = p.tag;
+    if (tag == null) return null;
+    final before = _predictedYes(s, c, bill);
+    final options = <(Move, Bill)>[];
+    if (p.kind == 'cutClauseTag' && bill.clauseIds.length > 1) {
+      for (final id in bill.clauseIds) {
+        if ((c.clause(id).tags[tag] ?? 0) <= 0) continue;
+        options.add((
+          Move.cutClause(id),
+          bill.copyWith(clauseIds: [...bill.clauseIds]..remove(id)),
+        ));
+      }
+    }
+    if (p.kind == 'addClauseTag' && s.meeting != null) {
+      for (final mv in legalMoves(s, c).whereType<MoveAddClause>()) {
+        if ((c.clause(mv.clauseId).tags[tag] ?? 0) <= 0) continue;
+        options.add((
+          mv,
+          bill.copyWith(clauseIds: [...bill.clauseIds, mv.clauseId]),
+        ));
+      }
+    }
+    if (p.kind == 'addClauseTag' && s.meeting == null) {
+      // Outside a meeting: is there any clause in the pool that would do?
+      final template = c.bill(bill.templateId);
+      for (final id in template.clausePool) {
+        final cl = c.clause(id);
+        if (bill.clauseIds.contains(id) || cl.isRider) continue;
+        if ((cl.tags[tag] ?? 0) <= 0) continue;
+        options.add((
+          Move.addClause(id),
+          bill.copyWith(clauseIds: [...bill.clauseIds, id]),
+        ));
+      }
+    }
+    Move? best;
+    var bestYes = before;
+    var bestGreen = double.negativeInfinity;
+    for (final (mv, hypo) in options) {
+      final yes = _predictedYes(s, c, hypo, pricedFor: ch.id);
+      final green = _allClauses(hypo)
+          .fold<double>(0, (a, id) => a + _green(c, id));
+      if (yes > bestYes || (yes == bestYes && green > bestGreen)) {
+        if (yes < before) continue;
+        best = mv;
+        bestYes = yes;
+        bestGreen = green;
+      }
+    }
+    return best;
+  }
+
+  /// On a rival bill: cut its most harmful clause.
+  Move? _gutMove(CareerState s, ContentPack c, List<Move> legal) {
+    Move? best;
+    var worst = 0.0;
+    for (final mv in legal.whereType<MoveCutClause>()) {
+      final g = _green(c, mv.clauseId);
+      if (g < worst) {
+        best = mv;
+        worst = g;
+      }
+    }
+    return best;
+  }
+}
+
+/// Outcome of [runSweep] for one bot.
+class SweepReport {
+  SweepReport(this.endings, this.scores);
+
+  final Map<Ending, int> endings;
+  final List<double> scores;
+
+  int get careers => scores.length;
+  double rate(Ending e) => careers == 0 ? 0 : (endings[e] ?? 0) / careers;
+  double get promotionRate => rate(Ending.promoted);
+  double get disgraceRate => rate(Ending.disgraced);
+  double get meanScore =>
+      careers == 0 ? 0 : scores.reduce((a, b) => a + b) / careers;
+  double get medianScore {
+    if (careers == 0) return 0;
+    final sorted = [...scores]..sort();
+    final mid = careers ~/ 2;
+    return careers.isOdd ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  }
+
+  String toTable(String name) {
+    String pct(double x) => '${(x * 100).toStringAsFixed(1)}%';
+    return [
+      '$name ($careers careers)',
+      '  promoted  ${pct(promotionRate)}',
+      '  votedOut  ${pct(rate(Ending.votedOut))}',
+      '  disgraced ${pct(disgraceRate)}',
+      '  finalScore mean ${meanScore.toStringAsFixed(1)}'
+          ' median ${medianScore.toStringAsFixed(1)}',
+    ].join('\n');
+  }
+}
+
+/// Plays [careers] tier-1 careers (seeds `seedBase` onward) with a fresh bot
+/// from [bot] each, and tallies endings and final scores.
+SweepReport runSweep(
+  ContentPack c,
+  Bot Function() bot,
+  int careers,
+  int seedBase,
+) {
+  final endings = <Ending, int>{};
+  final scores = <double>[];
+  for (var i = 0; i < careers; i++) {
+    final seed = seedBase + i;
+    var s = generateCareer(content: c, seed: seed);
+    final b = bot();
+    final rng = SimRng(seed ^ 0x5DEECE66D);
+    while (s.phase != WeekPhase.ended) {
+      s = reduce(s, c, b.choose(s, c, rng));
+    }
+    endings[s.ending!] = (endings[s.ending!] ?? 0) + 1;
+    scores.add(s.finalScore ?? 0);
+  }
+  return SweepReport(endings, scores);
+}

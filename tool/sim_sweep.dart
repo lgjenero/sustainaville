@@ -1,0 +1,62 @@
+// Balance sweep: plays tier-1 careers with scripted bots and prints one
+// table per bot.
+//
+//   fvm dart run tool/sim_sweep.dart --careers 2000 --bot all [--seed 1000]
+import 'dart:io';
+
+import 'package:sustainaville/sim/bots.dart';
+import 'package:sustainaville/sim/content/content_loader.dart';
+
+const _files = [
+  'archetypes',
+  'clauses',
+  'bills',
+  'events',
+  'donors',
+  'campaigns',
+  'codex',
+  'lines',
+  'tunables',
+  'world',
+];
+
+final _bots = <String, Bot Function()>{
+  'clean': CleanBot.new,
+  'dirty': DirtyBot.new,
+  'opportunist': OpportunistBot.new,
+  'random': RandomBot.new,
+};
+
+void main(List<String> args) {
+  var careers = 2000;
+  var which = 'all';
+  var seed = 1000;
+  for (var i = 0; i + 1 < args.length; i += 2) {
+    switch (args[i]) {
+      case '--careers':
+        careers = int.parse(args[i + 1]);
+      case '--bot':
+        which = args[i + 1];
+      case '--seed':
+        seed = int.parse(args[i + 1]);
+      default:
+        stderr.writeln('unknown option ${args[i]}');
+        exit(64);
+    }
+  }
+  if (which != 'all' && !_bots.containsKey(which)) {
+    stderr.writeln('--bot must be all or one of ${_bots.keys.join(', ')}');
+    exit(64);
+  }
+  final pack = parseContent({
+    for (final f in _files)
+      '$f.json': File('assets/content/$f.json').readAsStringSync(),
+  });
+  for (final MapEntry(key: name, value: make) in _bots.entries) {
+    if (which != 'all' && which != name) continue;
+    final watch = Stopwatch()..start();
+    final report = runSweep(pack, make, careers, seed);
+    stdout.writeln(report.toTable(name));
+    stdout.writeln('  (${watch.elapsedMilliseconds} ms)');
+  }
+}

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rules/lean.dart';
 
@@ -37,6 +38,24 @@ void main() {
   test('price met adds priceMetBonus', () {
     var s = neutralState(pack);
     final id = voterIds(s).first;
+    s = s.copyWith(currentBill: s.currentBill!.copyWith(priceMetFor: {id}));
+    expect(computeLean(s, pack, id), t.priceMetBonus);
+  });
+
+  test('a publicSupport price is met once support reaches the threshold', () {
+    var s = neutralState(pack, publicSupport: 59);
+    final id = voterIds(s).first;
+    s = editChar(
+      s,
+      id,
+      (c) => c.copyWith(
+        price: const PriceDef(kind: 'publicSupport', threshold: 60),
+      ),
+    );
+    expect(computeLean(s, pack, id), 0);
+    s = s.copyWith(currentBill: s.currentBill!.copyWith(publicSupport: 60));
+    expect(computeLean(s, pack, id), t.priceMetBonus);
+    // Not counted twice when also recorded as met.
     s = s.copyWith(currentBill: s.currentBill!.copyWith(priceMetFor: {id}));
     expect(computeLean(s, pack, id), t.priceMetBonus);
   });

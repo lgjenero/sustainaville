@@ -28,6 +28,16 @@ int _agendaTerm(SimCharacter ch, List<ClauseDef> clauses, Tunables t) {
   return sum;
 }
 
+/// Whether [ch]'s price is met on [bill]: recorded by a meeting move, or a
+/// publicSupport price whose threshold the bill's public support reaches.
+bool priceMet(Bill bill, SimCharacter ch) {
+  if (bill.priceMetFor.contains(ch.id)) return true;
+  final p = ch.price;
+  return p.kind == 'publicSupport' &&
+      p.threshold != null &&
+      bill.publicSupport >= p.threshold!;
+}
+
 /// Exact lean of [characterId] on the current bill, clamped to -100..100.
 int computeLean(CareerState s, ContentPack c, String characterId) {
   final t = c.tunables;
@@ -36,7 +46,7 @@ int computeLean(CareerState s, ContentPack c, String characterId) {
   final ch = _character(s, characterId);
   var lean = _agendaTerm(ch, clauses, t);
   lean += ch.trust ~/ t.trustToLeanDivisor;
-  if (bill!.priceMetFor.contains(characterId)) lean += t.priceMetBonus;
+  if (priceMet(bill!, ch)) lean += t.priceMetBonus;
   lean += bill.leanShift[characterId] ?? 0;
   if (ch.fear == 'voters') {
     lean += ((bill.publicSupport - 50) * t.voterFearFactor).round();

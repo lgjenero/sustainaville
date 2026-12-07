@@ -182,7 +182,7 @@ bool _isBad(String key) => const {
         ],
       );
       final p = ch.price;
-      if (p.kind == 'cutClauseTag' && (clause.tags[p.tag] ?? 0) != 0) {
+      if (p.kind == 'cutClauseTag' && (clause.tags[p.tag] ?? 0) > 0) {
         key = 'cut_pleased';
         met();
       } else {
@@ -194,7 +194,7 @@ bool _isBad(String key) => const {
       slots['clause'] = clause.title;
       bill = bill.copyWith(clauseIds: [...bill.clauseIds, clauseId]);
       final p = ch.price;
-      if (p.kind == 'addClauseTag' && (clause.tags[p.tag] ?? 0) != 0) {
+      if (p.kind == 'addClauseTag' && (clause.tags[p.tag] ?? 0) > 0) {
         key = 'add_pleased';
         met();
       } else {

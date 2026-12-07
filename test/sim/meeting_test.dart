@@ -129,6 +129,40 @@ void main() {
     expect(r.state.currentBill!.priceMetFor, contains(who(s).id));
   });
 
+  test('price matching respects the sign of the clause tag', () {
+    // A clause that pushes jobs down must not please a jobs-wanting voter.
+    final neg = packWith(base, tagsA: const {'jobs': -3});
+    CareerState at(PriceDef price, List<String> clauses) {
+      var s = neutralState(neg);
+      final id = voterIds(s).first;
+      s = editChar(s, id, (x) => x.copyWith(price: price));
+      return s.copyWith(
+        phase: WeekPhase.meeting,
+        currentBill: s.currentBill!.copyWith(
+          clauseIds: clauses,
+          templateId: 'clean_energy',
+        ),
+        meeting: MeetingState(characterId: id, patience: 3),
+      );
+    }
+
+    final add = applyMove(
+      at(const PriceDef(kind: 'addClauseTag', tag: 'jobs'), [c1, c2]),
+      neg,
+      Move.addClause(c0),
+    );
+    expect(add.exchanges.first.outcomeKey, 'add_neutral');
+    expect(add.state.currentBill!.priceMetFor, isEmpty);
+
+    final cut = applyMove(
+      at(const PriceDef(kind: 'cutClauseTag', tag: 'jobs'), [c0, c1]),
+      neg,
+      Move.cutClause(c0),
+    );
+    expect(cut.exchanges.first.outcomeKey, 'cut_neutral');
+    expect(cut.state.currentBill!.priceMetFor, isEmpty);
+  });
+
   test('cannot cut the last clause', () {
     final s = setup(clauses: [c0]);
     expect(legalMoves(s, pack).whereType<MoveCutClause>(), isEmpty);
