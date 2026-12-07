@@ -446,6 +446,31 @@ void main() {
     expect(find.text('Go to the vote'), findsOneWidget);
   });
 
+  testWidgets('play without talking is remembered for the session', (
+    tester,
+  ) async {
+    final (store, _) = await savedCareer([const PlayerAction.startWeek()]);
+    final c = _container(store, llm: () => _FakeGemma((_) => ''));
+    addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(AiStatus.installing);
+
+    await tester.pumpWidget(
+      _app(c, const PreparingScreen(child: Text('first visit'))),
+    );
+    await settle(tester);
+    await tapVisible(tester, find.text('Play without talking'));
+    expect(find.text('first visit'), findsOneWidget);
+
+    // Back to the menu, then Continue: a new PreparingScreen.
+    await tester.pumpWidget(_app(c, const SizedBox()));
+    await tester.pumpWidget(
+      _app(c, const PreparingScreen(child: Text('continued'))),
+    );
+    await settle(tester);
+    expect(find.text('Preparing your town…'), findsNothing);
+    expect(find.text('continued'), findsOneWidget);
+  });
+
   testWidgets('preparing proceeds by itself once the model is ready', (
     tester,
   ) async {

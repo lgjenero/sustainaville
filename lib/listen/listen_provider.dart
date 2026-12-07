@@ -39,6 +39,10 @@ abstract class ListenState with _$ListenState {
 
     /// The microphone was refused: typing only.
     @Default(false) bool denied,
+
+    /// The recogniser could not load: no listening this session (typing
+    /// only), rather than "Didn't catch that" on every hold.
+    @Default(false) bool unavailable,
   }) = _ListenState;
 }
 
@@ -146,6 +150,7 @@ class Listen extends _$Listen {
         p.micOn &&
         !p.micDenied &&
         !state.denied &&
+        !state.unavailable &&
         ref.read(aiStatusProvider) == AiStatus.ready;
   }
 
@@ -190,7 +195,11 @@ class Listen extends _$Listen {
       }());
     } on Object catch (e, s) {
       log('Listening unavailable', error: e, stackTrace: s, name: 'listen');
-      if (generation == _generation) _starting = null;
+      if (generation == _generation) {
+        _starting = null;
+        // Off for the session: a model that failed to load once will again.
+        if (!_disposed) state = state.copyWith(unavailable: true);
+      }
     }
   }
 

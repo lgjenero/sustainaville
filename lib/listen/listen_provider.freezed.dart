@@ -19,7 +19,9 @@ mixin _$ListenState {
  bool get ready;/// The mic is held (the recogniser may still be loading).
  bool get listening;/// The words heard so far in this listen.
  String get partial;/// The microphone was refused: typing only.
- bool get denied;
+ bool get denied;/// The recogniser could not load: no listening this session (typing
+/// only), rather than "Didn't catch that" on every hold.
+ bool get unavailable;
 /// Create a copy of ListenState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,20 +33,20 @@ $ListenStateCopyWith<ListenState> get copyWith => _$ListenStateCopyWithImpl<List
 @override
 bool operator ==(Object other) {
   final _this = this as ListenState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListenState&&(identical(other.ready, _this.ready) || other.ready == _this.ready)&&(identical(other.listening, _this.listening) || other.listening == _this.listening)&&(identical(other.partial, _this.partial) || other.partial == _this.partial)&&(identical(other.denied, _this.denied) || other.denied == _this.denied));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListenState&&(identical(other.ready, _this.ready) || other.ready == _this.ready)&&(identical(other.listening, _this.listening) || other.listening == _this.listening)&&(identical(other.partial, _this.partial) || other.partial == _this.partial)&&(identical(other.denied, _this.denied) || other.denied == _this.denied)&&(identical(other.unavailable, _this.unavailable) || other.unavailable == _this.unavailable));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ListenState;
-  return Object.hash(runtimeType,_this.ready,_this.listening,_this.partial,_this.denied);
+  return Object.hash(runtimeType,_this.ready,_this.listening,_this.partial,_this.denied,_this.unavailable);
 }
 
 @override
 String toString() {
   final _this = this as ListenState;
-  return 'ListenState(ready: ${_this.ready}, listening: ${_this.listening}, partial: ${_this.partial}, denied: ${_this.denied})';
+  return 'ListenState(ready: ${_this.ready}, listening: ${_this.listening}, partial: ${_this.partial}, denied: ${_this.denied}, unavailable: ${_this.unavailable})';
 }
 
 
@@ -55,7 +57,7 @@ abstract mixin class $ListenStateCopyWith<$Res>  {
   factory $ListenStateCopyWith(ListenState value, $Res Function(ListenState) _then) = _$ListenStateCopyWithImpl;
 @useResult
 $Res call({
- bool ready, bool listening, String partial, bool denied
+ bool ready, bool listening, String partial, bool denied, bool unavailable
 });
 
 
@@ -72,12 +74,13 @@ class _$ListenStateCopyWithImpl<$Res>
 
 /// Create a copy of ListenState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? ready = null,Object? listening = null,Object? partial = null,Object? denied = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? ready = null,Object? listening = null,Object? partial = null,Object? denied = null,Object? unavailable = null,}) {
   return _then(ListenState(
 ready: null == ready ? _self.ready : ready // ignore: cast_nullable_to_non_nullable
 as bool,listening: null == listening ? _self.listening : listening // ignore: cast_nullable_to_non_nullable
 as bool,partial: null == partial ? _self.partial : partial // ignore: cast_nullable_to_non_nullable
 as String,denied: null == denied ? _self.denied : denied // ignore: cast_nullable_to_non_nullable
+as bool,unavailable: null == unavailable ? _self.unavailable : unavailable // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -163,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool ready,  bool listening,  String partial,  bool denied)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool ready,  bool listening,  String partial,  bool denied,  bool unavailable)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ListenState() when $default != null:
-return $default(_that.ready,_that.listening,_that.partial,_that.denied);case _:
+return $default(_that.ready,_that.listening,_that.partial,_that.denied,_that.unavailable);case _:
   return orElse();
 
 }
@@ -184,10 +187,10 @@ return $default(_that.ready,_that.listening,_that.partial,_that.denied);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool ready,  bool listening,  String partial,  bool denied)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool ready,  bool listening,  String partial,  bool denied,  bool unavailable)  $default,) {final _that = this;
 switch (_that) {
 case _ListenState():
-return $default(_that.ready,_that.listening,_that.partial,_that.denied);case _:
+return $default(_that.ready,_that.listening,_that.partial,_that.denied,_that.unavailable);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +207,10 @@ return $default(_that.ready,_that.listening,_that.partial,_that.denied);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool ready,  bool listening,  String partial,  bool denied)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool ready,  bool listening,  String partial,  bool denied,  bool unavailable)?  $default,) {final _that = this;
 switch (_that) {
 case _ListenState() when $default != null:
-return $default(_that.ready,_that.listening,_that.partial,_that.denied);case _:
+return $default(_that.ready,_that.listening,_that.partial,_that.denied,_that.unavailable);case _:
   return null;
 
 }
@@ -219,7 +222,7 @@ return $default(_that.ready,_that.listening,_that.partial,_that.denied);case _:
 
 
 class _ListenState implements ListenState {
-  const _ListenState({this.ready = false, this.listening = false, this.partial = '', this.denied = false});
+  const _ListenState({this.ready = false, this.listening = false, this.partial = '', this.denied = false, this.unavailable = false});
   
 
 /// The recogniser is loaded.
@@ -230,6 +233,9 @@ class _ListenState implements ListenState {
 @override@JsonKey() final  String partial;
 /// The microphone was refused: typing only.
 @override@JsonKey() final  bool denied;
+/// The recogniser could not load: no listening this session (typing
+/// only), rather than "Didn't catch that" on every hold.
+@override@JsonKey() final  bool unavailable;
 
 /// Create a copy of ListenState
 /// with the given fields replaced by the non-null parameter values.
@@ -241,18 +247,18 @@ _$ListenStateCopyWith<_ListenState> get copyWith => __$ListenStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListenState&&(identical(other.ready, ready) || other.ready == ready)&&(identical(other.listening, listening) || other.listening == listening)&&(identical(other.partial, partial) || other.partial == partial)&&(identical(other.denied, denied) || other.denied == denied));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListenState&&(identical(other.ready, ready) || other.ready == ready)&&(identical(other.listening, listening) || other.listening == listening)&&(identical(other.partial, partial) || other.partial == partial)&&(identical(other.denied, denied) || other.denied == denied)&&(identical(other.unavailable, unavailable) || other.unavailable == unavailable));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,ready,listening,partial,denied);
+    return Object.hash(runtimeType,ready,listening,partial,denied,unavailable);
 }
 
 @override
 String toString() {
-    return 'ListenState(ready: $ready, listening: $listening, partial: $partial, denied: $denied)';
+    return 'ListenState(ready: $ready, listening: $listening, partial: $partial, denied: $denied, unavailable: $unavailable)';
 }
 
 
@@ -263,7 +269,7 @@ abstract mixin class _$ListenStateCopyWith<$Res> implements $ListenStateCopyWith
   factory _$ListenStateCopyWith(_ListenState value, $Res Function(_ListenState) _then) = __$ListenStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool ready, bool listening, String partial, bool denied
+ bool ready, bool listening, String partial, bool denied, bool unavailable
 });
 
 
@@ -280,12 +286,13 @@ class __$ListenStateCopyWithImpl<$Res>
 
 /// Create a copy of ListenState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? ready = null,Object? listening = null,Object? partial = null,Object? denied = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? ready = null,Object? listening = null,Object? partial = null,Object? denied = null,Object? unavailable = null,}) {
   return _then(_ListenState(
 ready: null == ready ? _self.ready : ready // ignore: cast_nullable_to_non_nullable
 as bool,listening: null == listening ? _self.listening : listening // ignore: cast_nullable_to_non_nullable
 as bool,partial: null == partial ? _self.partial : partial // ignore: cast_nullable_to_non_nullable
 as String,denied: null == denied ? _self.denied : denied // ignore: cast_nullable_to_non_nullable
+as bool,unavailable: null == unavailable ? _self.unavailable : unavailable // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

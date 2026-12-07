@@ -51,6 +51,17 @@ class AiFailureReason extends _$AiFailureReason {
   void set(String reason) => state = reason;
 }
 
+/// The player chose "Play without talking" this session: the preparing
+/// screen is not shown again (Continue goes straight in); talking still
+/// appears once the model is ready.
+@Riverpod(keepAlive: true)
+class PlayWithoutTalking extends _$PlayWithoutTalking {
+  @override
+  bool build() => false;
+
+  void choose() => state = true;
+}
+
 /// How far the model's install has got, 0.0–1.0.
 @Riverpod(keepAlive: true)
 class AiInstallProgress extends _$AiInstallProgress {

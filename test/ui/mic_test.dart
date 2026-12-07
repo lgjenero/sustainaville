@@ -82,6 +82,7 @@ void main() {
   late FakeListenEngine engine;
   late FakeMicrophone mic;
   late _FakeGemma gemma;
+  var engineFails = false;
 
   Future<(ProviderContainer, CareerState)> open(
     WidgetTester tester, {
@@ -97,6 +98,7 @@ void main() {
     await SaveRepository(store)
         .saveProfile(Profile(micOn: micOn, micDenied: micDenied));
     log = ListenLog();
+    engineFails = false;
     engine = FakeListenEngine(log);
     mic = FakeMicrophone(log)..granted = true;
     gemma = _FakeGemma((_) => _choice(_menuNumber(s, const Move.appeal())));
@@ -110,6 +112,7 @@ void main() {
         gemmaLlmProvider.overrideWith((ref) => gemma),
         voiceProvider.overrideWith(() => _Voice(log)),
         listenEngineFactoryProvider.overrideWithValue(() async {
+          if (engineFails) throw StateError('no recogniser');
           log.events.add('loaded');
           return engine;
         }),
@@ -402,6 +405,30 @@ void main() {
     await open(tester, inMeeting: false);
     expect(find.byKey(const ValueKey('meeting-text')), findsNothing);
     expect(log.events, isNot(contains('loaded')));
+  });
+
+  testWidgets('a recogniser that cannot load hides the mic for the session', (
+    tester,
+  ) async {
+    await open(tester);
+    // Replaced after the preload: the next load fails.
+    engineFails = true;
+    final c = ProviderScope.containerOf(tester.element(_field));
+    c.read(listenProvider.notifier).release();
+    await settle(tester);
+
+    final hold = await tester.startGesture(tester.getCenter(_mic));
+    await tester.pump();
+    await hold.up();
+    await settle(tester);
+    expect(find.text("Didn't catch that"), findsNothing);
+    expect(
+      find.text("Listening isn't working here — you can type instead."),
+      findsOneWidget,
+    );
+    expect(_mic, findsNothing, reason: 'hidden for the session');
+    expect(_field, findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
   });
 
   testWidgets('a failure pressing the mic is reported, not thrown', (

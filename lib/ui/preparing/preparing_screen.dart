@@ -6,8 +6,9 @@ import '../../game/ai_status.dart';
 import '../career/greybox.dart';
 
 /// Shown in front of [child] while the model installs or loads: progress and
-/// a way to play on with chips. Goes on to [child] by itself once the model
-/// is ready (or has failed), and stays there.
+/// a way to play on with chips (remembered for the session). Goes on to
+/// [child] by itself once the model is ready (or has failed), and stays
+/// there.
 class PreparingScreen extends ConsumerStatefulWidget {
   const PreparingScreen({required this.child, super.key});
 
@@ -18,13 +19,21 @@ class PreparingScreen extends ConsumerStatefulWidget {
 }
 
 class _PreparingScreenState extends ConsumerState<PreparingScreen> {
-  late bool _proceeded = !_preparing(ref.read(aiStatusProvider));
+  late bool _proceeded =
+      ref.read(playWithoutTalkingProvider) ||
+      !_preparing(ref.read(aiStatusProvider));
 
   static bool _preparing(AiStatus s) =>
       s == AiStatus.installing || s == AiStatus.loading;
 
   void _proceed() {
     if (!_proceeded) setState(() => _proceeded = true);
+  }
+
+  /// "Play without talking": remembered for the session.
+  void _playWithoutTalking() {
+    ref.read(playWithoutTalkingProvider.notifier).choose();
+    _proceed();
   }
 
   @override
@@ -66,7 +75,7 @@ class _PreparingScreenState extends ConsumerState<PreparingScreen> {
                     ),
                     const SizedBox(height: 24),
                     OutlinedButton(
-                      onPressed: _proceed,
+                      onPressed: _playWithoutTalking,
                       child: const Text('Play without talking'),
                     ),
                   ],

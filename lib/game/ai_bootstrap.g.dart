@@ -70,6 +70,73 @@ abstract class _$AiFailureReason extends $Notifier<String?> {
   }
 }
 
+/// The player chose "Play without talking" this session: the preparing
+/// screen is not shown again (Continue goes straight in); talking still
+/// appears once the model is ready.
+
+@ProviderFor(PlayWithoutTalking)
+final playWithoutTalkingProvider = PlayWithoutTalkingProvider._();
+
+/// The player chose "Play without talking" this session: the preparing
+/// screen is not shown again (Continue goes straight in); talking still
+/// appears once the model is ready.
+final class PlayWithoutTalkingProvider
+    extends $NotifierProvider<PlayWithoutTalking, bool> {
+  /// The player chose "Play without talking" this session: the preparing
+  /// screen is not shown again (Continue goes straight in); talking still
+  /// appears once the model is ready.
+  PlayWithoutTalkingProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'playWithoutTalkingProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$playWithoutTalkingHash();
+
+  @$internal
+  @override
+  PlayWithoutTalking create() => PlayWithoutTalking();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$playWithoutTalkingHash() =>
+    r'527bd75d8bdfbbe9c9174ec2b161ca7103ca7fcd';
+
+/// The player chose "Play without talking" this session: the preparing
+/// screen is not shown again (Continue goes straight in); talking still
+/// appears once the model is ready.
+
+abstract class _$PlayWithoutTalking extends $Notifier<bool> {
+  bool build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<bool, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<bool, bool>,
+              bool,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
 /// How far the model's install has got, 0.0–1.0.
 
 @ProviderFor(AiInstallProgress)

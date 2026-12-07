@@ -282,8 +282,36 @@ void main() {
     expect(c.read(listenProvider).ready, isTrue, reason: 'kept for next time');
   });
 
-  test('a recogniser that fails to load: null, and the next listen '
-      'tries again', () async {
+  test('a recogniser that fails to load: null, and listening is off for '
+      'the session', () async {
+    var loads = 0;
+    final c = ProviderContainer(
+      overrides: [
+        profileProvider.overrideWith(() => _Settings(true)),
+        voiceProvider.overrideWith(() => _Voice(ListenLog())),
+        listenEngineFactoryProvider.overrideWithValue(() async {
+          loads++;
+          throw StateError('no model');
+        }),
+        microphoneFactoryProvider.overrideWithValue(
+          () => FakeMicrophone(ListenLog())..granted = true,
+        ),
+      ],
+    );
+    addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    await c.read(profileProvider.future);
+    expect(await c.read(listenProvider.notifier).listen(const []), isNull);
+    expect(c.read(listenProvider.notifier).lastEnd, ListenEnd.failed);
+    expect(c.read(listenProvider).listening, isFalse);
+    expect(c.read(listenProvider).unavailable, isTrue);
+
+    await c.read(listenProvider.notifier).prepare();
+    expect(await c.read(listenProvider.notifier).listen(const []), isNull);
+    expect(loads, 1, reason: 'not tried again this session');
+  });
+
+  test('a recogniser that fails to preload turns listening off', () async {
     final c = ProviderContainer(
       overrides: [
         profileProvider.overrideWith(() => _Settings(true)),
@@ -299,9 +327,8 @@ void main() {
     addTearDown(c.dispose);
     c.read(aiStatusProvider.notifier).set(AiStatus.ready);
     await c.read(profileProvider.future);
-    expect(await c.read(listenProvider.notifier).listen(const []), isNull);
-    expect(c.read(listenProvider.notifier).lastEnd, ListenEnd.failed);
-    expect(c.read(listenProvider).listening, isFalse);
+    await c.read(listenProvider.notifier).prepare();
+    expect(c.read(listenProvider).unavailable, isTrue);
   });
 
   test('mic off: nothing loads, and turning it off mid-listen cancels and '

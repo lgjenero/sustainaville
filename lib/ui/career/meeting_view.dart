@@ -264,6 +264,9 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
       // The mic is hidden from now on (and after a relaunch), so this is
       // said once.
       ListenEnd.denied => 'Microphone is off — you can type instead.',
+      // The recogniser could not load: the mic is hidden for the session.
+      ListenEnd.failed when ref.read(listenProvider).unavailable =>
+        "Listening isn't working here — you can type instead.",
       ListenEnd.nothingHeard || ListenEnd.failed => "Didn't catch that",
       // Let go before recording (as when the permission prompt took the
       // touch), or dropped by the app: nothing to say.
@@ -314,7 +317,8 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
         profile != null &&
         profile.micOn &&
         !profile.micDenied &&
-        !listen.denied;
+        !listen.denied &&
+        !listen.unavailable;
     final muted = TextStyle(color: Colors.grey.shade700);
     final pending = _inFlight ? _pendingIndex : null;
     return Column(
