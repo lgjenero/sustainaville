@@ -17,6 +17,7 @@ const _files = [
   'lines',
   'tunables',
   'world',
+  'voices',
 ];
 
 /// The one tag vocabulary shared by agendas, clauses and donor demands.
@@ -157,6 +158,28 @@ void main() {
         lessThanOrEqualTo(12),
         reason: '${a.id}: $style',
       );
+    }
+  });
+
+  test('every name pool mixes female and male voices evenly', () {
+    for (final a in _shipped().archetypes) {
+      final f = a.namePool.where((n) => n.voice == 'f').length;
+      final m = a.namePool.where((n) => n.voice == 'm').length;
+      expect(f, greaterThan(0), reason: a.id);
+      expect(m, greaterThan(0), reason: a.id);
+      expect((f - m).abs(), lessThanOrEqualTo(1), reason: a.id);
+    }
+  });
+
+  test('bios are pronoun-neutral, since any name in the pool may get one', () {
+    final gendered = RegExp(
+      r'\b(he|she|him|her|his|hers|himself|herself)\b',
+      caseSensitive: false,
+    );
+    for (final a in _shipped().archetypes) {
+      for (final bio in a.bioPool) {
+        expect(gendered.hasMatch(bio), isFalse, reason: '${a.id}: $bio');
+      }
     }
   });
 }

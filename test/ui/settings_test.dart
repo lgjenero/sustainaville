@@ -1,0 +1,46 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/game/providers.dart';
+import 'package:sustainaville/game/save_repository.dart';
+import 'package:sustainaville/ui/settings/settings_screen.dart';
+import 'package:sustainaville/voice/voice_provider.dart';
+
+void main() {
+  testWidgets('the voice toggle saves to the profile and credits are shown', (
+    tester,
+  ) async {
+    final store = MemorySaveStore();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          saveRepositoryProvider.overrideWith(
+            (ref) async => SaveRepository(store),
+          ),
+        ],
+        child: const MaterialApp(home: SettingsScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final toggle = find.byKey(const ValueKey('voices-toggle'));
+    expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+    expect(find.text(voiceCredits), findsOneWidget);
+
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+    final saved = jsonDecode(store.files['profile.json']!) as Map;
+    expect(saved['voicesOn'], isFalse);
+
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(
+      (jsonDecode(store.files['profile.json']!) as Map)['voicesOn'],
+      isTrue,
+    );
+  });
+}

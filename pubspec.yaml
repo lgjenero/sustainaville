@@ -47,6 +47,9 @@ dependencies:
   riverpod_annotation: ^4.0.8
   flutter_edge_ai: ^2.7.2
   flutter_edge_ai_litertlm: ^1.22.0
+  # Speech: Piper VCTK voice through sherpa-onnx (FFI, in a worker isolate).
+  sherpa_onnx: ^2.0.3
+  audioplayers: ^6.8.1
 
 
 dev_dependencies:
@@ -84,6 +87,8 @@ flutter:
   assets:
     - assets/content/
     - assets/models/
+    - assets/voice/
+    - assets/voice/model/
     - assets/audio/
     - assets/audio/music/
     - assets/audio/sfx/

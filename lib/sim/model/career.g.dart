@@ -24,6 +24,7 @@ _SimCharacter _$SimCharacterFromJson(Map<String, dynamic> json) =>
       trust: (json['trust'] as num?)?.toInt() ?? 0,
       patienceMax: (json['patienceMax'] as num?)?.toInt() ?? 3,
       donorId: json['donorId'] as String?,
+      voice: json['voice'] as String?,
     );
 
 Map<String, dynamic> _$SimCharacterToJson(_SimCharacter instance) =>
@@ -40,6 +41,7 @@ Map<String, dynamic> _$SimCharacterToJson(_SimCharacter instance) =>
       'trust': instance.trust,
       'patienceMax': instance.patienceMax,
       'donorId': instance.donorId,
+      'voice': instance.voice,
     };
 
 _Bill _$BillFromJson(Map<String, dynamic> json) => _Bill(

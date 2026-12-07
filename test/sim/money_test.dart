@@ -25,6 +25,7 @@ void main() {
         'lines',
         'tunables',
         'world',
+        'voices',
       ])
         '$f.json': File('assets/content/$f.json').readAsStringSync(),
     });

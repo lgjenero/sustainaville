@@ -169,7 +169,7 @@ const List<_ReplyCase> _replyCases = [
 ];
 
 String _replyPrompt(Map<String, dynamic> archetype, _ReplyCase c) {
-  final name = (archetype['namePool'] as List).first as String;
+  final name = ((archetype['namePool'] as List).first as Map)['name'] as String;
   final bio = (archetype['bioPool'] as List).first as String;
   final history = StringBuffer();
   for (final (player, them) in c.history) {
@@ -236,7 +236,7 @@ void main() {
       for (final (utterance, expected) in _utterances) {
         final request = LlmRequest(
           system: _classifierSystem,
-          prompt: _classifierPrompt((judge['namePool'] as List).first as String, judge['title'] as String, utterance),
+          prompt: _classifierPrompt(((judge['namePool'] as List).first as Map)['name'] as String, judge['title'] as String, utterance),
           jsonSchema: _classifierSchema,
           temperature: 0,
           maxOutputTokens: 60,
@@ -288,7 +288,7 @@ void main() {
         first ??= total;
         firstSentenceMs.add(first);
         totalMs.add(total);
-        final name = (archetype['namePool'] as List).first;
+        final name = ((archetype['namePool'] as List).first as Map)['name'];
         print(
           'MEASURE reply ${c.archetype} first-sentence ${first}ms total ${total}ms '
           'sentences=${sentences.length} | $name: ${sentences.join(' ')}',

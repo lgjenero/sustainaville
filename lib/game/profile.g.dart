@@ -19,6 +19,7 @@ _Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
           .toSet() ??
       const {},
   careersPlayed: (json['careersPlayed'] as num?)?.toInt() ?? 0,
+  voicesOn: json['voicesOn'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
@@ -26,4 +27,5 @@ Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
   'codexUnlocked': instance.codexUnlocked.toList(),
   'endingsReached': instance.endingsReached.toList(),
   'careersPlayed': instance.careersPlayed,
+  'voicesOn': instance.voicesOn,
 };

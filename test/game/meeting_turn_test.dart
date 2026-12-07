@@ -93,14 +93,32 @@ ProviderContainer _container(MemorySaveStore store, ContentPack pack) =>
       ],
     );
 
-MeetingTurn _turn(ProviderContainer c, LlmClient llm, ContentPack pack) =>
-    MeetingTurn(
-      llm: llm,
-      content: pack,
-      career: c.read(careerProvider.notifier),
-      dialogue: c.read(dialogueProvider.notifier),
-      aiStatus: () => c.read(aiStatusProvider),
-    );
+MeetingTurn _turn(
+  ProviderContainer c,
+  LlmClient llm,
+  ContentPack pack, {
+  MeetingSpeech? speech,
+}) => MeetingTurn(
+  llm: llm,
+  content: pack,
+  career: c.read(careerProvider.notifier),
+  dialogue: c.read(dialogueProvider.notifier),
+  aiStatus: () => c.read(aiStatusProvider),
+  speech: speech,
+);
+
+/// Records what would have been said aloud, and by whom.
+class _Speech implements MeetingSpeech {
+  final said = <(String, String)>[];
+  var stops = 0;
+
+  @override
+  void say(String sentence, SimCharacter speaker) =>
+      said.add((sentence, speaker.id));
+
+  @override
+  void stop() => stops++;
+}
 
 /// A new career with a meeting open with the first council member offered.
 Future<CareerState> _openMeeting(ProviderContainer c, ContentPack pack) async {
@@ -266,6 +284,67 @@ void main() {
     expect(dialogue[key], isNull);
     expect(dialogue.displayLine(ex, key), ex.line);
     expect(store.files.containsKey('dialogue.json'), isFalse);
+  });
+
+  test("the reply is spoken in the meeting character's voice", () async {
+    final store = MemorySaveStore();
+    final c = _container(store, pack);
+    addTearDown(c.dispose);
+    final before = await _openMeeting(c, pack);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    final llm = _ScriptedLlm([
+      _choice(_menuNumber(before, pack, const Move.appeal())),
+      _replyJson('$_reply I will think on it.'),
+    ]);
+    final speech = _Speech();
+    final turn = _turn(c, llm, pack, speech: speech);
+    addTearDown(turn.dispose);
+    final shown = <String>[];
+    turn.sentences.listen(shown.add);
+
+    await turn.say('This bill is exactly what you care about');
+
+    final who = before.meeting!.characterId;
+    expect(shown, [_reply, 'I will think on it.']);
+    expect(speech.said, [for (final s in shown) (s, who)]);
+  });
+
+  test('with the model off the hand-written line is spoken', () async {
+    final store = MemorySaveStore();
+    final c = _container(store, pack);
+    addTearDown(c.dispose);
+    final before = await _openMeeting(c, pack);
+    final speech = _Speech();
+    final turn = _turn(c, _ScriptedLlm(), pack, speech: speech);
+    addTearDown(turn.dispose);
+
+    await turn.chip(const Move.appeal());
+
+    final ex = _firstExchange(c.read(careerProvider).requireValue!);
+    expect(speech.said, [(ex.line, before.meeting!.characterId)]);
+  });
+
+  test('cancelling a turn silences the voice', () async {
+    final store = MemorySaveStore();
+    final c = _container(store, pack);
+    addTearDown(c.dispose);
+    final before = await _openMeeting(c, pack);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    final llm = _HangingLlm(
+      _choice(_menuNumber(before, pack, const Move.appeal())),
+    );
+    final speech = _Speech();
+    final turn = _turn(c, llm, pack, speech: speech);
+    addTearDown(turn.dispose);
+    turn.sentences.listen((_) => turn.cancel());
+
+    await turn.say('This bill is exactly what you care about');
+
+    expect(speech.said, [(_reply, before.meeting!.characterId)]);
+    expect(speech.stops, greaterThan(0));
+    final stops = speech.stops;
+    turn.cancel();
+    expect(speech.stops, stops + 1, reason: 'cancel always silences');
   });
 
   test('abandon clears dialogue.json', () async {

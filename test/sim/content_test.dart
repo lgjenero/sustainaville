@@ -17,6 +17,7 @@ const _files = [
   'lines',
   'tunables',
   'world',
+  'voices',
 ];
 
 Map<String, String> _load() => {
@@ -305,6 +306,39 @@ void main() {
     expect(check('').join('\n'), contains('voiceStyle'));
     expect(check('   ').join('\n'), contains('voiceStyle'));
     expect(check('x' * 81).join('\n'), contains('voiceStyle'));
+  });
+
+  test('names carry a voice tag of f or m', () {
+    final p = _pack();
+    expect(p.archetypes.first.namePool.first.name, isNotEmpty);
+    final a = p.archetypes.first;
+    List<String> check(String voice) => validateContent(
+      p.copyWith(
+        archetypes: [
+          a.copyWith(
+            namePool: [
+              NameEntry(name: 'Ada Brook', voice: voice),
+              ...a.namePool.skip(1),
+            ],
+          ),
+          ...p.archetypes.skip(1),
+        ],
+      ),
+    );
+    expect(check('f'), isEmpty);
+    expect(check('m'), isEmpty);
+    expect(check('x').join('\n'), contains('Ada Brook'));
+    expect(check('').join('\n'), contains('voice'));
+  });
+
+  test('validator needs female and male speakers', () {
+    final p = _pack();
+    expect(p.voices.f, isNotEmpty);
+    expect(p.voices.m, isNotEmpty);
+    final noF = validateContent(p.copyWith(voices: VoiceCast(m: p.voices.m)));
+    expect(noF.join('\n'), contains('voices.json'));
+    final noM = validateContent(p.copyWith(voices: VoiceCast(f: p.voices.f)));
+    expect(noM.join('\n'), contains('voices.json'));
   });
 
   test('fixture archetypes carry a voiceStyle', () {

@@ -74,6 +74,33 @@ abstract class PriceDef with _$PriceDef {
       _$PriceDefFromJson(json);
 }
 
+/// The voice tags a name may carry: a female or a male speaker.
+const voiceTags = ['f', 'm'];
+
+/// A name a character may be given, with the voice it is spoken in:
+/// [voice] is "f" or "m" (a female or male speaker, see [VoiceCast]).
+@freezed
+abstract class NameEntry with _$NameEntry {
+  const factory NameEntry({required String name, required String voice}) =
+      _NameEntry;
+
+  factory NameEntry.fromJson(Map<String, dynamic> json) =>
+      _$NameEntryFromJson(json);
+}
+
+/// The voice model's speakers characters are cast from, by voice tag
+/// (`voices.json`).
+@freezed
+abstract class VoiceCast with _$VoiceCast {
+  const factory VoiceCast({
+    @Default([]) List<String> f,
+    @Default([]) List<String> m,
+  }) = _VoiceCast;
+
+  factory VoiceCast.fromJson(Map<String, dynamic> json) =>
+      _$VoiceCastFromJson(json);
+}
+
 @freezed
 abstract class Archetype with _$Archetype {
   /// [role]: councillor | donor | journalist | rival | chief.
@@ -87,7 +114,7 @@ abstract class Archetype with _$Archetype {
     @Default([]) List<String> fears,
     @Default(false) bool incorruptible,
     @Default(3) int patience,
-    @Default([]) List<String> namePool,
+    @Default([]) List<NameEntry> namePool,
     @Default([]) List<String> bioPool,
 
     /// How they talk, for the reply model: a short note such as "blunt,
@@ -227,6 +254,9 @@ abstract class ContentPack with _$ContentPack {
     required Tunables tunables,
     required WorldStats tier1Start,
     required WorldStats tier1Target,
+
+    /// Speakers for character voices.
+    @Default(VoiceCast()) VoiceCast voices,
 
     /// Problems found while loading (unknown/missing tunables keys).
     @Default([]) List<String> loadProblems,

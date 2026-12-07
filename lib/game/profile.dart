@@ -11,6 +11,9 @@ abstract class Profile with _$Profile {
     @Default({}) Set<String> codexUnlocked,
     @Default({}) Set<String> endingsReached,
     @Default(0) int careersPlayed,
+
+    /// Characters speak their lines aloud. Off, the voice is never loaded.
+    @Default(true) bool voicesOn,
   }) = _Profile;
 
   factory Profile.fromJson(Map<String, dynamic> json) =>

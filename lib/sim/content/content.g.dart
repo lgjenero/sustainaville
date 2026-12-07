@@ -22,6 +22,24 @@ Map<String, dynamic> _$PriceDefToJson(_PriceDef instance) => <String, dynamic>{
   'threshold': instance.threshold,
 };
 
+_NameEntry _$NameEntryFromJson(Map<String, dynamic> json) =>
+    _NameEntry(name: json['name'] as String, voice: json['voice'] as String);
+
+Map<String, dynamic> _$NameEntryToJson(_NameEntry instance) =>
+    <String, dynamic>{'name': instance.name, 'voice': instance.voice};
+
+_VoiceCast _$VoiceCastFromJson(Map<String, dynamic> json) => _VoiceCast(
+  f:
+      (json['f'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
+  m:
+      (json['m'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$VoiceCastToJson(_VoiceCast instance) =>
+    <String, dynamic>{'f': instance.f, 'm': instance.m};
+
 _Archetype _$ArchetypeFromJson(Map<String, dynamic> json) => _Archetype(
   id: json['id'] as String,
   title: json['title'] as String,
@@ -42,7 +60,9 @@ _Archetype _$ArchetypeFromJson(Map<String, dynamic> json) => _Archetype(
   incorruptible: json['incorruptible'] as bool? ?? false,
   patience: (json['patience'] as num?)?.toInt() ?? 3,
   namePool:
-      (json['namePool'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      (json['namePool'] as List<dynamic>?)
+          ?.map((e) => NameEntry.fromJson(e as Map<String, dynamic>))
+          .toList() ??
       const [],
   bioPool:
       (json['bioPool'] as List<dynamic>?)?.map((e) => e as String).toList() ??
@@ -60,7 +80,7 @@ Map<String, dynamic> _$ArchetypeToJson(_Archetype instance) =>
       'fears': instance.fears,
       'incorruptible': instance.incorruptible,
       'patience': instance.patience,
-      'namePool': instance.namePool,
+      'namePool': instance.namePool.map((e) => e.toJson()).toList(),
       'bioPool': instance.bioPool,
       'voiceStyle': instance.voiceStyle,
     };

@@ -14,18 +14,22 @@ CareerState generateCareer({
   final t = content.tunables;
   var next = 0;
 
-  SimCharacter draw(Archetype a) => SimCharacter(
-    id: 'c${next++}',
-    archetypeId: a.id,
-    name: rng.pick(a.namePool),
-    bio: rng.pick(a.bioPool),
-    role: a.role,
-    agenda: a.agenda,
-    price: rng.pick(a.prices),
-    fear: rng.pick(a.fears),
-    incorruptible: a.incorruptible,
-    patienceMax: a.patience,
-  );
+  SimCharacter draw(Archetype a) {
+    final name = rng.pick(a.namePool);
+    return SimCharacter(
+      id: 'c${next++}',
+      archetypeId: a.id,
+      name: name.name,
+      bio: rng.pick(a.bioPool),
+      role: a.role,
+      agenda: a.agenda,
+      price: rng.pick(a.prices),
+      fear: rng.pick(a.fears),
+      incorruptible: a.incorruptible,
+      patienceMax: a.patience,
+      voice: name.voice,
+    );
+  }
 
   List<Archetype> byRole(String role) => [
     for (final a in content.archetypes)

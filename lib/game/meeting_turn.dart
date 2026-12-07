@@ -20,6 +20,9 @@ import '../sim/model/action.dart';
 import '../sim/model/career.dart';
 import '../sim/model/move.dart';
 import '../sim/rules/meeting.dart';
+import '../voice/character_voice.dart';
+import '../voice/speakable.dart';
+import '../voice/voice_provider.dart';
 import 'ai_status.dart';
 import 'dialogue_store.dart';
 import 'providers.dart';
@@ -38,9 +41,35 @@ Future<MeetingTurn> meetingTurn(Ref ref) async {
     aiStatus: () => ref.read(aiStatusProvider),
     onModelFailed: () =>
         ref.read(aiStatusProvider.notifier).set(AiStatus.failed),
+    speech: _VoiceSpeech(ref.watch(voiceProvider.notifier), content),
   );
   ref.onDispose(turn.dispose);
   return turn;
+}
+
+/// Where a meeting's lines are said aloud.
+abstract interface class MeetingSpeech {
+  /// Says [sentence] in [speaker]'s voice, after anything already queued.
+  void say(String sentence, SimCharacter speaker);
+
+  /// Silences speech at once.
+  void stop();
+}
+
+/// Meeting lines in the characters' voices; stage directions are not read.
+class _VoiceSpeech implements MeetingSpeech {
+  _VoiceSpeech(this.voice, this.content);
+  final Voice voice;
+  final ContentPack content;
+
+  @override
+  void say(String sentence, SimCharacter speaker) {
+    final text = speakable(sentence);
+    if (text != null) voice.say(text, voiceFor(speaker, content));
+  }
+
+  @override
+  void stop() => unawaited(voice.stop());
 }
 
 /// What a spoken or typed turn came to.
@@ -76,6 +105,7 @@ class MeetingTurn {
     required this.dialogue,
     required this.aiStatus,
     void Function()? onModelFailed,
+    this.speech,
   }) : _health = _EngineHealth(onModelFailed);
 
   final LlmClient llm;
@@ -83,6 +113,9 @@ class MeetingTurn {
   final CareerNotifier career;
   final DialogueNotifier dialogue;
   final AiStatus Function() aiStatus;
+
+  /// Says each line on [sentences] aloud; silenced by [cancel].
+  final MeetingSpeech? speech;
 
   /// Engine failures in a row; gives the model up (onModelFailed) after
   /// two, so the game drops to no-model mode.
@@ -92,7 +125,8 @@ class MeetingTurn {
   _Cancellation? _inFlight;
 
   /// Each line as it may be said and shown: accepted reply sentences as they
-  /// stream, or the hand-written line whole.
+  /// stream, or the hand-written line whole. Each is also said aloud through
+  /// [speech].
   Stream<String> get sentences => _sentences.stream;
 
   /// The player's own words: classified, checked against the current state,
@@ -198,11 +232,13 @@ class MeetingTurn {
     return _inFlight = _Cancellation();
   }
 
-  /// Stops the turn in flight. A spoken move not yet dispatched is dropped;
-  /// a reply being written stops, and nothing is stored for it.
+  /// Stops the turn in flight and silences the voice. A spoken move not yet
+  /// dispatched is dropped; a reply being written stops, and nothing is
+  /// stored for it.
   void cancel() {
     _inFlight?.cancel();
     _inFlight = null;
+    speech?.stop();
   }
 
   void dispose() {
@@ -232,10 +268,13 @@ class MeetingTurn {
     final index = earlier.length;
     final ex = meeting.transcript[index];
     final key = exchangeKey(open.ordinal, index);
+    final speaker = before.characters.firstWhere(
+      (c) => c.id == open.characterId,
+    );
 
     if (token.cancelled) return ex.line;
     if (aiStatus() != AiStatus.ready) {
-      _emit(ex.line);
+      _emit(ex.line, speaker);
       return ex.line;
     }
     final line = await writeReply(
@@ -243,7 +282,7 @@ class MeetingTurn {
       buildReplyFacts(before, after, content, ex),
       earlier,
       onSentence: (s) {
-        if (!token.cancelled) _emit(s);
+        if (!token.cancelled) _emit(s, speaker);
       },
     );
     if (token.cancelled) return ex.line;
@@ -255,8 +294,10 @@ class MeetingTurn {
     return line;
   }
 
-  void _emit(String line) {
-    if (!_sentences.isClosed) _sentences.add(line);
+  void _emit(String line, SimCharacter speaker) {
+    if (_sentences.isClosed) return;
+    _sentences.add(line);
+    speech?.say(line, speaker);
   }
 }
 

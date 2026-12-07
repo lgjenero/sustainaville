@@ -67,7 +67,8 @@ abstract class _$AiInstallProgress extends $Notifier<double> {
 }
 
 /// Installs, loads and warms up the model once a session, driving
-/// [aiStatusProvider]; any failure leaves it [AiStatus.failed]. Never
+/// [aiStatusProvider]; any failure, or a load or warm-up past its timeout,
+/// leaves it [AiStatus.failed]. Never
 /// throws. Started by the app after the menu shows; tests override it or
 /// never read it, so they stay [AiStatus.off].
 
@@ -75,7 +76,8 @@ abstract class _$AiInstallProgress extends $Notifier<double> {
 final aiBootstrapProvider = AiBootstrapProvider._();
 
 /// Installs, loads and warms up the model once a session, driving
-/// [aiStatusProvider]; any failure leaves it [AiStatus.failed]. Never
+/// [aiStatusProvider]; any failure, or a load or warm-up past its timeout,
+/// leaves it [AiStatus.failed]. Never
 /// throws. Started by the app after the menu shows; tests override it or
 /// never read it, so they stay [AiStatus.off].
 
@@ -83,7 +85,8 @@ final class AiBootstrapProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
   /// Installs, loads and warms up the model once a session, driving
-  /// [aiStatusProvider]; any failure leaves it [AiStatus.failed]. Never
+  /// [aiStatusProvider]; any failure, or a load or warm-up past its timeout,
+  /// leaves it [AiStatus.failed]. Never
   /// throws. Started by the app after the menu shows; tests override it or
   /// never read it, so they stay [AiStatus.off].
   AiBootstrapProvider._()
@@ -111,7 +114,7 @@ final class AiBootstrapProvider
   }
 }
 
-String _$aiBootstrapHash() => r'e06dbb76fec3f20701b505fe917b8f5a969a8782';
+String _$aiBootstrapHash() => r'5595a3744483fe8b53abb9b23601f052124bf6ab';
 
 /// Whether the player has been told this session that talking is
 /// unavailable (told once).

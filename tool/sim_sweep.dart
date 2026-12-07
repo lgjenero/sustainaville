@@ -18,6 +18,7 @@ const _files = [
   'lines',
   'tunables',
   'world',
+  'voices',
 ];
 
 final _bots = <String, Bot Function()>{

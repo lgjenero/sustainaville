@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Profile {
 
- int get schemaVersion; Set<String> get codexUnlocked; Set<String> get endingsReached; int get careersPlayed;
+ int get schemaVersion; Set<String> get codexUnlocked; Set<String> get endingsReached; int get careersPlayed;/// Characters speak their lines aloud. Off, the voice is never loaded.
+ bool get voicesOn;
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +31,20 @@ $ProfileCopyWith<Profile> get copyWith => _$ProfileCopyWithImpl<Profile>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Profile;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&const DeepCollectionEquality().equals(other.codexUnlocked, _this.codexUnlocked)&&const DeepCollectionEquality().equals(other.endingsReached, _this.endingsReached)&&(identical(other.careersPlayed, _this.careersPlayed) || other.careersPlayed == _this.careersPlayed));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&const DeepCollectionEquality().equals(other.codexUnlocked, _this.codexUnlocked)&&const DeepCollectionEquality().equals(other.endingsReached, _this.endingsReached)&&(identical(other.careersPlayed, _this.careersPlayed) || other.careersPlayed == _this.careersPlayed)&&(identical(other.voicesOn, _this.voicesOn) || other.voicesOn == _this.voicesOn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Profile;
-  return Object.hash(runtimeType,_this.schemaVersion,const DeepCollectionEquality().hash(_this.codexUnlocked),const DeepCollectionEquality().hash(_this.endingsReached),_this.careersPlayed);
+  return Object.hash(runtimeType,_this.schemaVersion,const DeepCollectionEquality().hash(_this.codexUnlocked),const DeepCollectionEquality().hash(_this.endingsReached),_this.careersPlayed,_this.voicesOn);
 }
 
 @override
 String toString() {
   final _this = this as Profile;
-  return 'Profile(schemaVersion: ${_this.schemaVersion}, codexUnlocked: ${_this.codexUnlocked}, endingsReached: ${_this.endingsReached}, careersPlayed: ${_this.careersPlayed})';
+  return 'Profile(schemaVersion: ${_this.schemaVersion}, codexUnlocked: ${_this.codexUnlocked}, endingsReached: ${_this.endingsReached}, careersPlayed: ${_this.careersPlayed}, voicesOn: ${_this.voicesOn})';
 }
 
 
@@ -54,7 +55,7 @@ abstract mixin class $ProfileCopyWith<$Res>  {
   factory $ProfileCopyWith(Profile value, $Res Function(Profile) _then) = _$ProfileCopyWithImpl;
 @useResult
 $Res call({
- int schemaVersion, Set<String> codexUnlocked, Set<String> endingsReached, int careersPlayed
+ int schemaVersion, Set<String> codexUnlocked, Set<String> endingsReached, int careersPlayed, bool voicesOn
 });
 
 
@@ -71,13 +72,14 @@ class _$ProfileCopyWithImpl<$Res>
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? codexUnlocked = null,Object? endingsReached = null,Object? careersPlayed = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? codexUnlocked = null,Object? endingsReached = null,Object? careersPlayed = null,Object? voicesOn = null,}) {
   return _then(Profile(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,codexUnlocked: null == codexUnlocked ? _self.codexUnlocked : codexUnlocked // ignore: cast_nullable_to_non_nullable
 as Set<String>,endingsReached: null == endingsReached ? _self.endingsReached : endingsReached // ignore: cast_nullable_to_non_nullable
 as Set<String>,careersPlayed: null == careersPlayed ? _self.careersPlayed : careersPlayed // ignore: cast_nullable_to_non_nullable
-as int,
+as int,voicesOn: null == voicesOn ? _self.voicesOn : voicesOn // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -162,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed,  bool voicesOn)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Profile() when $default != null:
-return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed);case _:
+return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed,_that.voicesOn);case _:
   return orElse();
 
 }
@@ -183,10 +185,10 @@ return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed,  bool voicesOn)  $default,) {final _that = this;
 switch (_that) {
 case _Profile():
-return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed);case _:
+return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed,_that.voicesOn);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +205,10 @@ return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  Set<String> codexUnlocked,  Set<String> endingsReached,  int careersPlayed,  bool voicesOn)?  $default,) {final _that = this;
 switch (_that) {
 case _Profile() when $default != null:
-return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed);case _:
+return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_that.careersPlayed,_that.voicesOn);case _:
   return null;
 
 }
@@ -218,7 +220,7 @@ return $default(_that.schemaVersion,_that.codexUnlocked,_that.endingsReached,_th
 @JsonSerializable()
 
 class _Profile implements Profile {
-  const _Profile({this.schemaVersion = 1,  Set<String> codexUnlocked = const {},  Set<String> endingsReached = const {}, this.careersPlayed = 0}): _codexUnlocked = codexUnlocked,_endingsReached = endingsReached;
+  const _Profile({this.schemaVersion = 1,  Set<String> codexUnlocked = const {},  Set<String> endingsReached = const {}, this.careersPlayed = 0, this.voicesOn = true}): _codexUnlocked = codexUnlocked,_endingsReached = endingsReached;
   factory _Profile.fromJson(Map<String, dynamic> json) => _$ProfileFromJson(json);
 
 @override@JsonKey() final  int schemaVersion;
@@ -237,6 +239,8 @@ class _Profile implements Profile {
 }
 
 @override@JsonKey() final  int careersPlayed;
+/// Characters speak their lines aloud. Off, the voice is never loaded.
+@override@JsonKey() final  bool voicesOn;
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
@@ -251,18 +255,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&const DeepCollectionEquality().equals(other.codexUnlocked, _codexUnlocked)&&const DeepCollectionEquality().equals(other.endingsReached, _endingsReached)&&(identical(other.careersPlayed, careersPlayed) || other.careersPlayed == careersPlayed));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&const DeepCollectionEquality().equals(other.codexUnlocked, _codexUnlocked)&&const DeepCollectionEquality().equals(other.endingsReached, _endingsReached)&&(identical(other.careersPlayed, careersPlayed) || other.careersPlayed == careersPlayed)&&(identical(other.voicesOn, voicesOn) || other.voicesOn == voicesOn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,schemaVersion,const DeepCollectionEquality().hash(_codexUnlocked),const DeepCollectionEquality().hash(_endingsReached),careersPlayed);
+    return Object.hash(runtimeType,schemaVersion,const DeepCollectionEquality().hash(_codexUnlocked),const DeepCollectionEquality().hash(_endingsReached),careersPlayed,voicesOn);
 }
 
 @override
 String toString() {
-    return 'Profile(schemaVersion: $schemaVersion, codexUnlocked: $codexUnlocked, endingsReached: $endingsReached, careersPlayed: $careersPlayed)';
+    return 'Profile(schemaVersion: $schemaVersion, codexUnlocked: $codexUnlocked, endingsReached: $endingsReached, careersPlayed: $careersPlayed, voicesOn: $voicesOn)';
 }
 
 
@@ -273,7 +277,7 @@ abstract mixin class _$ProfileCopyWith<$Res> implements $ProfileCopyWith<$Res> {
   factory _$ProfileCopyWith(_Profile value, $Res Function(_Profile) _then) = __$ProfileCopyWithImpl;
 @override @useResult
 $Res call({
- int schemaVersion, Set<String> codexUnlocked, Set<String> endingsReached, int careersPlayed
+ int schemaVersion, Set<String> codexUnlocked, Set<String> endingsReached, int careersPlayed, bool voicesOn
 });
 
 
@@ -290,13 +294,14 @@ class __$ProfileCopyWithImpl<$Res>
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? codexUnlocked = null,Object? endingsReached = null,Object? careersPlayed = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? codexUnlocked = null,Object? endingsReached = null,Object? careersPlayed = null,Object? voicesOn = null,}) {
   return _then(_Profile(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,codexUnlocked: null == codexUnlocked ? _self._codexUnlocked : codexUnlocked // ignore: cast_nullable_to_non_nullable
 as Set<String>,endingsReached: null == endingsReached ? _self._endingsReached : endingsReached // ignore: cast_nullable_to_non_nullable
 as Set<String>,careersPlayed: null == careersPlayed ? _self.careersPlayed : careersPlayed // ignore: cast_nullable_to_non_nullable
-as int,
+as int,voicesOn: null == voicesOn ? _self.voicesOn : voicesOn // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

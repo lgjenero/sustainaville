@@ -5,6 +5,7 @@ import 'package:sustainaville/ui/career/career_screen.dart';
 import 'package:sustainaville/ui/codex/codex_screen.dart';
 import 'package:sustainaville/ui/new_career/new_career_screen.dart';
 import 'package:sustainaville/ui/preparing/preparing_screen.dart';
+import 'package:sustainaville/ui/settings/settings_screen.dart';
 import 'package:sustainaville/ui/widgets/app_button.dart';
 import 'package:sustainaville/utils/constants/colors.dart';
 import 'package:sustainaville/utils/constants/fonts.dart';
@@ -100,6 +101,11 @@ class MenuContent extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         AppButton.text('Codex', onPressed: () => push(const CodexScreen())),
+        const SizedBox(height: 16),
+        AppButton.text(
+          'Settings',
+          onPressed: () => push(const SettingsScreen()),
+        ),
       ],
     );
   }

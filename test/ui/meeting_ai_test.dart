@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +26,11 @@ import 'package:sustainaville/ui/career/election_view.dart';
 import 'package:sustainaville/ui/career/greybox.dart';
 import 'package:sustainaville/ui/career/vote_view.dart';
 import 'package:sustainaville/ui/preparing/preparing_screen.dart';
+import 'package:sustainaville/voice/audio_sink.dart';
+import 'package:sustainaville/voice/character_voice.dart';
+import 'package:sustainaville/voice/speakable.dart';
+import 'package:sustainaville/voice/voice_engine.dart';
+import 'package:sustainaville/voice/voice_provider.dart';
 
 import '../helpers/career_helpers.dart';
 
@@ -113,7 +119,82 @@ Future<void> _type(WidgetTester tester, String words) async {
   await tester.pump();
 }
 
+/// Synthesises each sentence as its own bytes, recording who said it.
+class _Engine implements VoiceEngine {
+  final said = <(String, CharacterVoice)>[];
+
+  @override
+  Future<Uint8List> synthesize(String sentence, CharacterVoice voice) async {
+    said.add((sentence, voice));
+    return Uint8List.fromList(utf8.encode(sentence));
+  }
+
+  @override
+  Future<void> dispose() async {}
+}
+
+/// Plays until stopped.
+class _Sink implements AudioSink {
+  final played = <String>[];
+  var stops = 0;
+  Completer<void>? _playing;
+
+  @override
+  Future<void> play(Uint8List wav) {
+    played.add(utf8.decode(wav));
+    return (_playing = Completer<void>()).future;
+  }
+
+  @override
+  Future<void> stop() async {
+    stops++;
+    if (_playing?.isCompleted == false) _playing!.complete();
+  }
+
+  @override
+  Future<void> dispose() async {}
+}
+
 void main() {
+  testWidgets('a meeting line is spoken in the character voice and leaving '
+      'the meeting silences it', (tester) async {
+    final (store, s) = await _inMeeting();
+    final engine = _Engine();
+    final sink = _Sink();
+    final c = ProviderContainer(
+      overrides: [
+        contentPackProvider.overrideWith((ref) async => pack),
+        saveRepositoryProvider.overrideWith(
+          (ref) async => SaveRepository(store),
+        ),
+        voiceEngineFactoryProvider.overrideWithValue(() async => engine),
+        audioSinkFactoryProvider.overrideWithValue(() => sink),
+      ],
+    );
+    addTearDown(c.dispose);
+    expect(c.read(aiStatusProvider), AiStatus.off, reason: 'no model needed');
+
+    await tester.pumpWidget(_app(c, const CareerScreen()));
+    await settle(tester);
+    expect(c.read(voiceProvider), isTrue, reason: 'prepared by the career');
+
+    await tapVisible(tester, find.text('Small talk'));
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await settle(tester);
+
+    final now = c.read(careerProvider).requireValue!;
+    final ch = now.characters.firstWhere((x) => x.id == s.meeting!.characterId);
+    // Stage directions in brackets are shown, not read.
+    final line = speakable(now.meeting!.transcript.single.line)!;
+    expect(engine.said, [(line, voiceFor(ch, pack))]);
+    expect(sink.played, [line]);
+
+    await tapVisible(tester, find.text('Leave'));
+    final stopsBefore = sink.stops;
+    await tapVisible(tester, find.text('Back to the week'));
+    expect(sink.stops, greaterThan(stopsBefore));
+  });
+
   testWidgets("typed message shows the model's reply as subtitle", (
     tester,
   ) async {

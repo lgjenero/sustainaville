@@ -141,6 +141,14 @@ List<String> validateContent(ContentPack p) {
     if (a.prices.isEmpty) problems.add('Archetype "${a.id}" has no prices');
     if (a.fears.isEmpty) problems.add('Archetype "${a.id}" has no fears');
     if (a.namePool.isEmpty) problems.add('Archetype "${a.id}" has no names');
+    for (final n in a.namePool) {
+      if (!voiceTags.contains(n.voice)) {
+        problems.add(
+          'Archetype "${a.id}" name "${n.name}" has voice "${n.voice}"; '
+          'must be one of ${voiceTags.join(', ')}',
+        );
+      }
+    }
     if (a.bioPool.isEmpty) problems.add('Archetype "${a.id}" has no bios');
     final style = a.voiceStyle;
     if (style != null && (style.trim().isEmpty || style.length > 80)) {
@@ -159,6 +167,10 @@ List<String> validateContent(ContentPack p) {
         problems.add('Archetype "${a.id}" price clause "$rid" is not a rider');
       }
     }
+  }
+
+  if (p.voices.f.isEmpty || p.voices.m.isEmpty) {
+    problems.add('voices.json needs at least one "f" and one "m" speaker');
   }
 
   final councillors = p.archetypes.where((a) => a.role == 'councillor').length;

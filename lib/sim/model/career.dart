@@ -49,6 +49,10 @@ abstract class SimCharacter with _$SimCharacter {
 
     /// The `DonorDef` id for donor characters.
     String? donorId,
+
+    /// "f" or "m": the voice the name was written for. Null in careers
+    /// saved before voices.
+    String? voice,
   }) = _SimCharacter;
 
   factory SimCharacter.fromJson(Map<String, dynamic> json) =>

@@ -14,6 +14,7 @@ const _files = [
   'lines',
   'tunables',
   'world',
+  'voices',
 ];
 
 /// Loads the fixture content pack from test/fixtures/content.

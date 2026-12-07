@@ -8,6 +8,7 @@ import '../../sim/content/content.dart';
 import '../../sim/engine.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
+import '../../voice/voice_provider.dart';
 import 'briefing_view.dart';
 import 'election_view.dart';
 import 'ending_view.dart';
@@ -42,7 +43,11 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _noticeFailure());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _noticeFailure();
+      // Meetings speak: start the voice early (a no-op with voices off).
+      if (mounted) ref.read(voiceProvider.notifier).prepare();
+    });
   }
 
   /// Once a session, tells the player the model could not run.

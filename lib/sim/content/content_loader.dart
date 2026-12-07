@@ -43,6 +43,7 @@ ContentPack parseContent(Map<String, String> filesByName) {
     tier1Target: WorldStats.fromJson(
       world['tier1Target'] as Map<String, dynamic>,
     ),
+    voices: VoiceCast.fromJson(read('voices.json') as Map<String, dynamic>),
     loadProblems: loadProblems,
   );
 }

@@ -30,14 +30,29 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Rowan Achterberg",
-      "Imogen Hale",
-      "Tariq Bello",
-      "Saoirse Lund",
-      "Wren Okafor"
+      {
+        "name": "Rowan Achterberg",
+        "voice": "m"
+      },
+      {
+        "name": "Imogen Hale",
+        "voice": "f"
+      },
+      {
+        "name": "Tariq Bello",
+        "voice": "m"
+      },
+      {
+        "name": "Saoirse Lund",
+        "voice": "f"
+      },
+      {
+        "name": "Wren Okafor",
+        "voice": "f"
+      }
     ],
     "bioPool": [
-      "Chained herself to the Fenwick willows in 2009 and has the photo framed in her office.",
+      "Spent a night chained to the Fenwick willows in 2009, and has the photo framed in the office.",
       "Refuses to drive, refuses to compromise, and drafts every motion in pencil on recycled paper.",
       "Ran on a one-word leaflet: 'River.' Won by eleven votes."
     ],
@@ -70,10 +85,22 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Celeste Varga",
-      "Malcolm Osei",
-      "Priya Ramaswamy",
-      "Hugo Brennan"
+      {
+        "name": "Celeste Varga",
+        "voice": "f"
+      },
+      {
+        "name": "Malcolm Osei",
+        "voice": "m"
+      },
+      {
+        "name": "Priya Ramaswamy",
+        "voice": "f"
+      },
+      {
+        "name": "Hugo Brennan",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "Runs the Wend River Trust and sits on the council, and sees no conflict in that at all.",
@@ -113,10 +140,22 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Juniper Mensah",
-      "Kai Dobrowski",
-      "Lola Fernández",
-      "Ezra Nakamura"
+      {
+        "name": "Juniper Mensah",
+        "voice": "f"
+      },
+      {
+        "name": "Kai Dobrowski",
+        "voice": "m"
+      },
+      {
+        "name": "Lola Fernández",
+        "voice": "f"
+      },
+      {
+        "name": "Ezra Nakamura",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "Elected at twenty-two off the school river strikes, and has never lost an argument they could film.",
@@ -156,11 +195,26 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Dennis Pyle",
-      "Grace Adeyemi",
-      "Kieran Walsh",
-      "Marisol Ortega",
-      "Bogdan Nowak"
+      {
+        "name": "Dennis Pyle",
+        "voice": "m"
+      },
+      {
+        "name": "Grace Adeyemi",
+        "voice": "f"
+      },
+      {
+        "name": "Kieran Walsh",
+        "voice": "m"
+      },
+      {
+        "name": "Marisol Ortega",
+        "voice": "f"
+      },
+      {
+        "name": "Bogdan Nowak",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "Thirty years on the Rivermill shop floor. Knows every shift pattern by heart.",
@@ -200,10 +254,22 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Gareth Kessler-Moore",
-      "Anika Shah",
-      "Victor Lamb",
-      "Delphine Roux"
+      {
+        "name": "Gareth Kessler-Moore",
+        "voice": "m"
+      },
+      {
+        "name": "Anika Shah",
+        "voice": "f"
+      },
+      {
+        "name": "Victor Lamb",
+        "voice": "m"
+      },
+      {
+        "name": "Delphine Roux",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Plays golf with every builder in the county and wins just often enough.",
@@ -238,10 +304,22 @@
     "incorruptible": true,
     "patience": 4,
     "namePool": [
-      "Margaret Oyelaran",
-      "Henry Castellane",
-      "Ruth Abernethy",
-      "Samuel Achebe"
+      {
+        "name": "Margaret Oyelaran",
+        "voice": "f"
+      },
+      {
+        "name": "Henry Castellane",
+        "voice": "m"
+      },
+      {
+        "name": "Ruth Abernethy",
+        "voice": "f"
+      },
+      {
+        "name": "Samuel Achebe",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "Forty years on the bench. Reads every clause twice and the footnotes three times.",
@@ -279,10 +357,22 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Fatima Haddad",
-      "Colin Brierley",
-      "Mei Lin Chau",
-      "Arturo Benedetti"
+      {
+        "name": "Fatima Haddad",
+        "voice": "f"
+      },
+      {
+        "name": "Colin Brierley",
+        "voice": "m"
+      },
+      {
+        "name": "Mei Lin Chau",
+        "voice": "f"
+      },
+      {
+        "name": "Arturo Benedetti",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "Runs the hardware shop on Market Row that has outlived three supermarkets.",
@@ -317,10 +407,22 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Barry Lomax",
-      "Sandra Whitlock",
-      "Desmond Ferreira",
-      "Paulette Mbeki"
+      {
+        "name": "Barry Lomax",
+        "voice": "m"
+      },
+      {
+        "name": "Sandra Whitlock",
+        "voice": "f"
+      },
+      {
+        "name": "Desmond Ferreira",
+        "voice": "m"
+      },
+      {
+        "name": "Paulette Mbeki",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Has voted with the group leader on every motion since 1998.",
@@ -359,10 +461,22 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Nadia Kowalczyk",
-      "Jerome Baptiste",
-      "Elif Demir",
-      "Owen Pritchard"
+      {
+        "name": "Nadia Kowalczyk",
+        "voice": "f"
+      },
+      {
+        "name": "Jerome Baptiste",
+        "voice": "m"
+      },
+      {
+        "name": "Elif Demir",
+        "voice": "f"
+      },
+      {
+        "name": "Owen Pritchard",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "Grew up in the Riverside flats and still lives there, above the damp.",
@@ -402,10 +516,22 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Gwen Treharne",
-      "Abdul Rahman Malik",
-      "Tom Ashcombe",
-      "Ingrid Solberg"
+      {
+        "name": "Gwen Treharne",
+        "voice": "f"
+      },
+      {
+        "name": "Abdul Rahman Malik",
+        "voice": "m"
+      },
+      {
+        "name": "Tom Ashcombe",
+        "voice": "m"
+      },
+      {
+        "name": "Ingrid Solberg",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Fourth generation on the Upper Wend farms. Hates being told how to love the land.",
@@ -440,10 +566,22 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Neville Crisp",
-      "Agnieszka Wróbel",
-      "Rupert Danvers",
-      "Joy Okonkwo"
+      {
+        "name": "Neville Crisp",
+        "voice": "m"
+      },
+      {
+        "name": "Agnieszka Wróbel",
+        "voice": "f"
+      },
+      {
+        "name": "Rupert Danvers",
+        "voice": "m"
+      },
+      {
+        "name": "Joy Okonkwo",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Publishes a monthly leaflet of 'council waste' with a magnifying glass logo.",
@@ -477,10 +615,22 @@
     "incorruptible": true,
     "patience": 4,
     "namePool": [
-      "Dr Amara Nwosu",
-      "Dr Felix Hartmann",
-      "Dr Leila Farouk",
-      "Dr Callum Reid"
+      {
+        "name": "Dr Amara Nwosu",
+        "voice": "f"
+      },
+      {
+        "name": "Dr Felix Hartmann",
+        "voice": "m"
+      },
+      {
+        "name": "Dr Leila Farouk",
+        "voice": "f"
+      },
+      {
+        "name": "Dr Callum Reid",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "Runs the surgery on Wend Street and counts the inhalers prescribed each winter. Has never had to count a redundancy notice.",
@@ -510,10 +660,22 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Maeve Donnelly",
-      "Ravi Chandrasekar",
-      "Ottilie Brandt",
-      "Kwame Asante"
+      {
+        "name": "Maeve Donnelly",
+        "voice": "f"
+      },
+      {
+        "name": "Ravi Chandrasekar",
+        "voice": "m"
+      },
+      {
+        "name": "Ottilie Brandt",
+        "voice": "f"
+      },
+      {
+        "name": "Kwame Asante",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "Has run three campaigns, lost two, and remembers why.",
@@ -542,10 +704,22 @@
     "incorruptible": true,
     "patience": 3,
     "namePool": [
-      "Hannah Wexley",
-      "Diego Arrieta",
-      "Yusuf Karim",
-      "Bryony Teague"
+      {
+        "name": "Hannah Wexley",
+        "voice": "f"
+      },
+      {
+        "name": "Diego Arrieta",
+        "voice": "m"
+      },
+      {
+        "name": "Yusuf Karim",
+        "voice": "m"
+      },
+      {
+        "name": "Bryony Teague",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "The Courier's last full-time reporter. Covers the council, the courts and the pumpkin show.",
@@ -581,10 +755,22 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Sebastian Vance",
-      "Carla Mendoza-Price",
-      "Declan Frost",
-      "Yvette Okoro"
+      {
+        "name": "Sebastian Vance",
+        "voice": "m"
+      },
+      {
+        "name": "Carla Mendoza-Price",
+        "voice": "f"
+      },
+      {
+        "name": "Declan Frost",
+        "voice": "m"
+      },
+      {
+        "name": "Yvette Okoro",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Wants the mayor's chain by thirty-five and a seat in the capital by forty.",
@@ -617,10 +803,22 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Gary Pendleton",
-      "Tasha Rourke",
-      "Mick Doherty",
-      "Leanne Brightwell"
+      {
+        "name": "Gary Pendleton",
+        "voice": "m"
+      },
+      {
+        "name": "Tasha Rourke",
+        "voice": "f"
+      },
+      {
+        "name": "Mick Doherty",
+        "voice": "m"
+      },
+      {
+        "name": "Leanne Brightwell",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Calls every green scheme 'a tax on getting to work.' Sometimes they are right.",
@@ -648,9 +846,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Doreen Fairley",
-      "Ahmed Siddiqui",
-      "Lucy Tran"
+      {
+        "name": "Doreen Fairley",
+        "voice": "f"
+      },
+      {
+        "name": "Ahmed Siddiqui",
+        "voice": "m"
+      },
+      {
+        "name": "Lucy Tran",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "A jam jar of fivers from the Riverside allotments and a very long thank-you list."
@@ -677,9 +884,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Philippa Grange",
-      "Sunil Mehta",
-      "Rosa Delgado"
+      {
+        "name": "Philippa Grange",
+        "voice": "f"
+      },
+      {
+        "name": "Sunil Mehta",
+        "voice": "m"
+      },
+      {
+        "name": "Rosa Delgado",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Twenty shopkeepers, one bank account and a firm view on parking."
@@ -707,9 +923,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Theo Lindgren",
-      "Zainab Yusuf",
-      "Marcus Bell"
+      {
+        "name": "Theo Lindgren",
+        "voice": "m"
+      },
+      {
+        "name": "Zainab Yusuf",
+        "voice": "f"
+      },
+      {
+        "name": "Marcus Bell",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "A local installer that would very much like the council's roof contract, thank you."
@@ -741,9 +966,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Conrad Ashworth",
-      "Helena Strauss",
-      "Brendan Mulvaney"
+      {
+        "name": "Conrad Ashworth",
+        "voice": "m"
+      },
+      {
+        "name": "Helena Strauss",
+        "voice": "f"
+      },
+      {
+        "name": "Brendan Mulvaney",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "The plant has been here since 1951. So has the smell."
@@ -775,9 +1009,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Roland Kessler",
-      "Simone Vasquez",
-      "Pierce Langford"
+      {
+        "name": "Roland Kessler",
+        "voice": "m"
+      },
+      {
+        "name": "Simone Vasquez",
+        "voice": "f"
+      },
+      {
+        "name": "Pierce Langford",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "Builds homes people can afford, eventually, on land nobody else wanted, allegedly."
@@ -808,9 +1051,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Lady Beatrix Ormond",
-      "Julian Faraday",
-      "Odette Mwangi"
+      {
+        "name": "Lady Beatrix Ormond",
+        "voice": "f"
+      },
+      {
+        "name": "Julian Faraday",
+        "voice": "m"
+      },
+      {
+        "name": "Odette Mwangi",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "A green charity whose endowment quietly came from a waste-haulage fortune."

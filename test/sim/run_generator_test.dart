@@ -86,7 +86,8 @@ void main() {
       final a = pack.archetype(c.archetypeId);
       expect(a.prices, contains(c.price));
       expect(a.fears, contains(c.fear));
-      expect(a.namePool, contains(c.name));
+      final entry = a.namePool.firstWhere((n) => n.name == c.name);
+      expect(c.voice, entry.voice, reason: 'the voice comes with the name');
       expect(a.bioPool, contains(c.bio));
       expect(c.agenda, a.agenda);
       expect(c.patienceMax, a.patience);

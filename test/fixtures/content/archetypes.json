@@ -24,9 +24,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Alex Marlow",
-      "Sam Okoye",
-      "Priya Nair"
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Long-serving member of the district.",
@@ -59,9 +68,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Alex Marlow",
-      "Sam Okoye",
-      "Priya Nair"
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Long-serving member of the district.",
@@ -88,9 +106,18 @@
     "incorruptible": true,
     "patience": 4,
     "namePool": [
-      "Alex Marlow",
-      "Sam Okoye",
-      "Priya Nair"
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Long-serving member of the district.",
@@ -122,9 +149,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Alex Marlow",
-      "Sam Okoye",
-      "Priya Nair"
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Long-serving member of the district.",
@@ -151,9 +187,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Alex Marlow",
-      "Sam Okoye",
-      "Priya Nair"
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Long-serving member of the district.",
@@ -185,9 +230,18 @@
     "incorruptible": false,
     "patience": 2,
     "namePool": [
-      "Alex Marlow",
-      "Sam Okoye",
-      "Priya Nair"
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
     ],
     "bioPool": [
       "Long-serving member of the district.",
@@ -216,9 +270,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Jo Lindqvist",
-      "Mara Quinn",
-      "Tomas Reyes"
+      {
+        "name": "Jo Lindqvist",
+        "voice": "f"
+      },
+      {
+        "name": "Mara Quinn",
+        "voice": "f"
+      },
+      {
+        "name": "Tomas Reyes",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "Runs a family business in the old quarter.",
@@ -245,9 +308,18 @@
     "incorruptible": false,
     "patience": 3,
     "namePool": [
-      "Jo Lindqvist",
-      "Mara Quinn",
-      "Tomas Reyes"
+      {
+        "name": "Jo Lindqvist",
+        "voice": "f"
+      },
+      {
+        "name": "Mara Quinn",
+        "voice": "f"
+      },
+      {
+        "name": "Tomas Reyes",
+        "voice": "m"
+      }
     ],
     "bioPool": [
       "Runs a family business in the old quarter.",

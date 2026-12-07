@@ -50,4 +50,4 @@ final class MeetingTurnProvider
   }
 }
 
-String _$meetingTurnHash() => r'4763ecb6fdbed2fcfbbb938e4cba2e004b5e6702';
+String _$meetingTurnHash() => r'83ef751edf479f518288c8da244ee118e9bac407';

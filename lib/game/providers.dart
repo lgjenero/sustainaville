@@ -29,6 +29,7 @@ const _contentFiles = [
   'lines',
   'tunables',
   'world',
+  'voices',
 ];
 
 @Riverpod(keepAlive: true)
@@ -66,6 +67,10 @@ class ProfileNotifier extends _$ProfileNotifier {
     await repo.saveProfile(p);
     state = AsyncData(p);
   }
+
+  /// Turns character voices on or off, and saves it.
+  Future<void> setVoicesOn(bool on) async =>
+      save((await future).copyWith(voicesOn: on));
 }
 
 @Riverpod(keepAlive: true)

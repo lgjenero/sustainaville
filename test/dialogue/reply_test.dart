@@ -40,6 +40,7 @@ const _files = [
   'lines',
   'tunables',
   'world',
+  'voices',
 ];
 
 ContentPack _shipped() => parseContent({
