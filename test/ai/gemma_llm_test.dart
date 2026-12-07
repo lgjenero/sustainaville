@@ -168,4 +168,28 @@ void main() {
     expect(received, ['a']);
     expect(session.closed, isTrue);
   });
+
+  test('a stream cancelled while queued opens no session', () async {
+    final log = <String>[];
+    final gate = Completer<void>();
+    final model = _FakeModel([
+      _FakeSession(log, 1, responseGate: gate.future),
+      _FakeSession(log, 2),
+    ]);
+    final llm = GemmaLlm(
+      loadModel: ({required backend, required maxTokens}) async => model,
+    );
+
+    final first = llm.generate(_request);
+    await pumpEventQueue();
+    // Queued behind the first call, then given up before its turn.
+    final sub = llm.generateStream(_request).listen((_) {});
+    await pumpEventQueue();
+    await sub.cancel();
+    gate.complete();
+    await first;
+    await pumpEventQueue(times: 50);
+
+    expect(model.opened, 1);
+  });
 }

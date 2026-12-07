@@ -14,6 +14,7 @@ import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/journalist.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 
@@ -341,5 +342,70 @@ void main() {
 
     expect(llm.requests, hasLength(_councillors(s).length));
     expect(llm.requests.any((r) => r.prompt.contains('News item')), isFalse);
+  });
+
+  test('flavour pauses while a meeting is open', () async {
+    final c = _container(MemorySaveStore(), pack);
+    addTearDown(c.dispose);
+    final s = await _newCareer(c);
+    final n = c.read(careerProvider.notifier);
+    await n.dispatch(const PlayerAction.startWeek());
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    final llm = _FlavourLlm()..gate = Completer<void>();
+    final runner = _runner(c, llm, pack, TurnGate());
+    addTearDown(runner.stop);
+
+    await runner.sync();
+    await _settle();
+    expect(llm.requests, hasLength(1));
+
+    // Opening a meeting gives up the call in flight, and nothing more
+    // starts while it is open.
+    final meet = legalActions(
+      c.read(careerProvider).requireValue!,
+      pack,
+    ).whereType<Meet>().first;
+    await n.dispatch(meet);
+    await runner.sync();
+    await _settle();
+    expect(llm.cancelled, 1);
+    llm.gate!.complete();
+    await _settle();
+    expect(llm.requests, hasLength(1));
+    expect(c.read(dialogueProvider).requireValue.lines, isEmpty);
+
+    await n.dispatch(const PlayerAction.move(Move.leave()));
+    await runner.sync();
+    await _settle();
+    final store = c.read(dialogueProvider).requireValue;
+    for (final ch in _councillors(s)) {
+      expect(store[bioKey(ch.id)], 'Reworded. ${ch.bio}');
+    }
+  });
+
+  test('the app runner queues bios once the model is ready', () async {
+    final llm = _FlavourLlm();
+    final c = ProviderContainer(
+      overrides: [
+        contentPackProvider.overrideWith((ref) async => pack),
+        saveRepositoryProvider.overrideWith(
+          (ref) async => SaveRepository(MemorySaveStore()),
+        ),
+        flavourLlmProvider.overrideWithValue(llm),
+      ],
+    );
+    addTearDown(c.dispose);
+    final s = await _newCareer(c);
+    await c.read(flavourRunnerProvider.future);
+    await _settle();
+    expect(llm.requests, isEmpty, reason: 'the model is not ready yet');
+
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    await _settle();
+
+    final store = c.read(dialogueProvider).requireValue;
+    for (final ch in _councillors(s)) {
+      expect(store[bioKey(ch.id)], 'Reworded. ${ch.bio}');
+    }
   });
 }

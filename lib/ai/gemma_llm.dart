@@ -114,6 +114,8 @@ class GemmaLlm implements StreamingLlmClient {
     );
     _serialized(() async {
       try {
+        // Given up while queued: no session, no prefill.
+        if (cancelled) return;
         final session = await _openSession(request);
         try {
           await for (final chunk in session.getResponseAsync()) {

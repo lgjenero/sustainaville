@@ -237,6 +237,10 @@ String _fearFact(String fear) => switch (fear) {
   _ => 'What worries you: losing your seat.',
 };
 
+/// [text] on one line, whitespace runs collapsed: how hand-written and
+/// model text goes into a prompt or the store.
+String oneLine(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
+
 /// A word: letters in any script, with inner apostrophes ("I'm", "Zoë's").
 final wordPattern = RegExp(r"\p{L}+(?:['’]\p{L}+)*", unicode: true);
 

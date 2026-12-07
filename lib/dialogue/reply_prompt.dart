@@ -51,21 +51,18 @@ String _moveWords(Move m) => switch (m) {
   MoveOutOfLine() => 'said something out of line',
 };
 
-/// [text] on one line, whitespace runs collapsed.
-String _oneLine(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
-
 /// [line] as speech for the prompt: a narrated line ("Dennis Pyle lowers
 /// their voice. 'Here's what I need.'") gives only its quoted words, so the
 /// model is not led into narrating itself.
 String _spoken(String line, String name) =>
-    _oneLine(spokenPart(line, name) ?? line);
+    oneLine(spokenPart(line, name) ?? line);
 
 /// The reply request for [f], showing the last [replyHistory] of [recent]
 /// (the meeting's earlier exchanges, oldest first).
 LlmRequest buildReplyRequest(ReplyFacts f, List<Exchange> recent) {
   final p = f.persona;
   final prompt = StringBuffer()
-    ..writeln('You are ${p.name}, ${p.title}. ${_oneLine(p.bio)}')
+    ..writeln('You are ${p.name}, ${p.title}. ${oneLine(p.bio)}')
     ..writeln('How you speak: ${p.style}.')
     ..writeln();
   final shown = recent.length > replyHistory

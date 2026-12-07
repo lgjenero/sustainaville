@@ -205,6 +205,16 @@ Set<int> spelledNumbers(String text) => {
     if (!(run.length == 1 && run.single == 'k')) ?_value(run),
 };
 
+/// The numbers [text] claims, as digit strings: its digit runs and the
+/// values of its spelled-out numbers past ten or with a scale ("eleven
+/// votes", "forty years"; not "one of these days").
+Set<String> numberClaims(String text) => {
+  for (final m in _digits.allMatches(text)) m.group(0)!,
+  for (final run in _numberRuns(text))
+    if (run.any(_isNumberWord) && !(run.length == 1 && run.single == 'k'))
+      ?_value(run)?.toString(),
+};
+
 /// Whether every spelled-out number in [text] has a value code cleared, and
 /// any "per cent" comes with a cleared percentage.
 bool _numberWordsCleared(String text, ReplyFacts f) {

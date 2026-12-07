@@ -31,7 +31,7 @@ String fillSlots(String template, Map<String, String> slots) {
 
 /// The request to reword [text], keeping each of [keep] verbatim.
 LlmRequest buildNewsRequest(String text, Iterable<String> keep) {
-  final prompt = StringBuffer('News item: ${_oneLine(text)}\n');
+  final prompt = StringBuffer('News item: ${oneLine(text)}\n');
   if (keep.isNotEmpty) {
     prompt.writeln(
       'Keep these exactly as written: ${keep.map((k) => '"$k"').join(', ')}.',
@@ -53,8 +53,6 @@ LlmRequest buildNewsRequest(String text, Iterable<String> keep) {
     maxOutputTokens: 80,
   );
 }
-
-String _oneLine(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
 
 /// Whether [text] may stand for [original] (the filled template): every
 /// value of [slots] verbatim, and [allowsReply] passes with only the

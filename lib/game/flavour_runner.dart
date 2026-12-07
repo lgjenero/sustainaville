@@ -1,8 +1,9 @@
 /// Run-start flavour in the background: re-voiced bios for the council and
 /// reworded news at the recap, stored beside the save. Pure decoration, and
 /// never in a meeting's way: it runs only while the model is ready, one
-/// item at a time, waits while a meeting turn is in flight, and gives up
-/// its call the moment a turn starts.
+/// item at a time, never while a meeting is open or a meeting turn is in
+/// flight, and gives up its call the moment a meeting opens or a turn
+/// starts.
 library;
 
 import 'dart:async';
@@ -23,13 +24,17 @@ import 'turn_gate.dart';
 
 part 'flavour_runner.g.dart';
 
+/// The model flavour runs on: the shared one (replaced in tests).
+@Riverpod(keepAlive: true)
+LlmClient flavourLlm(Ref ref) => ref.watch(gemmaLlmProvider);
+
 /// The session's flavour runner, kept in step with the career and the
 /// model. Started by the app beside the model's bootstrap.
 @Riverpod(keepAlive: true)
 Future<FlavourRunner> flavourRunner(Ref ref) async {
   final content = await ref.watch(contentPackProvider.future);
   final runner = FlavourRunner(
-    llm: ref.watch(gemmaLlmProvider),
+    llm: ref.watch(flavourLlmProvider),
     content: content,
     career: ref.watch(careerProvider.notifier),
     dialogue: ref.watch(dialogueProvider.notifier),
@@ -86,8 +91,9 @@ class FlavourRunner {
 
   /// Brings the queue in step with the career: stops on a new, abandoned or
   /// ended career; while the model is ready, queues the bios of councillors
-  /// with none stored and, at the recap, the week's news. Call on every
-  /// career or model change.
+  /// with none stored and, at the recap, the week's news, to run once no
+  /// meeting is open (an open meeting gives up the call in flight). Call
+  /// on every career or model change.
   Future<void> sync() async {
     final generation = career.generation;
     final CareerState? s;
@@ -128,6 +134,10 @@ class FlavourRunner {
         });
       }
     }
+    if (s.meeting != null) {
+      _yieldNow();
+      return;
+    }
     unawaited(_pump());
   }
 
@@ -159,6 +169,9 @@ class FlavourRunner {
     try {
       while (_queue.isNotEmpty) {
         if (aiStatus() != AiStatus.ready) return;
+        // A meeting is the player's time with the model; [sync] starts
+        // again once it closes.
+        if ((await career.loaded)?.meeting != null) return;
         if (turns.busy) {
           await turns.idle;
           continue;
@@ -177,7 +190,8 @@ class FlavourRunner {
           _yield = null;
         }
         if (yielded.isCompleted) {
-          // A turn started (asked again once it is over) or [stop] ran.
+          // A meeting opened or a turn started (asked again once it is
+          // over), or [stop] ran.
           if (job.epoch == _epoch) _queue.addFirst(job);
           continue;
         }
