@@ -42,7 +42,8 @@ class RecapView extends StatelessWidget {
     // The bill's own outcome has its section above.
     final happened = [
       for (final e in s.log)
-        if (e.week == s.week &&
+        if (e.tier == s.tier &&
+            e.week == s.week &&
             !(e.billId == bill?.id &&
                 (e.kind == LogKind.billPassed || e.kind == LogKind.billFailed)))
           e,
@@ -91,7 +92,7 @@ class RecapView extends StatelessWidget {
                   'In the news: ${news.title}',
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
-                Text(dialogue.newsOf(s.week, news)),
+                Text(dialogue.newsOf(s.week, news, tier: s.tier)),
               ],
               if (happened.isEmpty && news == null) const Text('A quiet week.'),
               for (final e in happened) LogLine(entry: e, state: s, content: c),

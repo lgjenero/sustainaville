@@ -3,8 +3,10 @@ import 'dart:math';
 import '../content/content.dart';
 import '../model/career.dart';
 
+/// The serving donor character for [donorId]. A donor def that spans tiers
+/// gets a fresh character each tier; the earlier one is retired.
 SimCharacter _donorCharacter(CareerState s, String donorId) =>
-    s.characters.firstWhere((c) => c.donorId == donorId);
+    s.characters.firstWhere((c) => c.donorId == donorId && c.role == 'donor');
 
 /// Takes the donor's money. Strings add an IOU owed to the donor; dirty money
 /// adds heat and evidence. Does not charge an action.
@@ -34,6 +36,7 @@ CareerState fundraise(CareerState s, ContentPack c, String donorId) {
       LogEntry(
         kind: LogKind.donorStrings,
         week: s.week,
+        tier: s.tier,
         characterId: ch.id,
         data: {'donorId': donorId},
       ),
@@ -49,12 +52,14 @@ CareerState fundraise(CareerState s, ContentPack c, String donorId) {
         characterId: ch.id,
         severity: t.dirtyDonationSeverity,
         week: s.week,
+        tier: s.tier,
       ),
     ];
     log.add(
       LogEntry(
         kind: LogKind.dirtyDonation,
         week: s.week,
+        tier: s.tier,
         characterId: ch.id,
         data: {'donorId': donorId},
       ),
@@ -114,6 +119,7 @@ CareerState goPublic(CareerState s, ContentPack c, String campaignId) {
       LogEntry(
         kind: LogKind.wentPublic,
         week: s.week,
+        tier: s.tier,
         billId: bill.id,
         data: {
           'campaignId': campaignId,
@@ -181,6 +187,7 @@ CareerState resolvePlayerVote(CareerState s, ContentPack c, bool playerYes) {
       LogEntry(
         kind: LogKind.favourBroken,
         week: s.week,
+        tier: s.tier,
         characterId: creditor.id,
         billId: s.currentBill!.id,
         data: {'iouId': iou.id},

@@ -26,7 +26,7 @@ void main() {
   final clean = t.cleanEvidenceMax;
   final dirty = t.cleanEvidenceMax + 1;
 
-  test('endingTitle covers every ending', () {
+  test('careerEndingTitle covers every ending', () {
     final cases = <(CareerState, EndingTitle)>[
       (ended(Ending.completed, score: win, dirt: clean), EndingTitle.cleanWin),
       (ended(Ending.completed, score: win, dirt: dirty), EndingTitle.fixer),
@@ -44,12 +44,12 @@ void main() {
       reason: 'one case per title',
     );
     for (final (s, title) in cases) {
-      expect(endingTitle(s, pack), title, reason: '$title');
+      expect(careerEndingTitle(s, pack), title, reason: '$title');
     }
-    expect(endingTitle(ended(null, score: 0), pack), isNull);
+    expect(careerEndingTitle(ended(null, score: 0), pack), isNull);
     // An M1 career that ended promoted never reached tier 3.
     expect(
-      endingTitle(ended(Ending.promoted, score: 99), pack),
+      careerEndingTitle(ended(Ending.promoted, score: 99), pack),
       EndingTitle.saint,
     );
   });

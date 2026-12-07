@@ -184,6 +184,7 @@ CareerState _castVote(CareerState s, ContentPack c, bool yes) {
       LogEntry(
         kind: tally.passed ? LogKind.billPassed : LogKind.billFailed,
         week: out.week,
+        tier: out.tier,
         billId: bill.id,
         data: {'opinionDelta': ?opinionDelta},
       ),
@@ -218,6 +219,7 @@ CareerState _holdElection(CareerState s, ContentPack c) {
       LogEntry(
         kind: won ? LogKind.electionWon : LogKind.electionLost,
         week: s.week,
+        tier: s.tier,
       ),
     ],
   );

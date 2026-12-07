@@ -14,7 +14,7 @@ int evidenceSeverity(CareerState s) =>
 /// and by whether its evidence stays within `cleanEvidenceMax`. An M1 career
 /// that ended `promoted` never reached tier 3, so it can at best be a saint
 /// or a survivor.
-EndingTitle? endingTitle(CareerState s, ContentPack c) {
+EndingTitle? careerEndingTitle(CareerState s, ContentPack c) {
   final ending = s.ending;
   if (ending == null) return null;
   final t = c.tunables;

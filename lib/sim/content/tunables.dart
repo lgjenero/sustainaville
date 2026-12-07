@@ -69,6 +69,9 @@ abstract class Tunables with _$Tunables {
     @Default(5) int promotionMoney,
     @Default(0.5) double promotionOpinionBlend,
 
+    /// Old councillors who may come back as the next tier's donors.
+    @Default(2) int maxReturningDonors,
+
     // Dig.
     @Default(0.35) double digBaseChance,
     @Default(0.04) double digPerMoney,

@@ -219,7 +219,7 @@ class _NewsCard extends StatelessWidget {
     return Section(
       title: 'News: ${e.title}',
       children: [
-        Text(dialogue.newsOf(state.week, e)),
+        Text(dialogue.newsOf(state.week, e, tier: state.tier)),
         if (e.statEffects.isNotEmpty) Text(effectsText(e.statEffects)),
         if (e.opinionDelta != 0)
           Text('Public opinion ${signed(e.opinionDelta)}'),

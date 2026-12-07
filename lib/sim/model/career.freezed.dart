@@ -974,7 +974,8 @@ mixin _$Evidence {
 
  String get id;/// A `LogKind` name.
  String get kind; String? get characterId;/// 1..3
- int get severity; int get week; bool get published;
+ int get severity; int get week; bool get published;/// The tier the deal was made at; with [week] it names the moment.
+ int get tier;
 /// Create a copy of Evidence
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -988,20 +989,20 @@ $EvidenceCopyWith<Evidence> get copyWith => _$EvidenceCopyWithImpl<Evidence>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as Evidence;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Evidence&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.characterId, _this.characterId) || other.characterId == _this.characterId)&&(identical(other.severity, _this.severity) || other.severity == _this.severity)&&(identical(other.week, _this.week) || other.week == _this.week)&&(identical(other.published, _this.published) || other.published == _this.published));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Evidence&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.characterId, _this.characterId) || other.characterId == _this.characterId)&&(identical(other.severity, _this.severity) || other.severity == _this.severity)&&(identical(other.week, _this.week) || other.week == _this.week)&&(identical(other.published, _this.published) || other.published == _this.published)&&(identical(other.tier, _this.tier) || other.tier == _this.tier));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Evidence;
-  return Object.hash(runtimeType,_this.id,_this.kind,_this.characterId,_this.severity,_this.week,_this.published);
+  return Object.hash(runtimeType,_this.id,_this.kind,_this.characterId,_this.severity,_this.week,_this.published,_this.tier);
 }
 
 @override
 String toString() {
   final _this = this as Evidence;
-  return 'Evidence(id: ${_this.id}, kind: ${_this.kind}, characterId: ${_this.characterId}, severity: ${_this.severity}, week: ${_this.week}, published: ${_this.published})';
+  return 'Evidence(id: ${_this.id}, kind: ${_this.kind}, characterId: ${_this.characterId}, severity: ${_this.severity}, week: ${_this.week}, published: ${_this.published}, tier: ${_this.tier})';
 }
 
 
@@ -1012,7 +1013,7 @@ abstract mixin class $EvidenceCopyWith<$Res>  {
   factory $EvidenceCopyWith(Evidence value, $Res Function(Evidence) _then) = _$EvidenceCopyWithImpl;
 @useResult
 $Res call({
- String id, String kind, String? characterId, int severity, int week, bool published
+ String id, String kind, String? characterId, int severity, int week, bool published, int tier
 });
 
 
@@ -1029,7 +1030,7 @@ class _$EvidenceCopyWithImpl<$Res>
 
 /// Create a copy of Evidence
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? characterId = freezed,Object? severity = null,Object? week = null,Object? published = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? characterId = freezed,Object? severity = null,Object? week = null,Object? published = null,Object? tier = null,}) {
   return _then(Evidence(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -1037,7 +1038,8 @@ as String,characterId: freezed == characterId ? _self.characterId : characterId 
 as String?,severity: null == severity ? _self.severity : severity // ignore: cast_nullable_to_non_nullable
 as int,week: null == week ? _self.week : week // ignore: cast_nullable_to_non_nullable
 as int,published: null == published ? _self.published : published // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,tier: null == tier ? _self.tier : tier // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -1122,10 +1124,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published,  int tier)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Evidence() when $default != null:
-return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published);case _:
+return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published,_that.tier);case _:
   return orElse();
 
 }
@@ -1143,10 +1145,10 @@ return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published,  int tier)  $default,) {final _that = this;
 switch (_that) {
 case _Evidence():
-return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published);case _:
+return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published,_that.tier);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1163,10 +1165,10 @@ return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String kind,  String? characterId,  int severity,  int week,  bool published,  int tier)?  $default,) {final _that = this;
 switch (_that) {
 case _Evidence() when $default != null:
-return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published);case _:
+return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,_that.published,_that.tier);case _:
   return null;
 
 }
@@ -1178,7 +1180,7 @@ return $default(_that.id,_that.kind,_that.characterId,_that.severity,_that.week,
 @JsonSerializable()
 
 class _Evidence implements Evidence {
-  const _Evidence({required this.id, required this.kind, this.characterId, required this.severity, required this.week, this.published = false});
+  const _Evidence({required this.id, required this.kind, this.characterId, required this.severity, required this.week, this.published = false, this.tier = 1});
   factory _Evidence.fromJson(Map<String, dynamic> json) => _$EvidenceFromJson(json);
 
 @override final  String id;
@@ -1189,6 +1191,8 @@ class _Evidence implements Evidence {
 @override final  int severity;
 @override final  int week;
 @override@JsonKey() final  bool published;
+/// The tier the deal was made at; with [week] it names the moment.
+@override@JsonKey() final  int tier;
 
 /// Create a copy of Evidence
 /// with the given fields replaced by the non-null parameter values.
@@ -1203,18 +1207,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Evidence&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.characterId, characterId) || other.characterId == characterId)&&(identical(other.severity, severity) || other.severity == severity)&&(identical(other.week, week) || other.week == week)&&(identical(other.published, published) || other.published == published));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Evidence&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.characterId, characterId) || other.characterId == characterId)&&(identical(other.severity, severity) || other.severity == severity)&&(identical(other.week, week) || other.week == week)&&(identical(other.published, published) || other.published == published)&&(identical(other.tier, tier) || other.tier == tier));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,kind,characterId,severity,week,published);
+    return Object.hash(runtimeType,id,kind,characterId,severity,week,published,tier);
 }
 
 @override
 String toString() {
-    return 'Evidence(id: $id, kind: $kind, characterId: $characterId, severity: $severity, week: $week, published: $published)';
+    return 'Evidence(id: $id, kind: $kind, characterId: $characterId, severity: $severity, week: $week, published: $published, tier: $tier)';
 }
 
 
@@ -1225,7 +1229,7 @@ abstract mixin class _$EvidenceCopyWith<$Res> implements $EvidenceCopyWith<$Res>
   factory _$EvidenceCopyWith(_Evidence value, $Res Function(_Evidence) _then) = __$EvidenceCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String kind, String? characterId, int severity, int week, bool published
+ String id, String kind, String? characterId, int severity, int week, bool published, int tier
 });
 
 
@@ -1242,7 +1246,7 @@ class __$EvidenceCopyWithImpl<$Res>
 
 /// Create a copy of Evidence
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? characterId = freezed,Object? severity = null,Object? week = null,Object? published = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? characterId = freezed,Object? severity = null,Object? week = null,Object? published = null,Object? tier = null,}) {
   return _then(_Evidence(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -1250,7 +1254,8 @@ as String,characterId: freezed == characterId ? _self.characterId : characterId 
 as String?,severity: null == severity ? _self.severity : severity // ignore: cast_nullable_to_non_nullable
 as int,week: null == week ? _self.week : week // ignore: cast_nullable_to_non_nullable
 as int,published: null == published ? _self.published : published // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,tier: null == tier ? _self.tier : tier // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -2706,7 +2711,8 @@ as Set<String>,
 /// @nodoc
 mixin _$LogEntry {
 
- LogKind get kind; int get week; String? get characterId; String? get billId; Map<String, Object?> get data;
+ LogKind get kind; int get week; String? get characterId; String? get billId; Map<String, Object?> get data;/// The tier it happened at; weeks restart at 1 each tier.
+ int get tier;
 /// Create a copy of LogEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2720,20 +2726,20 @@ $LogEntryCopyWith<LogEntry> get copyWith => _$LogEntryCopyWithImpl<LogEntry>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as LogEntry;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LogEntry&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.week, _this.week) || other.week == _this.week)&&(identical(other.characterId, _this.characterId) || other.characterId == _this.characterId)&&(identical(other.billId, _this.billId) || other.billId == _this.billId)&&const DeepCollectionEquality().equals(other.data, _this.data));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LogEntry&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.week, _this.week) || other.week == _this.week)&&(identical(other.characterId, _this.characterId) || other.characterId == _this.characterId)&&(identical(other.billId, _this.billId) || other.billId == _this.billId)&&const DeepCollectionEquality().equals(other.data, _this.data)&&(identical(other.tier, _this.tier) || other.tier == _this.tier));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LogEntry;
-  return Object.hash(runtimeType,_this.kind,_this.week,_this.characterId,_this.billId,const DeepCollectionEquality().hash(_this.data));
+  return Object.hash(runtimeType,_this.kind,_this.week,_this.characterId,_this.billId,const DeepCollectionEquality().hash(_this.data),_this.tier);
 }
 
 @override
 String toString() {
   final _this = this as LogEntry;
-  return 'LogEntry(kind: ${_this.kind}, week: ${_this.week}, characterId: ${_this.characterId}, billId: ${_this.billId}, data: ${_this.data})';
+  return 'LogEntry(kind: ${_this.kind}, week: ${_this.week}, characterId: ${_this.characterId}, billId: ${_this.billId}, data: ${_this.data}, tier: ${_this.tier})';
 }
 
 
@@ -2744,7 +2750,7 @@ abstract mixin class $LogEntryCopyWith<$Res>  {
   factory $LogEntryCopyWith(LogEntry value, $Res Function(LogEntry) _then) = _$LogEntryCopyWithImpl;
 @useResult
 $Res call({
- LogKind kind, int week, String? characterId, String? billId, Map<String, Object?> data
+ LogKind kind, int week, String? characterId, String? billId, Map<String, Object?> data, int tier
 });
 
 
@@ -2761,14 +2767,15 @@ class _$LogEntryCopyWithImpl<$Res>
 
 /// Create a copy of LogEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? kind = null,Object? week = null,Object? characterId = freezed,Object? billId = freezed,Object? data = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? kind = null,Object? week = null,Object? characterId = freezed,Object? billId = freezed,Object? data = null,Object? tier = null,}) {
   return _then(LogEntry(
 kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
 as LogKind,week: null == week ? _self.week : week // ignore: cast_nullable_to_non_nullable
 as int,characterId: freezed == characterId ? _self.characterId : characterId // ignore: cast_nullable_to_non_nullable
 as String?,billId: freezed == billId ? _self.billId : billId // ignore: cast_nullable_to_non_nullable
 as String?,data: null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
-as Map<String, Object?>,
+as Map<String, Object?>,tier: null == tier ? _self.tier : tier // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -2853,10 +2860,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LogKind kind,  int week,  String? characterId,  String? billId,  Map<String, Object?> data)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LogKind kind,  int week,  String? characterId,  String? billId,  Map<String, Object?> data,  int tier)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LogEntry() when $default != null:
-return $default(_that.kind,_that.week,_that.characterId,_that.billId,_that.data);case _:
+return $default(_that.kind,_that.week,_that.characterId,_that.billId,_that.data,_that.tier);case _:
   return orElse();
 
 }
@@ -2874,10 +2881,10 @@ return $default(_that.kind,_that.week,_that.characterId,_that.billId,_that.data)
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LogKind kind,  int week,  String? characterId,  String? billId,  Map<String, Object?> data)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LogKind kind,  int week,  String? characterId,  String? billId,  Map<String, Object?> data,  int tier)  $default,) {final _that = this;
 switch (_that) {
 case _LogEntry():
-return $default(_that.kind,_that.week,_that.characterId,_that.billId,_that.data);case _:
+return $default(_that.kind,_that.week,_that.characterId,_that.billId,_that.data,_that.tier);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2894,10 +2901,10 @@ return $default(_that.kind,_that.week,_that.characterId,_that.billId,_that.data)
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LogKind kind,  int week,  String? characterId,  String? billId,  Map<String, Object?> data)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LogKind kind,  int week,  String? characterId,  String? billId,  Map<String, Object?> data,  int tier)?  $default,) {final _that = this;
 switch (_that) {
 case _LogEntry() when $default != null:
-return $default(_that.kind,_that.week,_that.characterId,_that.billId,_that.data);case _:
+return $default(_that.kind,_that.week,_that.characterId,_that.billId,_that.data,_that.tier);case _:
   return null;
 
 }
@@ -2909,7 +2916,7 @@ return $default(_that.kind,_that.week,_that.characterId,_that.billId,_that.data)
 @JsonSerializable()
 
 class _LogEntry implements LogEntry {
-  const _LogEntry({required this.kind, required this.week, this.characterId, this.billId,  Map<String, Object?> data = const {}}): _data = data;
+  const _LogEntry({required this.kind, required this.week, this.characterId, this.billId,  Map<String, Object?> data = const {}, this.tier = 1}): _data = data;
   factory _LogEntry.fromJson(Map<String, dynamic> json) => _$LogEntryFromJson(json);
 
 @override final  LogKind kind;
@@ -2923,6 +2930,8 @@ class _LogEntry implements LogEntry {
   return EqualUnmodifiableMapView(_data);
 }
 
+/// The tier it happened at; weeks restart at 1 each tier.
+@override@JsonKey() final  int tier;
 
 /// Create a copy of LogEntry
 /// with the given fields replaced by the non-null parameter values.
@@ -2937,18 +2946,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LogEntry&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.week, week) || other.week == week)&&(identical(other.characterId, characterId) || other.characterId == characterId)&&(identical(other.billId, billId) || other.billId == billId)&&const DeepCollectionEquality().equals(other.data, _data));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LogEntry&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.week, week) || other.week == week)&&(identical(other.characterId, characterId) || other.characterId == characterId)&&(identical(other.billId, billId) || other.billId == billId)&&const DeepCollectionEquality().equals(other.data, _data)&&(identical(other.tier, tier) || other.tier == tier));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,kind,week,characterId,billId,const DeepCollectionEquality().hash(_data));
+    return Object.hash(runtimeType,kind,week,characterId,billId,const DeepCollectionEquality().hash(_data),tier);
 }
 
 @override
 String toString() {
-    return 'LogEntry(kind: $kind, week: $week, characterId: $characterId, billId: $billId, data: $data)';
+    return 'LogEntry(kind: $kind, week: $week, characterId: $characterId, billId: $billId, data: $data, tier: $tier)';
 }
 
 
@@ -2959,7 +2968,7 @@ abstract mixin class _$LogEntryCopyWith<$Res> implements $LogEntryCopyWith<$Res>
   factory _$LogEntryCopyWith(_LogEntry value, $Res Function(_LogEntry) _then) = __$LogEntryCopyWithImpl;
 @override @useResult
 $Res call({
- LogKind kind, int week, String? characterId, String? billId, Map<String, Object?> data
+ LogKind kind, int week, String? characterId, String? billId, Map<String, Object?> data, int tier
 });
 
 
@@ -2976,14 +2985,15 @@ class __$LogEntryCopyWithImpl<$Res>
 
 /// Create a copy of LogEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? kind = null,Object? week = null,Object? characterId = freezed,Object? billId = freezed,Object? data = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? kind = null,Object? week = null,Object? characterId = freezed,Object? billId = freezed,Object? data = null,Object? tier = null,}) {
   return _then(_LogEntry(
 kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
 as LogKind,week: null == week ? _self.week : week // ignore: cast_nullable_to_non_nullable
 as int,characterId: freezed == characterId ? _self.characterId : characterId // ignore: cast_nullable_to_non_nullable
 as String?,billId: freezed == billId ? _self.billId : billId // ignore: cast_nullable_to_non_nullable
 as String?,data: null == data ? _self._data : data // ignore: cast_nullable_to_non_nullable
-as Map<String, Object?>,
+as Map<String, Object?>,tier: null == tier ? _self.tier : tier // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

@@ -13,10 +13,6 @@ import 'score.dart';
 /// same for a seed as it was before secrets existed).
 const _tier1SecretsSalt = 0x5EC12E7;
 
-/// Old councillors who may come back as the next tier's donors (spec §4.3:
-/// "1-2 returning characters in new roles").
-const _maxReturningDonors = 2;
-
 /// Roles that sit in, or hang around, one tier's chamber and leave it at
 /// promotion. The chief and the journalist follow the player.
 const _chamberRoles = {'councillor', 'donor', 'media', 'moderator'};
@@ -106,10 +102,11 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
   ];
   final rivalId = keepRival ? s.rivalId : rng.pick(fresh).id;
 
-  // Donors: up to two old councillors come back in a donor's shoes.
+  // Donors: up to maxReturningDonors old councillors come back in a donor's
+  // shoes.
   final donorDefs = c.donorsFor(tier);
   final reuse = min(
-    _maxReturningDonors,
+    t.maxReturningDonors,
     min(donorDefs.length, oldCouncillors.length),
   );
   final reusedDefs = rng.sample(donorDefs, reuse);
@@ -219,7 +216,9 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
     ),
     endorsements: const {},
     knowledge: {
-      ...s.knowledge,
+      // What was learnt stays learnt, but last tier's leans are stale.
+      for (final e in s.knowledge.entries)
+        e.key: e.value.copyWith(leanKnownWeek: -1),
       // Someone in a new role has a new price and fear to learn.
       for (final id in returningIds)
         id: Knowledge(secretKnown: s.knowledge[id]?.secretKnown ?? false),

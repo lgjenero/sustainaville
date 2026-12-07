@@ -146,10 +146,16 @@ bool _isBad(String key) => const {
       characterId: ch.id,
       severity: severity,
       week: s.week,
+      tier: s.tier,
     ),
   ];
-  LogEntry entry(LogKind kind) =>
-      LogEntry(kind: kind, week: s.week, characterId: ch.id, billId: bill.id);
+  LogEntry entry(LogKind kind) => LogEntry(
+    kind: kind,
+    week: s.week,
+    tier: s.tier,
+    characterId: ch.id,
+    billId: bill.id,
+  );
 
   switch (m) {
     case MoveAppeal():

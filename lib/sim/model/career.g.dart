@@ -111,6 +111,7 @@ _Evidence _$EvidenceFromJson(Map<String, dynamic> json) => _Evidence(
   severity: (json['severity'] as num).toInt(),
   week: (json['week'] as num).toInt(),
   published: json['published'] as bool? ?? false,
+  tier: (json['tier'] as num?)?.toInt() ?? 1,
 );
 
 Map<String, dynamic> _$EvidenceToJson(_Evidence instance) => <String, dynamic>{
@@ -120,6 +121,7 @@ Map<String, dynamic> _$EvidenceToJson(_Evidence instance) => <String, dynamic>{
   'severity': instance.severity,
   'week': instance.week,
   'published': instance.published,
+  'tier': instance.tier,
 };
 
 _Scandal _$ScandalFromJson(Map<String, dynamic> json) => _Scandal(
@@ -218,6 +220,7 @@ _LogEntry _$LogEntryFromJson(Map<String, dynamic> json) => _LogEntry(
   characterId: json['characterId'] as String?,
   billId: json['billId'] as String?,
   data: json['data'] as Map<String, dynamic>? ?? const {},
+  tier: (json['tier'] as num?)?.toInt() ?? 1,
 );
 
 Map<String, dynamic> _$LogEntryToJson(_LogEntry instance) => <String, dynamic>{
@@ -226,6 +229,7 @@ Map<String, dynamic> _$LogEntryToJson(_LogEntry instance) => <String, dynamic>{
   'characterId': instance.characterId,
   'billId': instance.billId,
   'data': instance.data,
+  'tier': instance.tier,
 };
 
 const _$LogKindEnumMap = {

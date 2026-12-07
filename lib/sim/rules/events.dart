@@ -40,6 +40,7 @@ CareerState drawWeekEvent(CareerState s, ContentPack c) {
         LogEntry(
           kind: LogKind.crisis,
           week: s.week,
+          tier: s.tier,
           data: {'eventId': e.id, 'crisisTag': e.crisisTag},
         ),
     ],

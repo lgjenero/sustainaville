@@ -58,6 +58,7 @@
   "cleanEvidenceMax": 2,
   "promotionMoney": 5,
   "promotionOpinionBlend": 0.5,
+  "maxReturningDonors": 2,
   "digBaseChance": 0.35,
   "digPerMoney": 0.04,
   "digTierPenalty": 0.1,

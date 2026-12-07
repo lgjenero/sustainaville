@@ -129,6 +129,9 @@ abstract class Evidence with _$Evidence {
     required int severity,
     required int week,
     @Default(false) bool published,
+
+    /// The tier the deal was made at; with [week] it names the moment.
+    @Default(1) int tier,
   }) = _Evidence;
 
   factory Evidence.fromJson(Map<String, dynamic> json) =>
@@ -217,6 +220,9 @@ abstract class LogEntry with _$LogEntry {
     String? characterId,
     String? billId,
     @Default({}) Map<String, Object?> data,
+
+    /// The tier it happened at; weeks restart at 1 each tier.
+    @Default(1) int tier,
   }) = _LogEntry;
 
   factory LogEntry.fromJson(Map<String, dynamic> json) =>

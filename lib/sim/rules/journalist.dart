@@ -70,10 +70,12 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
       LogEntry(
         kind: LogKind.scandalPublished,
         week: out.week,
+        tier: out.tier,
         characterId: target.characterId,
         data: {'evidenceId': target.id, 'severity': target.severity},
       ),
-      if (disgraced) LogEntry(kind: LogKind.disgraced, week: out.week),
+      if (disgraced)
+        LogEntry(kind: LogKind.disgraced, week: out.week, tier: out.tier),
     ],
   );
 }
@@ -84,12 +86,13 @@ Evidence? scandalEvidence(CareerState s, LogEntry e) {
   return s.evidence.where((x) => x.id == id).firstOrNull;
 }
 
-/// The log entry of the deal that left evidence [ev]: same kind, week and
-/// character.
+/// The log entry of the deal that left evidence [ev]: same kind, tier, week
+/// and character.
 LogEntry? scandalDealEntry(CareerState s, Evidence ev) => s.log
     .where(
       (x) =>
           x.kind.name == ev.kind &&
+          x.tier == ev.tier &&
           x.week == ev.week &&
           x.characterId == ev.characterId,
     )

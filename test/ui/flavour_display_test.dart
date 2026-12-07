@@ -58,6 +58,16 @@ void main() {
     await tester.pumpWidget(recapView(otherWeek));
     expect(find.text(event.text), findsOneWidget);
 
+    // Tier-1 keys keep their M2 form; another tier's same week is not this.
+    expect(newsKey(2, 'e'), 'news:w2:e');
+    expect(newsKey(2, 'e', tier: 1), 'news:w2:e');
+    expect(newsKey(2, 'e', tier: 2), 'news:t2:w2:e');
+    final otherTier = DialogueStore({
+      newsKey(s.week, event.id, tier: 2): reworded,
+    });
+    await tester.pumpWidget(recapView(otherTier));
+    expect(find.text(event.text), findsOneWidget);
+
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(

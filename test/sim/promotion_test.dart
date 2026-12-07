@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/sim/bots.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/tunables.dart';
 import 'package:sustainaville/sim/engine.dart';
@@ -13,6 +14,7 @@ import 'package:sustainaville/sim/rules/election.dart';
 import 'package:sustainaville/sim/rules/journalist.dart';
 import 'package:sustainaville/sim/rules/promotion.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
+import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/score.dart';
 
 import 'fixture.dart';
@@ -295,7 +297,8 @@ void main() {
     );
     expect(broken.log.last.kind, LogKind.favourBroken);
 
-    // A story about a deal with them still makes a headline.
+    // A story about a deal with them still makes a headline. Headlines name
+    // the player; the retired character is behind the deal it reports.
     s = s.copyWith(
       evidence: [
         Evidence(
@@ -304,19 +307,33 @@ void main() {
           characterId: retiredId,
           severity: 2,
           week: 1,
+          tier: 2,
         ),
       ],
       log: [
         ...s.log,
         LogEntry(
+          kind: LogKind.moneyOffered,
+          week: 1,
+          tier: 2,
+          characterId: retiredId,
+          data: const {'amount': 7},
+        ),
+        LogEntry(
           kind: LogKind.scandalPublished,
           week: 1,
+          tier: 2,
           characterId: retiredId,
           data: const {'evidenceId': 'ev_r', 'severity': 2},
         ),
       ],
     );
-    expect(scandalHeadline(s, pack, s.log.last), isNotEmpty);
+    final story = s.log.last;
+    final player = byId(s, s.playerId).name.toUpperCase();
+    expect(scandalHeadline(s, pack, story), contains(player));
+    final ev = scandalEvidence(s, story)!;
+    expect(scandalDealEntry(s, ev)!.characterId, retiredId);
+    expect(scandalDealAmount(s, pack, ev), 7);
   });
 
   test('world carries a share of the previous tier\'s progress', () {
@@ -499,5 +516,132 @@ void main() {
     );
     final two = climb(tier1(1)).copyWith(partyLoyalty: 80);
     expect(electionResult(two, pack).breakdown['party'], 0);
+  });
+
+  test(
+    'a deal is found in its own tier, not an earlier week of that number',
+    () {
+      var s = climb(tier1(2));
+      final id = s.rivalId;
+      s = s.copyWith(
+        evidence: const [
+          Evidence(
+            id: 'ev_t2',
+            kind: 'moneyOffered',
+            severity: 2,
+            week: 2,
+            tier: 2,
+          ),
+        ].map((e) => e.copyWith(characterId: id)).toList(),
+        log: [
+          ...s.log,
+          LogEntry(
+            kind: LogKind.moneyOffered,
+            week: 2,
+            characterId: id,
+            data: const {'amount': 5},
+          ),
+          LogEntry(
+            kind: LogKind.moneyOffered,
+            week: 2,
+            tier: 2,
+            characterId: id,
+            data: const {'amount': 15},
+          ),
+        ],
+      );
+      final deal = scandalDealEntry(s, s.evidence.single)!;
+      expect(deal.tier, 2);
+      expect(deal.data['amount'], 15);
+    },
+  );
+
+  test('leans learnt last tier are forgotten; prices and secrets are not', () {
+    final old = tier1(3);
+    final s = climb(
+      old.copyWith(
+        knowledge: {
+          ...old.knowledge,
+          old.rivalId: const Knowledge(
+            priceKnown: true,
+            fearKnown: true,
+            secretKnown: true,
+            leanKnownWeek: 1,
+          ),
+        },
+      ),
+    );
+    expect(
+      s.knowledge[old.rivalId],
+      const Knowledge(priceKnown: true, fearKnown: true, secretKnown: true),
+    );
+    expect(s.knowledge.values.every((k) => k.leanKnownWeek == -1), isTrue);
+  });
+
+  test('a donor spanning tiers pays through the serving character', () {
+    // No returning councillors: the tier-2 donor is a fresh character, who
+    // sits after the retired tier-1 one in the cast.
+    final spanning = pack.copyWith(
+      tunables: t.copyWith(maxReturningDonors: 0),
+      donors: [
+        for (final d in pack.donors)
+          d.id == 'developer_dirty' ? d.copyWith(tiers: const [1, 2]) : d,
+      ],
+    );
+    for (var seed = 0; seed < 10; seed++) {
+      final old = tier1(seed);
+      final oldDonor = old.characters.firstWhere(
+        (x) => x.donorId == 'developer_dirty',
+      );
+      var s = climb(old, spanning);
+      expect(byId(s, oldDonor.id).role, 'retired');
+      final serving = s.characters.firstWhere(
+        (x) => x.donorId == 'developer_dirty' && x.role == 'donor',
+      );
+      expect(old.characters.any((x) => x.id == serving.id), isFalse);
+      s = reduce(s, spanning, const PlayerAction.startWeek());
+      s = reduce(s, spanning, const PlayerAction.fundraise('developer_dirty'));
+      expect(s.evidence.last.characterId, serving.id, reason: 'seed $seed');
+      expect(s.evidence.last.tier, 2);
+      expect(s.ious.last.creditorId, serving.id);
+      expect(s.log.last.tier, 2);
+    }
+  });
+
+  test('a career replays identically through a promotion', () {
+    for (var seed = 1; ; seed++) {
+      expect(seed, lessThan(200), reason: 'no seed reached tier 2');
+      final bot = OpportunistBot();
+      final rng = SimRng(seed * 13);
+      var s = tier1(seed);
+      final actions = <PlayerAction>[];
+      // Play into tier 2's second week, or to the end.
+      while (s.phase != WeekPhase.ended && !(s.tier == 2 && s.week == 3)) {
+        final a = bot.choose(s, pack, rng);
+        actions.add(a);
+        s = reduce(s, pack, a);
+      }
+      if (s.tier < 2) continue;
+      expect(actions, contains(const PlayerAction.promote()));
+
+      var original = tier1(seed);
+      var replay = CareerState.fromJson(
+        jsonDecode(jsonEncode(tier1(seed).toJson())) as Map<String, dynamic>,
+      );
+      for (final (i, a) in actions.indexed) {
+        original = reduce(original, pack, a);
+        final again = PlayerAction.fromJson(
+          jsonDecode(jsonEncode(a.toJson())) as Map<String, dynamic>,
+        );
+        replay = reduce(replay, pack, again);
+        expect(
+          jsonEncode(replay.toJson()),
+          jsonEncode(original.toJson()),
+          reason: 'seed $seed step $i $a',
+        );
+      }
+      expect(replay, s);
+      return;
+    }
   });
 }

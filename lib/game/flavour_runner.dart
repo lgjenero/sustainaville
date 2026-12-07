@@ -135,7 +135,7 @@ class FlavourRunner {
     }
     final eventId = s.currentEventId;
     if (s.phase == WeekPhase.recap && eventId != null) {
-      final key = newsKey(s.week, eventId);
+      final key = newsKey(s.week, eventId, tier: s.tier);
       final text = content.event(eventId).text;
       if (store[key] == null) {
         _add(key, generation, (llm) async {
