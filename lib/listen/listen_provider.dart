@@ -1,4 +1,5 @@
-/// Listening to the player: hold the mic to talk, let go to send.
+/// Listening to the player: hold the mic to talk, let go to stop; the words
+/// wait in the field to be corrected and sent.
 library;
 
 import 'dart:async';

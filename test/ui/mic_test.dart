@@ -132,15 +132,14 @@ void main() {
   String fieldText(WidgetTester tester) =>
       tester.widget<TextField>(_field).controller!.text;
 
-  testWidgets('holding the mic shows the words as heard; letting go puts '
-      'them in the field and sends them', (tester) async {
+  testWidgets('transcript is editable before send', (tester) async {
     await open(tester);
     expect(_mic, findsOneWidget);
     expect(log.events, contains('loaded'), reason: 'preloaded: mic allowed');
 
     final hold = await tester.startGesture(tester.getCenter(_mic));
     await tester.pump();
-    expect(find.byTooltip('Listening… let go to send'), findsOneWidget);
+    expect(find.byTooltip('Listening… let go to stop'), findsOneWidget);
     mic.say();
     await tester.pump();
     expect(fieldText(tester), 'What');
@@ -152,10 +151,25 @@ void main() {
     await hold.up();
     await settle(tester);
     expect(log.events, contains('mic off'));
+    expect(gemma.classified, isEmpty, reason: 'letting go does not send');
+    expect(fieldText(tester), 'What would it take');
+    expect(
+      tester.widget<TextField>(_field).focusNode!.hasFocus,
+      isTrue,
+      reason: 'the field is focused for the player to correct',
+    );
+    expect(find.textContaining('You:'), findsNothing);
+
+    await tester.enterText(_field, 'What would it take, Councillor?');
+    await tester.tap(find.byKey(const ValueKey('meeting-send')));
+    await settle(tester);
     expect(gemma.classified, hasLength(1));
-    expect(gemma.classified.single.prompt, contains('What would it take'));
-    expect(find.text('You: What would it take'), findsOneWidget);
-    expect(fieldText(tester), isEmpty, reason: 'sent, as typed words are');
+    expect(
+      gemma.classified.single.prompt,
+      contains('What would it take, Councillor?'),
+    );
+    expect(find.text('You: What would it take, Councillor?'), findsOneWidget);
+    expect(fieldText(tester), isEmpty);
 
     unawaited(gemma.reply.close());
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
@@ -225,6 +239,10 @@ void main() {
     await tester.pump();
     await hold.up();
     await settle(tester);
+    expect(gemma.classified, hasLength(1), reason: 'letting go does not send');
+    expect(fieldText(tester), 'What would it take');
+    await tester.tap(find.byKey(const ValueKey('meeting-send')));
+    await settle(tester);
     expect(gemma.classified, hasLength(2), reason: 'the new words are sent');
     expect(find.text('You: What would it take'), findsOneWidget);
 
@@ -283,15 +301,18 @@ void main() {
         isEnabled: true,
       ),
     );
-    // A tap from a screen reader starts listening; a second one sends.
+    // A tap from a screen reader starts listening; a second one stops and
+    // leaves the words in the field.
     tester.semantics.tap(find.semantics.byLabel('Hold to talk'));
     await tester.pump();
     expect(c.read(listenProvider).listening, isTrue);
     mic.say();
     await tester.pump();
-    tester.semantics.tap(find.semantics.byLabel('Listening… let go to send'));
+    tester.semantics.tap(find.semantics.byLabel('Listening… let go to stop'));
     await settle(tester);
-    expect(gemma.classified, hasLength(1));
+    expect(c.read(listenProvider).listening, isFalse);
+    expect(gemma.classified, isEmpty);
+    expect(fieldText(tester), 'What would it take');
     handle.dispose();
   });
 

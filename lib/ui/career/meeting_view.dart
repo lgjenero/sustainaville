@@ -23,7 +23,7 @@ import 'greybox.dart';
 /// A meeting with one character: who they are, the transcript with what each
 /// exchange changed, and the move chips; with the model ready, also a text
 /// field, a mic to hold and talk (the words heard so far fill the field;
-/// letting go sends them as typed words are), the reply building up sentence
+/// letting go leaves them there to correct before Send), the reply building up sentence
 /// by sentence, "Did you mean…?" chips and a help notice. With no [actions]
 /// it shows an ended meeting (from `lastMeeting`) and a way back to the hub.
 class MeetingView extends ConsumerStatefulWidget {
@@ -229,7 +229,7 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
 
   /// The mic is held: the character stops talking and any turn in flight
   /// stops (barge-in), then the player's words are heard until they let go.
-  /// Words heard go into the field and are sent as typed words are.
+  /// Words heard stay in the field for the player to edit and send.
   Future<void> _micDown() async {
     if (_holding || ref.read(listenProvider).listening) return;
     try {
@@ -250,10 +250,13 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
     if (!mounted) return;
     setState(() => _holding = false);
     if (words != null) {
-      _text.text = words;
-      // The stopped turn winds down before the new words go.
-      await _idle?.future;
-      if (mounted && widget.actions.isNotEmpty) await _send();
+      // The words wait in the field for the player to correct, then Send
+      // (spec §5.4: a live transcript the player can correct before sending).
+      _text.value = TextEditingValue(
+        text: words,
+        selection: TextSelection.collapsed(offset: words.length),
+      );
+      _textFocus.requestFocus();
       return;
     }
     _text.text = _draft;
@@ -475,8 +478,8 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
   }
 }
 
-/// Hold to talk, let go to send: one primary-button pointer at a time. A
-/// screen reader taps once to start and once to send.
+/// Hold to talk, let go to stop: one primary-button pointer at a time. A
+/// screen reader taps once to start and once to stop.
 class _MicButton extends StatefulWidget {
   const _MicButton({
     required this.held,
@@ -511,7 +514,7 @@ class _MicButtonState extends State<_MicButton> {
   @override
   Widget build(BuildContext context) {
     final held = widget.held;
-    final label = held ? 'Listening… let go to send' : 'Hold to talk';
+    final label = held ? 'Listening… let go to stop' : 'Hold to talk';
     return Semantics(
       key: const ValueKey('meeting-mic'),
       button: true,
