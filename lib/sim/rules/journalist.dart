@@ -1,6 +1,7 @@
 import '../content/content.dart';
 import '../model/career.dart';
 import '../rng.dart';
+import 'lines.dart';
 
 /// Week-end heat decay and the journalist's chance to publish evidence.
 CareerState journalistRoll(CareerState s, ContentPack c) {
@@ -68,5 +69,71 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
       ),
       if (disgraced) LogEntry(kind: LogKind.disgraced, week: out.week),
     ],
+  );
+}
+
+/// The evidence a `scandalPublished` log entry [e] reported, if known.
+Evidence? scandalEvidence(CareerState s, LogEntry e) {
+  final id = e.data['evidenceId'];
+  return s.evidence.where((x) => x.id == id).firstOrNull;
+}
+
+/// The log entry of the deal that left evidence [ev]: same kind, week and
+/// character.
+LogEntry? scandalDealEntry(CareerState s, Evidence ev) => s.log
+    .where(
+      (x) =>
+          x.kind.name == ev.kind &&
+          x.week == ev.week &&
+          x.characterId == ev.characterId,
+    )
+    .firstOrNull;
+
+/// Money (in k) behind the deal that left [ev]: the money offered, the
+/// donation taken or the rider's budget cost. Null when unknown.
+int? scandalDealAmount(CareerState s, ContentPack c, Evidence ev) {
+  final deal = scandalDealEntry(s, ev);
+  if (deal == null) return null;
+  final amount = deal.data['amount'];
+  if (amount is int) return amount;
+  final donorId = deal.data['donorId'];
+  if (donorId is String) {
+    return c.donors.where((d) => d.id == donorId).firstOrNull?.amount;
+  }
+  final clauseId = deal.data['clauseId'];
+  if (clauseId is String) {
+    return c.clauses.where((x) => x.id == clauseId).firstOrNull?.budgetCost;
+  }
+  return null;
+}
+
+/// The Courier's headline for a `scandalPublished` log entry [e], from the
+/// `scandal_headline` lines (journalist's overrides first). `{name}` is the
+/// player, in capitals; `{amount}` and `{clause}` come from the deal. The
+/// pick is seeded from the career seed and the evidence, so it is stable.
+String scandalHeadline(CareerState s, ContentPack c, LogEntry e) {
+  final ev = scandalEvidence(s, e);
+  final player = s.characters.firstWhere((x) => x.id == s.playerId);
+  final journalist = s.characters
+      .where((x) => x.id == s.journalistId)
+      .firstOrNull;
+  final amount = ev == null ? null : scandalDealAmount(s, c, ev);
+  final clauseId = ev == null
+      ? null
+      : scandalDealEntry(s, ev)?.data['clauseId'];
+  final clause = clauseId is String
+      ? c.clauses.where((x) => x.id == clauseId).firstOrNull
+      : null;
+  final index = ev == null ? s.log.indexOf(e) : s.evidence.indexOf(ev);
+  return renderLine(
+    c.lines,
+    journalist?.archetypeId ?? '',
+    'scandal_headline',
+    {
+      'name': player.name.toUpperCase(),
+      'amount': amount == null ? 'A' : '\$${amount}K',
+      if (clause != null) 'clause': clause.title.toUpperCase(),
+    },
+    SimRng(s.seed ^ (0x5CA4D1 + index)),
   );
 }

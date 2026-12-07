@@ -1,4 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/sim/content/content.dart';
+import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rules/journalist.dart';
 
@@ -95,5 +99,92 @@ void main() {
       expect(s.resources.heat, inInclusiveRange(0, 100));
     }
     expect(s.scandals, hasLength(5));
+  });
+
+  group('scandal headline', () {
+    /// A career where the player paid [amount]k to a councillor, and the
+    /// journalist has just published it.
+    (CareerState, LogEntry, SimCharacter) published(ContentPack pack) {
+      final s0 = neutralState(pack);
+      final ch = s0.characters.firstWhere((x) => x.role == 'councillor');
+      final s = s0.copyWith(
+        resources: s0.resources.copyWith(heat: 50),
+        log: [
+          LogEntry(
+            kind: LogKind.moneyOffered,
+            week: 1,
+            characterId: ch.id,
+            data: const {'amount': 15},
+          ),
+        ],
+        evidence: [
+          Evidence(
+            id: 'ev0',
+            kind: LogKind.moneyOffered.name,
+            characterId: ch.id,
+            severity: 3,
+            week: 1,
+          ),
+        ],
+      );
+      final n = journalistRoll(s, pack);
+      final e = n.log.lastWhere((x) => x.kind == LogKind.scandalPublished);
+      return (n, e, ch);
+    }
+
+    ContentPack withHeadlines(List<String> lines) => sure.copyWith(
+      lines: sure.lines.copyWith(
+        lines: {...sure.lines.lines, 'scandal_headline': lines},
+      ),
+    );
+
+    test('fills {name} with the player and {amount} with the deal', () {
+      final pack = withHeadlines([
+        "TOWN HALL CASH ROW: {name} 'CANNOT RECALL' {amount} PAYMENT",
+      ]);
+      final (s, e, _) = published(pack);
+      final player = s.characters.firstWhere((x) => x.id == s.playerId);
+      expect(
+        scandalHeadline(s, pack, e),
+        "TOWN HALL CASH ROW: ${player.name.toUpperCase()} "
+        "'CANNOT RECALL' \$15K PAYMENT",
+      );
+    });
+
+    test('every shipped headline renders with no empty slot', () {
+      final shipped = parseContent({
+        for (final f in const [
+          'archetypes',
+          'clauses',
+          'bills',
+          'events',
+          'donors',
+          'campaigns',
+          'codex',
+          'lines',
+          'tunables',
+          'world',
+        ])
+          '$f.json': File('assets/content/$f.json').readAsStringSync(),
+      }).lines.lines['scandal_headline']!;
+      expect(shipped, isNotEmpty);
+      for (final line in shipped) {
+        final pack = withHeadlines([line]);
+        final (s, e, _) = published(pack);
+        final player = s.characters.firstWhere((x) => x.id == s.playerId);
+        final h = scandalHeadline(s, pack, e);
+        expect(h, contains(player.name.toUpperCase()), reason: line);
+        expect(h, isNot(contains('{')), reason: line);
+        expect(h, isNot(contains('  ')), reason: line);
+      }
+    });
+
+    test('the published evidence resolves to its deal', () {
+      final (s, e, ch) = published(sure);
+      final ev = scandalEvidence(s, e)!;
+      expect(ev.kind, LogKind.moneyOffered.name);
+      expect(ev.characterId, ch.id);
+      expect(scandalDealAmount(s, sure, ev), 15);
+    });
   });
 }

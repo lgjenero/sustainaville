@@ -83,6 +83,35 @@ void main() {
     expect(other.campaignUses, {'town_hall': 3, 'ad_push': 1});
   });
 
+  test('campaignGain predicts the applied gain on every repeat', () {
+    var s = base(money: 20).copyWith(
+      resources: base().resources.copyWith(money: 20, publicOpinion: 40),
+    );
+    final predicted = <int>[];
+    for (var i = 0; i < 3; i++) {
+      final gain = campaignGain(s, pack, 'town_hall');
+      predicted.add(gain);
+      final n = goPublic(s, pack, 'town_hall');
+      expect(
+        n.resources.publicOpinion - s.resources.publicOpinion,
+        gain,
+        reason: 'use ${i + 1}',
+      );
+      expect(n.log.last.data['opinionDelta'], gain, reason: 'use ${i + 1}');
+      s = n;
+    }
+    expect(predicted, [3, 2, 1]);
+  });
+
+  test('the went-public log records the opinion actually gained', () {
+    final s = base().copyWith(
+      resources: base().resources.copyWith(publicOpinion: 99),
+    );
+    final n = goPublic(s, pack, 'town_hall');
+    expect(n.resources.publicOpinion, 100);
+    expect(n.log.last.data['opinionDelta'], 1);
+  });
+
   test('donor calls in IOU on a matching bill', () {
     final s = fundraise(base(), pack, 'developer_strings');
     expect(demandForBill(s, pack)!.id, 'iou0');

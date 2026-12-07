@@ -71,6 +71,16 @@ CareerState fundraise(CareerState s, ContentPack c, String donorId) {
   );
 }
 
+/// Opinion the next run of [campaignId] would add: its `opinionDelta` scaled
+/// by `campaignRepeatDecay` once per earlier run this career, rounded.
+/// Before clamping to 0..100.
+int campaignGain(CareerState s, ContentPack c, String campaignId) {
+  final camp = c.campaign(campaignId);
+  final uses = s.campaignUses[campaignId] ?? 0;
+  return (camp.opinionDelta * pow(c.tunables.campaignRepeatDecay, uses))
+      .round();
+}
+
 /// Spends money on a campaign. Each earlier run of the same campaign this
 /// career scales its opinion gain by `campaignRepeatDecay`. Does not charge
 /// an action.
@@ -88,13 +98,13 @@ CareerState goPublic(CareerState s, ContentPack c, String campaignId) {
     throw ArgumentError.value(campaignId, 'campaignId', 'not enough money');
   }
   final uses = s.campaignUses[campaignId] ?? 0;
-  final gain = (camp.opinionDelta * pow(c.tunables.campaignRepeatDecay, uses))
-      .round();
+  final opinion = s.resources.publicOpinion;
+  final opinionAfter = (opinion + campaignGain(s, c, campaignId)).clamp(0, 100);
   return s.copyWith(
     campaignUses: {...s.campaignUses, campaignId: uses + 1},
     resources: s.resources.copyWith(
       money: s.resources.money - camp.cost,
-      publicOpinion: (s.resources.publicOpinion + gain).clamp(0, 100),
+      publicOpinion: opinionAfter,
     ),
     currentBill: bill.copyWith(
       publicSupport: (bill.publicSupport + camp.billSupportDelta).clamp(0, 100),
@@ -105,7 +115,10 @@ CareerState goPublic(CareerState s, ContentPack c, String campaignId) {
         kind: LogKind.wentPublic,
         week: s.week,
         billId: bill.id,
-        data: {'campaignId': campaignId},
+        data: {
+          'campaignId': campaignId,
+          'opinionDelta': opinionAfter - opinion,
+        },
       ),
     ],
   );

@@ -95,6 +95,29 @@ void main() {
       );
     });
 
+    test('the bill log carries the record-term opinion change', () {
+      final passed = step(
+        atVote('player', 100),
+        const PlayerAction.castVote(true),
+      );
+      final pLog = passed.log.lastWhere((e) => e.kind == LogKind.billPassed);
+      expect(pLog.data['opinionDelta'], pack.tunables.billPassedOpinion);
+
+      final failed = step(
+        atVote('player', -100),
+        const PlayerAction.castVote(true),
+      );
+      final fLog = failed.log.lastWhere((e) => e.kind == LogKind.billFailed);
+      expect(fLog.data['opinionDelta'], -pack.tunables.billFailedOpinion);
+
+      final rival = step(
+        atVote('rival', 100),
+        const PlayerAction.castVote(true),
+      );
+      final rLog = rival.log.lastWhere((e) => e.kind == LogKind.billPassed);
+      expect(rLog.data.containsKey('opinionDelta'), isFalse);
+    });
+
     test('other sponsors leave opinion alone', () {
       for (final sponsor in ['rival', 'crisis']) {
         for (final lean in [100, -100]) {

@@ -138,14 +138,14 @@ CareerState _castVote(CareerState s, ContentPack c, bool yes) {
   } else {
     out = out.copyWith(failedBills: [...out.failedBills, bill]);
   }
+  int? opinionDelta;
   if (bill.sponsor == 'player') {
     final t = c.tunables;
     final delta = tally.passed ? t.billPassedOpinion : -t.billFailedOpinion;
-    out = out.copyWith(
-      resources: out.resources.copyWith(
-        publicOpinion: (out.resources.publicOpinion + delta).clamp(0, 100),
-      ),
-    );
+    final before = out.resources.publicOpinion;
+    final after = (before + delta).clamp(0, 100);
+    opinionDelta = after - before;
+    out = out.copyWith(resources: out.resources.copyWith(publicOpinion: after));
   }
   out = out.copyWith(
     phase: WeekPhase.recap,
@@ -156,6 +156,7 @@ CareerState _castVote(CareerState s, ContentPack c, bool yes) {
         kind: tally.passed ? LogKind.billPassed : LogKind.billFailed,
         week: out.week,
         billId: bill.id,
+        data: {'opinionDelta': ?opinionDelta},
       ),
     ],
   );
