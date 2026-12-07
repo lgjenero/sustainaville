@@ -20,7 +20,6 @@ Future<void> shot(WidgetTester tester, String name) async {
   try {
     await _shot(tester, name);
   } catch (e, st) {
-    // ignore: avoid_print
     print('SHOT_FAILED $name $e\n$st');
   }
 }
