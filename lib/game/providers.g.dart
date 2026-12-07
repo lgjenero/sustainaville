@@ -46,7 +46,7 @@ final class ContentPackProvider
   }
 }
 
-String _$contentPackHash() => r'4d3c1188dd49623e703cbf97a997d3f8559feaa1';
+String _$contentPackHash() => r'5597087808218efb4ee2aa4c87a73b53a26c3767';
 
 @ProviderFor(saveRepository)
 final saveRepositoryProvider = SaveRepositoryProvider._();

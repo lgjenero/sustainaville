@@ -1,0 +1,20 @@
+[
+  {
+    "id": "party_valley",
+    "title": "Valley Party",
+    "agenda": {
+      "jobs": 2,
+      "housing": 1,
+      "tax": -1
+    }
+  },
+  {
+    "id": "party_meadow",
+    "title": "Meadow Party",
+    "agenda": {
+      "farming": 2,
+      "transit": 1,
+      "business": -1
+    }
+  }
+]

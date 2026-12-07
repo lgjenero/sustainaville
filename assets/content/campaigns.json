@@ -19,5 +19,25 @@
     "cost": 1,
     "opinionDelta": 2,
     "billSupportDelta": 4
+  },
+  {
+    "id": "town_hall_t2",
+    "title": "Town hall meeting",
+    "cost": 2,
+    "opinionDelta": 3,
+    "billSupportDelta": 5,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "town_hall_t3",
+    "title": "Town hall meeting",
+    "cost": 2,
+    "opinionDelta": 3,
+    "billSupportDelta": 5,
+    "tiers": [
+      3
+    ]
   }
 ]

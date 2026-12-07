@@ -51,5 +51,67 @@
     "maxClauses": 2,
     "publicSupport": 60,
     "requiresEventTag": "flood"
+  },
+  {
+    "id": "clean_energy_t2",
+    "title": "Clean Energy Act",
+    "sponsor": "player",
+    "clausePool": [
+      "solar_grid_t2",
+      "bus_lanes_t2"
+    ],
+    "minClauses": 1,
+    "maxClauses": 2,
+    "publicSupport": 55,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "growth_plan_t2",
+    "title": "Growth Plan",
+    "sponsor": "rival",
+    "clausePool": [
+      "housing_build_t2",
+      "rent_cap_t2"
+    ],
+    "minClauses": 1,
+    "maxClauses": 2,
+    "publicSupport": 45,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "clean_energy_t3",
+    "title": "Clean Energy Act",
+    "sponsor": "player",
+    "clausePool": [
+      "solar_grid_t3",
+      "bus_lanes_t3"
+    ],
+    "minClauses": 1,
+    "maxClauses": 2,
+    "publicSupport": 55,
+    "tiers": [
+      3
+    ],
+    "whip": "yes"
+  },
+  {
+    "id": "growth_plan_t3",
+    "title": "Growth Plan",
+    "sponsor": "rival",
+    "clausePool": [
+      "housing_build_t3",
+      "rent_cap_t3"
+    ],
+    "minClauses": 1,
+    "maxClauses": 2,
+    "publicSupport": 45,
+    "tiers": [
+      3
+    ],
+    "whip": "free"
   }
 ]

@@ -59,8 +59,77 @@ abstract class Tunables with _$Tunables {
     @Default(4) int billPassedOpinion,
     @Default(4) int billFailedOpinion,
     @Default(0.5) double campaignRepeatDecay,
+
+    // Tiers and scoring.
+    @Default(5) int weeksTier2,
+    @Default(6) int weeksTier3,
+    @Default(0.25) double carryFactor,
+    @Default(60) int careerWinScore,
+    @Default(2) int cleanEvidenceMax,
+    @Default(5) int promotionMoney,
+    @Default(0.5) double promotionOpinionBlend,
+
+    // Dig.
+    @Default(0.35) double digBaseChance,
+    @Default(0.04) double digPerMoney,
+    @Default(0.1) double digTierPenalty,
+    @Default(0.15) double digTieBonus,
+    @Default(0.85) double digMaxChance,
+
+    // Threat.
+    @Default(60) int threatLean,
+    @Default(-50) int threatTrust,
+    @Default(3) int threatSeverity,
+    @Default(0.25) double threatLeakChance,
+
+    // Bury.
+    @Default(15) int buryTrust,
+
+    // Journalist.
+    @Default(0.004) double journalistTrustFactor,
+
+    /// Journalist base chance per tier (index 0 is tier 1).
+    @Default([0.0, 0.05, 0.1]) List<double> journalistTierBase,
+    @Default(0.5) double factionTieChance,
+    @Default(20) int payJournalistCost,
+    @Default(3) int payJournalistSeverity,
+    @Default(0.15) double rivalDigChance,
+    @Default(0.25) double leakedChanceBonus,
+
+    // Rival.
+    @Default(3) int rivalDestroySeverity,
+
+    // Draft.
+    @Default(1) int draftActionCost,
+
+    // Factions and whip.
+    @Default(0.3) double allyShare,
+    @Default(30) int whipLean,
+    @Default(5) int defyWhipMoney,
+    @Default(-20) int defyWhipLoyalty,
+    @Default(60) int partyLoyaltyStart,
+    @Default(0.1) double partyLoyaltyElectionFactor,
+
+    // Media.
+    @Default(30) int mediaFriendlyTrust,
+    @Default(1.5) double mediaCampaignBoost,
+    @Default(-1) int mediaHostileOpinion,
+
+    // Debate.
+    @Default(3) int debateQuestions,
+    @Default(0.2) double debateFactor,
   }) = _Tunables;
 
   factory Tunables.fromJson(Map<String, dynamic> json) =>
       _$TunablesFromJson(json);
+}
+
+extension TunablesTiers on Tunables {
+  /// Weeks in a term at [tier] (1..3).
+  int weeksFor(int tier) => switch (tier) {
+    1 => weeksTier1,
+    2 => weeksTier2,
+    3 => weeksTier3,
+    _ => throw ArgumentError.value(tier, 'tier', 'must be 1..3'),
+  };
 }

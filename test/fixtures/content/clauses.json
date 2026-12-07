@@ -149,5 +149,153 @@
     "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
+  },
+  {
+    "id": "solar_grid_t2",
+    "title": "Solar grid",
+    "text": "Solar grid text.",
+    "effects": {
+      "emissions": -6,
+      "jobs": 2
+    },
+    "tags": {
+      "green": 2,
+      "growth": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "bus_lanes_t2",
+    "title": "Bus lanes",
+    "text": "Bus lanes text.",
+    "effects": {
+      "emissions": -3,
+      "airWater": 2
+    },
+    "tags": {
+      "green": 2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "housing_build_t2",
+    "title": "Housing build",
+    "text": "Housing build text.",
+    "effects": {
+      "jobs": 3,
+      "nature": -2
+    },
+    "tags": {
+      "growth": 3,
+      "jobs": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "rent_cap_t2",
+    "title": "Rent cap",
+    "text": "Rent cap text.",
+    "effects": {
+      "costOfLiving": -5
+    },
+    "tags": {
+      "fairness": 2,
+      "growth": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "solar_grid_t3",
+    "title": "Solar grid",
+    "text": "Solar grid text.",
+    "effects": {
+      "emissions": -6,
+      "jobs": 2
+    },
+    "tags": {
+      "green": 2,
+      "growth": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "bus_lanes_t3",
+    "title": "Bus lanes",
+    "text": "Bus lanes text.",
+    "effects": {
+      "emissions": -3,
+      "airWater": 2
+    },
+    "tags": {
+      "green": 2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "housing_build_t3",
+    "title": "Housing build",
+    "text": "Housing build text.",
+    "effects": {
+      "jobs": 3,
+      "nature": -2
+    },
+    "tags": {
+      "growth": 3,
+      "jobs": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "rent_cap_t3",
+    "title": "Rent cap",
+    "text": "Rent cap text.",
+    "effects": {
+      "costOfLiving": -5
+    },
+    "tags": {
+      "fairness": 2,
+      "growth": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      3
+    ]
   }
 ]

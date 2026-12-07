@@ -18,24 +18,10 @@ import 'save_repository.dart';
 
 part 'providers.g.dart';
 
-const _contentFiles = [
-  'archetypes',
-  'clauses',
-  'bills',
-  'events',
-  'donors',
-  'campaigns',
-  'codex',
-  'lines',
-  'tunables',
-  'world',
-  'voices',
-];
-
 @Riverpod(keepAlive: true)
 Future<ContentPack> contentPack(Ref ref) async {
   final files = {
-    for (final f in _contentFiles)
+    for (final f in contentFileNames)
       '$f.json': await rootBundle.loadString('assets/content/$f.json'),
   };
   final pack = parseContent(files);

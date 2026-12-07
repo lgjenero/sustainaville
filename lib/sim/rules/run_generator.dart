@@ -32,7 +32,7 @@ CareerState generateCareer({
   }
 
   List<Archetype> byRole(String role) => [
-    for (final a in content.archetypes)
+    for (final a in content.archetypesFor(1))
       if (a.role == role) a,
   ];
 
@@ -43,7 +43,7 @@ CareerState generateCareer({
   final chief = draw(rng.pick(byRole('chief')));
   final journalist = draw(rng.pick(byRole('journalist')));
   final donors = [
-    for (final d in content.donors)
+    for (final d in content.donorsFor(1))
       draw(content.archetype(d.archetypeId)).copyWith(donorId: d.id),
   ];
 
@@ -79,9 +79,9 @@ CareerState generateCareer({
           _ => 'player',
         },
     ],
-    worldStart: content.tier1Start,
-    world: content.tier1Start,
-    worldTarget: content.tier1Target,
+    worldStart: content.worldStart(1),
+    world: content.worldStart(1),
+    worldTarget: content.worldTarget(1),
     resources: Resources(money: t.startMoney, publicOpinion: t.startOpinion),
     knowledge: {for (final c in characters) c.id: const Knowledge()},
   );

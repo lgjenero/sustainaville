@@ -1,0 +1,13 @@
+[
+  {
+    "id": "riverside_residents",
+    "title": "Riverside Residents",
+    "agenda": {
+      "housing": 2
+    },
+    "donorIds": [
+      "residents_fund_t2",
+      "residents_fund_t3"
+    ]
+  }
+]

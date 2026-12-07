@@ -38,9 +38,9 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
       return [
         if (s.actionsLeft > 0) ...[
           for (final ch in _councillors(s)) PlayerAction.meet(ch.id),
-          for (final d in c.donors)
+          for (final d in c.donorsFor(s.tier))
             if (!s.donorsTapped.contains(d.id)) PlayerAction.fundraise(d.id),
-          for (final camp in c.campaigns)
+          for (final camp in c.campaignsFor(s.tier))
             if (s.resources.money >= camp.cost) PlayerAction.goPublic(camp.id),
         ],
         const PlayerAction.toVote(),

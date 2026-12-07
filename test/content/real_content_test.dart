@@ -6,20 +6,6 @@ import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/content/validate.dart';
 import 'package:sustainaville/sim/model/world.dart';
 
-const _files = [
-  'archetypes',
-  'clauses',
-  'bills',
-  'events',
-  'donors',
-  'campaigns',
-  'codex',
-  'lines',
-  'tunables',
-  'world',
-  'voices',
-];
-
 /// The one tag vocabulary shared by agendas, clauses and donor demands.
 const _tagVocabulary = {
   'nature',
@@ -35,7 +21,7 @@ const _tagVocabulary = {
 };
 
 ContentPack _shipped() => parseContent({
-  for (final f in _files)
+  for (final f in contentFileNames)
     '$f.json': File('assets/content/$f.json').readAsStringSync(),
 });
 
@@ -127,7 +113,7 @@ void main() {
     }
 
     expect(
-      p.tier1Start,
+      p.worldStart(1),
       const WorldStats(
         emissions: 70,
         airWater: 40,
@@ -136,9 +122,9 @@ void main() {
         costOfLiving: 50,
       ),
     );
-    expect(p.tier1Target.emissions, 30);
-    expect(p.tier1Target.airWater, 80);
-    expect(p.tier1Target.nature, 75);
+    expect(p.worldTarget(1).emissions, 30);
+    expect(p.worldTarget(1).airWater, 80);
+    expect(p.worldTarget(1).nature, 75);
   });
 
   test('probe price lines promise no money they cannot back', () {

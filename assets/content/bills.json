@@ -185,5 +185,67 @@
     "maxClauses": 3,
     "publicSupport": 62,
     "requiresEventTag": "dumpfire"
+  },
+  {
+    "id": "clean_air_act_t2",
+    "title": "Clean Air for Sustainaville",
+    "sponsor": "player",
+    "clausePool": [
+      "bus_lanes_t2",
+      "clean_air_zone_t2"
+    ],
+    "minClauses": 1,
+    "maxClauses": 2,
+    "publicSupport": 52,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "northern_bypass_act_t2",
+    "title": "Northern Bypass Act",
+    "sponsor": "rival",
+    "clausePool": [
+      "northern_bypass_t2",
+      "free_parking_t2"
+    ],
+    "minClauses": 1,
+    "maxClauses": 2,
+    "publicSupport": 56,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "clean_air_act_t3",
+    "title": "Clean Air for Sustainaville",
+    "sponsor": "player",
+    "clausePool": [
+      "bus_lanes_t3",
+      "clean_air_zone_t3"
+    ],
+    "minClauses": 1,
+    "maxClauses": 2,
+    "publicSupport": 52,
+    "tiers": [
+      3
+    ],
+    "whip": "yes"
+  },
+  {
+    "id": "northern_bypass_act_t3",
+    "title": "Northern Bypass Act",
+    "sponsor": "rival",
+    "clausePool": [
+      "northern_bypass_t3",
+      "free_parking_t3"
+    ],
+    "minClauses": 1,
+    "maxClauses": 2,
+    "publicSupport": 56,
+    "tiers": [
+      3
+    ],
+    "whip": "free"
   }
 ]

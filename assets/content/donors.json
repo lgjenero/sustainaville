@@ -45,5 +45,27 @@
     "strings": true,
     "dirty": true,
     "demandTag": "nature"
+  },
+  {
+    "id": "residents_fund_t2",
+    "archetypeId": "donor_residents",
+    "amount": 3,
+    "strings": false,
+    "dirty": false,
+    "tiers": [
+      2
+    ],
+    "factionId": "riverside_residents"
+  },
+  {
+    "id": "residents_fund_t3",
+    "archetypeId": "donor_residents",
+    "amount": 3,
+    "strings": false,
+    "dirty": false,
+    "tiers": [
+      3
+    ],
+    "factionId": "riverside_residents"
   }
 ]

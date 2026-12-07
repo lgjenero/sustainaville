@@ -103,12 +103,16 @@ abstract class VoiceCast with _$VoiceCast {
 
 @freezed
 abstract class Archetype with _$Archetype {
-  /// [role]: councillor | donor | journalist | rival | chief.
+  /// [role]: councillor | donor | journalist | rival | chief | media |
+  /// moderator, or retired (never authored; assigned at runtime).
   /// [agenda]: tag -> -3..3. [fears]: voters | donor | secret.
   const factory Archetype({
     required String id,
     required String title,
     required String role,
+
+    /// The tiers (1 town, 2 region, 3 nation) whose pools hold this.
+    @Default([1]) List<int> tiers,
     @Default({}) Map<String, int> agenda,
     @Default([]) List<PriceDef> prices,
     @Default([]) List<String> fears,
@@ -120,6 +124,12 @@ abstract class Archetype with _$Archetype {
     /// How they talk, for the reply model: a short note such as "blunt,
     /// warm, calls people 'love'". Absent means the title stands in.
     String? voiceStyle,
+
+    /// Chance (0..1) a character drawn from this carries a secret.
+    @Default(0.5) double secretChance,
+
+    /// Party preference for a tier-3 seat; null means a random party.
+    String? partyId,
   }) = _Archetype;
 
   factory Archetype.fromJson(Map<String, dynamic> json) =>
@@ -132,6 +142,7 @@ abstract class ClauseDef with _$ClauseDef {
     required String id,
     required String title,
     required String text,
+    @Default([1]) List<int> tiers,
     @Default({}) Map<Stat, double> effects,
     @Default({}) Map<String, int> tags,
     @Default(0) int budgetCost,
@@ -150,11 +161,15 @@ abstract class BillTemplate with _$BillTemplate {
     required String id,
     required String title,
     required String sponsor,
+    @Default([1]) List<int> tiers,
     required List<String> clausePool,
     @Default(1) int minClauses,
     @Default(5) int maxClauses,
     @Default(50) int publicSupport,
     String? requiresEventTag,
+
+    /// Tier 3 only: the party line, yes | no | free.
+    String? whip,
   }) = _BillTemplate;
 
   factory BillTemplate.fromJson(Map<String, dynamic> json) =>
@@ -167,6 +182,7 @@ abstract class EventDef with _$EventDef {
     required String id,
     required String title,
     required String text,
+    @Default([1]) List<int> tiers,
     @Default(1.0) double baseWeight,
     @Default({}) Map<Stat, double> weightIfBelow,
     @Default({}) Map<Stat, double> weightIfAbove,
@@ -185,10 +201,14 @@ abstract class DonorDef with _$DonorDef {
   const factory DonorDef({
     required String id,
     required String archetypeId,
+    @Default([1]) List<int> tiers,
     required int amount,
     @Default(false) bool strings,
     @Default(false) bool dirty,
     String? demandTag,
+
+    /// The [FactionDef] this donor belongs to (tier 2+).
+    String? factionId,
   }) = _DonorDef;
 
   factory DonorDef.fromJson(Map<String, dynamic> json) =>
@@ -201,12 +221,68 @@ abstract class CampaignDef with _$CampaignDef {
     required String id,
     required String title,
     required int cost,
+    @Default([1]) List<int> tiers,
     @Default(0) int opinionDelta,
     @Default(0) int billSupportDelta,
   }) = _CampaignDef;
 
   factory CampaignDef.fromJson(Map<String, dynamic> json) =>
       _$CampaignDefFromJson(json);
+}
+
+@freezed
+abstract class SecretDef with _$SecretDef {
+  /// [severity]: 1..3, how badly it hurts once published.
+  const factory SecretDef({
+    required String id,
+    required String text,
+    required int severity,
+    @Default([1]) List<int> tiers,
+  }) = _SecretDef;
+
+  factory SecretDef.fromJson(Map<String, dynamic> json) =>
+      _$SecretDefFromJson(json);
+}
+
+/// A bloc of donors with a shared [agenda] (tag -> -3..3), tier 2 and up.
+@freezed
+abstract class FactionDef with _$FactionDef {
+  const factory FactionDef({
+    required String id,
+    required String title,
+    @Default({}) Map<String, int> agenda,
+    @Default([]) List<String> donorIds,
+  }) = _FactionDef;
+
+  factory FactionDef.fromJson(Map<String, dynamic> json) =>
+      _$FactionDefFromJson(json);
+}
+
+/// One of the two tier-3 parties; [agenda] is tag -> -3..3.
+@freezed
+abstract class PartyDef with _$PartyDef {
+  const factory PartyDef({
+    required String id,
+    required String title,
+    @Default({}) Map<String, int> agenda,
+  }) = _PartyDef;
+
+  factory PartyDef.fromJson(Map<String, dynamic> json) =>
+      _$PartyDefFromJson(json);
+}
+
+/// A debate question; [topicTag] is an agenda tag.
+@freezed
+abstract class DebateQuestion with _$DebateQuestion {
+  const factory DebateQuestion({
+    required String id,
+    required String text,
+    required String topicTag,
+    @Default([1]) List<int> tiers,
+  }) = _DebateQuestion;
+
+  factory DebateQuestion.fromJson(Map<String, dynamic> json) =>
+      _$DebateQuestionFromJson(json);
 }
 
 @freezed
@@ -252,8 +328,13 @@ abstract class ContentPack with _$ContentPack {
     required List<CodexEntry> codex,
     required LineBank lines,
     required Tunables tunables,
-    required WorldStats tier1Start,
-    required WorldStats tier1Target,
+
+    /// Start and target world per tier (1..3).
+    required Map<int, ({WorldStats start, WorldStats target})> worlds,
+    @Default([]) List<SecretDef> secrets,
+    @Default([]) List<FactionDef> factions,
+    @Default([]) List<PartyDef> parties,
+    @Default([]) List<DebateQuestion> debate,
 
     /// Speakers for character voices.
     @Default(VoiceCast()) VoiceCast voices,
@@ -269,4 +350,44 @@ abstract class ContentPack with _$ContentPack {
   DonorDef donor(String id) => donors.firstWhere((d) => d.id == id);
   CampaignDef campaign(String id) => campaigns.firstWhere((c) => c.id == id);
   CodexEntry codexEntry(String id) => codex.firstWhere((c) => c.id == id);
+  SecretDef secret(String id) => secrets.firstWhere((s) => s.id == id);
+  FactionDef faction(String id) => factions.firstWhere((f) => f.id == id);
+  PartyDef party(String id) => parties.firstWhere((p) => p.id == id);
+
+  WorldStats worldStart(int tier) => worlds[tier]!.start;
+  WorldStats worldTarget(int tier) => worlds[tier]!.target;
+
+  // Each tier draws only the content whose `tiers` list holds it.
+  List<Archetype> archetypesFor(int tier) => [
+    for (final a in archetypes)
+      if (a.tiers.contains(tier)) a,
+  ];
+  List<ClauseDef> clausesFor(int tier) => [
+    for (final c in clauses)
+      if (c.tiers.contains(tier)) c,
+  ];
+  List<BillTemplate> billsFor(int tier) => [
+    for (final b in bills)
+      if (b.tiers.contains(tier)) b,
+  ];
+  List<EventDef> eventsFor(int tier) => [
+    for (final e in events)
+      if (e.tiers.contains(tier)) e,
+  ];
+  List<DonorDef> donorsFor(int tier) => [
+    for (final d in donors)
+      if (d.tiers.contains(tier)) d,
+  ];
+  List<CampaignDef> campaignsFor(int tier) => [
+    for (final c in campaigns)
+      if (c.tiers.contains(tier)) c,
+  ];
+  List<SecretDef> secretsFor(int tier) => [
+    for (final s in secrets)
+      if (s.tiers.contains(tier)) s,
+  ];
+  List<DebateQuestion> debateFor(int tier) => [
+    for (final q in debate)
+      if (q.tiers.contains(tier)) q,
+  ];
 }

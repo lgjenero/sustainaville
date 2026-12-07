@@ -31,22 +31,8 @@ class _ScriptedLlm implements LlmClient {
   }
 }
 
-const _files = [
-  'archetypes',
-  'clauses',
-  'bills',
-  'events',
-  'donors',
-  'campaigns',
-  'codex',
-  'lines',
-  'tunables',
-  'world',
-  'voices',
-];
-
 ContentPack _shipped() => parseContent({
-  for (final f in _files)
+  for (final f in contentFileNames)
     '$f.json': File('assets/content/$f.json').readAsStringSync(),
 });
 

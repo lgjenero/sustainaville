@@ -12,5 +12,25 @@
     "cost": 3,
     "opinionDelta": 1,
     "billSupportDelta": 8
+  },
+  {
+    "id": "town_hall_t2",
+    "title": "Town hall",
+    "cost": 2,
+    "opinionDelta": 3,
+    "billSupportDelta": 0,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "town_hall_t3",
+    "title": "Town hall",
+    "cost": 2,
+    "opinionDelta": 3,
+    "billSupportDelta": 0,
+    "tiers": [
+      3
+    ]
   }
 ]

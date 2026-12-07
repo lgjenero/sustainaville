@@ -32,6 +32,10 @@ List<String> validateContent(ContentPack p) {
   unique('donor', p.donors.map((e) => e.id));
   unique('campaign', p.campaigns.map((e) => e.id));
   unique('codex', p.codex.map((e) => e.id));
+  unique('secret', p.secrets.map((e) => e.id));
+  unique('faction', p.factions.map((e) => e.id));
+  unique('party', p.parties.map((e) => e.id));
+  unique('debate question', p.debate.map((e) => e.id));
 
   final clauseById = {for (final c in p.clauses) c.id: c};
   final archetypeIds = p.archetypes.map((a) => a.id).toSet();
@@ -56,11 +60,6 @@ List<String> validateContent(ContentPack p) {
     }
   }
 
-  for (final sponsor in ['player', 'rival']) {
-    if (!p.bills.any((b) => b.sponsor == sponsor)) {
-      problems.add('Need at least 1 $sponsor bill template');
-    }
-  }
   for (final b in p.bills) {
     if (!b.clausePool.any((id) => clauseById[id]?.isRider == false)) {
       problems.add('Bill "${b.id}" has no non-rider clause in its pool');
@@ -88,13 +87,21 @@ List<String> validateContent(ContentPack p) {
 
   for (final a in p.archetypes) {
     range('Archetype "${a.id}" agenda', a.agenda);
+    // "retired" is assigned at runtime only, never authored.
     oneOf('Archetype "${a.id}" role', a.role, {
       'councillor',
       'donor',
       'journalist',
       'rival',
       'chief',
+      'media',
+      'moderator',
     });
+    if (a.secretChance < 0 || a.secretChance > 1) {
+      problems.add(
+        'Archetype "${a.id}" secretChance ${a.secretChance} is outside 0..1',
+      );
+    }
     for (final f in a.fears) {
       oneOf('Archetype "${a.id}" fear', f, {'voters', 'donor', 'secret'});
     }
@@ -173,10 +180,6 @@ List<String> validateContent(ContentPack p) {
     problems.add('voices.json needs at least one "f" and one "m" speaker');
   }
 
-  final councillors = p.archetypes.where((a) => a.role == 'councillor').length;
-  if (councillors < 4) {
-    problems.add('Need at least 4 councillor archetypes (found $councillors)');
-  }
   for (final role in ['chief', 'journalist']) {
     if (!p.archetypes.any((a) => a.role == role)) {
       problems.add('Need at least 1 $role archetype');
@@ -203,6 +206,14 @@ List<String> validateContent(ContentPack p) {
     }
   }
 
+  for (final f in p.factions) {
+    range('Faction "${f.id}" agenda', f.agenda);
+  }
+  for (final x in p.parties) {
+    range('Party "${x.id}" agenda', x.agenda);
+  }
+  _validateTiers(p, problems);
+
   final t = p.tunables;
   final divisors = {
     'trustToLeanDivisor': t.trustToLeanDivisor,
@@ -219,6 +230,20 @@ List<String> validateContent(ContentPack p) {
     'journalistPerHeat': t.journalistPerHeat,
     'journalistMax': t.journalistMax,
     'campaignRepeatDecay': t.campaignRepeatDecay,
+    'carryFactor': t.carryFactor,
+    'promotionOpinionBlend': t.promotionOpinionBlend,
+    'digBaseChance': t.digBaseChance,
+    'digPerMoney': t.digPerMoney,
+    'digTierPenalty': t.digTierPenalty,
+    'digTieBonus': t.digTieBonus,
+    'digMaxChance': t.digMaxChance,
+    'threatLeakChance': t.threatLeakChance,
+    'factionTieChance': t.factionTieChance,
+    'rivalDigChance': t.rivalDigChance,
+    'leakedChanceBonus': t.leakedChanceBonus,
+    'allyShare': t.allyShare,
+    for (final (i, v) in t.journalistTierBase.indexed)
+      'journalistTierBase[$i]': v,
   };
   for (final e in fractions.entries) {
     if (e.value < 0 || e.value > 1) {
@@ -226,5 +251,141 @@ List<String> validateContent(ContentPack p) {
     }
   }
 
+  if (t.journalistTierBase.length != 3) {
+    problems.add(
+      'Tunable "journalistTierBase" needs 3 values, one per tier '
+      '(got ${t.journalistTierBase.length})',
+    );
+  }
+
   return problems;
+}
+
+/// The bill sponsors each tier's schedule asks for (crisis slots fall back
+/// to a player bill, so crisis bills are optional).
+const _scheduledSponsors = ['player', 'rival'];
+
+/// Per-tier pools, tier-2/3 content and the references between them.
+void _validateTiers(ContentPack p, List<String> problems) {
+  void tiersInRange(String what, List<int> tiers) {
+    if (tiers.isEmpty || tiers.any((t) => t < 1 || t > 3)) {
+      problems.add('$what tiers $tiers must be non-empty and within 1..3');
+    }
+  }
+
+  for (final a in p.archetypes) {
+    tiersInRange('Archetype "${a.id}"', a.tiers);
+  }
+  for (final c in p.clauses) {
+    tiersInRange('Clause "${c.id}"', c.tiers);
+  }
+  for (final b in p.bills) {
+    tiersInRange('Bill "${b.id}"', b.tiers);
+  }
+  for (final e in p.events) {
+    tiersInRange('Event "${e.id}"', e.tiers);
+  }
+  for (final d in p.donors) {
+    tiersInRange('Donor "${d.id}"', d.tiers);
+  }
+  for (final c in p.campaigns) {
+    tiersInRange('Campaign "${c.id}"', c.tiers);
+  }
+  for (final s in p.secrets) {
+    tiersInRange('Secret "${s.id}"', s.tiers);
+    if (s.severity < 1 || s.severity > 3) {
+      problems.add('Secret "${s.id}" severity ${s.severity} is outside 1..3');
+    }
+  }
+  for (final q in p.debate) {
+    tiersInRange('Debate question "${q.id}"', q.tiers);
+  }
+
+  for (var tier = 1; tier <= 3; tier++) {
+    final councillors = p
+        .archetypesFor(tier)
+        .where((a) => a.role == 'councillor')
+        .length;
+    if (councillors < 4) {
+      problems.add(
+        'Tier $tier needs at least 4 councillor archetypes '
+        '(found $councillors)',
+      );
+    }
+    for (final sponsor in _scheduledSponsors) {
+      if (!p.billsFor(tier).any((b) => b.sponsor == sponsor)) {
+        problems.add('Tier $tier needs at least 1 $sponsor bill template');
+      }
+    }
+    if (p.eventsFor(tier).isEmpty) {
+      problems.add('Tier $tier needs at least 1 event');
+    }
+    if (!p.worlds.containsKey(tier)) {
+      problems.add('world.json has no entry for tier $tier');
+    }
+  }
+
+  final donorById = {for (final d in p.donors) d.id: d};
+  for (var tier = 2; tier <= 3; tier++) {
+    final hasFaction = p.factions.any(
+      (f) =>
+          f.donorIds.any((id) => donorById[id]?.tiers.contains(tier) ?? false),
+    );
+    if (!hasFaction) {
+      problems.add(
+        'Tier $tier needs at least 1 faction with a tier-$tier donor',
+      );
+    }
+    if (p.secretsFor(tier).isEmpty) {
+      problems.add('Tier $tier needs at least 1 secret');
+    }
+  }
+
+  if (p.parties.length != 2) {
+    problems.add('Need exactly 2 parties (found ${p.parties.length})');
+  }
+  final tier3 = p.archetypesFor(3);
+  for (final role in ['media', 'moderator']) {
+    if (!tier3.any((a) => a.role == role)) {
+      problems.add('Tier 3 needs at least 1 $role archetype');
+    }
+  }
+  final questions = p.debateFor(3).length;
+  if (questions < p.tunables.debateQuestions) {
+    problems.add(
+      'Tier 3 needs at least ${p.tunables.debateQuestions} debate questions '
+      '(found $questions)',
+    );
+  }
+  for (final b in p.bills) {
+    final whip = b.whip;
+    if (whip != null && !{'yes', 'no', 'free'}.contains(whip)) {
+      problems.add('Bill "${b.id}" whip "$whip" is not one of yes, no, free');
+    }
+    if (whip == null && b.tiers.contains(3)) {
+      problems.add('Tier 3 bill "${b.id}" needs a whip');
+    }
+  }
+
+  final factionIds = p.factions.map((f) => f.id).toSet();
+  final partyIds = p.parties.map((x) => x.id).toSet();
+  for (final d in p.donors) {
+    final id = d.factionId;
+    if (id != null && !factionIds.contains(id)) {
+      problems.add('Donor "${d.id}" references unknown faction "$id"');
+    }
+  }
+  for (final f in p.factions) {
+    for (final id in f.donorIds) {
+      if (!donorById.containsKey(id)) {
+        problems.add('Faction "${f.id}" references unknown donor "$id"');
+      }
+    }
+  }
+  for (final a in p.archetypes) {
+    final id = a.partyId;
+    if (id != null && !partyIds.contains(id)) {
+      problems.add('Archetype "${a.id}" references unknown party "$id"');
+    }
+  }
 }

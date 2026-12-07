@@ -1,0 +1,16 @@
+[
+  {
+    "id": "party_a",
+    "title": "First Party",
+    "agenda": {
+      "jobs": 2
+    }
+  },
+  {
+    "id": "party_b",
+    "title": "Second Party",
+    "agenda": {
+      "fairness": 2
+    }
+  }
+]

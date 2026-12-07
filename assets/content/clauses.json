@@ -661,5 +661,183 @@
     "budgetCost": 2,
     "isRider": true,
     "crisisTag": null
+  },
+  {
+    "id": "bus_lanes_t2",
+    "title": "Bus lanes on Mill Road",
+    "text": "Red-painted bus lanes from the station to the plant gates.",
+    "effects": {
+      "emissions": -4,
+      "airWater": 3,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "transit": 2,
+      "air": 1,
+      "business": -1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "clean_air_zone_t2",
+    "title": "Clean air charge",
+    "text": "A daily charge for the dirtiest vehicles entering the town centre.",
+    "effects": {
+      "emissions": -6,
+      "airWater": 5,
+      "costOfLiving": 4
+    },
+    "tags": {
+      "air": 3,
+      "tax": 2,
+      "business": -2,
+      "transit": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "smog",
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "northern_bypass_t2",
+    "title": "Northern bypass",
+    "text": "A dual carriageway skirting the town through the Sutton Meadows.",
+    "effects": {
+      "emissions": 6,
+      "nature": -6,
+      "jobs": 4,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "growth": 3,
+      "business": 2,
+      "jobs": 2,
+      "nature": -3,
+      "transit": -1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "free_parking_t2",
+    "title": "Free town-centre parking",
+    "text": "Scrap all parking charges in the town centre.",
+    "effects": {
+      "emissions": 3,
+      "airWater": -2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "business": 2,
+      "transit": -2,
+      "tax": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "bus_lanes_t3",
+    "title": "Bus lanes on Mill Road",
+    "text": "Red-painted bus lanes from the station to the plant gates.",
+    "effects": {
+      "emissions": -4,
+      "airWater": 3,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "transit": 2,
+      "air": 1,
+      "business": -1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "clean_air_zone_t3",
+    "title": "Clean air charge",
+    "text": "A daily charge for the dirtiest vehicles entering the town centre.",
+    "effects": {
+      "emissions": -6,
+      "airWater": 5,
+      "costOfLiving": 4
+    },
+    "tags": {
+      "air": 3,
+      "tax": 2,
+      "business": -2,
+      "transit": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "smog",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "northern_bypass_t3",
+    "title": "Northern bypass",
+    "text": "A dual carriageway skirting the town through the Sutton Meadows.",
+    "effects": {
+      "emissions": 6,
+      "nature": -6,
+      "jobs": 4,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "growth": 3,
+      "business": 2,
+      "jobs": 2,
+      "nature": -3,
+      "transit": -1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "free_parking_t3",
+    "title": "Free town-centre parking",
+    "text": "Scrap all parking charges in the town centre.",
+    "effects": {
+      "emissions": 3,
+      "airWater": -2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "business": 2,
+      "transit": -2,
+      "tax": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null,
+    "tiers": [
+      3
+    ]
   }
 ]

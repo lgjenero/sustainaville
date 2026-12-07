@@ -1068,5 +1068,566 @@
       "A green charity whose endowment quietly came from a waste-haulage fortune."
     ],
     "voiceStyle": "gracious and high-minded, steers away from where the money came from"
+  },
+  {
+    "id": "green_purist_t2",
+    "title": "Green Purist",
+    "role": "councillor",
+    "agenda": {
+      "nature": 3,
+      "air": 1,
+      "growth": -2,
+      "housing": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "growth"
+      },
+      {
+        "kind": "addClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Rowan Achterberg",
+        "voice": "m"
+      },
+      {
+        "name": "Imogen Hale",
+        "voice": "f"
+      },
+      {
+        "name": "Tariq Bello",
+        "voice": "m"
+      },
+      {
+        "name": "Saoirse Lund",
+        "voice": "f"
+      },
+      {
+        "name": "Wren Okafor",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Spent a night chained to the Fenwick willows in 2009, and has the photo framed in the office.",
+      "Refuses to drive, refuses to compromise, and drafts every motion in pencil on recycled paper.",
+      "Ran on a one-word leaflet: 'River.' Won by eleven votes."
+    ],
+    "voiceStyle": "earnest and clipped, won't budge an inch, talks of the river",
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "union_steward_t2",
+    "title": "Union Steward",
+    "role": "councillor",
+    "agenda": {
+      "jobs": 3,
+      "health": 1,
+      "business": -1,
+      "air": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_depot_jobs"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Dennis Pyle",
+        "voice": "m"
+      },
+      {
+        "name": "Grace Adeyemi",
+        "voice": "f"
+      },
+      {
+        "name": "Kieran Walsh",
+        "voice": "m"
+      },
+      {
+        "name": "Marisol Ortega",
+        "voice": "f"
+      },
+      {
+        "name": "Bogdan Nowak",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Thirty years on the Rivermill shop floor. Knows every shift pattern by heart.",
+      "Negotiated the last plant pay deal at four in the morning and still talks about it.",
+      "Will back anything green that comes with a payslip attached."
+    ],
+    "voiceStyle": "blunt, warm, Northern turns of phrase, distrusts posh words",
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "shopkeeper_t2",
+    "title": "High Street Shopkeeper",
+    "role": "councillor",
+    "agenda": {
+      "business": 3,
+      "tax": -2,
+      "transit": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_parking_amnesty"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Fatima Haddad",
+        "voice": "f"
+      },
+      {
+        "name": "Colin Brierley",
+        "voice": "m"
+      },
+      {
+        "name": "Mei Lin Chau",
+        "voice": "f"
+      },
+      {
+        "name": "Arturo Benedetti",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs the hardware shop on Market Row that has outlived three supermarkets.",
+      "Counts parking spaces like other people count blessings.",
+      "Wants the high street back, and is not fussy about how."
+    ],
+    "voiceStyle": "chatty and practical, thinks in tills and parking spaces",
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "retired_judge_t2",
+    "title": "Retired Judge",
+    "role": "councillor",
+    "agenda": {
+      "tax": -2,
+      "health": 1,
+      "nature": 1,
+      "business": 1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      },
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": true,
+    "patience": 4,
+    "namePool": [
+      {
+        "name": "Margaret Oyelaran",
+        "voice": "f"
+      },
+      {
+        "name": "Henry Castellane",
+        "voice": "m"
+      },
+      {
+        "name": "Ruth Abernethy",
+        "voice": "f"
+      },
+      {
+        "name": "Samuel Achebe",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Forty years on the bench. Reads every clause twice and the footnotes three times.",
+      "Took the seat because 'somebody honest ought to be bored in that chamber.'",
+      "Has never accepted so much as a biscuit at a site visit."
+    ],
+    "voiceStyle": "precise and dry, measured sentences, faintly amused, never hurried",
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "green_purist_t3",
+    "title": "Green Purist",
+    "role": "councillor",
+    "agenda": {
+      "nature": 3,
+      "air": 1,
+      "growth": -2,
+      "housing": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "growth"
+      },
+      {
+        "kind": "addClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Rowan Achterberg",
+        "voice": "m"
+      },
+      {
+        "name": "Imogen Hale",
+        "voice": "f"
+      },
+      {
+        "name": "Tariq Bello",
+        "voice": "m"
+      },
+      {
+        "name": "Saoirse Lund",
+        "voice": "f"
+      },
+      {
+        "name": "Wren Okafor",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Spent a night chained to the Fenwick willows in 2009, and has the photo framed in the office.",
+      "Refuses to drive, refuses to compromise, and drafts every motion in pencil on recycled paper.",
+      "Ran on a one-word leaflet: 'River.' Won by eleven votes."
+    ],
+    "voiceStyle": "earnest and clipped, won't budge an inch, talks of the river",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "union_steward_t3",
+    "title": "Union Steward",
+    "role": "councillor",
+    "agenda": {
+      "jobs": 3,
+      "health": 1,
+      "business": -1,
+      "air": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_depot_jobs"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Dennis Pyle",
+        "voice": "m"
+      },
+      {
+        "name": "Grace Adeyemi",
+        "voice": "f"
+      },
+      {
+        "name": "Kieran Walsh",
+        "voice": "m"
+      },
+      {
+        "name": "Marisol Ortega",
+        "voice": "f"
+      },
+      {
+        "name": "Bogdan Nowak",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Thirty years on the Rivermill shop floor. Knows every shift pattern by heart.",
+      "Negotiated the last plant pay deal at four in the morning and still talks about it.",
+      "Will back anything green that comes with a payslip attached."
+    ],
+    "voiceStyle": "blunt, warm, Northern turns of phrase, distrusts posh words",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "shopkeeper_t3",
+    "title": "High Street Shopkeeper",
+    "role": "councillor",
+    "agenda": {
+      "business": 3,
+      "tax": -2,
+      "transit": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_parking_amnesty"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Fatima Haddad",
+        "voice": "f"
+      },
+      {
+        "name": "Colin Brierley",
+        "voice": "m"
+      },
+      {
+        "name": "Mei Lin Chau",
+        "voice": "f"
+      },
+      {
+        "name": "Arturo Benedetti",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs the hardware shop on Market Row that has outlived three supermarkets.",
+      "Counts parking spaces like other people count blessings.",
+      "Wants the high street back, and is not fussy about how."
+    ],
+    "voiceStyle": "chatty and practical, thinks in tills and parking spaces",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "retired_judge_t3",
+    "title": "Retired Judge",
+    "role": "councillor",
+    "agenda": {
+      "tax": -2,
+      "health": 1,
+      "nature": 1,
+      "business": 1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      },
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": true,
+    "patience": 4,
+    "namePool": [
+      {
+        "name": "Margaret Oyelaran",
+        "voice": "f"
+      },
+      {
+        "name": "Henry Castellane",
+        "voice": "m"
+      },
+      {
+        "name": "Ruth Abernethy",
+        "voice": "f"
+      },
+      {
+        "name": "Samuel Achebe",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Forty years on the bench. Reads every clause twice and the footnotes three times.",
+      "Took the seat because 'somebody honest ought to be bored in that chamber.'",
+      "Has never accepted so much as a biscuit at a site visit."
+    ],
+    "voiceStyle": "precise and dry, measured sentences, faintly amused, never hurried",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "local_reporter_t3",
+    "title": "Reporter, Wend Valley Courier",
+    "role": "media",
+    "agenda": {
+      "health": 1,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": true,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Hannah Wexley",
+        "voice": "f"
+      },
+      {
+        "name": "Diego Arrieta",
+        "voice": "m"
+      },
+      {
+        "name": "Yusuf Karim",
+        "voice": "m"
+      },
+      {
+        "name": "Bryony Teague",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "The Courier's last full-time reporter. Covers the council, the courts and the pumpkin show.",
+      "Broke the 2019 bin-contract story with a Freedom of Information request and a thermos.",
+      "Not your enemy. Not your friend either."
+    ],
+    "voiceStyle": "neutral and curious, short questions, gives nothing away",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "chief_of_staff_t3",
+    "title": "Chief of Staff",
+    "role": "moderator",
+    "agenda": {
+      "growth": 1,
+      "jobs": 1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 50
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Maeve Donnelly",
+        "voice": "f"
+      },
+      {
+        "name": "Ravi Chandrasekar",
+        "voice": "m"
+      },
+      {
+        "name": "Ottilie Brandt",
+        "voice": "f"
+      },
+      {
+        "name": "Kwame Asante",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Has run three campaigns, lost two, and remembers why.",
+      "Knows where every body in the town hall is buried, and who holds the spade.",
+      "Fiercely loyal, keeps a second phone, and never writes anything down."
+    ],
+    "voiceStyle": "brisk and low-voiced, pragmatic, never commits anything on record",
+    "tiers": [
+      3
+    ]
   }
 ]

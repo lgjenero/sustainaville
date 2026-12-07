@@ -1,16 +1,52 @@
 {
-  "tier1Start": {
-    "emissions": 70,
-    "airWater": 40,
-    "nature": 35,
-    "jobs": 60,
-    "costOfLiving": 50
-  },
-  "tier1Target": {
-    "emissions": 30,
-    "airWater": 80,
-    "nature": 75,
-    "jobs": 60,
-    "costOfLiving": 50
+  "tiers": {
+    "1": {
+      "start": {
+        "emissions": 70,
+        "airWater": 40,
+        "nature": 35,
+        "jobs": 60,
+        "costOfLiving": 50
+      },
+      "target": {
+        "emissions": 30,
+        "airWater": 80,
+        "nature": 75,
+        "jobs": 60,
+        "costOfLiving": 50
+      }
+    },
+    "2": {
+      "start": {
+        "emissions": 70,
+        "airWater": 40,
+        "nature": 35,
+        "jobs": 60,
+        "costOfLiving": 50
+      },
+      "target": {
+        "emissions": 30,
+        "airWater": 80,
+        "nature": 75,
+        "jobs": 60,
+        "costOfLiving": 50
+      }
+    },
+    "3": {
+      "start": {
+        "emissions": 70,
+        "airWater": 40,
+        "nature": 35,
+        "jobs": 60,
+        "costOfLiving": 50
+      },
+      "target": {
+        "emissions": 30,
+        "airWater": 80,
+        "nature": 75,
+        "jobs": 60,
+        "costOfLiving": 50
+      }
+    }
   }
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "debate_river",
+    "text": "What will you do about the river?",
+    "topicTag": "nature",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_jobs",
+    "text": "How will you bring jobs back?",
+    "topicTag": "jobs",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_homes",
+    "text": "Where will the new homes go?",
+    "topicTag": "housing",
+    "tiers": [
+      3
+    ]
+  }
+]

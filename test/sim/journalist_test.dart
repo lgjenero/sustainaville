@@ -153,19 +153,7 @@ void main() {
 
     test('every shipped headline renders with no empty slot', () {
       final shipped = parseContent({
-        for (final f in const [
-          'archetypes',
-          'clauses',
-          'bills',
-          'events',
-          'donors',
-          'campaigns',
-          'codex',
-          'lines',
-          'tunables',
-          'world',
-          'voices',
-        ])
+        for (final f in contentFileNames)
           '$f.json': File('assets/content/$f.json').readAsStringSync(),
       }).lines.lines['scandal_headline']!;
       expect(shipped, isNotEmpty);

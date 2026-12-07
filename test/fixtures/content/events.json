@@ -50,5 +50,33 @@
       "costOfLiving": 3
     },
     "opinionDelta": -2
+  },
+  {
+    "id": "factory_opens_t2",
+    "title": "Factory opens",
+    "text": "A new plant hires locally.",
+    "baseWeight": 1.0,
+    "statEffects": {
+      "jobs": 3,
+      "emissions": 2
+    },
+    "opinionDelta": 1,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "factory_opens_t3",
+    "title": "Factory opens",
+    "text": "A new plant hires locally.",
+    "baseWeight": 1.0,
+    "statEffects": {
+      "jobs": 3,
+      "emissions": 2
+    },
+    "opinionDelta": 1,
+    "tiers": [
+      3
+    ]
   }
 ]

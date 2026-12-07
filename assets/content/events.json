@@ -202,5 +202,35 @@
     "weightIfAbove": {},
     "statEffects": {},
     "opinionDelta": 1
+  },
+  {
+    "id": "county_fair_t2",
+    "title": "County fair breaks records",
+    "text": "Sun, cider and a prize marrow. For one weekend, nobody is angry about anything.",
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 1
+    },
+    "opinionDelta": 2,
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "county_fair_t3",
+    "title": "County fair breaks records",
+    "text": "Sun, cider and a prize marrow. For one weekend, nobody is angry about anything.",
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 1
+    },
+    "opinionDelta": 2,
+    "tiers": [
+      3
+    ]
   }
 ]

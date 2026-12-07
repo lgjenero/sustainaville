@@ -7,20 +7,6 @@ import 'dart:io';
 import 'package:sustainaville/sim/bots.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
 
-const _files = [
-  'archetypes',
-  'clauses',
-  'bills',
-  'events',
-  'donors',
-  'campaigns',
-  'codex',
-  'lines',
-  'tunables',
-  'world',
-  'voices',
-];
-
 final _bots = <String, Bot Function()>{
   'clean': CleanBot.new,
   'clean-quiet': () => CleanBot(goPublic: false),
@@ -51,7 +37,7 @@ void main(List<String> args) {
     exit(64);
   }
   final pack = parseContent({
-    for (final f in _files)
+    for (final f in contentFileNames)
       '$f.json': File('assets/content/$f.json').readAsStringSync(),
   });
   for (final MapEntry(key: name, value: make) in _bots.entries) {
