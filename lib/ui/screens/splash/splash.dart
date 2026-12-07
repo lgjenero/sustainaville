@@ -40,9 +40,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     return Scaffold(
       backgroundColor: AppColors.gameBackground,
       body: SizeLayoutBuilder(
-        small: (context, child) => _buildLayout(context, child, SizeLayout.small),
-        medium: (context, child) => _buildLayout(context, child, SizeLayout.medium),
-        large: (context, child) => _buildLayout(context, child, SizeLayout.large),
+        small: (context, child) =>
+            _buildLayout(context, child, SizeLayout.small),
+        medium: (context, child) =>
+            _buildLayout(context, child, SizeLayout.medium),
+        large: (context, child) =>
+            _buildLayout(context, child, SizeLayout.large),
       ),
     );
   }
@@ -53,7 +56,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         Positioned.fill(
           child: Center(
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppSizes.splashIcon(size).width * 0.1),
+              borderRadius: BorderRadius.circular(
+                AppSizes.splashIcon(size).width * 0.1,
+              ),
               child: Image.asset(
                 'assets/images/app_icon.png',
                 width: AppSizes.splashIcon(size).width,
@@ -71,7 +76,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               child: AppButton.text(
                 'Enter',
                 onPressed: _menu,
-                style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 42,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
@@ -86,19 +94,20 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     Navigator.pushAndRemoveUntil(
       context,
       PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) => const MenuScreen(),
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            const MenuScreen(),
         transitionDuration: const Duration(milliseconds: 500),
         reverseTransitionDuration: const Duration(milliseconds: 500),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           const begin = 0.0;
           const end = 1.0;
           const curve = Curves.ease;
-          var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+          var tween = Tween(
+            begin: begin,
+            end: end,
+          ).chain(CurveTween(curve: curve));
           var fadeAnimation = animation.drive(tween);
-          return FadeTransition(
-            opacity: fadeAnimation,
-            child: child,
-          );
+          return FadeTransition(opacity: fadeAnimation, child: child);
         },
       ),
       (route) => false,

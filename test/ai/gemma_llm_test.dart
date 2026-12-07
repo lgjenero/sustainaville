@@ -6,7 +6,12 @@ import 'package:sustainaville/ai/gemma_llm.dart';
 import 'package:sustainaville/ai/llm_client.dart';
 
 class _FakeSession implements InferenceModelSession {
-  _FakeSession(this.log, this.id, {this.responseGate, this.chunks = const ['{"reply": "hi"}']});
+  _FakeSession(
+    this.log,
+    this.id, {
+    this.responseGate,
+    this.chunks = const ['{"reply": "hi"}'],
+  });
   final List<String> log;
   final int id;
   final Future<void>? responseGate;
@@ -76,14 +81,23 @@ class _FakeModel implements InferenceModel {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-const _request = LlmRequest(system: 's', prompt: 'p', jsonSchema: {'type': 'object'});
+const _request = LlmRequest(
+  system: 's',
+  prompt: 'p',
+  jsonSchema: {'type': 'object'},
+);
 
 void main() {
   test('calls run one at a time', () async {
     final log = <String>[];
     final gate = Completer<void>();
-    final model = _FakeModel([_FakeSession(log, 1, responseGate: gate.future), _FakeSession(log, 2)]);
-    final llm = GemmaLlm(loadModel: ({required backend, required maxTokens}) async => model);
+    final model = _FakeModel([
+      _FakeSession(log, 1, responseGate: gate.future),
+      _FakeSession(log, 2),
+    ]);
+    final llm = GemmaLlm(
+      loadModel: ({required backend, required maxTokens}) async => model,
+    );
 
     final first = llm.generate(_request);
     final second = llm.generate(_request);
@@ -116,7 +130,11 @@ void main() {
     );
     expect(llm.activeBackend, isNull, reason: 'nothing loaded yet');
     await llm.load();
-    expect(llm.activeBackend, PreferredBackend.cpu, reason: 'GPU was requested; the engine fell back');
+    expect(
+      llm.activeBackend,
+      PreferredBackend.cpu,
+      reason: 'GPU was requested; the engine fell back',
+    );
     await llm.close();
     expect(llm.activeBackend, isNull);
   });
@@ -124,7 +142,8 @@ void main() {
   test('a CPU-only load failure is rethrown', () async {
     final llm = GemmaLlm(
       preferredBackend: PreferredBackend.cpu,
-      loadModel: ({required backend, required maxTokens}) async => throw StateError('broken'),
+      loadModel: ({required backend, required maxTokens}) async =>
+          throw StateError('broken'),
     );
     await expectLater(llm.load(), throwsStateError);
   });
@@ -132,7 +151,10 @@ void main() {
   test('cancelling the stream closes the session', () async {
     final log = <String>[];
     final session = _FakeSession(log, 1, chunks: ['a', 'b', 'c', 'd']);
-    final llm = GemmaLlm(loadModel: ({required backend, required maxTokens}) async => _FakeModel([session]));
+    final llm = GemmaLlm(
+      loadModel: ({required backend, required maxTokens}) async =>
+          _FakeModel([session]),
+    );
     final received = <String>[];
     final done = Completer<void>();
     late StreamSubscription<String> sub;

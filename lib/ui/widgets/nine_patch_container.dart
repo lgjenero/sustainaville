@@ -51,15 +51,18 @@ class _NinePatchContainerState extends State<NinePatchContainer> {
   Future<Size> _calculateImageDimension() {
     Completer<Size> completer = Completer();
     Image image = Image.asset(widget.imagePath);
-    image.image.resolve(const ImageConfiguration()).addListener(
-      ImageStreamListener(
-        (ImageInfo image, bool synchronousCall) {
-          var myImage = image.image;
-          Size size = Size(myImage.width.toDouble(), myImage.height.toDouble());
-          completer.complete(size);
-        },
-      ),
-    );
+    image.image
+        .resolve(const ImageConfiguration())
+        .addListener(
+          ImageStreamListener((ImageInfo image, bool synchronousCall) {
+            var myImage = image.image;
+            Size size = Size(
+              myImage.width.toDouble(),
+              myImage.height.toDouble(),
+            );
+            completer.complete(size);
+          }),
+        );
     return completer.future;
   }
 

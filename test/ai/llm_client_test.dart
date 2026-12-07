@@ -31,7 +31,8 @@ void main() {
     });
 
     test('repairs an unescaped inner quote that jsonDecode rejects', () {
-      const raw = '{"mood": "calm", "reply": "He said "stop" twice.", "n": "1"}';
+      const raw =
+          '{"mood": "calm", "reply": "He said "stop" twice.", "n": "1"}';
       expect(() => jsonDecode(raw), throwsFormatException);
       final json = extractJsonObject(raw);
       expect(json, isNotNull);
@@ -76,31 +77,47 @@ void main() {
 
     test('accept can reject replies; null after every attempt fails', () async {
       final llm = _ScriptedLlm(['{"n": 1}', '{"n": 2}']);
-      final json = await generateJson(llm, _request, attempts: 2, accept: (j) => j['n'] == 3);
+      final json = await generateJson(
+        llm,
+        _request,
+        attempts: 2,
+        accept: (j) => j['n'] == 3,
+      );
       expect(json, isNull);
       expect(llm.requests, hasLength(2));
     });
 
     test('isCancelled stops before calling the model', () async {
       final llm = _ScriptedLlm(['{"a": 1}']);
-      expect(await generateJson(llm, _request, isCancelled: () => true), isNull);
+      expect(
+        await generateJson(llm, _request, isCancelled: () => true),
+        isNull,
+      );
       expect(llm.requests, isEmpty);
     });
   });
 
   group('streamReply', () {
-    test('a non-streaming client yields its whole reply as one chunk', () async {
-      final llm = _ScriptedLlm(['hello']);
-      expect(await streamReply(llm, _request).toList(), ['hello']);
-    });
+    test(
+      'a non-streaming client yields its whole reply as one chunk',
+      () async {
+        final llm = _ScriptedLlm(['hello']);
+        expect(await streamReply(llm, _request).toList(), ['hello']);
+      },
+    );
   });
 
   group('schema helpers', () {
     test('objectSchema requires every property', () {
-      final schema = objectSchema({'reply': stringSchema(description: 'what is said')});
+      final schema = objectSchema({
+        'reply': stringSchema(description: 'what is said'),
+      });
       expect(schema['required'], ['reply']);
       expect(schema['additionalProperties'], false);
-      expect(describeSchema(schema), contains('"reply": string — what is said'));
+      expect(
+        describeSchema(schema),
+        contains('"reply": string — what is said'),
+      );
     });
   });
 }

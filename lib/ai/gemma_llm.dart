@@ -14,14 +14,25 @@ import 'package:sustainaville/ai/llm_client.dart';
 const String gemmaModelAssetPath = 'assets/models/gemma-4-E2B-it.litertlm';
 
 /// Loads the active model on [backend]. Replaced in tests.
-typedef ModelLoader = Future<InferenceModel> Function({required PreferredBackend backend, required int maxTokens});
+typedef ModelLoader = Future<InferenceModel> Function({
+  required PreferredBackend backend,
+  required int maxTokens,
+});
 
-Future<InferenceModel> _loadActiveModel({required PreferredBackend backend, required int maxTokens}) =>
-    FlutterEdgeAi.getActiveModel(maxTokens: maxTokens, preferredBackend: backend);
+Future<InferenceModel> _loadActiveModel({
+  required PreferredBackend backend,
+  required int maxTokens,
+}) => FlutterEdgeAi.getActiveModel(
+  maxTokens: maxTokens,
+  preferredBackend: backend,
+);
 
 class GemmaLlm implements StreamingLlmClient {
-  GemmaLlm({this.maxTokens = 8192, this.preferredBackend = PreferredBackend.gpu, ModelLoader? loadModel})
-    : _loadModel = loadModel ?? _loadActiveModel;
+  GemmaLlm({
+    this.maxTokens = 8192,
+    this.preferredBackend = PreferredBackend.gpu,
+    ModelLoader? loadModel,
+  }) : _loadModel = loadModel ?? _loadActiveModel;
 
   final ModelLoader _loadModel;
 
@@ -48,9 +59,12 @@ class GemmaLlm implements StreamingLlmClient {
   Future<void> install({void Function(double progress)? onProgress}) async {
     await initializeEngine();
     await FlutterEdgeAi.installModel(
-      modelType: ModelType.gemma4,
-      fileType: ModelFileType.litertlm,
-    ).fromAsset(gemmaModelAssetPath).withProgress((percent) => onProgress?.call(percent / 100.0)).install();
+          modelType: ModelType.gemma4,
+          fileType: ModelFileType.litertlm,
+        )
+        .fromAsset(gemmaModelAssetPath)
+        .withProgress((percent) => onProgress?.call(percent / 100.0))
+        .install();
   }
 
   /// The backend the loaded model actually runs on, as the engine reports it
@@ -58,16 +72,23 @@ class GemmaLlm implements StreamingLlmClient {
   PreferredBackend? get activeBackend => _model?.activeBackend;
 
   /// Loads the model into memory (GPU first, CPU if the GPU path fails).
-  Future<void> load() => _loading ??= _load().whenComplete(() => _loading = null);
+  Future<void> load() =>
+      _loading ??= _load().whenComplete(() => _loading = null);
 
   Future<void> _load() async {
     if (_model != null) return;
     try {
-      _model = await _loadModel(backend: preferredBackend, maxTokens: maxTokens);
+      _model = await _loadModel(
+        backend: preferredBackend,
+        maxTokens: maxTokens,
+      );
     } on Object catch (e) {
       if (preferredBackend == PreferredBackend.cpu) rethrow;
       log('Gemma GPU load failed (${e.runtimeType}); retrying on CPU');
-      _model = await _loadModel(backend: PreferredBackend.cpu, maxTokens: maxTokens);
+      _model = await _loadModel(
+        backend: PreferredBackend.cpu,
+        maxTokens: maxTokens,
+      );
     }
   }
 
@@ -88,7 +109,9 @@ class GemmaLlm implements StreamingLlmClient {
     // Cancelling (a reply cut off by the output check) ends the session, so
     // the model stops generating text nobody will hear.
     var cancelled = false;
-    final controller = StreamController<String>(onCancel: () => cancelled = true);
+    final controller = StreamController<String>(
+      onCancel: () => cancelled = true,
+    );
     _serialized(() async {
       try {
         final session = await _openSession(request);
@@ -101,7 +124,9 @@ class GemmaLlm implements StreamingLlmClient {
           await session.close();
         }
       } on StructuredOutputException catch (e) {
-        controller.addError(LlmException('structured output failed: ${e.runtimeType}'));
+        controller.addError(
+          LlmException('structured output failed: ${e.runtimeType}'),
+        );
       } catch (e, s) {
         controller.addError(e, s);
       } finally {

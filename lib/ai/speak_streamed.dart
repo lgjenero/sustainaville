@@ -39,7 +39,10 @@ Future<SpokenReply> speakStreamed(
 
   SpokenReply brokeOff() {
     onSentence(breakOffLine);
-    return SpokenReply(text: [...spoken, breakOffLine].join(' '), brokeOff: true);
+    return SpokenReply(
+      text: [...spoken, breakOffLine].join(' '),
+      brokeOff: true,
+    );
   }
 
   final parser = ReplyStreamParser();

@@ -59,11 +59,14 @@ class SizeLayoutBuilder extends StatelessWidget {
   }
 
   static SizeLayout of(BuildContext context) {
-    final screenWidth = math.min(MediaQuery.of(context).size.width, MediaQuery.of(context).size.height);
+    final screenWidth = math.min(
+      MediaQuery.of(context).size.width,
+      MediaQuery.of(context).size.height,
+    );
     return screenWidth < 400
         ? SizeLayout.small
         : screenWidth < 800
-            ? SizeLayout.medium
-            : SizeLayout.large;
+        ? SizeLayout.medium
+        : SizeLayout.large;
   }
 }

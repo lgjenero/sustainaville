@@ -30,9 +30,6 @@ class Grayscale extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ColorFiltered(
-      colorFilter: greyscale,
-      child: child,
-    );
+    return ColorFiltered(colorFilter: greyscale, child: child);
   }
 }

@@ -16,8 +16,8 @@ class AppFonts {
       fontSize: size == SizeLayout.small
           ? 48
           : size == SizeLayout.medium
-              ? 56
-              : 64,
+          ? 56
+          : 64,
       fontWeight: FontWeight.w700,
     );
   }
@@ -27,8 +27,8 @@ class AppFonts {
       fontSize: size == SizeLayout.small
           ? 36
           : size == SizeLayout.medium
-              ? 42
-              : 48,
+          ? 42
+          : 48,
       fontWeight: FontWeight.w700,
     );
   }
@@ -38,8 +38,8 @@ class AppFonts {
       fontSize: size == SizeLayout.small
           ? 22
           : size == SizeLayout.medium
-              ? 24
-              : 28,
+          ? 24
+          : 28,
       fontWeight: FontWeight.w900,
     );
   }
@@ -49,8 +49,8 @@ class AppFonts {
       fontSize: size == SizeLayout.small
           ? 20
           : size == SizeLayout.medium
-              ? 22
-              : 26,
+          ? 22
+          : 26,
       fontWeight: FontWeight.w600,
     );
   }
@@ -60,8 +60,8 @@ class AppFonts {
       fontSize: size == SizeLayout.small
           ? 20
           : size == SizeLayout.medium
-              ? 22
-              : 26,
+          ? 22
+          : 26,
       fontWeight: FontWeight.w600,
       decoration: TextDecoration.underline,
       // fontStyle: FontStyle.italic,
@@ -73,8 +73,8 @@ class AppFonts {
       fontSize: size == SizeLayout.small
           ? 24
           : size == SizeLayout.medium
-              ? 32
-              : 48,
+          ? 32
+          : 48,
       fontWeight: FontWeight.w600,
     );
   }
@@ -84,8 +84,8 @@ class AppFonts {
       fontSize: size == SizeLayout.small
           ? 16
           : size == SizeLayout.medium
-              ? 18
-              : 20,
+          ? 18
+          : 20,
       fontWeight: FontWeight.w600,
     );
   }

@@ -10,13 +10,13 @@ class AppSizes {
       size == SizeLayout.small
           ? 120
           : size == SizeLayout.medium
-              ? 180
-              : 240,
+          ? 180
+          : 240,
       size == SizeLayout.small
           ? 120
           : size == SizeLayout.medium
-              ? 180
-              : 240,
+          ? 180
+          : 240,
     );
   }
 
@@ -25,13 +25,13 @@ class AppSizes {
       size == SizeLayout.small
           ? 200
           : size == SizeLayout.medium
-              ? 300
-              : 400,
+          ? 300
+          : 400,
       size == SizeLayout.small
           ? 80
           : size == SizeLayout.medium
-              ? 120
-              : 160,
+          ? 120
+          : 160,
     );
   }
 
@@ -39,8 +39,8 @@ class AppSizes {
     return size == SizeLayout.small
         ? 48
         : size == SizeLayout.medium
-            ? 56
-            : 64;
+        ? 56
+        : 64;
   }
 
   static Size button(SizeLayout size) {
@@ -48,13 +48,13 @@ class AppSizes {
       size == SizeLayout.small
           ? 300
           : size == SizeLayout.medium
-              ? 360
-              : 420,
+          ? 360
+          : 420,
       size == SizeLayout.small
           ? 60
           : size == SizeLayout.medium
-              ? 80
-              : 100,
+          ? 80
+          : 100,
     );
   }
 
@@ -62,8 +62,8 @@ class AppSizes {
     return size == SizeLayout.small
         ? 28
         : size == SizeLayout.medium
-            ? 34
-            : 46;
+        ? 34
+        : 46;
   }
 
   static Size message(SizeLayout size) {
@@ -71,13 +71,13 @@ class AppSizes {
       size == SizeLayout.small
           ? 400
           : size == SizeLayout.medium
-              ? 500
-              : 600,
+          ? 500
+          : 600,
       size == SizeLayout.small
           ? 300
           : size == SizeLayout.medium
-              ? 400
-              : 500,
+          ? 400
+          : 500,
     );
   }
 
@@ -85,7 +85,7 @@ class AppSizes {
     return size == SizeLayout.small
         ? const Size.square(120)
         : size == SizeLayout.medium
-            ? const Size.square(160)
-            : const Size.square(200);
+        ? const Size.square(160)
+        : const Size.square(200);
   }
 }

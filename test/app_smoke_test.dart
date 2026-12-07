@@ -43,7 +43,10 @@ void main() {
       'xyz.luan/audioplayers.global',
       'xyz.luan/audioplayers.global/events',
     ]) {
-      messenger.setMockMethodCallHandler(MethodChannel(name), (_) async => null);
+      messenger.setMockMethodCallHandler(
+        MethodChannel(name),
+        (_) async => null,
+      );
     }
   });
 
@@ -65,13 +68,13 @@ void main() {
     // Audio preloading uses real I/O, which fake async cannot advance, so
     // alternate real waits with frame pumps until the splash hands over.
     for (var i = 0; i < 20 && find.text('New career').evaluate().isEmpty; i++) {
-      await tester
-          .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 250)),
+      );
       await tester.pump(const Duration(milliseconds: 600));
     }
 
     expect(find.text('New career'), findsOneWidget);
     expect(find.text('Continue'), findsOneWidget);
-
   });
 }

@@ -48,7 +48,8 @@ class PlatformLayoutBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     if (kIsWeb) return web(context, child?.call(PlatformLayout.web));
 
-    if (defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.android) {
+    if (defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.android) {
       return mobile(context, child?.call(PlatformLayout.mobile));
     }
 

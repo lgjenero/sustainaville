@@ -54,7 +54,9 @@ abstract interface class StreamingLlmClient implements LlmClient {
 /// [client]'s reply as a stream: chunks as generated when it can stream,
 /// otherwise the whole reply as one chunk.
 Stream<String> streamReply(LlmClient client, LlmRequest request) =>
-    client is StreamingLlmClient ? client.generateStream(request) : Stream.fromFuture(client.generate(request));
+    client is StreamingLlmClient
+    ? client.generateStream(request)
+    : Stream.fromFuture(client.generate(request));
 
 class LlmException implements Exception {
   final String message;
@@ -78,7 +80,9 @@ Future<Map<String, dynamic>?> generateJson(
     if (isCancelled?.call() == true) return null;
     final String text;
     try {
-      text = await client.generate(request.withSeed(request.seed + attempt * 7919));
+      text = await client.generate(
+        request.withSeed(request.seed + attempt * 7919),
+      );
     } on Object catch (e) {
       log('LLM call failed (attempt ${attempt + 1}): ${e.runtimeType}');
       continue;
@@ -106,7 +110,10 @@ Map<String, dynamic>? extractJsonObject(String text) {
   if (start < 0 || end <= start) return null;
   body = body.substring(start, end + 1);
 
-  for (final candidate in [body, fixJsonQuotesNew(fixJsonLists(sanitiseAiJsonText(body)))]) {
+  for (final candidate in [
+    body,
+    fixJsonQuotesNew(fixJsonLists(sanitiseAiJsonText(body))),
+  ]) {
     try {
       final decoded = jsonDecode(candidate);
       if (decoded is Map<String, dynamic>) return decoded;
@@ -118,19 +125,22 @@ Map<String, dynamic>? extractJsonObject(String text) {
 }
 
 /// Schema helpers (the JSON Schema subset flutter_edge_ai constrains).
-Map<String, Object?> objectSchema(Map<String, Map<String, Object?>> properties) => {
+Map<String, Object?> objectSchema(
+  Map<String, Map<String, Object?>> properties,
+) => {
   'type': 'object',
   'properties': properties,
   'required': properties.keys.toList(),
   'additionalProperties': false,
 };
 
-Map<String, Object?> stringSchema({int maxLength = 600, String? description}) => {
-  'type': 'string',
-  'minLength': 1,
-  'maxLength': maxLength,
-  'description': ?description,
-};
+Map<String, Object?> stringSchema({int maxLength = 600, String? description}) =>
+    {
+      'type': 'string',
+      'minLength': 1,
+      'maxLength': maxLength,
+      'description': ?description,
+    };
 
 /// Renders [schema] as a short, readable field list for the prompt.
 String describeSchema(Map<String, Object?> schema) {
@@ -138,9 +148,13 @@ String describeSchema(Map<String, Object?> schema) {
   final buffer = StringBuffer('{\n');
   properties.forEach((name, value) {
     final field = value as Map<String, Object?>;
-    final type = field['enum'] != null ? 'one of ${jsonEncode(field['enum'])}' : field['type'];
+    final type = field['enum'] != null
+        ? 'one of ${jsonEncode(field['enum'])}'
+        : field['type'];
     final description = field['description'];
-    buffer.writeln('  "$name": $type${description != null ? ' — $description' : ''}');
+    buffer.writeln(
+      '  "$name": $type${description != null ? ' — $description' : ''}',
+    );
   });
   buffer.write('}');
   return buffer.toString();

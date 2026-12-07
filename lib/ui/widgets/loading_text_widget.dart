@@ -7,13 +7,19 @@ class LoadingTextWidget extends StatefulWidget {
   final TextStyle style;
   final double padding;
 
-  const LoadingTextWidget({super.key, required this.text, this.style = const TextStyle(), this.padding = 4});
+  const LoadingTextWidget({
+    super.key,
+    required this.text,
+    this.style = const TextStyle(),
+    this.padding = 4,
+  });
 
   @override
   State<LoadingTextWidget> createState() => _LoadingTextWidgetState();
 }
 
-class _LoadingTextWidgetState extends State<LoadingTextWidget> with SingleTickerProviderStateMixin {
+class _LoadingTextWidgetState extends State<LoadingTextWidget>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1500),
@@ -48,8 +54,8 @@ class _LoadingTextWidgetState extends State<LoadingTextWidget> with SingleTicker
         final loadingText = _controller.value < 0.33
             ? '.'
             : _controller.value < 0.66
-                ? '..'
-                : '...';
+            ? '..'
+            : '...';
 
         return Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -71,7 +77,10 @@ class _LoadingTextWidgetState extends State<LoadingTextWidget> with SingleTicker
   void _calculateLoadingSize() {
     // calculate text width to display three dots
     final textPainter = TextPainter(
-      text: TextSpan(text: '...', style: TextStyle(fontFamily: 'VT323', fontSize: widget.style.fontSize)),
+      text: TextSpan(
+        text: '...',
+        style: TextStyle(fontFamily: 'VT323', fontSize: widget.style.fontSize),
+      ),
       textDirection: TextDirection.ltr,
     )..layout();
 

@@ -37,11 +37,20 @@ class AppButton extends StatelessWidget {
     );
   }
 
-  factory AppButton.text(String text, {Function()? onPressed, TextStyle? style, bool enabled = true}) {
+  factory AppButton.text(
+    String text, {
+    Function()? onPressed,
+    TextStyle? style,
+    bool enabled = true,
+  }) {
     return AppButton(
       onPressed: onPressed,
       enabled: enabled,
-      child: Text(text, style: style ?? const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+      child: Text(
+        text,
+        style:
+            style ?? const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+      ),
     );
   }
 }

@@ -45,7 +45,8 @@ class ReplyStreamParser {
           break;
         default:
           // A non-string value after the reply key: there is no reply text.
-          if (_replyKeySeen && _depth == 1 && unit > 0x20) _replyKeySeen = false;
+          if (_replyKeySeen && _depth == 1 && unit > 0x20)
+            _replyKeySeen = false;
       }
     }
     return out.toString();
@@ -125,7 +126,21 @@ class SentenceSplitter {
 
   /// Titles whose full stop doesn't end a sentence.
   static const Set<String> titles = {
-    'Mr', 'Mrs', 'Ms', 'Dr', 'St', 'Col', 'Capt', 'Rev', 'Mme', 'Mlle', 'Insp', 'Sgt', 'Prof', 'Gen', 'Lt', //
+    'Mr',
+    'Mrs',
+    'Ms',
+    'Dr',
+    'St',
+    'Col',
+    'Capt',
+    'Rev',
+    'Mme',
+    'Mlle',
+    'Insp',
+    'Sgt',
+    'Prof',
+    'Gen',
+    'Lt', //
     'Maj', 'Supt',
   };
 

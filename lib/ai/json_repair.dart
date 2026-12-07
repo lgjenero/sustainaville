@@ -20,9 +20,12 @@ String fixJsonLists(String jsonString) {
   while (start > 5) {
     final test = jsonString.substring(start, end);
     final trimmmedTest = test.trim();
-    if (trimmmedTest.length > 5 && !(trimmmedTest.contains('{') || trimmmedTest.contains('}'))) {
+    if (trimmmedTest.length > 5 &&
+        !(trimmmedTest.contains('{') || trimmmedTest.contains('}'))) {
       final valueStart = trimmmedTest.indexOf(':') + 1;
-      final valueEnd = trimmmedTest[trimmmedTest.length - 1] == ',' ? trimmmedTest.length - 1 : trimmmedTest.length;
+      final valueEnd = trimmmedTest[trimmmedTest.length - 1] == ','
+          ? trimmmedTest.length - 1
+          : trimmmedTest.length;
       String trimmedValue = trimmmedTest.substring(valueStart, valueEnd).trim();
 
       final trimmedValueStart = test.indexOf(trimmedValue);
@@ -31,7 +34,11 @@ String fixJsonLists(String jsonString) {
       if (trimmedValue.startsWith('[')) {
         if (!trimmedValue.endsWith(']')) {
           final fixedValue = '$trimmedValue]';
-          final fixedMatchString = test.replaceRange(trimmedValueStart, trimmedValueEnd, fixedValue);
+          final fixedMatchString = test.replaceRange(
+            trimmedValueStart,
+            trimmedValueEnd,
+            fixedValue,
+          );
           jsonString = jsonString.replaceRange(start, end, fixedMatchString);
 
           log('Fixed List: $trimmedValue --> $fixedValue');
@@ -40,7 +47,11 @@ String fixJsonLists(String jsonString) {
       } else if (trimmedValue.endsWith(']')) {
         if (!trimmedValue.startsWith('[')) {
           final fixedValue = '[$trimmedValue';
-          final fixedMatchString = test.replaceRange(trimmedValueStart, trimmedValueEnd, fixedValue);
+          final fixedMatchString = test.replaceRange(
+            trimmedValueStart,
+            trimmedValueEnd,
+            fixedValue,
+          );
           jsonString = jsonString.replaceRange(start, end, fixedMatchString);
 
           log('Fixed List: $trimmedValue --> $fixedValue');
@@ -66,9 +77,12 @@ String fixJsonQuotesNew(String jsonString) {
   while (start > 5) {
     final test = jsonString.substring(start, end);
     final trimmmedTest = test.trim();
-    if (trimmmedTest.length > 5 && !(trimmmedTest.contains('{') || trimmmedTest.contains('}'))) {
+    if (trimmmedTest.length > 5 &&
+        !(trimmmedTest.contains('{') || trimmmedTest.contains('}'))) {
       final valueStart = trimmmedTest.indexOf(':') + 1;
-      final valueEnd = trimmmedTest[trimmmedTest.length - 1] == ',' ? trimmmedTest.length - 1 : trimmmedTest.length;
+      final valueEnd = trimmmedTest[trimmmedTest.length - 1] == ','
+          ? trimmmedTest.length - 1
+          : trimmmedTest.length;
       String trimmedValue = trimmmedTest.substring(valueStart, valueEnd).trim();
 
       final trimmedValueStart = test.indexOf(trimmedValue);
@@ -86,7 +100,11 @@ String fixJsonQuotesNew(String jsonString) {
         fixedValue = fixedValue.replaceAll(r'\\"', '\\"');
 
         if (fixedValue != rawValue) {
-          final fixedMatchString = test.replaceRange(rawValueStart, rawValueEnd, fixedValue);
+          final fixedMatchString = test.replaceRange(
+            rawValueStart,
+            rawValueEnd,
+            fixedValue,
+          );
           jsonString = jsonString.replaceRange(start, end, fixedMatchString);
 
           log('Fixed Quotes: $trimmedValue --> $fixedValue');
@@ -111,7 +129,9 @@ String fixJsonQuotes(String jsonString) {
   for (final match in matches) {
     final matchString = jsonString.substring(match.start, match.end);
     final valueStart = matchString.indexOf('"', 1);
-    final valueEnd = matchString.length - (matchString[matchString.length - 2] == ',' ? 3 : 2);
+    final valueEnd =
+        matchString.length -
+        (matchString[matchString.length - 2] == ',' ? 3 : 2);
     final value = matchString.substring(valueStart + 1, valueEnd);
 
     // check if we have just one doule quote and remove it
@@ -119,8 +139,16 @@ String fixJsonQuotes(String jsonString) {
     if (count == 0) continue;
     if (count == 1) {
       final fixedValue = value.replaceAll('\\"', '').replaceAll('"', '');
-      final fixedMatchString = matchString.replaceRange(valueStart + 1, valueEnd, fixedValue);
-      jsonString = jsonString.replaceRange(match.start, match.end, fixedMatchString);
+      final fixedMatchString = matchString.replaceRange(
+        valueStart + 1,
+        valueEnd,
+        fixedValue,
+      );
+      jsonString = jsonString.replaceRange(
+        match.start,
+        match.end,
+        fixedMatchString,
+      );
 
       log('Fixed Quotes: $value --> $fixedValue');
       continue;
@@ -130,8 +158,16 @@ String fixJsonQuotes(String jsonString) {
     final fixedValue = value.replaceAllMapped(replaceRegex, (match) => '\\"');
     if (fixedValue == value) continue;
 
-    final fixedMatchString = matchString.replaceRange(valueStart + 1, valueEnd, fixedValue);
-    jsonString = jsonString.replaceRange(match.start, match.end, fixedMatchString);
+    final fixedMatchString = matchString.replaceRange(
+      valueStart + 1,
+      valueEnd,
+      fixedValue,
+    );
+    jsonString = jsonString.replaceRange(
+      match.start,
+      match.end,
+      fixedMatchString,
+    );
 
     log('Fixed Quotes: $value --> $fixedValue');
   }

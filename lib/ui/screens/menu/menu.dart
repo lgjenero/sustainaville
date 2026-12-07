@@ -22,24 +22,21 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: AppColors.gameBackground,
-        body: Stack(
-          children: [
-            Positioned.fill(
-              child: Image.asset(
-                'assets/images/ui/parliament.png',
-                fit: BoxFit.cover,
-              ),
+      backgroundColor: AppColors.gameBackground,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/ui/parliament.png',
+              fit: BoxFit.cover,
             ),
-            Positioned.fill(
-              child: Container(
-                color: AppColors.gameBackground.withOpacity(0.4),
-              ),
-            ),
-            Positioned.fill(
-              child: const MenuContent(),
-            ),
-          ],
-        ));
+          ),
+          Positioned.fill(
+            child: Container(color: AppColors.gameBackground.withOpacity(0.4)),
+          ),
+          Positioned.fill(child: const MenuContent()),
+        ],
+      ),
+    );
   }
 }
