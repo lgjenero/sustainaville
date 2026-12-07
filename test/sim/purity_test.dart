@@ -2,7 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Imports lib/sim must never use: the sim stays pure Dart with no I/O.
+/// Imports lib/sim and lib/dialogue must never use: they stay pure Dart with
+/// no I/O.
 final _forbidden = RegExp(r'''import\s+['"](package:flutter|dart:io)''');
 
 void main() {
@@ -15,18 +16,20 @@ void main() {
     expect(_forbidden.hasMatch("import 'dart:math';"), isFalse);
   });
 
-  test('lib/sim has no flutter or dart:io imports', () {
-    final files = Directory('lib/sim')
-        .listSync(recursive: true)
-        .whereType<File>()
-        .where((f) => f.path.endsWith('.dart'));
-    expect(files, isNotEmpty);
-    for (final f in files) {
-      expect(
-        _forbidden.hasMatch(f.readAsStringSync()),
-        isFalse,
-        reason: f.path,
-      );
-    }
-  });
+  for (final dir in const ['lib/sim', 'lib/dialogue']) {
+    test('$dir has no flutter or dart:io imports', () {
+      final files = Directory(dir)
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.dart'));
+      expect(files, isNotEmpty);
+      for (final f in files) {
+        expect(
+          _forbidden.hasMatch(f.readAsStringSync()),
+          isFalse,
+          reason: f.path,
+        );
+      }
+    });
+  }
 }
