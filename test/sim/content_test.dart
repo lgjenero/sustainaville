@@ -190,4 +190,100 @@ void main() {
       expect(problems, contains(w));
     }
   });
+
+  test('validator requires a player and a rival bill template', () {
+    final p = _pack();
+    final noPlayer = p.copyWith(
+      bills: [
+        for (final b in p.bills)
+          if (b.sponsor != 'player') b,
+      ],
+    );
+    final noRival = p.copyWith(
+      bills: [
+        for (final b in p.bills)
+          if (b.sponsor != 'rival') b,
+      ],
+    );
+    expect(validateContent(noPlayer).join('\n'), contains('player bill'));
+    expect(validateContent(noRival).join('\n'), contains('rival bill'));
+  });
+
+  test('validator requires a non-rider clause in every bill pool', () {
+    final p = _pack();
+    final rider = p.clauses.firstWhere((c) => c.isRider);
+    final b = p.bills.first;
+    final bad = p.copyWith(
+      bills: [
+        b.copyWith(clausePool: [rider.id]),
+        ...p.bills.skip(1),
+      ],
+    );
+    expect(
+      validateContent(bad).join('\n'),
+      contains('Bill "${b.id}" has no non-rider clause'),
+    );
+  });
+
+  test('validator rejects an event baseWeight <= 0', () {
+    final p = _pack();
+    final e = p.events.first;
+    final bad = p.copyWith(
+      events: [e.copyWith(baseWeight: 0), ...p.events.skip(1)],
+    );
+    expect(
+      validateContent(bad).join('\n'),
+      contains('Event "${e.id}" baseWeight'),
+    );
+  });
+
+  test('validator requires each price kind field', () {
+    final p = _pack();
+    final a = p.archetypes.first;
+    String check(PriceDef price) => validateContent(
+      p.copyWith(
+        archetypes: [
+          a.copyWith(prices: [price]),
+          ...p.archetypes.skip(1),
+        ],
+      ),
+    ).join('\n');
+
+    expect(check(const PriceDef(kind: 'money')), contains('amount'));
+    expect(check(const PriceDef(kind: 'publicSupport')), contains('threshold'));
+    expect(check(const PriceDef(kind: 'rider')), contains('riderClauseId'));
+    expect(check(const PriceDef(kind: 'cutClauseTag')), contains('tag'));
+    expect(check(const PriceDef(kind: 'addClauseTag')), contains('tag'));
+    expect(check(const PriceDef(kind: 'money', amount: 5)), isEmpty);
+  });
+
+  test('validator rejects a divisor tunable <= 0', () {
+    final p = _pack();
+    for (final bad in [
+      p.tunables.copyWith(trustToLeanDivisor: 0),
+      p.tunables.copyWith(electionMoneyDivisor: -1),
+    ]) {
+      expect(
+        validateContent(p.copyWith(tunables: bad)).join('\n'),
+        contains('Divisor'),
+      );
+    }
+  });
+
+  test('validator rejects probabilities and decays outside 0..1', () {
+    final p = _pack();
+    for (final bad in [
+      p.tunables.copyWith(appealBackfireChance: 1.2),
+      p.tunables.copyWith(journalistBase: -0.1),
+      p.tunables.copyWith(journalistPerHeat: 2),
+      p.tunables.copyWith(journalistMax: 1.5),
+      p.tunables.copyWith(campaignRepeatDecay: 1.1),
+    ]) {
+      expect(
+        validateContent(p.copyWith(tunables: bad)).join('\n'),
+        contains('outside 0..1'),
+        reason: bad.toString(),
+      );
+    }
+  });
 }

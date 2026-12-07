@@ -56,7 +56,21 @@ List<String> validateContent(ContentPack p) {
     }
   }
 
+  for (final sponsor in ['player', 'rival']) {
+    if (!p.bills.any((b) => b.sponsor == sponsor)) {
+      problems.add('Need at least 1 $sponsor bill template');
+    }
+  }
+  for (final b in p.bills) {
+    if (!b.clausePool.any((id) => clauseById[id]?.isRider == false)) {
+      problems.add('Bill "${b.id}" has no non-rider clause in its pool');
+    }
+  }
+
   for (final e in p.events) {
+    if (e.baseWeight <= 0) {
+      problems.add('Event "${e.id}" baseWeight ${e.baseWeight} must be > 0');
+    }
     final id = e.spawnsBillTemplateId;
     if (id != null && !billIds.contains(id)) {
       problems.add('Event "${e.id}" spawns unknown bill "$id"');
@@ -92,6 +106,20 @@ List<String> validateContent(ContentPack p) {
         'money',
         'publicSupport',
       });
+    }
+    for (final price in a.prices) {
+      final missing = switch (price.kind) {
+        'money' when price.amount == null => 'amount',
+        'publicSupport' when price.threshold == null => 'threshold',
+        'rider' when price.riderClauseId == null => 'riderClauseId',
+        'cutClauseTag' || 'addClauseTag' when price.tag == null => 'tag',
+        _ => null,
+      };
+      if (missing != null) {
+        problems.add(
+          'Archetype "${a.id}" ${price.kind} price needs a $missing',
+        );
+      }
     }
     for (final price in a.prices) {
       final tag = price.tag;
@@ -156,6 +184,29 @@ List<String> validateContent(ContentPack p) {
     }
     if (!logKindNames.contains(c.trigger)) {
       problems.add('Codex entry "${c.id}" has unknown trigger "${c.trigger}"');
+    }
+  }
+
+  final t = p.tunables;
+  final divisors = {
+    'trustToLeanDivisor': t.trustToLeanDivisor,
+    'electionMoneyDivisor': t.electionMoneyDivisor,
+  };
+  for (final e in divisors.entries) {
+    if (e.value <= 0) {
+      problems.add('Divisor tunable "${e.key}" is ${e.value}; must be > 0');
+    }
+  }
+  final fractions = {
+    'appealBackfireChance': t.appealBackfireChance,
+    'journalistBase': t.journalistBase,
+    'journalistPerHeat': t.journalistPerHeat,
+    'journalistMax': t.journalistMax,
+    'campaignRepeatDecay': t.campaignRepeatDecay,
+  };
+  for (final e in fractions.entries) {
+    if (e.value < 0 || e.value > 1) {
+      problems.add('Tunable "${e.key}" ${e.value} is outside 0..1');
     }
   }
 
