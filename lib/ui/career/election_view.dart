@@ -46,7 +46,7 @@ class ElectionView extends StatelessWidget {
             Text('Public opinion: ${r.publicOpinion}%'),
             Text('Campaign money: ${money(r.money)}'),
             Text('Endorsements: ${s.endorsements.length}'),
-            Text('Scandals: ${s.scandals.length}'),
+            Text('Scandals: ${s.playerScandals.length}'),
             const SizedBox(height: 24),
             for (final a in actions.whereType<HoldElection>())
               FilledButton(

@@ -37,7 +37,9 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
       tier: out.tier,
     ),
   ];
-  final total = scandals.fold<int>(0, (a, x) => a + x.severity);
+  final total = scandals
+      .where((x) => x.subjectId == null)
+      .fold<int>(0, (a, x) => a + x.severity);
   final disgraced = total >= t.disgraceSeverity;
   return out.copyWith(
     evidence: [

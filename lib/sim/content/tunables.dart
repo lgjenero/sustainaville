@@ -79,6 +79,10 @@ abstract class Tunables with _$Tunables {
     @Default(0.15) double digTieBonus,
     @Default(0.85) double digMaxChance,
 
+    // Leak.
+    @Default(-30) int leakTrust,
+    @Default(2) int leakOpinion,
+
     // Threat.
     @Default(60) int threatLean,
     @Default(-50) int threatTrust,

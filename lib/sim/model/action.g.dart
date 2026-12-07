@@ -47,6 +47,26 @@ Map<String, dynamic> _$GoPublicToJson(GoPublic instance) => <String, dynamic>{
   'type': instance.$type,
 };
 
+Dig _$DigFromJson(Map<String, dynamic> json) => Dig(
+  json['characterId'] as String,
+  (json['spend'] as num).toInt(),
+  $type: json['type'] as String?,
+);
+
+Map<String, dynamic> _$DigToJson(Dig instance) => <String, dynamic>{
+  'characterId': instance.characterId,
+  'spend': instance.spend,
+  'type': instance.$type,
+};
+
+Leak _$LeakFromJson(Map<String, dynamic> json) =>
+    Leak(json['characterId'] as String, $type: json['type'] as String?);
+
+Map<String, dynamic> _$LeakToJson(Leak instance) => <String, dynamic>{
+  'characterId': instance.characterId,
+  'type': instance.$type,
+};
+
 ToVote _$ToVoteFromJson(Map<String, dynamic> json) =>
     ToVote($type: json['type'] as String?);
 

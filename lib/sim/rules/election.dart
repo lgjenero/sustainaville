@@ -26,7 +26,7 @@ import '../rng.dart';
     ),
     'endorsements': (s.endorsements.length * t.endorsementPoints).toDouble(),
     'scandals':
-        -(s.scandals.where((x) => x.tier == s.tier).length *
+        -(s.playerScandals.where((x) => x.tier == s.tier).length *
                 t.scandalElectionPenalty)
             .toDouble(),
     'populist': populist ? -t.populistPenalty.toDouble() : 0,

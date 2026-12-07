@@ -44,6 +44,10 @@ enum LogKind {
   electionWon,
   electionLost,
   disgraced,
+  dug,
+  digFailed,
+  secretLeaked,
+  rivalDestroyed,
 }
 
 @freezed
@@ -147,6 +151,10 @@ abstract class Scandal with _$Scandal {
 
     /// The tier it broke at; only this tier's scandals weigh on its election.
     @Default(1) int tier,
+
+    /// Whose scandal it is: a character id, or null for the player's own.
+    /// Only the player's count toward disgrace and the election.
+    String? subjectId,
   }) = _Scandal;
 
   factory Scandal.fromJson(Map<String, dynamic> json) =>
@@ -229,6 +237,14 @@ abstract class LogEntry with _$LogEntry {
       _$LogEntryFromJson(json);
 }
 
+extension PlayerScandals on CareerState {
+  /// The scandals that are the player's own (not leaked dirt on others).
+  List<Scandal> get playerScandals => [
+    for (final x in scandals)
+      if (x.subjectId == null) x,
+  ];
+}
+
 @freezed
 abstract class CareerState with _$CareerState {
   const factory CareerState({
@@ -298,6 +314,9 @@ abstract class CareerState with _$CareerState {
 
     /// Characters who left a chamber, in the order they left.
     @Default([]) List<String> retiredIds,
+
+    /// `SecretDef` ids already published, so each leaks once.
+    @Default({}) Set<String> leakedSecretIds,
   }) = _CareerState;
 
   factory CareerState.fromJson(Map<String, dynamic> json) =>

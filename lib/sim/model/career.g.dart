@@ -129,6 +129,7 @@ _Scandal _$ScandalFromJson(Map<String, dynamic> json) => _Scandal(
   severity: (json['severity'] as num).toInt(),
   week: (json['week'] as num).toInt(),
   tier: (json['tier'] as num?)?.toInt() ?? 1,
+  subjectId: json['subjectId'] as String?,
 );
 
 Map<String, dynamic> _$ScandalToJson(_Scandal instance) => <String, dynamic>{
@@ -136,6 +137,7 @@ Map<String, dynamic> _$ScandalToJson(_Scandal instance) => <String, dynamic>{
   'severity': instance.severity,
   'week': instance.week,
   'tier': instance.tier,
+  'subjectId': instance.subjectId,
 };
 
 _Resources _$ResourcesFromJson(Map<String, dynamic> json) => _Resources(
@@ -250,6 +252,10 @@ const _$LogKindEnumMap = {
   LogKind.electionWon: 'electionWon',
   LogKind.electionLost: 'electionLost',
   LogKind.disgraced: 'disgraced',
+  LogKind.dug: 'dug',
+  LogKind.digFailed: 'digFailed',
+  LogKind.secretLeaked: 'secretLeaked',
+  LogKind.rivalDestroyed: 'rivalDestroyed',
 };
 
 _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
@@ -365,6 +371,11 @@ _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
           ?.map((e) => e as String)
           .toList() ??
       const [],
+  leakedSecretIds:
+      (json['leakedSecretIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toSet() ??
+      const {},
 );
 
 Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
@@ -413,6 +424,7 @@ Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
       'playerPartyId': instance.playerPartyId,
       'rivalDestroyed': instance.rivalDestroyed,
       'retiredIds': instance.retiredIds,
+      'leakedSecretIds': instance.leakedSecretIds.toList(),
     };
 
 const _$WeekPhaseEnumMap = {

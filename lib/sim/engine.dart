@@ -8,6 +8,7 @@ import 'model/world.dart';
 import 'rng.dart';
 import 'rules/actions.dart' as actions;
 import 'rules/codex.dart';
+import 'rules/dig.dart';
 import 'rules/election.dart';
 import 'rules/events.dart';
 import 'rules/journalist.dart';
@@ -38,6 +39,12 @@ Iterable<SimCharacter> _meetable(CareerState s) => s.characters.where(
           (s.tier >= 3 && c.role == 'media')),
 );
 
+/// Who the player may dig on or leak: anyone still around but the player
+/// and the moderator.
+Iterable<SimCharacter> _digTargets(CareerState s) => s.characters.where(
+  (c) => c.role != 'retired' && c.role != 'moderator' && c.id != s.playerId,
+);
+
 /// Every action the player may take now. Empty iff the career has ended.
 List<PlayerAction> legalActions(CareerState s, ContentPack c) {
   switch (s.phase) {
@@ -51,6 +58,14 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
             if (!s.donorsTapped.contains(d.id)) PlayerAction.fundraise(d.id),
           for (final camp in c.campaignsFor(s.tier))
             if (s.resources.money >= camp.cost) PlayerAction.goPublic(camp.id),
+          if (s.tier >= 2)
+            for (final ch in _digTargets(s)) ...[
+              if (!(s.knowledge[ch.id]?.secretKnown ?? false))
+                for (final spend in digSpends)
+                  if (s.resources.money >= spend)
+                    PlayerAction.dig(ch.id, spend),
+              if (canLeak(s, ch)) PlayerAction.leak(ch.id),
+            ],
         ],
         const PlayerAction.toVote(),
       ];
@@ -90,6 +105,13 @@ CareerState reduce(CareerState s, ContentPack c, PlayerAction a) {
     CastVote(:final yes) => _castVote(s, c, yes),
     NextWeek() => _nextWeek(s, c),
     HoldElection() => _holdElection(s, c),
+    Dig(:final characterId, :final spend) => dig(
+      _spendAction(s),
+      c,
+      characterId,
+      spend,
+    ),
+    Leak(:final characterId) => leak(_spendAction(s), c, characterId),
     Promote() => promoteCareer(s, c),
   };
 }

@@ -23,6 +23,13 @@ sealed class PlayerAction with _$PlayerAction {
   /// Runs a campaign. Costs 1 action.
   const factory PlayerAction.goPublic(String campaignId) = GoPublic;
 
+  /// Looks for dirt on a character. Costs 1 action and [spend] money
+  /// (0, 5 or 10); tier 2 and up.
+  const factory PlayerAction.dig(String characterId, int spend) = Dig;
+
+  /// Publishes a character's known secret. Costs 1 action; tier 2 and up.
+  const factory PlayerAction.leak(String characterId) = Leak;
+
   /// actions -> vote, allowed with actions left.
   const factory PlayerAction.toVote() = ToVote;
 

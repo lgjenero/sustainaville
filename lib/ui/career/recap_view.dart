@@ -105,8 +105,8 @@ class RecapView extends StatelessWidget {
               Text('Money: ${money(s.resources.money)}'),
               Text('Public opinion: ${s.resources.publicOpinion}%'),
               Text('Heat: ${heatBand(s.resources.heat)}'),
-              if (s.scandals.isNotEmpty)
-                Text('Scandals so far: ${s.scandals.length}'),
+              if (s.playerScandals.isNotEmpty)
+                Text('Scandals so far: ${s.playerScandals.length}'),
             ],
           ),
           const SizedBox(height: 8),

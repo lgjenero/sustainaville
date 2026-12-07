@@ -57,6 +57,10 @@ const logKindNames = [
   'electionWon',
   'electionLost',
   'disgraced',
+  'dug',
+  'digFailed',
+  'secretLeaked',
+  'rivalDestroyed',
 ];
 
 @freezed

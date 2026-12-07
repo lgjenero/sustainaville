@@ -379,5 +379,9 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
     LogKind.electionWon => 'You won the election.',
     LogKind.electionLost => 'You lost the election.',
     LogKind.disgraced => 'The scandals forced you out.',
+    LogKind.dug => 'You dug up dirt on ${who()}.',
+    LogKind.digFailed => 'Your digging on ${who()} turned up nothing.',
+    LogKind.secretLeaked => 'You leaked ${who()}\'s secret to the press.',
+    LogKind.rivalDestroyed => '${who()} was finished by the leak.',
   };
 }
