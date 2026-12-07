@@ -298,7 +298,9 @@ as int?,
 /// @nodoc
 mixin _$Archetype {
 
- String get id; String get title; String get role; Map<String, int> get agenda; List<PriceDef> get prices; List<String> get fears; bool get incorruptible; int get patience; List<String> get namePool; List<String> get bioPool;
+ String get id; String get title; String get role; Map<String, int> get agenda; List<PriceDef> get prices; List<String> get fears; bool get incorruptible; int get patience; List<String> get namePool; List<String> get bioPool;/// How they talk, for the reply model: a short note such as "blunt,
+/// warm, calls people 'love'". Absent means the title stands in.
+ String? get voiceStyle;
 /// Create a copy of Archetype
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -312,20 +314,20 @@ $ArchetypeCopyWith<Archetype> get copyWith => _$ArchetypeCopyWithImpl<Archetype>
 @override
 bool operator ==(Object other) {
   final _this = this as Archetype;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Archetype&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.agenda, _this.agenda)&&const DeepCollectionEquality().equals(other.prices, _this.prices)&&const DeepCollectionEquality().equals(other.fears, _this.fears)&&(identical(other.incorruptible, _this.incorruptible) || other.incorruptible == _this.incorruptible)&&(identical(other.patience, _this.patience) || other.patience == _this.patience)&&const DeepCollectionEquality().equals(other.namePool, _this.namePool)&&const DeepCollectionEquality().equals(other.bioPool, _this.bioPool));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Archetype&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.agenda, _this.agenda)&&const DeepCollectionEquality().equals(other.prices, _this.prices)&&const DeepCollectionEquality().equals(other.fears, _this.fears)&&(identical(other.incorruptible, _this.incorruptible) || other.incorruptible == _this.incorruptible)&&(identical(other.patience, _this.patience) || other.patience == _this.patience)&&const DeepCollectionEquality().equals(other.namePool, _this.namePool)&&const DeepCollectionEquality().equals(other.bioPool, _this.bioPool)&&(identical(other.voiceStyle, _this.voiceStyle) || other.voiceStyle == _this.voiceStyle));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Archetype;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.role,const DeepCollectionEquality().hash(_this.agenda),const DeepCollectionEquality().hash(_this.prices),const DeepCollectionEquality().hash(_this.fears),_this.incorruptible,_this.patience,const DeepCollectionEquality().hash(_this.namePool),const DeepCollectionEquality().hash(_this.bioPool));
+  return Object.hash(runtimeType,_this.id,_this.title,_this.role,const DeepCollectionEquality().hash(_this.agenda),const DeepCollectionEquality().hash(_this.prices),const DeepCollectionEquality().hash(_this.fears),_this.incorruptible,_this.patience,const DeepCollectionEquality().hash(_this.namePool),const DeepCollectionEquality().hash(_this.bioPool),_this.voiceStyle);
 }
 
 @override
 String toString() {
   final _this = this as Archetype;
-  return 'Archetype(id: ${_this.id}, title: ${_this.title}, role: ${_this.role}, agenda: ${_this.agenda}, prices: ${_this.prices}, fears: ${_this.fears}, incorruptible: ${_this.incorruptible}, patience: ${_this.patience}, namePool: ${_this.namePool}, bioPool: ${_this.bioPool})';
+  return 'Archetype(id: ${_this.id}, title: ${_this.title}, role: ${_this.role}, agenda: ${_this.agenda}, prices: ${_this.prices}, fears: ${_this.fears}, incorruptible: ${_this.incorruptible}, patience: ${_this.patience}, namePool: ${_this.namePool}, bioPool: ${_this.bioPool}, voiceStyle: ${_this.voiceStyle})';
 }
 
 
@@ -336,7 +338,7 @@ abstract mixin class $ArchetypeCopyWith<$Res>  {
   factory $ArchetypeCopyWith(Archetype value, $Res Function(Archetype) _then) = _$ArchetypeCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String role, Map<String, int> agenda, List<PriceDef> prices, List<String> fears, bool incorruptible, int patience, List<String> namePool, List<String> bioPool
+ String id, String title, String role, Map<String, int> agenda, List<PriceDef> prices, List<String> fears, bool incorruptible, int patience, List<String> namePool, List<String> bioPool, String? voiceStyle
 });
 
 
@@ -353,7 +355,7 @@ class _$ArchetypeCopyWithImpl<$Res>
 
 /// Create a copy of Archetype
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? role = null,Object? agenda = null,Object? prices = null,Object? fears = null,Object? incorruptible = null,Object? patience = null,Object? namePool = null,Object? bioPool = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? role = null,Object? agenda = null,Object? prices = null,Object? fears = null,Object? incorruptible = null,Object? patience = null,Object? namePool = null,Object? bioPool = null,Object? voiceStyle = freezed,}) {
   return _then(Archetype(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -365,7 +367,8 @@ as List<String>,incorruptible: null == incorruptible ? _self.incorruptible : inc
 as bool,patience: null == patience ? _self.patience : patience // ignore: cast_nullable_to_non_nullable
 as int,namePool: null == namePool ? _self.namePool : namePool // ignore: cast_nullable_to_non_nullable
 as List<String>,bioPool: null == bioPool ? _self.bioPool : bioPool // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as List<String>,voiceStyle: freezed == voiceStyle ? _self.voiceStyle : voiceStyle // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -450,10 +453,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String role,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<String> namePool,  List<String> bioPool)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String role,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<String> namePool,  List<String> bioPool,  String? voiceStyle)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Archetype() when $default != null:
-return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool);case _:
+return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool,_that.voiceStyle);case _:
   return orElse();
 
 }
@@ -471,10 +474,10 @@ return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String role,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<String> namePool,  List<String> bioPool)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String role,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<String> namePool,  List<String> bioPool,  String? voiceStyle)  $default,) {final _that = this;
 switch (_that) {
 case _Archetype():
-return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool);case _:
+return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool,_that.voiceStyle);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -491,10 +494,10 @@ return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String role,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<String> namePool,  List<String> bioPool)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String role,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<String> namePool,  List<String> bioPool,  String? voiceStyle)?  $default,) {final _that = this;
 switch (_that) {
 case _Archetype() when $default != null:
-return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool);case _:
+return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool,_that.voiceStyle);case _:
   return null;
 
 }
@@ -506,7 +509,7 @@ return $default(_that.id,_that.title,_that.role,_that.agenda,_that.prices,_that.
 @JsonSerializable()
 
 class _Archetype implements Archetype {
-  const _Archetype({required this.id, required this.title, required this.role,  Map<String, int> agenda = const {},  List<PriceDef> prices = const [],  List<String> fears = const [], this.incorruptible = false, this.patience = 3,  List<String> namePool = const [],  List<String> bioPool = const []}): _agenda = agenda,_prices = prices,_fears = fears,_namePool = namePool,_bioPool = bioPool;
+  const _Archetype({required this.id, required this.title, required this.role,  Map<String, int> agenda = const {},  List<PriceDef> prices = const [],  List<String> fears = const [], this.incorruptible = false, this.patience = 3,  List<String> namePool = const [],  List<String> bioPool = const [], this.voiceStyle}): _agenda = agenda,_prices = prices,_fears = fears,_namePool = namePool,_bioPool = bioPool;
   factory _Archetype.fromJson(Map<String, dynamic> json) => _$ArchetypeFromJson(json);
 
 @override final  String id;
@@ -549,6 +552,9 @@ class _Archetype implements Archetype {
   return EqualUnmodifiableListView(_bioPool);
 }
 
+/// How they talk, for the reply model: a short note such as "blunt,
+/// warm, calls people 'love'". Absent means the title stands in.
+@override final  String? voiceStyle;
 
 /// Create a copy of Archetype
 /// with the given fields replaced by the non-null parameter values.
@@ -563,18 +569,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Archetype&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.agenda, _agenda)&&const DeepCollectionEquality().equals(other.prices, _prices)&&const DeepCollectionEquality().equals(other.fears, _fears)&&(identical(other.incorruptible, incorruptible) || other.incorruptible == incorruptible)&&(identical(other.patience, patience) || other.patience == patience)&&const DeepCollectionEquality().equals(other.namePool, _namePool)&&const DeepCollectionEquality().equals(other.bioPool, _bioPool));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Archetype&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.agenda, _agenda)&&const DeepCollectionEquality().equals(other.prices, _prices)&&const DeepCollectionEquality().equals(other.fears, _fears)&&(identical(other.incorruptible, incorruptible) || other.incorruptible == incorruptible)&&(identical(other.patience, patience) || other.patience == patience)&&const DeepCollectionEquality().equals(other.namePool, _namePool)&&const DeepCollectionEquality().equals(other.bioPool, _bioPool)&&(identical(other.voiceStyle, voiceStyle) || other.voiceStyle == voiceStyle));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,role,const DeepCollectionEquality().hash(_agenda),const DeepCollectionEquality().hash(_prices),const DeepCollectionEquality().hash(_fears),incorruptible,patience,const DeepCollectionEquality().hash(_namePool),const DeepCollectionEquality().hash(_bioPool));
+    return Object.hash(runtimeType,id,title,role,const DeepCollectionEquality().hash(_agenda),const DeepCollectionEquality().hash(_prices),const DeepCollectionEquality().hash(_fears),incorruptible,patience,const DeepCollectionEquality().hash(_namePool),const DeepCollectionEquality().hash(_bioPool),voiceStyle);
 }
 
 @override
 String toString() {
-    return 'Archetype(id: $id, title: $title, role: $role, agenda: $agenda, prices: $prices, fears: $fears, incorruptible: $incorruptible, patience: $patience, namePool: $namePool, bioPool: $bioPool)';
+    return 'Archetype(id: $id, title: $title, role: $role, agenda: $agenda, prices: $prices, fears: $fears, incorruptible: $incorruptible, patience: $patience, namePool: $namePool, bioPool: $bioPool, voiceStyle: $voiceStyle)';
 }
 
 
@@ -585,7 +591,7 @@ abstract mixin class _$ArchetypeCopyWith<$Res> implements $ArchetypeCopyWith<$Re
   factory _$ArchetypeCopyWith(_Archetype value, $Res Function(_Archetype) _then) = __$ArchetypeCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String role, Map<String, int> agenda, List<PriceDef> prices, List<String> fears, bool incorruptible, int patience, List<String> namePool, List<String> bioPool
+ String id, String title, String role, Map<String, int> agenda, List<PriceDef> prices, List<String> fears, bool incorruptible, int patience, List<String> namePool, List<String> bioPool, String? voiceStyle
 });
 
 
@@ -602,7 +608,7 @@ class __$ArchetypeCopyWithImpl<$Res>
 
 /// Create a copy of Archetype
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? role = null,Object? agenda = null,Object? prices = null,Object? fears = null,Object? incorruptible = null,Object? patience = null,Object? namePool = null,Object? bioPool = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? role = null,Object? agenda = null,Object? prices = null,Object? fears = null,Object? incorruptible = null,Object? patience = null,Object? namePool = null,Object? bioPool = null,Object? voiceStyle = freezed,}) {
   return _then(_Archetype(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -614,7 +620,8 @@ as List<String>,incorruptible: null == incorruptible ? _self.incorruptible : inc
 as bool,patience: null == patience ? _self.patience : patience // ignore: cast_nullable_to_non_nullable
 as int,namePool: null == namePool ? _self._namePool : namePool // ignore: cast_nullable_to_non_nullable
 as List<String>,bioPool: null == bioPool ? _self._bioPool : bioPool // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as List<String>,voiceStyle: freezed == voiceStyle ? _self.voiceStyle : voiceStyle // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

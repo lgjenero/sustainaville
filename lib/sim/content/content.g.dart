@@ -47,6 +47,7 @@ _Archetype _$ArchetypeFromJson(Map<String, dynamic> json) => _Archetype(
   bioPool:
       (json['bioPool'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const [],
+  voiceStyle: json['voiceStyle'] as String?,
 );
 
 Map<String, dynamic> _$ArchetypeToJson(_Archetype instance) =>
@@ -61,6 +62,7 @@ Map<String, dynamic> _$ArchetypeToJson(_Archetype instance) =>
       'patience': instance.patience,
       'namePool': instance.namePool,
       'bioPool': instance.bioPool,
+      'voiceStyle': instance.voiceStyle,
     };
 
 _ClauseDef _$ClauseDefFromJson(Map<String, dynamic> json) => _ClauseDef(

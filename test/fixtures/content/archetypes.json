@@ -31,7 +31,8 @@
     "bioPool": [
       "Long-serving member of the district.",
       "Newly elected, still learning the corridors."
-    ]
+    ],
+    "voiceStyle": "earnest, idealistic, speaks softly"
   },
   {
     "id": "trades_councillor",
@@ -65,7 +66,8 @@
     "bioPool": [
       "Long-serving member of the district.",
       "Newly elected, still learning the corridors."
-    ]
+    ],
+    "voiceStyle": "blunt, warm, plain words"
   },
   {
     "id": "incorruptible_councillor",
@@ -93,7 +95,8 @@
     "bioPool": [
       "Long-serving member of the district.",
       "Newly elected, still learning the corridors."
-    ]
+    ],
+    "voiceStyle": "precise, dry, formal"
   },
   {
     "id": "developer_donor",
@@ -126,7 +129,8 @@
     "bioPool": [
       "Long-serving member of the district.",
       "Newly elected, still learning the corridors."
-    ]
+    ],
+    "voiceStyle": "breezy, salesy, upbeat"
   },
   {
     "id": "reporter",
@@ -154,7 +158,8 @@
     "bioPool": [
       "Long-serving member of the district.",
       "Newly elected, still learning the corridors."
-    ]
+    ],
+    "voiceStyle": "neutral, curious, brief"
   },
   {
     "id": "populist_rival",
@@ -187,7 +192,8 @@
     "bioPool": [
       "Long-serving member of the district.",
       "Newly elected, still learning the corridors."
-    ]
+    ],
+    "voiceStyle": "punchy, folksy, loves a slogan"
   },
   {
     "id": "rural_councillor",
@@ -217,7 +223,8 @@
     "bioPool": [
       "Runs a family business in the old quarter.",
       "Chaired the housing committee twice."
-    ]
+    ],
+    "voiceStyle": "slow, wry, practical"
   },
   {
     "id": "council_chief",
@@ -245,6 +252,7 @@
     "bioPool": [
       "Runs a family business in the old quarter.",
       "Chaired the housing committee twice."
-    ]
+    ],
+    "voiceStyle": "brisk, pragmatic, guarded"
   }
 ]

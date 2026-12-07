@@ -1,0 +1,347 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/ai/llm_client.dart';
+import 'package:sustainaville/dialogue/reply_facts.dart';
+import 'package:sustainaville/dialogue/reply_prompt.dart';
+import 'package:sustainaville/sim/content/content.dart';
+import 'package:sustainaville/sim/content/content_loader.dart';
+import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
+import 'package:sustainaville/sim/rules/meeting.dart';
+import 'package:sustainaville/sim/rules/run_generator.dart';
+
+import '../sim/fixture.dart';
+
+/// Replies with [script] in order; throws once the script runs out.
+class _ScriptedLlm implements LlmClient {
+  _ScriptedLlm([this.script = const []]);
+  final List<String> script;
+  final requests = <LlmRequest>[];
+
+  @override
+  Future<String> generate(LlmRequest request) async {
+    requests.add(request);
+    if (requests.length > script.length) {
+      throw const LlmException('script exhausted');
+    }
+    return script[requests.length - 1];
+  }
+}
+
+const _files = [
+  'archetypes',
+  'clauses',
+  'bills',
+  'events',
+  'donors',
+  'campaigns',
+  'codex',
+  'lines',
+  'tunables',
+  'world',
+];
+
+ContentPack _shipped() => parseContent({
+  for (final f in _files)
+    '$f.json': File('assets/content/$f.json').readAsStringSync(),
+});
+
+/// An open meeting with the first voter over the Clean Air bill (bus lanes
+/// and scrubbers); the voter's price is [price] and the player is rich.
+CareerState _meeting(ContentPack pack, {PriceDef? price}) {
+  final base = generateCareer(content: pack, seed: 1);
+  final id = base.characters.firstWhere((c) => c.role == 'councillor').id;
+  return base.copyWith(
+    phase: WeekPhase.meeting,
+    resources: base.resources.copyWith(money: 1000),
+    characters: [
+      for (final c in base.characters)
+        c.id == id && price != null ? c.copyWith(price: price) : c,
+    ],
+    currentBill: const Bill(
+      id: 'b',
+      templateId: 'clean_air_act',
+      title: 'Clean Air for Sustainaville',
+      sponsor: 'player',
+      clauseIds: ['bus_lanes', 'plant_scrubbers'],
+      publicSupport: 50,
+    ),
+    meeting: MeetingState(characterId: id, patience: 3),
+  );
+}
+
+/// The facts for making [m] in [s].
+({ReplyFacts facts, Exchange exchange}) _facts(
+  CareerState s,
+  ContentPack pack,
+  Move m,
+) {
+  final r = applyMove(s, pack, m);
+  final ex = r.exchanges.first;
+  return (facts: buildReplyFacts(s, r.state, pack, ex), exchange: ex);
+}
+
+String _reply(String text) => '{"reply": "$text"}';
+
+Future<({String line, List<String> said})> _write(
+  LlmClient llm,
+  ReplyFacts f,
+) async {
+  final said = <String>[];
+  final line = await writeReply(llm, f, const [], onSentence: said.add);
+  return (line: line, said: said);
+}
+
+int _tokens(LlmRequest r) =>
+    ((r.system.length + r.prompt.length + describeSchema(r.jsonSchema).length) /
+            4)
+        .ceil();
+
+void main() {
+  final pack = _shipped();
+  final s = _meeting(pack);
+  final ch = s.characters.firstWhere((c) => c.id == s.meeting!.characterId);
+  final cut = _facts(s, pack, const Move.cutClause('bus_lanes'));
+
+  group('writeReply', () {
+    test(
+      'reply naming an uncleared person falls back to the hand-written line',
+      () async {
+        for (final bad in [
+          'Talk to Mayor Smith about it, Councillor.',
+          'I will ask Jenkins first, Councillor.',
+          "That's what Gerald Thorncroft would want.",
+        ]) {
+          final r = await _write(_ScriptedLlm([_reply(bad)]), cut.facts);
+          expect(r.line, cut.exchange.line, reason: bad);
+          expect(r.said, [cut.exchange.line], reason: bad);
+        }
+      },
+    );
+
+    test('reply with an invented number falls back', () async {
+      for (final bad in [
+        "I'd want 50 thousand for that.",
+        'Give me 3 weeks, Councillor.',
+      ]) {
+        final r = await _write(_ScriptedLlm([_reply(bad)]), cut.facts);
+        expect(r.line, cut.exchange.line, reason: bad);
+        expect(r.said, [cut.exchange.line], reason: bad);
+      }
+    });
+
+    test('reply with an allowed clause title passes', () async {
+      final text =
+          'Good riddance to the Bus Lanes on Mill Road, Councillor. '
+          'Now we can talk about Clean Air for Sustainaville.';
+      final r = await _write(_ScriptedLlm([_reply(text)]), cut.facts);
+      expect(r.line, text);
+      expect(r.said, [
+        'Good riddance to the Bus Lanes on Mill Road, Councillor.',
+        'Now we can talk about Clean Air for Sustainaville.',
+      ]);
+    });
+
+    test('guard trip after first sentence keeps the first sentence', () async {
+      final llm = _ScriptedLlm([
+        _reply('Well, Councillor, that helps. Ask Mayor Smith for the rest.'),
+      ]);
+      final r = await _write(llm, cut.facts);
+      expect(r.line, 'Well, Councillor, that helps.');
+      expect(r.said, ['Well, Councillor, that helps.']);
+    });
+
+    test('a third sentence is never said', () async {
+      final r = await _write(
+        _ScriptedLlm([_reply('Right. That helps. I will think on it.')]),
+        cut.facts,
+      );
+      expect(r.said, ['Right.', 'That helps.']);
+      expect(r.line, 'Right. That helps.');
+    });
+
+    test('model exception yields gist', () async {
+      final r = await _write(_ScriptedLlm(), cut.facts);
+      expect(r.line, cut.facts.gist);
+      expect(r.line, cut.exchange.line);
+      expect(r.said, [cut.exchange.line]);
+    });
+
+    test('an empty or unparseable reply yields gist', () async {
+      for (final raw in ['not json at all', _reply(''), '{}']) {
+        final r = await _write(_ScriptedLlm([raw]), cut.facts);
+        expect(r.line, cut.exchange.line, reason: raw);
+        expect(r.said, [cut.exchange.line], reason: raw);
+      }
+    });
+  });
+
+  group('buildReplyFacts', () {
+    test('cleared facts hold the bill and the clause touched', () {
+      final f = cut.facts;
+      expect(f.persona.name, ch.name);
+      expect(f.persona.title, pack.archetype(ch.archetypeId).title);
+      expect(f.persona.bio, ch.bio);
+      expect(
+        f.persona.style,
+        pack.archetype(ch.archetypeId).voiceStyle ??
+            pack.archetype(ch.archetypeId).title,
+      );
+      expect(f.gist, cut.exchange.line);
+      expect(f.cleared.join(' '), contains('Bus lanes on Mill Road'));
+      expect(f.cleared.join(' '), contains('Clean Air for Sustainaville'));
+      for (final w in [
+        ...ch.name.split(' '),
+        'mill',
+        'road',
+        'sustainaville',
+        'councillor',
+      ]) {
+        expect(f.allowedNames, contains(w.toLowerCase()), reason: w);
+      }
+    });
+
+    test('probe clears the price in plain words with its number', () {
+      final money = _meeting(
+        pack,
+        price: const PriceDef(kind: 'money', amount: 15),
+      );
+      final f = _facts(money, pack, const Move.probe()).facts;
+      expect(f.cleared.join(' '), contains('15'));
+      expect(f.allowedNumbers, {'15'});
+
+      final cutTag = _meeting(
+        pack,
+        price: const PriceDef(kind: 'cutClauseTag', tag: 'transit'),
+      );
+      final g = _facts(cutTag, pack, const Move.probe()).facts;
+      final cleared = g.cleared.join(' ');
+      expect(cleared, contains('Bus lanes on Mill Road'));
+      expect(cleared, isNot(contains('transit')));
+
+      final rider = _meeting(
+        pack,
+        price: const PriceDef(kind: 'rider', riderClauseId: 'rider_depot_jobs'),
+      );
+      final h = _facts(rider, pack, const Move.probe()).facts;
+      expect(h.cleared.join(' '), contains('Keep the bus depot open'));
+      expect(h.cleared.join(' '), isNot(contains('Rider:')));
+    });
+
+    test('the price stays hidden unless this turn revealed it', () {
+      final money = _meeting(
+        pack,
+        price: const PriceDef(kind: 'money', amount: 15),
+      );
+      final f = _facts(money, pack, const Move.appeal()).facts;
+      expect(f.cleared.join(' '), isNot(contains('15')));
+      expect(f.allowedNumbers, isEmpty);
+    });
+
+    test('offered money clears its amount', () {
+      final f = _facts(s, pack, const Move.offerMoney('small')).facts;
+      expect(f.allowedNumbers, {'${pack.tunables.moneySmall}'});
+    });
+
+    test('deltas become words, never numbers', () {
+      final f = _facts(s, pack, const Move.offerMoney('large')).facts;
+      expect(f.outcome, contains('noticed'));
+      expect(f.outcome, isNot(matches(RegExp(r'\d'))));
+      final rapport = _facts(s, pack, const Move.rapport()).facts;
+      expect(rapport.outcome, contains('warm to the Councillor'));
+    });
+  });
+
+  group('buildReplyRequest', () {
+    test(
+      'reply prompt includes outcome and gist and stays under 1500 tokens',
+      () {
+        final recent = [
+          for (var i = 0; i < 6; i++)
+            Exchange(
+              move: const Move.rapport(),
+              outcomeKey: 'rapport_good',
+              line: 'Earlier line $i.',
+            ),
+        ];
+        final r = buildReplyRequest(cut.facts, recent);
+        expect(r.temperature, 0.8);
+        expect(r.maxOutputTokens, 120);
+        expect(r.prompt, contains(cut.facts.outcome));
+        expect(
+          r.prompt,
+          contains('The gist of what you say: ${cut.facts.gist}'),
+        );
+        expect(r.prompt, contains(cut.facts.persona.style));
+        expect(r.prompt, contains(ch.name));
+        expect(r.prompt, isNot(contains('Earlier line 1.')));
+        for (var i = 2; i < 6; i++) {
+          expect(r.prompt, contains('Earlier line $i.'));
+        }
+        expect(r.system, contains('Councillor'));
+        expect(r.system, contains('British English'));
+        final all = '${r.system}\n${r.prompt}';
+        for (final leak in [
+          'cut_pleased',
+          'cut_neutral',
+          'bus_lanes',
+          'clean_air_act',
+          ch.id,
+          ch.archetypeId,
+        ]) {
+          expect(all, isNot(contains(leak)), reason: leak);
+        }
+        expect(all, isNot(matches(RegExp(r'\btags?\b'))));
+        final props = r.jsonSchema['properties']! as Map<String, Object?>;
+        expect(props.keys, ['reply']);
+        expect((props['reply']! as Map)['maxLength'], 240);
+        expect(_tokens(r), lessThan(1500));
+      },
+    );
+
+    test('a narrated gist reaches the prompt as its spoken words', () {
+      final f = ReplyFacts(
+        persona: cut.facts.persona,
+        outcome: cut.facts.outcome,
+        gist: "${ch.name} lowers their voice. 'Here's what I need.'",
+        cleared: cut.facts.cleared,
+        allowedNames: cut.facts.allowedNames,
+        allowedNumbers: cut.facts.allowedNumbers,
+      );
+      final r = buildReplyRequest(f, [
+        Exchange(
+          move: const Move.rapport(),
+          outcomeKey: 'rapport_good',
+          line: "${ch.name} actually laughs. 'Don't tell anyone.'",
+        ),
+      ]);
+      expect(
+        r.prompt,
+        contains("The gist of what you say: Here's what I need."),
+      );
+      expect(r.prompt, contains('You said: "Don\'t tell anyone."'));
+      expect(r.prompt, isNot(contains('lowers their voice')));
+    });
+
+    test('every outcomeKey in content has an outcome sentence', () {
+      final tags = {
+        for (final c in [...pack.clauses, ...loadFixturePack().clauses])
+          ...c.tags.keys,
+      };
+      for (final k in outcomeKeys) {
+        final sentence = outcomeSentences[k];
+        expect(sentence, isNotNull, reason: k);
+        expect(sentence, isNotEmpty, reason: k);
+        expect(sentence, isNot(matches(RegExp(r'\d'))), reason: k);
+        for (final t in tags) {
+          expect(
+            sentence!.toLowerCase(),
+            isNot(matches(RegExp('\\b$t\\b'))),
+            reason: '$k mentions $t',
+          );
+        }
+      }
+    });
+  });
+}

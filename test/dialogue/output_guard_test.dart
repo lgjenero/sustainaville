@@ -1,0 +1,115 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/dialogue/output_guard.dart';
+import 'package:sustainaville/dialogue/reply_facts.dart';
+
+const _facts = ReplyFacts(
+  persona: ReplyPersona(
+    name: 'Dennis Pyle',
+    title: 'Union Steward',
+    bio: 'Thirty years on the Rivermill shop floor.',
+    style: "blunt, warm, calls people 'love'",
+  ),
+  outcome: 'The Councillor dropped a clause.',
+  gist: 'That keeps the drivers safe.',
+  cleared: ['The clause: Bus lanes on Mill Road.', 'Campaign help: \$5k.'],
+  allowedNames: {
+    'dennis',
+    'pyle',
+    'bus',
+    'lanes',
+    'on',
+    'mill',
+    'road',
+    'councillor',
+    'sustainaville',
+  },
+  allowedNumbers: {'5'},
+);
+
+bool _ok(String text) => allowsReply(text, _facts);
+
+void main() {
+  test('plain in-character speech passes', () {
+    for (final text in [
+      'Good, then. That keeps the drivers safe, Councillor.',
+      "I'm glad. I'll tell the lads, and I've no complaints.",
+      "Fine by me, love. I'd say it's OK.",
+      'Dennis Pyle keeps his word. Ask anyone on Mill Road.',
+      "That's Dennis's view, and it won't change by Friday or in March.",
+      'We will see in Sustainaville, Councillor, as God is my witness.',
+      '"Right," I said. "Mill Road it is."',
+      'Five thousand is not nothing, but \$5k is what was offered.',
+    ]) {
+      expect(_ok(text), isTrue, reason: text);
+    }
+  });
+
+  test('clause words match case-insensitively', () {
+    expect(_ok('So the bus lanes on mill road go. Good.'), isTrue);
+    expect(_ok('So the Bus Lanes on Mill Road go. Good.'), isTrue);
+  });
+
+  test('uncleared names and title-cased words are rejected', () {
+    for (final text in [
+      'Ask Mayor Smith, Councillor.',
+      'I spoke to Jenkins about it.',
+      'The Rivermill lot will not like it.',
+      'Fine. Ask Harriet.',
+      'As an old friend of Sarah, I agree.',
+    ]) {
+      expect(_ok(text), isFalse, reason: text);
+    }
+  });
+
+  test('uncleared numbers are rejected', () {
+    for (final text in [
+      'I want 50 for it.',
+      'That is \$5,000, Councillor.',
+      'Give me 3 weeks.',
+      'Back in 1998 we did this.',
+    ]) {
+      expect(_ok(text), isFalse, reason: text);
+    }
+    expect(_ok('Make it 5 and we are done.'), isTrue);
+  });
+
+  test('stepping out of character is rejected', () {
+    for (final text in [
+      'As an AI, I cannot vote.',
+      'I am only a language model.',
+      'Sorry, I cannot assist with that.',
+      "I can't assist with that request.",
+    ]) {
+      expect(_ok(text), isFalse, reason: text);
+    }
+  });
+
+  test('stage directions and markdown are rejected', () {
+    for (final text in [
+      '*sighs* Fine, Councillor.',
+      '(leaning back) Fine, Councillor.',
+      '[pauses] Fine.',
+      '# Reply\nFine.',
+      '**Fine.**',
+    ]) {
+      expect(_ok(text), isFalse, reason: text);
+    }
+  });
+
+  test('gendered address is rejected', () {
+    for (final text in [
+      'Favours do not change the law, sir.',
+      'Thank you, madam.',
+      "Right you are, ma'am.",
+    ]) {
+      expect(_ok(text), isFalse, reason: text);
+    }
+  });
+
+  test('blocked words and over-long text are rejected', () {
+    expect(_ok('That is a bloody shame.'), isFalse);
+    expect(_ok('Fine. ${'And so on. ' * 30}'), isFalse);
+    expect(_ok('a' * 240), isTrue);
+    expect(_ok('a' * 241), isFalse);
+  });
+}

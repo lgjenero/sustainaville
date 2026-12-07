@@ -89,6 +89,10 @@ abstract class Archetype with _$Archetype {
     @Default(3) int patience,
     @Default([]) List<String> namePool,
     @Default([]) List<String> bioPool,
+
+    /// How they talk, for the reply model: a short note such as "blunt,
+    /// warm, calls people 'love'". Absent means the title stands in.
+    String? voiceStyle,
   }) = _Archetype;
 
   factory Archetype.fromJson(Map<String, dynamic> json) =>

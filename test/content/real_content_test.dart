@@ -139,4 +139,18 @@ void main() {
     expect(p.tier1Target.airWater, 80);
     expect(p.tier1Target.nature, 75);
   });
+
+  test('every shipped archetype has a short voice style', () {
+    for (final a in _shipped().archetypes) {
+      final style = a.voiceStyle;
+      expect(style, isNotNull, reason: a.id);
+      expect(style!.trim(), isNotEmpty, reason: a.id);
+      expect(style.length, lessThanOrEqualTo(80), reason: a.id);
+      expect(
+        style.trim().split(RegExp(r'\s+')).length,
+        lessThanOrEqualTo(12),
+        reason: '${a.id}: $style',
+      );
+    }
+  });
 }

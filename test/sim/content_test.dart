@@ -286,4 +286,30 @@ void main() {
       );
     }
   });
+
+  test('validator allows a missing voiceStyle but rejects empty or long', () {
+    final p = _pack();
+    final a = p.archetypes.first;
+    List<String> check(String? style) => validateContent(
+      p.copyWith(
+        archetypes: [
+          a.copyWith(voiceStyle: style),
+          ...p.archetypes.skip(1),
+        ],
+      ),
+    );
+
+    expect(check(null), isEmpty);
+    expect(check('dry, precise, never hurried'), isEmpty);
+    expect(check('x' * 80), isEmpty);
+    expect(check('').join('\n'), contains('voiceStyle'));
+    expect(check('   ').join('\n'), contains('voiceStyle'));
+    expect(check('x' * 81).join('\n'), contains('voiceStyle'));
+  });
+
+  test('fixture archetypes carry a voiceStyle', () {
+    for (final a in _pack().archetypes) {
+      expect(a.voiceStyle, isNotNull, reason: a.id);
+    }
+  });
 }

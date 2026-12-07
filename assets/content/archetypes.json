@@ -40,7 +40,8 @@
       "Chained herself to the Fenwick willows in 2009 and has the photo framed in her office.",
       "Refuses to drive, refuses to compromise, and drafts every motion in pencil on recycled paper.",
       "Ran on a one-word leaflet: 'River.' Won by eleven votes."
-    ]
+    ],
+    "voiceStyle": "earnest and clipped, talks about the river like an old friend"
   },
   {
     "id": "river_trust_director",
@@ -78,7 +79,8 @@
       "Runs the Wend River Trust and sits on the council, and sees no conflict in that at all.",
       "Has saved more otters than anyone in the county and expects the budget line to say so.",
       "Brilliant at grant applications. Some of the grants are from people you would rather not meet."
-    ]
+    ],
+    "voiceStyle": "smooth and charming, loves 'partnership', glides past awkward questions"
   },
   {
     "id": "climate_youth",
@@ -120,7 +122,8 @@
       "Elected at twenty-two off the school river strikes, and has never lost an argument they could film.",
       "Livestreams every council meeting and plays to the comments, not the chamber.",
       "Organised the first bike bus in Sustainaville, and calls anyone over sixty who drives 'the problem'."
-    ]
+    ],
+    "voiceStyle": "quick and impatient, talks like a livestream, hates waiting"
   },
   {
     "id": "union_steward",
@@ -163,7 +166,8 @@
       "Thirty years on the Rivermill shop floor. Knows every shift pattern by heart.",
       "Negotiated the last plant pay deal at four in the morning and still talks about it.",
       "Will back anything green that comes with a payslip attached."
-    ]
+    ],
+    "voiceStyle": "blunt, warm, calls people 'love', distrusts posh words"
   },
   {
     "id": "developer_ally",
@@ -205,7 +209,8 @@
       "Plays golf with every builder in the county and wins just often enough.",
       "Genuinely believes cranes on the skyline mean a town is alive.",
       "Their campaign posters were printed by a firm that also builds car parks."
-    ]
+    ],
+    "voiceStyle": "breezy salesman, golf-club bonhomie, everything is an opportunity"
   },
   {
     "id": "retired_judge",
@@ -242,7 +247,8 @@
       "Forty years on the bench. Reads every clause twice and the footnotes three times.",
       "Took the seat because 'somebody honest ought to be bored in that chamber.'",
       "Has never accepted so much as a biscuit at a site visit."
-    ]
+    ],
+    "voiceStyle": "precise and dry, measured sentences, faintly amused, never hurried"
   },
   {
     "id": "shopkeeper",
@@ -282,7 +288,8 @@
       "Runs the hardware shop on Market Row that has outlived three supermarkets.",
       "Counts parking spaces like other people count blessings.",
       "Wants the high street back, and is not fussy about how."
-    ]
+    ],
+    "voiceStyle": "chatty and practical, thinks in tills and parking spaces"
   },
   {
     "id": "party_loyalist",
@@ -319,7 +326,8 @@
       "Has voted with the group leader on every motion since 1998.",
       "Knows exactly whose turn it is for a new roundabout.",
       "Can deliver four streets of votes with one phone call."
-    ]
+    ],
+    "voiceStyle": "affable and evasive, says 'we' not 'I', defers to the group"
   },
   {
     "id": "housing_campaigner",
@@ -360,7 +368,8 @@
       "Grew up in the Riverside flats and still lives there, above the damp.",
       "Thinks every protected meadow is a waiting list with a hedge around it.",
       "Founded the renters' union with a megaphone and a kettle."
-    ]
+    ],
+    "voiceStyle": "fiery and plain-spoken, talks about real families and damp flats"
   },
   {
     "id": "farmer",
@@ -402,7 +411,8 @@
       "Fourth generation on the Upper Wend farms. Hates being told how to love the land.",
       "Plants hedgerows for the birds and sprays for the bank manager.",
       "Remembers when the river ran clear, and who muddied it, and it was not just the farms."
-    ]
+    ],
+    "voiceStyle": "slow and wry, weather-worn, wary of townies with clipboards"
   },
   {
     "id": "taxpayer_watchdog",
@@ -439,7 +449,8 @@
       "Publishes a monthly leaflet of 'council waste' with a magnifying glass logo.",
       "Has read every line of the budget, including the ones nobody else reads.",
       "Thinks the cheapest policy is usually the one nobody passes."
-    ]
+    ],
+    "voiceStyle": "pernickety and sardonic, always asks who pays"
   },
   {
     "id": "town_doctor",
@@ -475,7 +486,8 @@
       "Runs the surgery on Wend Street and counts the inhalers prescribed each winter. Has never had to count a redundancy notice.",
       "Stood for council after the third child with asthma in one week, and treats every factory as a disease.",
       "Precise and immovable on anything that touches a lung, even when the lung belongs to someone about to lose their job."
-    ]
+    ],
+    "voiceStyle": "calm and clinical, speaks in symptoms and patients, hard to move"
   },
   {
     "id": "chief_of_staff",
@@ -507,7 +519,8 @@
       "Has run three campaigns, lost two, and remembers why.",
       "Knows where every body in the town hall is buried, and who holds the spade.",
       "Fiercely loyal, keeps a second phone, and never writes anything down."
-    ]
+    ],
+    "voiceStyle": "brisk and low-voiced, pragmatic, never commits anything on record"
   },
   {
     "id": "local_reporter",
@@ -538,7 +551,8 @@
       "The Courier's last full-time reporter. Covers the council, the courts and the pumpkin show.",
       "Broke the 2019 bin-contract story with a Freedom of Information request and a thermos.",
       "Not your enemy. Not your friend either."
-    ]
+    ],
+    "voiceStyle": "neutral and curious, short questions, gives nothing away"
   },
   {
     "id": "ambitious_rival",
@@ -575,7 +589,8 @@
     "bioPool": [
       "Wants the mayor's chain by thirty-five and a seat in the capital by forty.",
       "Smiles for every camera and keeps a list of everyone who did not smile back."
-    ]
+    ],
+    "voiceStyle": "polished and smiling, faintly patronising, every line sounds rehearsed"
   },
   {
     "id": "populist_rival",
@@ -610,7 +625,8 @@
     "bioPool": [
       "Calls every green scheme 'a tax on getting to work.' Sometimes they are right.",
       "Draws the biggest crowd at every town hall, then leaves before the questions."
-    ]
+    ],
+    "voiceStyle": "punchy and folksy, speaks for ordinary people, loves a slogan"
   },
   {
     "id": "donor_residents",
@@ -638,7 +654,8 @@
     ],
     "bioPool": [
       "A jam jar of fivers from the Riverside allotments and a very long thank-you list."
-    ]
+    ],
+    "voiceStyle": "warm and homely, a little nervous, grateful for any attention"
   },
   {
     "id": "donor_shopkeepers",
@@ -666,7 +683,8 @@
     ],
     "bioPool": [
       "Twenty shopkeepers, one bank account and a firm view on parking."
-    ]
+    ],
+    "voiceStyle": "businesslike, speaks as 'we', always circles back to parking"
   },
   {
     "id": "donor_solar",
@@ -695,7 +713,8 @@
     ],
     "bioPool": [
       "A local installer that would very much like the council's roof contract, thank you."
-    ]
+    ],
+    "voiceStyle": "upbeat and eager, slightly salesy, keen on council roofs"
   },
   {
     "id": "donor_chemical",
@@ -728,7 +747,8 @@
     ],
     "bioPool": [
       "The plant has been here since 1951. So has the smell."
-    ]
+    ],
+    "voiceStyle": "corporate and reassuring, smooth, never admits a problem"
   },
   {
     "id": "donor_developer",
@@ -761,7 +781,8 @@
     ],
     "bioPool": [
       "Builds homes people can afford, eventually, on land nobody else wanted, allegedly."
-    ]
+    ],
+    "voiceStyle": "confident and glossy, talks in homes delivered, waves off objections"
   },
   {
     "id": "donor_green_trust",
@@ -793,6 +814,7 @@
     ],
     "bioPool": [
       "A green charity whose endowment quietly came from a waste-haulage fortune."
-    ]
+    ],
+    "voiceStyle": "gracious and high-minded, steers away from where the money came from"
   }
 ]

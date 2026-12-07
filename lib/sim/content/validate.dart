@@ -142,6 +142,10 @@ List<String> validateContent(ContentPack p) {
     if (a.fears.isEmpty) problems.add('Archetype "${a.id}" has no fears');
     if (a.namePool.isEmpty) problems.add('Archetype "${a.id}" has no names');
     if (a.bioPool.isEmpty) problems.add('Archetype "${a.id}" has no bios');
+    final style = a.voiceStyle;
+    if (style != null && (style.trim().isEmpty || style.length > 80)) {
+      problems.add('Archetype "${a.id}" voiceStyle must be 1 to 80 characters');
+    }
     for (final price in a.prices) {
       final rid = price.riderClauseId;
       if (rid == null) continue;
