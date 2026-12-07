@@ -4,8 +4,13 @@
 library;
 
 import 'dart:async';
+import 'dart:developer';
+import 'dart:io';
+
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../ai/llm_client.dart';
+import '../ai/llm_provider.dart';
 import '../dialogue/classifier.dart';
 import '../dialogue/move_menu.dart';
 import '../dialogue/reply_facts.dart';
@@ -18,6 +23,23 @@ import '../sim/rules/meeting.dart';
 import 'ai_status.dart';
 import 'dialogue_store.dart';
 import 'providers.dart';
+
+part 'meeting_turn.g.dart';
+
+/// The meeting turn runner of the session, on the shared model.
+@Riverpod(keepAlive: true)
+Future<MeetingTurn> meetingTurn(Ref ref) async {
+  final content = await ref.watch(contentPackProvider.future);
+  final turn = MeetingTurn(
+    llm: ref.watch(gemmaLlmProvider),
+    content: content,
+    career: ref.watch(careerProvider.notifier),
+    dialogue: ref.watch(dialogueProvider.notifier),
+    aiStatus: () => ref.read(aiStatusProvider),
+  );
+  ref.onDispose(turn.dispose);
+  return turn;
+}
 
 /// What a spoken or typed turn came to.
 class TurnOutcome {
@@ -69,7 +91,10 @@ class MeetingTurn {
   /// The player's own words: classified, checked against the current state,
   /// dispatched, replied to. Unclear words and distress dispatch nothing,
   /// and neither does a turn cancelled before its move is dispatched.
-  Future<TurnOutcome> say(String utterance) async {
+  Future<TurnOutcome> say(String utterance) =>
+      _watchingMemory(() => _say(utterance));
+
+  Future<TurnOutcome> _say(String utterance) async {
     if (aiStatus() != AiStatus.ready) throw StateError('AI not ready');
     final token = _begin();
     final generation = career.generation;
@@ -131,7 +156,9 @@ class MeetingTurn {
   /// A chip: dispatched as is, then replied to like [say]. With the model
   /// not ready, the hand-written line is said. Ignored when the career it
   /// was tapped in has since been replaced.
-  Future<void> chip(Move m) async {
+  Future<void> chip(Move m) => _watchingMemory(() => _chip(m));
+
+  Future<void> _chip(Move m) async {
     final token = _begin();
     final generation = career.generation;
     final result = await career.dispatchWithResult(
@@ -140,6 +167,22 @@ class MeetingTurn {
     );
     if (result == null) return;
     await _reply(result.$1, result.$2, token, generation);
+  }
+
+  /// Runs [turn], then in debug builds logs the process's memory: each model
+  /// call has been seen to grow it by tens of megabytes.
+  Future<T> _watchingMemory<T>(Future<T> Function() turn) async {
+    try {
+      return await turn();
+    } finally {
+      assert(() {
+        log(
+          'after turn: RSS ${ProcessInfo.currentRss ~/ (1024 * 1024)} MB',
+          name: 'MeetingTurn',
+        );
+        return true;
+      }());
+    }
   }
 
   /// Cancels the turn in flight and starts a new one.

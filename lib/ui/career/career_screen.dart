@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../game/ai_bootstrap.dart';
+import '../../game/ai_status.dart';
 import '../../game/providers.dart';
 import '../../sim/content/content.dart';
 import '../../sim/engine.dart';
@@ -37,6 +39,29 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
 
   bool _busy = false;
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _noticeFailure());
+  }
+
+  /// Once a session, tells the player the model could not run.
+  void _noticeFailure() {
+    if (!mounted ||
+        ref.read(aiStatusProvider) != AiStatus.failed ||
+        ref.read(aiFailureNoticedProvider)) {
+      return;
+    }
+    ref.read(aiFailureNoticedProvider.notifier).mark();
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Talking is unavailable on this device; chips still work.',
+        ),
+      ),
+    );
+  }
+
   Future<void> _dispatch(PlayerAction a) async {
     if (_busy) return;
     setState(() => _busy = true);
@@ -54,6 +79,7 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(aiStatusProvider, (_, _) => _noticeFailure());
     final career = ref.watch(careerProvider);
     final content = ref.watch(contentPackProvider);
     final s = career.value;
@@ -89,6 +115,7 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
         final last = s.lastMeeting;
         if (last != null && last != _leftMeeting) {
           return MeetingView(
+            key: ValueKey('meeting-${last.ordinal}'),
             state: s,
             content: c,
             meeting: last,
@@ -105,6 +132,7 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
         );
       case WeekPhase.meeting:
         return MeetingView(
+          key: ValueKey('meeting-${s.meeting!.ordinal}'),
           state: s,
           content: c,
           meeting: s.meeting!,

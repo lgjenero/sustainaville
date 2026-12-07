@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../game/providers.dart';
 import '../career/career_screen.dart';
 import '../career/greybox.dart';
+import '../preparing/preparing_screen.dart';
 
 /// Pick a background and start a career. M1 offers the Activist only.
 class NewCareerScreen extends ConsumerStatefulWidget {
@@ -24,7 +25,9 @@ class _NewCareerScreenState extends ConsumerState<NewCareerScreen> {
           .newCareer(backgroundId: 'activist');
       if (!mounted) return;
       await Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(builder: (_) => const CareerScreen()),
+        MaterialPageRoute<void>(
+          builder: (_) => const PreparingScreen(child: CareerScreen()),
+        ),
       );
     } catch (e) {
       if (!mounted) return;

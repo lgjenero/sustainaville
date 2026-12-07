@@ -4,6 +4,7 @@ import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/game/ai_bootstrap.dart';
 import 'package:sustainaville/main.dart';
 
 /// Bgm player with no platform behind it (the real one waits on native events).
@@ -64,7 +65,10 @@ void main() {
     };
 
     FlameAudio.bgm.audioPlayer = _SilentPlayer();
-    await tester.pumpWidget(const App());
+    // The model stays off: no install or load in a widget test.
+    await tester.pumpWidget(
+      App(overrides: [aiBootstrapProvider.overrideWith((ref) async {})]),
+    );
     // Audio preloading uses real I/O, which fake async cannot advance, so
     // alternate real waits with frame pumps until the splash hands over.
     for (var i = 0; i < 20 && find.text('New career').evaluate().isEmpty; i++) {

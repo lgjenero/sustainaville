@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/game/providers.dart';
+import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
@@ -179,14 +182,22 @@ void main() {
       s = reduce(s, pack, const PlayerAction.move(Move.offerMoney('small')));
       expect(s.meeting!.transcript.last.deltas['heat'], greaterThan(0));
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: MeetingView(
-              state: s,
-              content: pack,
-              meeting: s.meeting!,
-              actions: legalActions(s, pack),
-              onAction: (_) {},
+        ProviderScope(
+          overrides: [
+            contentPackProvider.overrideWith((ref) async => pack),
+            saveRepositoryProvider.overrideWith(
+              (ref) async => SaveRepository(MemorySaveStore()),
+            ),
+          ],
+          child: MaterialApp(
+            home: Scaffold(
+              body: MeetingView(
+                state: s,
+                content: pack,
+                meeting: s.meeting!,
+                actions: legalActions(s, pack),
+                onAction: (_) {},
+              ),
             ),
           ),
         ),

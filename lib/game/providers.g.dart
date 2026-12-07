@@ -155,7 +155,7 @@ final class CareerNotifierProvider
   CareerNotifier create() => CareerNotifier();
 }
 
-String _$careerNotifierHash() => r'a3f7e63b199e8d944ee346cbd2d56a57da2374d5';
+String _$careerNotifierHash() => r'd5f99c874e2b69794a181febec24db5f21ff23b1';
 
 abstract class _$CareerNotifier extends $AsyncNotifier<CareerState?> {
   FutureOr<CareerState?> build();
@@ -206,7 +206,7 @@ final class DialogueNotifierProvider
   DialogueNotifier create() => DialogueNotifier();
 }
 
-String _$dialogueNotifierHash() => r'f436bee7fd569d01c0bd68b24c8e4bfffee7980a';
+String _$dialogueNotifierHash() => r'7b1699a53b9502c28d8c971a14ba9f88a105719a';
 
 /// AI-written lines of the current career, saved beside it in
 /// `dialogue.json` and cleared with it.

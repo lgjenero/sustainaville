@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:sustainaville/game/ai_bootstrap.dart';
 import 'package:sustainaville/main.dart' as app;
 import 'package:sustainaville/ui/career/election_view.dart';
 import 'package:sustainaville/ui/career/vote_view.dart';
@@ -71,7 +72,10 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('a real career plays to its ending on device', (tester) async {
-    await app.main();
+    // The chip playthrough: the model stays off (no-model mode).
+    await app.runGame(
+      overrides: [aiBootstrapProvider.overrideWith((ref) async {})],
+    );
     await waitFor(tester, find.text('New career'));
     await tap(tester, find.text('New career'));
     await waitFor(tester, find.text('Start as Activist'));
@@ -79,7 +83,8 @@ void main() {
     await waitFor(tester, find.text('Start week'));
 
     final meetButtons = find.byWidgetPredicate(
-      (w) => w.key is ValueKey<String> &&
+      (w) =>
+          w.key is ValueKey<String> &&
           (w.key! as ValueKey<String>).value.startsWith('meet-'),
     );
     var shotHub = false, shotMeeting = false, electionShown = false;

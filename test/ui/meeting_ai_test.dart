@@ -1,0 +1,322 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/ai/gemma_llm.dart';
+import 'package:sustainaville/ai/llm_client.dart';
+import 'package:sustainaville/ai/llm_provider.dart';
+import 'package:sustainaville/dialogue/input_guard.dart';
+import 'package:sustainaville/dialogue/move_menu.dart';
+import 'package:sustainaville/game/ai_bootstrap.dart';
+import 'package:sustainaville/game/ai_status.dart';
+import 'package:sustainaville/game/providers.dart';
+import 'package:sustainaville/game/save_repository.dart';
+import 'package:sustainaville/sim/engine.dart';
+import 'package:sustainaville/sim/model/action.dart';
+import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
+import 'package:sustainaville/sim/rules/move_labels.dart';
+import 'package:sustainaville/ui/career/career_screen.dart';
+import 'package:sustainaville/ui/career/election_view.dart';
+import 'package:sustainaville/ui/career/greybox.dart';
+import 'package:sustainaville/ui/career/vote_view.dart';
+import 'package:sustainaville/ui/preparing/preparing_screen.dart';
+
+import 'career_flow_test.dart' show pack, savedCareer, settle, tapVisible;
+
+/// The model, scripted: [classify] answers each classifier request; replies
+/// stream from [reply], which the test writes to and closes.
+class _FakeGemma extends GemmaLlm {
+  _FakeGemma(this.classify);
+  final String Function(LlmRequest request) classify;
+  StreamController<String> reply = StreamController<String>();
+  final classified = <LlmRequest>[];
+
+  @override
+  Future<String> generate(LlmRequest request) async {
+    classified.add(request);
+    return classify(request);
+  }
+
+  @override
+  Stream<String> generateStream(LlmRequest request) => reply.stream;
+
+  /// Ends the reply. Its done event is only delivered once the real event
+  /// loop turns, which fake-async pumps never do, so one real tick is run.
+  Future<void> endReply(WidgetTester tester) async {
+    unawaited(reply.close());
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await settle(tester);
+  }
+}
+
+String _choice(int n) => jsonEncode({'choice': n, 'alt': 0});
+
+int _menuNumber(CareerState s, Move m) =>
+    buildMoveMenu(s, pack).firstWhere((i) => i.move == m).n;
+
+ProviderContainer _container(
+  MemorySaveStore store, {
+  required Object Function() llm,
+}) => ProviderContainer(
+  retry: (_, _) => null,
+  overrides: [
+    contentPackProvider.overrideWith((ref) async => pack),
+    saveRepositoryProvider.overrideWith((ref) async => SaveRepository(store)),
+    gemmaLlmProvider.overrideWith((ref) => llm() as GemmaLlm),
+  ],
+);
+
+Widget _app(ProviderContainer c, Widget home) => UncontrolledProviderScope(
+  container: c,
+  child: MaterialApp(home: home),
+);
+
+/// A saved career with a meeting open with the first character offered.
+Future<(MemorySaveStore, CareerState)> _inMeeting() async {
+  final (_, s) = await savedCareer([const PlayerAction.startWeek()]);
+  final meet = legalActions(s, pack).whereType<Meet>().first;
+  return savedCareer([const PlayerAction.startWeek(), meet]);
+}
+
+Future<void> _type(WidgetTester tester, String words) async {
+  await tester.enterText(find.byKey(const ValueKey('meeting-text')), words);
+  await tester.tap(find.byKey(const ValueKey('meeting-send')));
+  await tester.pump();
+}
+
+void main() {
+  testWidgets("typed message shows the model's reply as subtitle", (
+    tester,
+  ) async {
+    final (store, s) = await _inMeeting();
+    final gemma = _FakeGemma(
+      (_) => _choice(_menuNumber(s, const Move.appeal())),
+    );
+    final c = _container(store, llm: () => gemma);
+    addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+
+    await tester.pumpWidget(_app(c, const CareerScreen()));
+    await settle(tester);
+
+    expect(find.text('Small talk'), findsOneWidget, reason: 'chips stay');
+    const words = 'This bill is exactly what you care about';
+    await _type(tester, words);
+    expect(find.text('thinking…'), findsOneWidget);
+
+    await settle(tester);
+    gemma.reply.add('{"reply": "That does speak to me, Councillor. ');
+    await settle(tester);
+    // The first sentence is up while the second is still being written.
+    expect(find.text('That does speak to me, Councillor.'), findsOneWidget);
+    expect(find.text('thinking…'), findsNothing);
+    expect(
+      tester
+          .widget<TextField>(find.byKey(const ValueKey('meeting-text')))
+          .enabled,
+      isFalse,
+      reason: 'input is disabled while a turn is in flight',
+    );
+
+    gemma.reply.add('Let me think on it."}');
+    await gemma.endReply(tester);
+
+    const line = 'That does speak to me, Councillor. Let me think on it.';
+    expect(find.text(line), findsOneWidget);
+    expect(find.text('You: $words'), findsOneWidget);
+    final ex = c.read(careerProvider).requireValue!.meeting!.transcript.single;
+    expect(ex.move, const Move.appeal());
+    expect(
+      find.text(deltaText(ex.deltas, heatAfter: s.resources.heat)),
+      findsOneWidget,
+    );
+    final field = tester.widget<TextField>(
+      find.byKey(const ValueKey('meeting-text')),
+    );
+    expect(field.enabled, isTrue);
+    expect(field.focusNode!.hasFocus, isTrue, reason: 'ready for more words');
+  });
+
+  testWidgets('unclear shows did-you-mean chips that dispatch on tap', (
+    tester,
+  ) async {
+    final (store, s) = await _inMeeting();
+    final gemma = _FakeGemma((_) => _choice(0));
+    final c = _container(store, llm: () => gemma);
+    addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+
+    await tester.pumpWidget(_app(c, const CareerScreen()));
+    await settle(tester);
+
+    await _type(tester, 'What about the weather on the moon');
+    await settle(tester);
+
+    expect(find.text('Did you mean…?'), findsOneWidget);
+    final first = buildMoveMenu(s, pack).first.move;
+    final suggestion = find.byKey(const ValueKey('suggestion-0'));
+    expect(
+      find.descendant(
+        of: suggestion,
+        matching: find.text(moveLabel(first, s, pack)),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('suggestion-3')), findsNothing);
+    expect(c.read(careerProvider).requireValue!.meeting!.transcript, isEmpty);
+
+    gemma.reply.add('{"reply": "Go on then."}');
+    await tapVisible(tester, suggestion);
+    await gemma.endReply(tester);
+
+    final transcript = c.read(careerProvider).requireValue!.meeting!.transcript;
+    expect(transcript.single.move, first);
+    expect(find.text('Did you mean…?'), findsNothing);
+    expect(find.text('Go on then.'), findsOneWidget);
+    expect(gemma.classified, hasLength(1), reason: 'a chip is not classified');
+  });
+
+  testWidgets('distress shows the help notice and dispatches nothing', (
+    tester,
+  ) async {
+    final (store, _) = await _inMeeting();
+    final gemma = _FakeGemma((_) => fail('distress is not classified'));
+    final c = _container(store, llm: () => gemma);
+    addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+
+    await tester.pumpWidget(_app(c, const CareerScreen()));
+    await settle(tester);
+    final before = c.read(careerProvider).requireValue!;
+
+    await _type(tester, "I don't feel safe at home");
+    await settle(tester);
+
+    expect(find.text(distressHelpText), findsOneWidget);
+    expect(c.read(careerProvider).requireValue, before);
+  });
+
+  testWidgets('load failure falls back to chips', (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final (store, s) = await savedCareer(const []);
+    final c = _container(store, llm: () => throw StateError('no model here'));
+    addTearDown(c.dispose);
+
+    await c.read(aiBootstrapProvider.future);
+    expect(c.read(aiStatusProvider), AiStatus.failed);
+
+    await tester.pumpWidget(
+      _app(c, const PreparingScreen(child: CareerScreen())),
+    );
+    await settle(tester);
+
+    const notice = 'Talking is unavailable on this device; chips still work.';
+    expect(find.text(notice), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await settle(tester);
+
+    bool has(String text) => find.text(text).evaluate().isNotEmpty;
+    await tapVisible(tester, find.text('Start week'));
+    await tapVisible(
+      tester,
+      find.byKey(ValueKey('meet-${s.characters[1].id}')),
+    );
+    expect(find.byKey(const ValueKey('meeting-text')), findsNothing);
+    await tapVisible(tester, find.text('Small talk'));
+    expect(find.text('Trust +5'), findsOneWidget);
+    final ex = c.read(careerProvider).requireValue!.meeting!.transcript.single;
+    expect(find.text(ex.line), findsOneWidget);
+    await tapVisible(tester, find.text('Leave'));
+    await tapVisible(tester, find.text('Back to the week'));
+
+    for (var step = 0; step < 40 && !has('Back to the menu'); step++) {
+      if (has('Go to the vote')) {
+        await tapVisible(tester, find.text('Go to the vote'));
+      } else if (has('Start week')) {
+        await tapVisible(tester, find.text('Start week'));
+      } else if (has('Vote yes')) {
+        await tapVisible(tester, find.text('Vote yes'));
+        for (var i = 0; i < 8; i++) {
+          await tester.pump(RollCallView.step);
+        }
+      } else if (has('See the recap')) {
+        await tapVisible(tester, find.text('See the recap'));
+      } else if (has('Next week')) {
+        await tapVisible(tester, find.text('Next week'));
+      } else if (has('On to election night')) {
+        await tapVisible(tester, find.text('On to election night'));
+      } else if (has('Count the votes')) {
+        await tapVisible(tester, find.text('Count the votes'));
+        await tester.pump(ElectionResultView.countUp);
+        await settle(tester);
+        await tapVisible(tester, find.text('Continue'));
+      } else {
+        fail('stuck: no known button on screen');
+      }
+    }
+
+    expect(find.text('Back to the menu'), findsOneWidget);
+    expect(find.text(notice), findsNothing, reason: 'shown once a session');
+  });
+
+  testWidgets('play without talking skips the wait', (tester) async {
+    final (store, _) = await savedCareer([const PlayerAction.startWeek()]);
+    final c = _container(store, llm: () => _FakeGemma((_) => ''));
+    addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(AiStatus.installing);
+    c.read(aiInstallProgressProvider.notifier).set(0.4);
+
+    await tester.pumpWidget(
+      _app(c, const PreparingScreen(child: CareerScreen())),
+    );
+    await settle(tester);
+
+    expect(find.text('Preparing your town…'), findsOneWidget);
+    expect(
+      tester
+          .widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator))
+          .value,
+      0.4,
+    );
+    expect(find.text('Go to the vote'), findsNothing);
+
+    c.read(aiStatusProvider.notifier).set(AiStatus.loading);
+    await settle(tester);
+    expect(
+      tester
+          .widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator))
+          .value,
+      isNull,
+      reason: 'loading has no fraction',
+    );
+
+    await tapVisible(tester, find.text('Play without talking'));
+    expect(find.text('Preparing your town…'), findsNothing);
+    expect(find.text('Go to the vote'), findsOneWidget);
+  });
+
+  testWidgets('preparing proceeds by itself once the model is ready', (
+    tester,
+  ) async {
+    final (store, _) = await savedCareer([const PlayerAction.startWeek()]);
+    final c = _container(store, llm: () => _FakeGemma((_) => ''));
+    addTearDown(c.dispose);
+    c.read(aiStatusProvider.notifier).set(AiStatus.loading);
+
+    await tester.pumpWidget(
+      _app(c, const PreparingScreen(child: CareerScreen())),
+    );
+    await settle(tester);
+    expect(find.text('Preparing your town…'), findsOneWidget);
+
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    await settle(tester);
+    expect(find.text('Preparing your town…'), findsNothing);
+    expect(find.text('Go to the vote'), findsOneWidget);
+  });
+}

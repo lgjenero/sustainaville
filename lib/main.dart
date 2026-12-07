@@ -4,11 +4,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:sustainaville/ai/gemma_llm.dart';
 import 'package:sustainaville/ui/screens/splash/splash.dart';
 import 'package:sustainaville/utils/constants/colors.dart';
 
-Future<void> main() async {
+Future<void> main() => runGame();
+
+/// Starts the game with [overrides] (device tests turn the model off here).
+Future<void> runGame({List<Override> overrides = const []}) async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
     await GemmaLlm.initializeEngine();
@@ -17,7 +21,7 @@ Future<void> main() async {
     log('On-device model engine failed to initialise', error: e, stackTrace: s);
   }
   await _lockPhonesToPortrait();
-  runApp(const App());
+  runApp(App(overrides: overrides));
 }
 
 /// iPhones play in portrait; iPads and Macs may rotate freely.
@@ -31,11 +35,14 @@ Future<void> _lockPhonesToPortrait() async {
 }
 
 class App extends StatelessWidget {
-  const App({super.key});
+  const App({this.overrides = const [], super.key});
+
+  final List<Override> overrides;
 
   @override
   Widget build(BuildContext context) {
     return ProviderScope(
+      overrides: overrides,
       child: MaterialApp(
         title: 'Sustainaville: A Democracy Story',
         debugShowCheckedModeBanner: false,

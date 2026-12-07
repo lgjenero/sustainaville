@@ -4,6 +4,7 @@ import 'package:sustainaville/game/providers.dart';
 import 'package:sustainaville/ui/career/career_screen.dart';
 import 'package:sustainaville/ui/codex/codex_screen.dart';
 import 'package:sustainaville/ui/new_career/new_career_screen.dart';
+import 'package:sustainaville/ui/preparing/preparing_screen.dart';
 import 'package:sustainaville/ui/widgets/app_button.dart';
 import 'package:sustainaville/utils/constants/colors.dart';
 import 'package:sustainaville/utils/constants/fonts.dart';
@@ -95,7 +96,7 @@ class MenuContent extends ConsumerWidget {
         AppButton.text(
           'Continue',
           enabled: canContinue,
-          onPressed: () => push(const CareerScreen()),
+          onPressed: () => push(const PreparingScreen(child: CareerScreen())),
         ),
         const SizedBox(height: 16),
         AppButton.text('Codex', onPressed: () => push(const CodexScreen())),

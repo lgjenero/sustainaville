@@ -4,6 +4,7 @@ import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sustainaville/game/ai_bootstrap.dart';
 import 'package:sustainaville/ui/screens/menu/menu.dart';
 import 'package:sustainaville/ui/widgets/app_button.dart';
 import 'package:sustainaville/utils/constants/colors.dart';
@@ -112,5 +113,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       ),
       (route) => false,
     );
+    // The model installs and loads in the background once the menu is up;
+    // nothing waits on it.
+    ref.read(aiBootstrapProvider);
   }
 }

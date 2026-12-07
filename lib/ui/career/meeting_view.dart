@@ -1,5 +1,13 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../dialogue/input_guard.dart';
+import '../../game/ai_status.dart';
+import '../../game/dialogue_store.dart';
+import '../../game/meeting_turn.dart';
+import '../../game/providers.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
@@ -9,9 +17,11 @@ import '../../sim/rules/move_labels.dart';
 import 'greybox.dart';
 
 /// A meeting with one character: who they are, the transcript with what each
-/// exchange changed, and the move chips. With no [actions] it shows an ended
-/// meeting (from `lastMeeting`) and a way back to the hub.
-class MeetingView extends StatelessWidget {
+/// exchange changed, and the move chips; with the model ready, also a text
+/// field, the reply building up sentence by sentence, "Did you mean…?" chips
+/// and a help notice. With no [actions] it shows an ended meeting (from
+/// `lastMeeting`) and a way back to the hub.
+class MeetingView extends ConsumerStatefulWidget {
   const MeetingView({
     required this.state,
     required this.content,
@@ -26,15 +36,141 @@ class MeetingView extends StatelessWidget {
   final ContentPack content;
   final MeetingState meeting;
   final List<PlayerAction> actions;
+
+  /// Dispatches a chip when there is no meeting turn runner to play it.
   final ValueChanged<PlayerAction> onAction;
 
   /// Called to leave an ended meeting.
   final VoidCallback? onLeave;
 
+  @override
+  ConsumerState<MeetingView> createState() => _MeetingViewState();
+}
+
+class _MeetingViewState extends ConsumerState<MeetingView> {
+  final _text = TextEditingController();
+  final _textFocus = FocusNode();
+  late final AppLifecycleListener _lifecycle;
+  MeetingTurn? _turn;
+  StreamSubscription<String>? _sentences;
+
+  /// A turn is in flight: input is disabled.
+  bool _inFlight = false;
+
+  /// Waiting on the model before the reply's first sentence.
+  bool _thinking = false;
+
+  /// Transcript index the turn in flight will add, the player's words for
+  /// it, and its reply so far.
+  int? _pendingIndex;
+  String? _pendingWords;
+  String _subtitle = '';
+
+  /// What the last typed turn came to when nothing was dispatched.
+  List<Move> _suggestions = const [];
+  bool _distress = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onHide: () => _turn?.cancel());
+    ref.listenManual(meetingTurnProvider, (_, next) {
+      final turn = next.value;
+      if (turn == null || identical(turn, _turn)) return;
+      _sentences?.cancel();
+      _turn = turn;
+      _sentences = turn.sentences.listen(_onSentence);
+    }, fireImmediately: true);
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    _sentences?.cancel();
+    _turn?.cancel();
+    _text.dispose();
+    _textFocus.dispose();
+    super.dispose();
+  }
+
+  void _onSentence(String sentence) {
+    if (!mounted || !_inFlight) return;
+    setState(() {
+      _thinking = false;
+      _subtitle = _subtitle.isEmpty ? sentence : '$_subtitle $sentence';
+    });
+  }
+
+  void _begin(String? words) => setState(() {
+    _inFlight = true;
+    _thinking = true;
+    _pendingIndex = widget.meeting.transcript.length;
+    _pendingWords = words;
+    _subtitle = '';
+    _suggestions = const [];
+    _distress = false;
+  });
+
+  void _end() {
+    if (!mounted) return;
+    setState(() {
+      _inFlight = false;
+      _thinking = false;
+      _pendingIndex = null;
+      _pendingWords = null;
+      _subtitle = '';
+    });
+  }
+
+  void _report(Object e) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+  }
+
+  Future<void> _chip(Move m) async {
+    final turn = _turn;
+    if (turn == null) return widget.onAction(PlayerAction.move(m));
+    if (_inFlight) return;
+    _begin(null);
+    try {
+      await turn.chip(m);
+    } catch (e) {
+      _report(e);
+    } finally {
+      _end();
+    }
+  }
+
+  Future<void> _send() async {
+    final words = _text.text.trim();
+    final turn = _turn;
+    if (words.isEmpty || turn == null || _inFlight) return;
+    _text.clear();
+    _begin(words);
+    try {
+      final outcome = await turn.say(words);
+      if (mounted) {
+        setState(() {
+          _suggestions = outcome.suggestions;
+          _distress = outcome.distress;
+        });
+      }
+    } catch (e) {
+      _report(e);
+    } finally {
+      _end();
+      // Disabling the field took its focus; give it back for the next words
+      // once it is enabled again.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _textFocus.requestFocus();
+      });
+    }
+  }
+
   /// Heat right after exchange [i]: today's heat less every later change.
   int _heatAfter(int i) {
-    var heat = state.resources.heat;
-    for (final e in meeting.transcript.skip(i + 1)) {
+    var heat = widget.state.resources.heat;
+    for (final e in widget.meeting.transcript.skip(i + 1)) {
       heat -= e.deltas['heat'] ?? 0;
     }
     return heat;
@@ -42,16 +178,24 @@ class MeetingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = state;
-    final c = content;
+    final s = widget.state;
+    final c = widget.content;
+    final meeting = widget.meeting;
     final ch = character(s, meeting.characterId);
-    final all = actions.whereType<MakeMove>().toList();
+    final all = widget.actions.whereType<MakeMove>().toList();
     final ended = all.isEmpty;
     // outOfLine is legal but never a chip.
     final moves = [
       for (final a in all)
         if (a.move is! MoveOutOfLine) a,
     ];
+    final dialogue = ref.watch(dialogueProvider).value ?? const DialogueStore();
+    final canTalk =
+        !ended &&
+        _turn != null &&
+        ref.watch(aiStatusProvider) == AiStatus.ready;
+    final muted = TextStyle(color: Colors.grey.shade700);
+    final pending = _inFlight ? _pendingIndex : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -63,7 +207,7 @@ class MeetingView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (meeting.transcript.isEmpty)
+                if (meeting.transcript.isEmpty && pending == null)
                   Padding(
                     padding: const EdgeInsets.all(12),
                     child: Text('${ch.name} is waiting for you to speak.'),
@@ -71,10 +215,44 @@ class MeetingView extends StatelessWidget {
                 for (final (i, e) in meeting.transcript.indexed)
                   _ExchangeTile(
                     exchange: e,
-                    state: s,
-                    content: c,
+                    you: i == pending && _pendingWords != null
+                        ? _pendingWords!
+                        : dialogue[playerWordsKey(
+                                exchangeKey(meeting.ordinal, i),
+                              )] ??
+                              moveLabel(e.move, s, c),
+                    line: i == pending
+                        ? (_subtitle.isEmpty ? '…' : _subtitle)
+                        : dialogue.displayLine(
+                            e,
+                            exchangeKey(meeting.ordinal, i),
+                          ),
                     speaker: ch.name,
                     heatAfter: _heatAfter(i),
+                  ),
+                if (pending != null && pending >= meeting.transcript.length)
+                  if (_pendingWords case final words?)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Text(
+                        'You: $words',
+                        textAlign: TextAlign.right,
+                        style: muted,
+                      ),
+                    ),
+                if (_thinking)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Row(
+                      children: [
+                        const SizedBox.square(
+                          dimension: 14,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                        const SizedBox(width: 8),
+                        Text('thinking…', style: muted),
+                      ],
+                    ),
                   ),
               ],
             ),
@@ -94,22 +272,93 @@ class MeetingView extends StatelessWidget {
                       const Text('The meeting is over.'),
                       const SizedBox(height: 8),
                       FilledButton(
-                        onPressed: onLeave,
+                        onPressed: widget.onLeave,
                         child: const Text('Back to the week'),
                       ),
                     ],
                   )
-                : _Chips(
-                    state: s,
-                    content: c,
-                    moves: moves,
-                    onAction: onAction,
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (_distress) const _HelpNotice(),
+                      if (_suggestions.isNotEmpty) ...[
+                        const Text('Did you mean…?'),
+                        const SizedBox(height: 4),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final (i, m) in _suggestions.indexed)
+                              ActionChip(
+                                key: ValueKey('suggestion-$i'),
+                                label: Text(moveLabel(m, s, c)),
+                                onPressed: _inFlight ? null : () => _chip(m),
+                              ),
+                          ],
+                        ),
+                        const Divider(),
+                      ],
+                      _Chips(
+                        state: s,
+                        content: c,
+                        moves: moves,
+                        onMove: _inFlight ? null : _chip,
+                      ),
+                    ],
                   ),
           ),
         ),
+        if (canTalk)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    key: const ValueKey('meeting-text'),
+                    controller: _text,
+                    focusNode: _textFocus,
+                    enabled: !_inFlight,
+                    textInputAction: TextInputAction.send,
+                    onSubmitted: (_) => _send(),
+                    decoration: InputDecoration(
+                      hintText: 'Say something to ${ch.name}…',
+                    ),
+                  ),
+                ),
+                IconButton(
+                  key: const ValueKey('meeting-send'),
+                  tooltip: 'Send',
+                  icon: const Icon(Icons.send),
+                  onPressed: _inFlight ? null : _send,
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }
+}
+
+/// Shown when the player's words suggest they are at risk outside the game.
+class _HelpNotice extends StatelessWidget {
+  const _HelpNotice();
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.only(bottom: 8),
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.favorite_outline),
+          const SizedBox(width: 8),
+          const Expanded(child: Text(distressHelpText)),
+        ],
+      ),
+    ),
+  );
 }
 
 class _Header extends StatelessWidget {
@@ -173,15 +422,19 @@ class _Header extends StatelessWidget {
 class _ExchangeTile extends StatelessWidget {
   const _ExchangeTile({
     required this.exchange,
-    required this.state,
-    required this.content,
+    required this.you,
+    required this.line,
     required this.speaker,
     required this.heatAfter,
   });
 
   final Exchange exchange;
-  final CareerState state;
-  final ContentPack content;
+
+  /// The player's words, or the move's label.
+  final String you;
+
+  /// The character's line as shown.
+  final String line;
   final String speaker;
   final int heatAfter;
 
@@ -196,11 +449,7 @@ class _ExchangeTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (!closing)
-            Text(
-              'You: ${moveLabel(e.move, state, content)}',
-              textAlign: TextAlign.right,
-              style: muted,
-            ),
+            Text('You: $you', textAlign: TextAlign.right, style: muted),
           Card(
             margin: const EdgeInsets.symmetric(vertical: 4),
             child: Padding(
@@ -209,7 +458,7 @@ class _ExchangeTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(speaker, style: Theme.of(context).textTheme.bodySmall),
-                  Text(e.line),
+                  Text(line),
                 ],
               ),
             ),
@@ -230,13 +479,15 @@ class _Chips extends StatelessWidget {
     required this.state,
     required this.content,
     required this.moves,
-    required this.onAction,
+    required this.onMove,
   });
 
   final CareerState state;
   final ContentPack content;
   final List<MakeMove> moves;
-  final ValueChanged<PlayerAction> onAction;
+
+  /// Plays a chip; null while a turn is in flight.
+  final ValueChanged<Move>? onMove;
 
   Future<void> _pickClause(
     BuildContext context,
@@ -260,7 +511,7 @@ class _Chips extends StatelessWidget {
         ],
       ),
     );
-    if (a != null) onAction(a);
+    if (a != null) onMove?.call(a.move);
   }
 
   static String _clauseId(Move m) => switch (m) {
@@ -283,9 +534,10 @@ class _Chips extends StatelessWidget {
       for (final a in moves)
         if (a.move is! MoveCutClause && a.move is! MoveAddClause) a,
     ];
+    final play = onMove;
     Widget chip(MakeMove a) => ActionChip(
       label: Text(moveLabel(a.move, state, content)),
-      onPressed: () => onAction(a),
+      onPressed: play == null ? null : () => play(a.move),
     );
     return Wrap(
       spacing: 8,
@@ -296,12 +548,16 @@ class _Chips extends StatelessWidget {
         if (cuts.isNotEmpty)
           ActionChip(
             label: const Text('Drop a clause…'),
-            onPressed: () => _pickClause(context, 'Drop which clause?', cuts),
+            onPressed: play == null
+                ? null
+                : () => _pickClause(context, 'Drop which clause?', cuts),
           ),
         if (adds.isNotEmpty)
           ActionChip(
             label: const Text('Add a clause…'),
-            onPressed: () => _pickClause(context, 'Add which clause?', adds),
+            onPressed: play == null
+                ? null
+                : () => _pickClause(context, 'Add which clause?', adds),
           ),
         for (final a in plain)
           if (a.move is MoveLeave) chip(a),
