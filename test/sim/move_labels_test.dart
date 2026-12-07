@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/move_labels.dart';
 
@@ -33,5 +34,32 @@ void main() {
     expect(l(const Move.askSupport()), 'Will you endorse me?');
     expect(l(const Move.leave()), 'Leave');
     expect(l(const Move.outOfLine()), 'Say something out of line');
+  });
+
+  test('several favours owed by one character get distinct labels', () {
+    final debtor = s.characters.first.id;
+    final other = s.characters.last.id;
+    Iou owed(String id, String by) =>
+        Iou(id: id, creditorId: 'player', debtorId: by);
+    final st = s.copyWith(
+      ious: [owed('iou0', debtor), owed('iou1', other), owed('iou2', debtor)],
+    );
+    String l(String id) => moveLabel(Move.callInFavour(id), st, pack);
+    expect(l('iou0'), isNot(l('iou2')));
+    expect(l('iou0'), startsWith('You owe me'));
+    expect(l('iou2'), startsWith('You owe me'));
+    expect(l('iou1'), 'You owe me', reason: 'the only one they owe');
+
+    // Once one is called in, the other is the only one left.
+    final called = st.copyWith(
+      ious: [
+        for (final i in st.ious)
+          i.id == 'iou0' ? i.copyWith(calledIn: true) : i,
+      ],
+    );
+    expect(
+      moveLabel(const Move.callInFavour('iou2'), called, pack),
+      'You owe me',
+    );
   });
 }
