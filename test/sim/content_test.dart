@@ -1042,6 +1042,26 @@ void _backgroundTests() {
     );
   });
 
+  test('validator needs the start background to be the activist', () {
+    final p = _pack();
+    final bad = p.copyWith(
+      backgrounds: [
+        for (final b in p.backgrounds)
+          b.copyWith(
+            unlock: b.id == 'lawyer'
+                ? const BackgroundUnlock(kind: 'start')
+                : b.id == 'activist'
+                ? const BackgroundUnlock(kind: 'tier', tier: 2)
+                : b.unlock,
+          ),
+      ],
+    );
+    expect(
+      validateContent(bad),
+      contains('The start background must be "activist", not "lawyer"'),
+    );
+  });
+
   test('validator needs a background unlock title to be an ending title', () {
     final p = _pack();
     final bad = p.copyWith(

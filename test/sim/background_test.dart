@@ -40,7 +40,8 @@ void main() {
     publishChance: -0.05,
   );
   // The fixture's activist is neutral, so the other suites test the bare
-  // rules; here it carries the shipped perk and flaw.
+  // rules; here it carries test values (not the shipped ones, which
+  // real_content_test checks), so the pre-M4 tests see a real perk.
   final pack = fixture.copyWith(
     backgrounds: [
       for (final b in fixture.backgrounds)
@@ -81,7 +82,10 @@ void main() {
 
   test('background never changes the draw', () {
     final ids = [for (final b in pack.backgrounds) b.id];
-    expect(ids, containsAll(['activist', 'lawyer', 'businessHeir']));
+    expect(
+      ids,
+      containsAll(['activist', 'lawyer', 'businessHeir', 'journalist']),
+    );
     for (var seed = 0; seed < 20; seed++) {
       final base = gen(seed, 'plain');
       for (final id in ids) {
@@ -95,11 +99,17 @@ void main() {
         expect(s.currentBill, b.currentBill, reason: '$id seed $seed');
         expect(s.seenEventIds, b.seenEventIds, reason: '$id seed $seed');
         expect(s.rngState, b.rngState, reason: '$id seed $seed');
-        expect(
-          drawOf(promote(gen(seed, id))),
-          drawOf(promote(gen(seed, 'plain'))),
-          reason: '$id seed $seed',
-        );
+        // Tier 2, then tier 3: media, moderator and parties too.
+        final up2 = promote(gen(seed, id));
+        final plain2 = promote(gen(seed, 'plain'));
+        expect(drawOf(up2), drawOf(plain2), reason: '$id seed $seed');
+        final up3 = promote(up2);
+        final plain3 = promote(plain2);
+        expect(up3.tier, 3);
+        expect(up3.characters.any((x) => x.role == 'media'), isTrue);
+        expect(up3.characters.any((x) => x.role == 'moderator'), isTrue);
+        expect(up3.playerPartyId, isNotNull);
+        expect(drawOf(up3), drawOf(plain3), reason: '$id seed $seed tier 3');
       }
     }
   });
@@ -253,6 +263,22 @@ void main() {
       digChance(probe, pack, target, spend),
       closeTo(digChance(plain, pack, target, spend) + 0.1, 1e-9),
     );
+  });
+
+  test('the dig perk cannot pass digMaxChance', () {
+    CareerState tier2(String bg) =>
+        reduce(promote(gen(1, bg)), pack, const PlayerAction.startWeek());
+    final plain = tier2('plain');
+    final probe = tier2('probe');
+    final target = probe.rivalId;
+    final spend = t.digSpends.first;
+    final base = digChance(plain, pack, target, spend);
+    // A cap just above the plain chance: the +0.10 would cross it.
+    final capped = pack.copyWith(
+      tunables: t.copyWith(digMaxChance: base + 0.05),
+    );
+    expect(digChance(plain, capped, target, spend), closeTo(base, 1e-9));
+    expect(digChance(probe, capped, target, spend), base + 0.05);
   });
 
   test('goPublic opinion +N', () {

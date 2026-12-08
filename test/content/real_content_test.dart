@@ -91,6 +91,47 @@ int _bestLean(
 }
 
 void main() {
+  test('the shipped activist changes start money, opinion and donor trust', () {
+    final shipped = _shipped();
+    final activist = shipped.background('activist').effects;
+    expect(activist.startMoney, -2);
+    expect(activist.startOpinion, 1);
+    expect(activist.donorTrust, -20);
+    final c = shipped.copyWith(
+      backgrounds: [
+        ...shipped.backgrounds,
+        const BackgroundDef(
+          id: 'plain',
+          title: 'Plain',
+          blurb: '',
+          perk: '',
+          flaw: '',
+          unlock: BackgroundUnlock(kind: 'tier', tier: 2),
+        ),
+      ],
+    );
+    for (var seed = 0; seed < 5; seed++) {
+      final s = generateCareer(content: c, seed: seed);
+      final plain = generateCareer(
+        content: c,
+        seed: seed,
+        backgroundId: 'plain',
+      );
+      expect(s.backgroundId, 'activist');
+      expect(s.resources.money - plain.resources.money, -2);
+      expect(s.resources.publicOpinion - plain.resources.publicOpinion, 1);
+      final donors = [
+        for (final ch in s.characters)
+          if (ch.role == 'donor') ch,
+      ];
+      expect(donors, isNotEmpty);
+      for (final d in donors) {
+        final p = plain.characters.firstWhere((x) => x.id == d.id);
+        expect(d.trust - p.trust, -20, reason: '${d.id} seed $seed');
+      }
+    }
+  });
+
   test('shipped content is valid and meets M1 minimums', () {
     final p = _shipped();
     expect(validateContent(p), isEmpty);
