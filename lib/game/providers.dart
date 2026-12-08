@@ -45,7 +45,7 @@ class ProfileNotifier extends _$ProfileNotifier {
   @override
   Future<Profile> build() async {
     final repo = await ref.watch(saveRepositoryProvider.future);
-    return repo.loadProfile();
+    return migrateProfile(await repo.loadProfile());
   }
 
   Future<void> save(Profile p) async {
@@ -147,6 +147,11 @@ class CareerNotifier extends _$CareerNotifier {
       await ref
           .read(dialogueProvider.notifier)
           ._forget(rerolledBioKeys(current, next));
+      // Saved before the career, so abandoning it later keeps the tier.
+      final profile = await ref.read(profileProvider.future);
+      await ref
+          .read(profileProvider.notifier)
+          .save(recordPromotion(profile, next));
     }
     state = AsyncData(next);
     final ending = next.ending;
@@ -159,13 +164,7 @@ class CareerNotifier extends _$CareerNotifier {
     final profile = await ref.read(profileProvider.future);
     await ref
         .read(profileProvider.notifier)
-        .save(
-          profile.copyWith(
-            codexUnlocked: {...profile.codexUnlocked, ...next.codexUnlocked},
-            endingsReached: {...profile.endingsReached, ending.name},
-            careersPlayed: profile.careersPlayed + 1,
-          ),
-        );
+        .save(recordEnding(profile, next, content));
     await repo.clearCareer();
     ref.invalidate(dialogueProvider);
     return (current, next);

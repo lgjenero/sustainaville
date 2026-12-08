@@ -61,6 +61,7 @@
   "carryFactor": 0.25,
   "careerWinScore": 60,
   "cleanEvidenceMax": 2,
+  "kingmakerFavours": 3,
   "promotionMoney": 5,
   "promotionOpinionBlend": 0.5,
   "maxReturningDonors": 2,

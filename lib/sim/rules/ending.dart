@@ -2,16 +2,33 @@ import '../content/content.dart';
 import '../model/career.dart';
 
 /// How a finished career is remembered, by result, score and integrity.
-enum EndingTitle { cleanWin, fixer, saint, survivor, votedOut, disgraced }
+enum EndingTitle {
+  cleanWin,
+  fixer,
+  kingmaker,
+  saint,
+  survivor,
+  votedOut,
+  disgraced,
+}
 
 /// Total severity of the evidence the player left, every tier included.
 int evidenceSeverity(CareerState s) =>
     s.evidence.fold<int>(0, (a, e) => a + e.severity);
 
+/// Favours other people still owe the player: IOUs to the player not yet
+/// called in.
+int favoursHeld(CareerState s) => s.ious
+    .where((i) => i.creditorId == 'player' && i.debtorId != 'player')
+    .where((i) => !i.calledIn)
+    .length;
+
 /// The title of an ended career; null while it is still running.
 ///
 /// A completed career is graded by its final score against `careerWinScore`
-/// and by whether its evidence stays within `cleanEvidenceMax`. An M1 career
+/// and by whether its evidence stays within `cleanEvidenceMax`. One below the
+/// win that still holds `kingmakerFavours` favours is a kingmaker's, clean or
+/// not. An M1 career
 /// that ended `promoted` never reached tier 3, so it can at best be a saint
 /// or a survivor.
 EndingTitle? careerEndingTitle(CareerState s, ContentPack c) {
@@ -25,6 +42,8 @@ EndingTitle? careerEndingTitle(CareerState s, ContentPack c) {
     Ending.votedOut => EndingTitle.votedOut,
     Ending.completed when high =>
       clean ? EndingTitle.cleanWin : EndingTitle.fixer,
+    Ending.completed when favoursHeld(s) >= t.kingmakerFavours =>
+      EndingTitle.kingmaker,
     Ending.completed ||
     Ending.promoted => clean ? EndingTitle.saint : EndingTitle.survivor,
   };

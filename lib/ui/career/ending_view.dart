@@ -77,6 +77,12 @@ class EndingView extends StatelessWidget {
             Ending.completed => 'The country re-elected you. Career complete.',
             null => '',
           }),
+          if (title == EndingTitle.kingmaker)
+            Text(
+              'You never fixed enough to win, but ${favoursHeld(s)} people '
+              'still owe you a favour. Whoever runs the country next will '
+              'have to call you first.',
+            ),
           Section(
             title: 'World fixed: ${(s.finalScore ?? 0).round()}%',
             children: [

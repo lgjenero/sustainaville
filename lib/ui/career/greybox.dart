@@ -263,6 +263,7 @@ String sponsorText(String sponsor) => switch (sponsor) {
 String endingTitle(EndingTitle t) => switch (t) {
   EndingTitle.cleanWin => 'A clean win',
   EndingTitle.fixer => 'The fixer',
+  EndingTitle.kingmaker => 'The kingmaker',
   EndingTitle.saint => 'The saint',
   EndingTitle.survivor => 'The survivor',
   EndingTitle.votedOut => 'Voted out',

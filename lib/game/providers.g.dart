@@ -111,7 +111,7 @@ final class ProfileNotifierProvider
   ProfileNotifier create() => ProfileNotifier();
 }
 
-String _$profileNotifierHash() => r'601d110b11f083d662ae83a33b2bb94f628e576f';
+String _$profileNotifierHash() => r'fa25d27079ab78743c0380cadd0fee8e0c3f684c';
 
 abstract class _$ProfileNotifier extends $AsyncNotifier<Profile> {
   FutureOr<Profile> build();
@@ -155,7 +155,7 @@ final class CareerNotifierProvider
   CareerNotifier create() => CareerNotifier();
 }
 
-String _$careerNotifierHash() => r'6244f5497c41f820782a8174e5d7681ac4da38c7';
+String _$careerNotifierHash() => r'c6cf9447d941fa834777d56ef0360ce3e68bd46c';
 
 abstract class _$CareerNotifier extends $AsyncNotifier<CareerState?> {
   FutureOr<CareerState?> build();

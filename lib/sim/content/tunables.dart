@@ -72,6 +72,10 @@ abstract class Tunables with _$Tunables {
     @Default(0.25) double carryFactor,
     @Default(60) int careerWinScore,
     @Default(2) int cleanEvidenceMax,
+
+    /// Favours still owed to the player that make a completed career below
+    /// the win a kingmaker's.
+    @Default(3) int kingmakerFavours,
     @Default(5) int promotionMoney,
     @Default(0.5) double promotionOpinionBlend,
 

@@ -7,7 +7,7 @@ part of 'profile.dart';
 // **************************************************************************
 
 _Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
-  schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
+  schemaVersion: (_savedVersion(json, 'schemaVersion') as num?)?.toInt() ?? 2,
   codexUnlocked:
       (json['codexUnlocked'] as List<dynamic>?)
           ?.map((e) => e as String)
@@ -19,6 +19,12 @@ _Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
           .toSet() ??
       const {},
   careersPlayed: (json['careersPlayed'] as num?)?.toInt() ?? 0,
+  titlesReached:
+      (json['titlesReached'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toInt()),
+      ) ??
+      const {},
+  bestTier: (json['bestTier'] as num?)?.toInt() ?? 1,
   voicesOn: json['voicesOn'] as bool? ?? true,
   micOn: json['micOn'] as bool? ?? true,
   micDenied: json['micDenied'] as bool? ?? false,
@@ -33,6 +39,8 @@ Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
   'codexUnlocked': instance.codexUnlocked.toList(),
   'endingsReached': instance.endingsReached.toList(),
   'careersPlayed': instance.careersPlayed,
+  'titlesReached': instance.titlesReached,
+  'bestTier': instance.bestTier,
   'voicesOn': instance.voicesOn,
   'micOn': instance.micOn,
   'micDenied': instance.micDenied,

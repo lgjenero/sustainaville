@@ -10,17 +10,25 @@ void main() {
   final t = pack.tunables;
   final base = generateCareer(content: pack, seed: 1);
 
-  CareerState ended(Ending? ending, {required double score, int dirt = 0}) =>
-      base.copyWith(
-        tier: 3,
-        phase: ending == null ? base.phase : WeekPhase.ended,
-        ending: ending,
-        finalScore: score,
-        evidence: [
-          for (var i = 0; i < dirt; i++)
-            Evidence(id: 'ev$i', kind: 'moneyOffered', severity: 1, week: 1),
-        ],
-      );
+  CareerState ended(
+    Ending? ending, {
+    required double score,
+    int dirt = 0,
+    int favours = 0,
+  }) => base.copyWith(
+    tier: 3,
+    phase: ending == null ? base.phase : WeekPhase.ended,
+    ending: ending,
+    finalScore: score,
+    evidence: [
+      for (var i = 0; i < dirt; i++)
+        Evidence(id: 'ev$i', kind: 'moneyOffered', severity: 1, week: 1),
+    ],
+    ious: [
+      for (var i = 0; i < favours; i++)
+        Iou(id: 'iou$i', creditorId: 'player', debtorId: 'c$i'),
+    ],
+  );
 
   final win = t.careerWinScore.toDouble();
   final clean = t.cleanEvidenceMax;
@@ -34,6 +42,15 @@ void main() {
       (
         ended(Ending.completed, score: win - 1, dirt: dirty),
         EndingTitle.survivor,
+      ),
+      (
+        ended(
+          Ending.completed,
+          score: win - 1,
+          dirt: dirty,
+          favours: t.kingmakerFavours,
+        ),
+        EndingTitle.kingmaker,
       ),
       (ended(Ending.votedOut, score: 90), EndingTitle.votedOut),
       (ended(Ending.disgraced, score: 90, dirt: 9), EndingTitle.disgraced),
@@ -52,6 +69,61 @@ void main() {
       careerEndingTitle(ended(Ending.promoted, score: 99), pack),
       EndingTitle.saint,
     );
+  });
+
+  test('kingmaker: favours held at a completed career below the win', () {
+    expect(t.kingmakerFavours, 3);
+    final k = t.kingmakerFavours;
+    expect(
+      careerEndingTitle(
+        ended(Ending.completed, score: win - 1, dirt: dirty, favours: k),
+        pack,
+      ),
+      EndingTitle.kingmaker,
+    );
+    expect(
+      careerEndingTitle(
+        ended(Ending.completed, score: win - 1, dirt: dirty, favours: k - 1),
+        pack,
+      ),
+      EndingTitle.survivor,
+    );
+    // Holding favours outranks saint.
+    expect(
+      careerEndingTitle(
+        ended(Ending.completed, score: win - 1, favours: k),
+        pack,
+      ),
+      EndingTitle.kingmaker,
+    );
+    // A win stays a win; other endings never give kingmaker.
+    expect(
+      careerEndingTitle(
+        ended(Ending.completed, score: win, dirt: dirty, favours: k),
+        pack,
+      ),
+      EndingTitle.fixer,
+    );
+    for (final e in [Ending.promoted, Ending.votedOut, Ending.disgraced]) {
+      expect(
+        careerEndingTitle(ended(e, score: 10, favours: k), pack),
+        isNot(EndingTitle.kingmaker),
+        reason: '$e',
+      );
+    }
+  });
+
+  test('favoursHeld counts uncalled IOUs owed to the player', () {
+    final s = base.copyWith(
+      ious: const [
+        Iou(id: 'a', creditorId: 'player', debtorId: 'c1'),
+        Iou(id: 'b', creditorId: 'player', debtorId: 'c2', calledIn: true),
+        Iou(id: 'c', creditorId: 'c3', debtorId: 'player'),
+        Iou(id: 'd', creditorId: 'player', debtorId: 'player'),
+        Iou(id: 'e', creditorId: 'player', debtorId: 'c4'),
+      ],
+    );
+    expect(favoursHeld(s), 2);
   });
 
   test('careerWon needs a completed career at the win score', () {
