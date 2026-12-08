@@ -220,8 +220,9 @@ String deltaText(Map<String, int> deltas, {int? heatAfter}) {
   if (iou < 0) parts.add('IOU called in');
   if ((deltas['owed'] ?? 0) > 0) parts.add('They owe you');
   if ((deltas['allies'] ?? 0) != 0) parts.add('Allies');
-  if ((deltas['betrayed'] ?? 0) > 0)
+  if ((deltas['betrayed'] ?? 0) > 0) {
     parts.add('You broke your word to bury it');
+  }
   return parts.isEmpty ? 'No change' : parts.join(' · ');
 }
 
