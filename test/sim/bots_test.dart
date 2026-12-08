@@ -10,6 +10,7 @@ import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
+import 'package:sustainaville/sim/sweep.dart';
 
 ContentPack _shipped() => parseContent({
   for (final f in contentFileNames)

@@ -10,6 +10,7 @@ import 'dart:io';
 
 import 'package:sustainaville/sim/bots.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
+import 'package:sustainaville/sim/sweep.dart';
 
 final _bots = <String, Bot Function()>{
   'clean': CleanBot.new,
