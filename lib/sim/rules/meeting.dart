@@ -192,6 +192,7 @@ bool _isBad(String key) => const {
   final slots = <String, String>{'name': ch.name};
   var ious0 = 0;
   var owed0 = 0;
+  var betrayed0 = 0;
   String? dirtTargetId;
   String key;
 
@@ -401,6 +402,7 @@ bool _isBad(String key) => const {
       key = 'dirt_taken';
       trust += t.dirtJournalistTrust;
       dirtTargetId = targetId;
+      if (betraysBury(s, targetId)) betrayed0 = 1;
       log.add(entry(LogKind.dirtFed).copyWith(data: {'targetId': targetId}));
     case MovePayJournalist():
       final amount = t.payJournalistCost;
@@ -468,6 +470,7 @@ bool _isBad(String key) => const {
 
   // `iou` +1: the player now owes them; −1: they repaid the player.
   // `owed` +1: they now owe the player.
+  // `betrayed` 1: fed dirt broke the player's promise to bury it.
   final deltas = <String, int>{
     'lean': computeLean(next, c, ch.id) - leanBefore,
     'trust': trust - ch.trust,
@@ -476,6 +479,7 @@ bool _isBad(String key) => const {
     'iou': ious0,
     'owed': owed0,
     'allies': allies,
+    'betrayed': betrayed0,
   }..removeWhere((_, v) => v == 0);
 
   final exchange = Exchange(

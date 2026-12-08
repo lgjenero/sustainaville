@@ -63,9 +63,19 @@ bool canLeak(CareerState s, SimCharacter ch) =>
     (s.knowledge[ch.id]?.secretKnown ?? false) &&
     !s.leakedCharacterIds.contains(ch.id);
 
+/// Whether publishing [characterId]'s secret now breaks the player's
+/// promise to bury it.
+bool betraysBury(CareerState s, String characterId) =>
+    s.knowledge[characterId]?.secretBuried ?? false;
+
 /// Publishes [characterId]'s secret as a scandal on them (not the
 /// player's): marks it leaked, costs their trust (`leakTrust`), and
 /// finishes the rival if it is bad enough. The caller pays any action.
+///
+/// A secret the player promised to bury may still be published (hardball),
+/// but it is a betrayal: it costs `betrayalTrust` more, cancels the IOU
+/// they owe for the bury if it is still outstanding, and the log entry
+/// says `betrayed` (with the cancelled `iouId`).
 CareerState publishSecret(CareerState s, ContentPack c, String characterId) {
   if (s.leakedCharacterIds.contains(characterId)) return s;
   final t = c.tunables;
@@ -75,7 +85,23 @@ CareerState publishSecret(CareerState s, ContentPack c, String characterId) {
       characterId == s.rivalId &&
       !s.rivalDestroyed &&
       secret.severity >= t.rivalDestroySeverity;
+  final betrayed = betraysBury(s, characterId);
+  // The bury is the only way a character comes to owe the player.
+  final owed = betrayed
+      ? s.ious
+            .where(
+              (i) =>
+                  !i.calledIn &&
+                  i.creditorId == 'player' &&
+                  i.debtorId == characterId,
+            )
+            .firstOrNull
+      : null;
+  final trustCost = t.leakTrust + (betrayed ? t.betrayalTrust : 0);
   return s.copyWith(
+    ious: [
+      for (final i in s.ious) i.id == owed?.id ? i.copyWith(calledIn: true) : i,
+    ],
     scandals: [
       ...s.scandals,
       Scandal(
@@ -90,7 +116,7 @@ CareerState publishSecret(CareerState s, ContentPack c, String characterId) {
     characters: [
       for (final x in s.characters)
         x.id == characterId
-            ? x.copyWith(trust: (x.trust + t.leakTrust).clamp(-100, 100))
+            ? x.copyWith(trust: (x.trust + trustCost).clamp(-100, 100))
             : x,
     ],
     rivalDestroyed: s.rivalDestroyed || destroy,
@@ -101,7 +127,12 @@ CareerState publishSecret(CareerState s, ContentPack c, String characterId) {
         week: s.week,
         tier: s.tier,
         characterId: characterId,
-        data: {'secretId': secret.id, 'severity': secret.severity},
+        data: {
+          'secretId': secret.id,
+          'severity': secret.severity,
+          if (betrayed) 'betrayed': true,
+          'iouId': ?owed?.id,
+        },
       ),
       if (destroy)
         LogEntry(

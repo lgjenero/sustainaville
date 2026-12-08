@@ -81,6 +81,7 @@
   "threatSeverity": 3,
   "threatLeakChance": 0.25,
   "buryTrust": 15,
+  "betrayalTrust": -30,
   "dirtJournalistTrust": 10,
   "journalistTrustFactor": 0.004,
   "journalistTierBase": [

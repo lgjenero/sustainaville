@@ -108,6 +108,26 @@ void main() {
       expect(logText(e, s, pack), contains('public opinion +3'));
     });
 
+    test('a leak that breaks a bury says so', () {
+      final s = _started();
+      final ch = s.characters.firstWhere((x) => x.role == 'councillor');
+      LogEntry leak(Map<String, Object?> data) => LogEntry(
+        kind: LogKind.secretLeaked,
+        week: 1,
+        characterId: ch.id,
+        data: data,
+      );
+      expect(
+        logText(leak(const {'secretId': 'x'}), s, pack),
+        "You leaked ${ch.name}'s secret to the press.",
+      );
+      expect(
+        logText(leak(const {'secretId': 'x', 'betrayed': true}), s, pack),
+        "You leaked ${ch.name}'s secret to the press, though you had "
+        'promised to bury it.',
+      );
+    });
+
     test('a published scandal names the character and the deal', () {
       final (s, ch) = _disgraced();
       final e = s.log.lastWhere((x) => x.kind == LogKind.scandalPublished);
@@ -167,6 +187,10 @@ void main() {
       expect(
         deltaText(const {'trust': 5, 'heat': 10}, heatAfter: 10),
         'Trust +5 · Heat ↑ — now cool',
+      );
+      expect(
+        deltaText(const {'trust': 10, 'betrayed': 1}),
+        'Trust +10 · You broke your word to bury it',
       );
     });
 

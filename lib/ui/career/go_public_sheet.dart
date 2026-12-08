@@ -4,6 +4,7 @@ import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/actions.dart';
+import '../../sim/rules/dig.dart';
 import 'greybox.dart';
 
 /// Campaigns the player can afford; pops with the chosen [GoPublic].
@@ -45,6 +46,11 @@ class GoPublicSheet extends StatelessWidget {
       children: [
         Text(content.secret(ch.secretId!).text),
         const Text('The press runs it, and their trust in you falls.'),
+        if (betraysBury(state, ch.id))
+          const Text(
+            'You promised to bury it: they will stop owing you, and trust '
+            'you far less.',
+          ),
         if (ch.id == state.rivalId)
           const Text('If it is bad enough, your rival is finished.'),
         Align(

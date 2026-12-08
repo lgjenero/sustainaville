@@ -25,6 +25,7 @@ import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/ui/career/career_screen.dart';
 import 'package:sustainaville/ui/career/debate_view.dart';
 import 'package:sustainaville/ui/career/draft_sheet.dart';
+import 'package:sustainaville/ui/career/go_public_sheet.dart';
 import 'package:sustainaville/ui/career/greybox.dart';
 import 'package:sustainaville/ui/career/hub_view.dart';
 import 'package:sustainaville/ui/career/intro_card.dart';
@@ -675,5 +676,39 @@ void main() {
     expect(find.text(pack.secret(ch.secretId!).text), findsOneWidget);
     await tapVisible(tester, find.byKey(ValueKey('leak-${ch.id}')));
     expect(await _load(store), reduce(s, pack, PlayerAction.leak(ch.id)));
+  });
+
+  testWidgets('leaking a buried secret warns of the betrayal', (tester) async {
+    final hub = _inHub(_atTier(2));
+    final ch = council(hub).skip(1).firstWhere((x) => x.secretId != null);
+    final known = hub.copyWith(
+      knowledge: {...hub.knowledge, ch.id: const Knowledge(secretKnown: true)},
+    );
+    final buried = hub.copyWith(
+      knowledge: {
+        ...hub.knowledge,
+        ch.id: const Knowledge(secretKnown: true, secretBuried: true),
+      },
+    );
+    const warning =
+        'You promised to bury it: they will stop owing you, and trust you '
+        'far less.';
+    for (final (s, shown) in [(known, false), (buried, true)]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: GoPublicSheet(
+                state: s,
+                content: pack,
+                actions: const [],
+                leaks: [PlayerAction.leak(ch.id) as Leak],
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.text(warning), shown ? findsOneWidget : findsNothing);
+    }
   });
 }

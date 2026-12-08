@@ -100,6 +100,10 @@ abstract class Tunables with _$Tunables {
     // Bury.
     @Default(15) int buryTrust,
 
+    /// Extra trust lost, on top of `leakTrust`, by someone whose secret the
+    /// player promised to bury and then leaked or fed to the press.
+    @Default(-30) int betrayalTrust,
+
     // Feeding dirt: the journalist's trust gain.
     @Default(10) int dirtJournalistTrust,
 

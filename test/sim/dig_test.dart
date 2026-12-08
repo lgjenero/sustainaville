@@ -241,6 +241,79 @@ void main() {
     },
   );
 
+  group('leaking a secret you promised to bury', () {
+    /// A tier-2 career where the player knows [id]'s secret and buried it
+    /// in a meeting: [id] owes the player the bury IOU (`iou_b`).
+    (CareerState, String) buried({bool called = false}) {
+      final s0 = tier2(1);
+      final id = s0.characters
+          .firstWhere((x) => x.role == 'councillor' && x.id != s0.rivalId)
+          .id;
+      final s = withSecret(s0, id, secret: 'secret_t2').copyWith(
+        knowledge: {id: const Knowledge(secretKnown: true, secretBuried: true)},
+        ious: [
+          Iou(id: 'iou_x', creditorId: id, debtorId: 'player'),
+          Iou(
+            id: 'iou_b',
+            creditorId: 'player',
+            debtorId: id,
+            calledIn: called,
+          ),
+        ],
+      );
+      return (s, id);
+    }
+
+    int trust(CareerState s, String id) =>
+        s.characters.firstWhere((x) => x.id == id).trust;
+
+    test('is allowed, but cancels their IOU and costs extra trust', () {
+      final (s, id) = buried();
+      expect(legalActions(s, pack), contains(PlayerAction.leak(id)));
+      final n = reduce(s, pack, PlayerAction.leak(id));
+      expect(n.leakedCharacterIds, {id});
+      expect(
+        trust(n, id),
+        (trust(s, id) + t.leakTrust + t.betrayalTrust).clamp(-100, 100),
+      );
+      // The bury IOU is gone; what the player owes them stands.
+      final iou = n.ious.firstWhere((i) => i.id == 'iou_b');
+      expect(iou.calledIn, isTrue);
+      expect(n.ious.firstWhere((i) => i.id == 'iou_x').calledIn, isFalse);
+      final entry = n.log.lastWhere((e) => e.kind == LogKind.secretLeaked);
+      expect(entry.data['betrayed'], isTrue);
+      expect(entry.data['iouId'], 'iou_b');
+      // Nor can it be called in later.
+      final later = n.copyWith(
+        phase: WeekPhase.meeting,
+        meeting: MeetingState(characterId: id, patience: 3),
+      );
+      expect(legalMoves(later, pack).whereType<MoveCallInFavour>(), isEmpty);
+    });
+
+    test('a called-in bury IOU leaves only the trust cost', () {
+      final (s, id) = buried(called: true);
+      final n = reduce(s, pack, PlayerAction.leak(id));
+      expect(
+        trust(n, id),
+        (trust(s, id) + t.leakTrust + t.betrayalTrust).clamp(-100, 100),
+      );
+      final entry = n.log.lastWhere((e) => e.kind == LogKind.secretLeaked);
+      expect(entry.data['betrayed'], isTrue);
+      expect(entry.data.containsKey('iouId'), isFalse);
+    });
+
+    test('a secret never buried costs only leakTrust', () {
+      final (b, id) = buried();
+      final s = b.copyWith(knowledge: {id: const Knowledge(secretKnown: true)});
+      final n = reduce(s, pack, PlayerAction.leak(id));
+      expect(trust(n, id), trust(s, id) + t.leakTrust);
+      expect(n.ious, s.ious);
+      final entry = n.log.lastWhere((e) => e.kind == LogKind.secretLeaked);
+      expect(entry.data.containsKey('betrayed'), isFalse);
+    });
+  });
+
   test('leaking the rival\'s big secret destroys them', () {
     final s0 = tier2(1);
     final rid = s0.rivalId;

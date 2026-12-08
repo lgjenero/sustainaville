@@ -217,6 +217,8 @@ String deltaText(Map<String, int> deltas, {int? heatAfter}) {
   if (iou < 0) parts.add('IOU called in');
   if ((deltas['owed'] ?? 0) > 0) parts.add('They owe you');
   if ((deltas['allies'] ?? 0) != 0) parts.add('Allies');
+  if ((deltas['betrayed'] ?? 0) > 0)
+    parts.add('You broke your word to bury it');
   return parts.isEmpty ? 'No change' : parts.join(' · ');
 }
 
@@ -436,7 +438,11 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
     LogKind.disgraced => 'The scandals forced you out.',
     LogKind.dug => 'You dug up dirt on ${who()}.',
     LogKind.digFailed => 'Your digging on ${who()} turned up nothing.',
-    LogKind.secretLeaked => 'You leaked ${who()}\'s secret to the press.',
+    LogKind.secretLeaked =>
+      e.data['betrayed'] == true
+          ? "You leaked ${who()}'s secret to the press, though you had "
+                'promised to bury it.'
+          : "You leaked ${who()}'s secret to the press.",
     LogKind.rivalDug => '${who()} has been digging into your past.',
     LogKind.debateHeld => 'You faced ${who()} in the televised debate.',
     LogKind.papersDrift =>

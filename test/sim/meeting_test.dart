@@ -715,6 +715,42 @@ void main() {
       expect(legalMoves(r.state, pack).whereType<MoveFeedDirt>(), isEmpty);
     });
 
+    test('feeding dirt you promised to bury betrays them, and shows it', () {
+      final s0 = journalistMeeting();
+      final target = s0.characters
+          .firstWhere((x) => x.role == 'councillor' && x.id != s0.rivalId)
+          .id;
+      final s =
+          editChar(
+            s0,
+            target,
+            (x) => x.copyWith(secretId: 'secret_t2', trust: 20),
+          ).copyWith(
+            knowledge: {
+              target: const Knowledge(secretKnown: true, secretBuried: true),
+            },
+            ious: [Iou(id: 'iou0', creditorId: 'player', debtorId: target)],
+          );
+      final r = applyMove(s, pack, Move.feedDirt(target));
+      expect(r.exchanges.first.outcomeKey, 'dirt_taken');
+      expect(
+        r.state.characters.firstWhere((x) => x.id == target).trust,
+        20 + t.leakTrust + t.betrayalTrust,
+      );
+      expect(r.state.ious.single.calledIn, isTrue);
+      expect(r.exchanges.first.deltas['betrayed'], 1);
+      // The journalist's own deltas are unchanged by it.
+      expect(r.exchanges.first.deltas['trust'], t.dirtJournalistTrust);
+      // Without the promise there is no betrayal delta.
+      final plain = applyMove(
+        s.copyWith(knowledge: {target: const Knowledge(secretKnown: true)}),
+        pack,
+        Move.feedDirt(target),
+      );
+      expect(plain.exchanges.first.deltas.containsKey('betrayed'), isFalse);
+      expect(plain.state.ious.single.calledIn, isFalse);
+    });
+
     test('feeding dirt never targets the journalist or the player', () {
       var s = journalistMeeting();
       s = s.copyWith(
