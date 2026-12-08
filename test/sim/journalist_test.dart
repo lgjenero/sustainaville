@@ -9,6 +9,7 @@ import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/journalist.dart';
+import 'package:sustainaville/sim/rules/seats.dart';
 
 import 'fixture.dart';
 import 'lean_helpers.dart';
@@ -325,6 +326,12 @@ void main() {
         "TOWN HALL CASH ROW: ${player.name.toUpperCase()} "
         "'CANNOT RECALL' \$15k PAYMENT",
       );
+    });
+
+    test('fills {title} with the seat title of the tier', () {
+      final pack = withHeadlines(['{title} {name} IN ROW']);
+      final (s, e, _) = published(pack);
+      expect(scandalHeadline(s, pack, e), startsWith('${seatTitle(s.tier)} '));
     });
 
     test('every shipped headline renders with no empty slot', () {

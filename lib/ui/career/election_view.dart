@@ -133,10 +133,14 @@ class _ElectionResultViewState extends State<ElectionResultView> {
     _result = electionResult(widget.before, widget.content);
   }
 
-  static String _term(String key) => switch (key) {
+  /// The label of a breakdown term; money shows when the tier's cap held it.
+  String _term(String key, double value) => switch (key) {
     'base' => 'Starting point',
     'opinion' => 'Public opinion',
-    'money' => 'Campaign money',
+    'money' =>
+      value == widget.content.tunables.electionMoneyCaps[widget.before.tier - 1]
+          ? 'Campaign money (capped)'
+          : 'Campaign money',
     'endorsements' => 'Endorsements',
     'scandals' => 'Scandals',
     'populist' => 'Populist challenger',
@@ -174,7 +178,7 @@ class _ElectionResultViewState extends State<ElectionResultView> {
             for (final e in _result.breakdown.entries)
               if (e.value != 0 || e.key == 'base')
                 Text(
-                  '${_term(e.key)}: '
+                  '${_term(e.key, e.value)}: '
                   '${e.key == 'base' ? e.value.toStringAsFixed(0) : signed(double.parse(e.value.toStringAsFixed(1)))}',
                 ),
             if (_counted) ...[

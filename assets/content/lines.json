@@ -157,14 +157,14 @@
     "scandal_headline": [
       "COURIER EXCLUSIVE: {name} AND THE ENVELOPE",
       "WHO PAID FOR {name}'S VOTE?",
-      "TOWN HALL CASH ROW: {name} 'CANNOT RECALL' {amount} PAYMENT",
+      "CASH ROW: {name} 'CANNOT RECALL' {amount} PAYMENT",
       "{name} FACES CALLS TO QUIT OVER BACKROOM DEAL"
     ],
     "event_news": [
       "WEND VALLEY COURIER: Breaking news from across the valley.",
-      "FRONT PAGE: The town wakes up to the news.",
-      "THIS WEEK IN SUSTAINAVILLE: All eyes on the town hall.",
-      "LOCAL NEWS: Council under pressure as the story spreads."
+      "FRONT PAGE: The chamber wakes up to the news.",
+      "THIS WEEK IN SUSTAINAVILLE: All eyes on the chamber.",
+      "LOCAL NEWS: Members under pressure as the story spreads."
     ],
     "threaten_works": [
       "You wouldn't dare. No, I can see that you would. Fine, you have my vote.",

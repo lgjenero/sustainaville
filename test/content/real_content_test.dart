@@ -791,6 +791,38 @@ void main() {
     }
   });
 
+  // Only lines a tier can show: the generic pools and the overrides of
+  // archetypes that exist at that tier.
+  test('lines shown at tiers 2 and 3 name no town hall or town council', () {
+    final p = _shipped();
+    final town = RegExp(
+      r'town hall|town council|\bcouncil\b',
+      caseSensitive: false,
+    );
+    for (var tier = 2; tier <= 3; tier++) {
+      final ids = {for (final a in p.archetypesFor(tier)) a.id};
+      final shown = [
+        for (final pool in p.lines.lines.values) ...pool,
+        for (final e in p.lines.archetypeOverrides.entries)
+          if (ids.contains(e.key))
+            for (final pool in e.value.values) ...pool,
+      ];
+      for (final line in shown) {
+        expect(town.hasMatch(line), isFalse, reason: 'tier $tier: $line');
+      }
+    }
+  });
+
+  test('the town hall meeting is a tier-1 campaign only', () {
+    final p = _shipped();
+    expect(p.campaigns.firstWhere((c) => c.id == 'town_hall').tiers, [1]);
+    // Tier 2 keeps two campaigns; nothing in the validator needs more.
+    expect(
+      [for (final c in p.campaignsFor(2)) c.id],
+      ['flyers', 'regional_radio'],
+    );
+  });
+
   test('journalists carry no prices: only money moving them matters', () {
     final journalists = [
       for (final a in _shipped().archetypes)

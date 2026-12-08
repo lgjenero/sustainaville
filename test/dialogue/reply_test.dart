@@ -237,6 +237,7 @@ void main() {
             'words.',
           ),
         );
+        expect(r.system.contains('small English town'), tier == 1);
         if (tier > 1) {
           expect(f.outcome, isNot(contains('Councillor')));
           expect(f.allowedNames, isNot(contains('councillor')));

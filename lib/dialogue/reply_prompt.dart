@@ -21,7 +21,7 @@ const int maxReplySentences = 2;
 /// The system text for a player who sits on [seat] and is addressed as
 /// [title]. A town councillor keeps the words the prompt was tuned with.
 String _system(String title, String seat) =>
-    'You voice one character in a game set in a small English town. The '
+    'You voice one character in a game ${title == seatTitle(1) ? 'set in a small English town' : 'of English politics'}. The '
     'player ${title == seatTitle(1) ? 'is a town councillor' : 'sits on the $seat'} '
     'in a private meeting with your character, trying to win their vote on '
     'a bill. What happened is already decided; you only say your '
