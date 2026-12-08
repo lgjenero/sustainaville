@@ -217,6 +217,47 @@ void main() {
     expect(saved, reduce(s, pack, PlayerAction.draft(ids)));
   });
 
+  testWidgets('promotion to the region announces the lawyer unlock', (
+    tester,
+  ) async {
+    final s = reduce(
+      atElection(generateCareer(content: pack, seed: 3), pack),
+      pack,
+      const PlayerAction.holdElection(),
+    );
+    expect(s.phase, WeekPhase.promotion);
+    await tester.pumpWidget(
+      harness(await _saved(s, profile: const Profile()), const CareerScreen()),
+    );
+    await settle(tester);
+    expect(find.text('Unlocked: Lawyer'), findsOneWidget);
+    expect(
+      find.text('Pick it when you start your next career.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Unlocked:'), findsOneWidget);
+  });
+
+  testWidgets('promotion to the region again announces nothing', (
+    tester,
+  ) async {
+    final s = reduce(
+      atElection(generateCareer(content: pack, seed: 3), pack),
+      pack,
+      const PlayerAction.holdElection(),
+    );
+    await tester.pumpWidget(
+      harness(
+        await _saved(s, profile: const Profile(bestTier: 2)),
+        const CareerScreen(),
+      ),
+    );
+    await settle(tester);
+    expect(find.text('Re-elected'), findsOneWidget);
+    expect(find.textContaining('Unlocked:'), findsNothing);
+    expect(find.text('Pick it when you start your next career.'), findsNothing);
+  });
+
   testWidgets('promotion view lists returning faces', (tester) async {
     final s = reduce(
       atElection(generateCareer(content: pack, seed: 3), pack),

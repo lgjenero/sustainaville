@@ -5,13 +5,15 @@ import '../../game/providers.dart';
 import '../../sim/rules/ending.dart';
 import '../career/greybox.dart';
 
-/// How a finished career is remembered (`careerEndingTitle`).
+/// How a finished career is remembered (`careerEndingTitle`): the one
+/// name for each title, on the ending, in the gallery and in unlock
+/// conditions.
 String endingTitleText(EndingTitle t) => switch (t) {
   EndingTitle.cleanWin => 'A clean win',
-  EndingTitle.fixer => 'The fixer',
-  EndingTitle.kingmaker => 'The kingmaker',
-  EndingTitle.saint => 'The saint',
-  EndingTitle.survivor => 'The survivor',
+  EndingTitle.fixer => 'The Fixer',
+  EndingTitle.kingmaker => 'The Kingmaker',
+  EndingTitle.saint => 'The Saint',
+  EndingTitle.survivor => 'The Survivor',
   EndingTitle.votedOut => 'Voted out',
   EndingTitle.disgraced => 'Disgraced',
 };

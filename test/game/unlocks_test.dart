@@ -4,6 +4,7 @@ import 'package:sustainaville/game/profile.dart';
 import 'package:sustainaville/game/providers.dart';
 import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/game/unlocks.dart';
+import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/rules/ending.dart';
 
 import '../helpers/career_helpers.dart';
@@ -31,6 +32,13 @@ void main() {
     expect(backgroundUnlocked(lawyer, const Profile(bestTier: 2)), isTrue);
     expect(backgroundUnlocked(journalist, const Profile(bestTier: 2)), isFalse);
     expect(backgroundUnlocked(journalist, const Profile(bestTier: 3)), isTrue);
+  });
+
+  test('a tier unlock without a tier stays locked', () {
+    final broken = lawyer.copyWith(
+      unlock: const BackgroundUnlock(kind: 'tier'),
+    );
+    expect(backgroundUnlocked(broken, const Profile(bestTier: 3)), isFalse);
   });
 
   test('a title background unlocks once any of its titles is reached', () {
@@ -86,4 +94,31 @@ void main() {
     expect(await c2.read(profileProvider.future), saved);
     expect(c2.read(careerProvider.notifier).profileBeforeEnding, isNull);
   });
+
+  test(
+    'profileBeforeEnding is cleared by a new career and by abandon',
+    () async {
+      final c = _container(MemorySaveStore());
+      addTearDown(c.dispose);
+      await c.read(careerProvider.future);
+      final n = c.read(careerProvider.notifier);
+      Future<void> playToEnd() async {
+        await n.newCareer(seed: 3);
+        while (c.read(careerProvider).requireValue!.ending == null) {
+          await n.dispatch(
+            scriptedAction(c.read(careerProvider).requireValue!),
+          );
+        }
+        expect(n.profileBeforeEnding, isNotNull);
+      }
+
+      await playToEnd();
+      await n.newCareer(seed: 4);
+      expect(n.profileBeforeEnding, isNull);
+
+      await playToEnd();
+      await n.abandon();
+      expect(n.profileBeforeEnding, isNull);
+    },
+  );
 }

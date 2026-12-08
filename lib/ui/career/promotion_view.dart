@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../game/profile.dart';
+import '../../game/unlocks.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
 import '../../sim/model/world.dart';
@@ -9,11 +11,13 @@ import 'greybox.dart';
 /// The way up after a won election: the term's score against its targets,
 /// what carries up, and the new seat with its chamber. The new chamber is
 /// the one `promote` will seat (the sim is pure, so the preview is exact).
+/// With the [profile], it also names the backgrounds the new seat unlocks.
 class PromotionView extends StatelessWidget {
   const PromotionView({
     required this.state,
     required this.content,
     required this.onPromote,
+    this.profile,
     super.key,
   });
 
@@ -21,12 +25,19 @@ class PromotionView extends StatelessWidget {
   final ContentPack content;
   final VoidCallback onPromote;
 
+  /// The saved profile; null while it loads (then no unlocks are shown).
+  final Profile? profile;
+
   @override
   Widget build(BuildContext context) {
     final s = state;
     final c = content;
     final tt = Theme.of(context).textTheme;
     final next = promoteCareer(s, c);
+    final p = profile;
+    final unlocked = p == null
+        ? const <BackgroundDef>[]
+        : newlyUnlocked(p, recordPromotion(p, next), c);
     final score = s.tierScores.isEmpty ? 0 : s.tierScores.last.round();
     String name(String id) =>
         s.characters.where((x) => x.id == id).firstOrNull?.name ?? id;
@@ -67,6 +78,10 @@ class PromotionView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text('Re-elected', style: tt.headlineMedium),
+          for (final b in unlocked) ...[
+            Text('Unlocked: ${b.title}'),
+            const Text('Pick it when you start your next career.'),
+          ],
           Section(
             title: 'Your term on the ${seatName(s.tier)}',
             children: [

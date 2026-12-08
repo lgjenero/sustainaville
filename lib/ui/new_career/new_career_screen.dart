@@ -7,18 +7,17 @@ import '../../sim/content/content.dart';
 import '../../sim/rules/ending.dart';
 import '../career/career_screen.dart';
 import '../career/greybox.dart';
+import '../gallery/endings_gallery_screen.dart';
 import '../preparing/preparing_screen.dart';
 
-/// Who ended a career with [t], as an unlock condition names them.
-String _whoEnded(EndingTitle t) => switch (t) {
-  EndingTitle.cleanWin => 'a clean winner',
-  EndingTitle.fixer => 'the Fixer',
-  EndingTitle.kingmaker => 'the Kingmaker',
-  EndingTitle.saint => 'the Saint',
-  EndingTitle.survivor => 'the Survivor',
-  EndingTitle.votedOut => 'someone voted out',
-  EndingTitle.disgraced => 'someone disgraced',
-};
+/// [t]'s name ([endingTitleText]) inside a sentence: its leading article
+/// lowercased, "the Fixer".
+String _inSentence(EndingTitle t) {
+  final name = endingTitleText(t);
+  return name.startsWith('The ') || name.startsWith('A ')
+      ? name[0].toLowerCase() + name.substring(1)
+      : name;
+}
 
 /// What opens a locked background, in words: "Reach the Regional
 /// Assembly", "End a career as the Fixer or the Kingmaker".
@@ -28,7 +27,7 @@ String unlockConditionText(BackgroundUnlock u) {
     'tier' => 'Reach the ${seatName(u.tier ?? 1)}',
     'title' =>
       'End a career as '
-          '${u.titles.map((t) => names[t] == null ? t : _whoEnded(names[t]!)).join(' or ')}',
+          '${u.titles.map((t) => names[t] == null ? t : _inSentence(names[t]!)).join(' or ')}',
     _ => 'Keep playing',
   };
 }

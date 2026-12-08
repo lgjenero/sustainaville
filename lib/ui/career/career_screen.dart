@@ -256,6 +256,7 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
           state: s,
           content: c,
           onPromote: () => _promote(actions.whereType<Promote>().first),
+          profile: ref.watch(profileProvider).value,
         );
       case WeekPhase.debate:
         return DebateView(

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/game/profile.dart';
 import 'package:sustainaville/game/save_repository.dart';
@@ -37,8 +38,23 @@ void main() {
       find.text('Locked: End a career as the Fixer or the Kingmaker'),
       findsOneWidget,
     );
-    // Heat and tiers never show as numbers; the perk and flaw say it.
-    expect(find.textContaining('tier'), findsNothing);
+    // No tier is named and no number is shown: seats and the perk and flaw
+    // say it in words.
+    final texts = [
+      for (final w in tester.widgetList<Text>(find.byType(Text))) w.data ?? '',
+    ];
+    expect(texts, isNotEmpty);
+    for (final t in texts) {
+      expect(t.toLowerCase(), isNot(contains('tier')), reason: t);
+      expect(t, isNot(contains(RegExp(r'\d'))), reason: t);
+    }
+  });
+
+  test('a title condition names the titles as the gallery does', () {
+    expect(
+      unlockConditionText(pack.background('businessHeir').unlock),
+      'End a career as the Fixer or the Kingmaker',
+    );
   });
 
   testWidgets('an unlocked background has its own start button', (
