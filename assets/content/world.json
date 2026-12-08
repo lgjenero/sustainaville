@@ -34,16 +34,16 @@
     },
     "3": {
       "start": {
-        "emissions": 74,
-        "airWater": 42,
-        "nature": 38,
+        "emissions": 82,
+        "airWater": 34,
+        "nature": 30,
         "jobs": 58,
         "costOfLiving": 56
       },
       "target": {
-        "emissions": 34,
-        "airWater": 78,
-        "nature": 74,
+        "emissions": 18,
+        "airWater": 92,
+        "nature": 88,
         "jobs": 58,
         "costOfLiving": 56
       }

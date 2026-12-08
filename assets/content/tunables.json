@@ -53,7 +53,7 @@
   "campaignRepeatDecay": 0.3,
   "weeksTier2": 5,
   "weeksTier3": 6,
-  "carryFactor": 0.25,
+  "carryFactor": 0.15,
   "careerWinScore": 60,
   "cleanEvidenceMax": 2,
   "promotionMoney": 5,
