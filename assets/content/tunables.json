@@ -34,8 +34,8 @@
   "electionMoneyDivisor": 3,
   "electionMoneyCaps": [
     10,
-    15,
-    15
+    20,
+    20
   ],
   "endorsementPoints": 3,
   "scandalElectionPenalty": 4,
