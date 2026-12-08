@@ -301,6 +301,16 @@ void main() {
       expect(rapport.outcome, contains('warm to the Councillor'));
     });
 
+    test('allies taking note is worded without numbers', () {
+      final r = applyMove(s, pack, const Move.rapport());
+      final ex = r.exchanges.first.copyWith(
+        deltas: const {'allies': 7, 'lean': 3},
+      );
+      final f = buildReplyFacts(s, r.state, pack, ex);
+      expect(f.outcome, contains('Their allies take note.'));
+      expect(f.outcome, isNot(matches(RegExp(r'\d'))));
+    });
+
     test('a buried secret puts them in the Councillor\'s debt, in words', () {
       final t2 = s.copyWith(
         tier: 2,

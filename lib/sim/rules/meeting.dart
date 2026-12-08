@@ -167,9 +167,25 @@ bool _isBad(String key) => const {
   String? dirtTargetId;
   String key;
 
-  void shift(int by) => bill = bill.copyWith(
-    leanShift: {...bill.leanShift, ch.id: (bill.leanShift[ch.id] ?? 0) + by},
-  );
+  // Leaning on one councillor moves their faction allies a little.
+  var allies = 0;
+  void shift(int by) {
+    bill = bill.copyWith(
+      leanShift: {...bill.leanShift, ch.id: (bill.leanShift[ch.id] ?? 0) + by},
+    );
+    final fid = ch.factionId;
+    if (fid == null) return;
+    final share = (by * t.allyShare).round();
+    if (share == 0) return;
+    final shifts = {...bill.leanShift};
+    for (final x in s.characters) {
+      if (x.id != ch.id && x.role == 'councillor' && x.factionId == fid) {
+        shifts[x.id] = (shifts[x.id] ?? 0) + share;
+        allies += share;
+      }
+    }
+    bill = bill.copyWith(leanShift: shifts);
+  }
   void met() => bill = bill.copyWith(priceMetFor: {...bill.priceMetFor, ch.id});
   void addEvidence(LogKind kind, int severity, {bool leaked = false}) =>
       evidence = [
@@ -423,6 +439,7 @@ bool _isBad(String key) => const {
     'money': money - s.resources.money,
     'iou': ious0,
     'owed': owed0,
+    'allies': allies,
   }..removeWhere((_, v) => v == 0);
 
   final exchange = Exchange(

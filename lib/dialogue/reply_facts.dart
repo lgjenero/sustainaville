@@ -157,6 +157,7 @@ List<String> _deltaSentences(Map<String, int> deltas) {
     if (d('iou') > 0) 'The Councillor now owes you a favour.',
     if (d('iou') < 0) 'You have repaid a favour you owed the Councillor.',
     if (d('owed') > 0) 'You now owe the Councillor a favour.',
+    if (d('allies') != 0) 'Their allies take note.',
   ];
 }
 

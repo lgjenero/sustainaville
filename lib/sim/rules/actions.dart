@@ -8,6 +8,20 @@ import '../model/career.dart';
 SimCharacter _donorCharacter(CareerState s, String donorId) =>
     s.characters.firstWhere((c) => c.donorId == donorId && c.role == 'donor');
 
+/// [s] with [by] trust added toward the player for every non-retired
+/// councillor in [factionId]. A null faction changes nothing.
+CareerState _factionTrust(CareerState s, String? factionId, int by) {
+  if (factionId == null) return s;
+  return s.copyWith(
+    characters: [
+      for (final x in s.characters)
+        x.role == 'councillor' && x.factionId == factionId
+            ? x.copyWith(trust: (x.trust + by).clamp(-100, 100))
+            : x,
+    ],
+  );
+}
+
 /// Takes the donor's money. Strings add an IOU owed to the donor; dirty money
 /// adds heat and evidence. Does not charge an action.
 CareerState fundraise(CareerState s, ContentPack c, String donorId) {
@@ -65,7 +79,9 @@ CareerState fundraise(CareerState s, ContentPack c, String donorId) {
       ),
     );
   }
-  return s.copyWith(
+  // Faction money warms the faction's councillors.
+  final funded = _factionTrust(s, ch.factionId, t.factionFundTrust);
+  return funded.copyWith(
     resources: s.resources.copyWith(
       money: s.resources.money + d.amount,
       heat: heat,
@@ -171,10 +187,14 @@ CareerState resolvePlayerVote(CareerState s, ContentPack c, bool playerYes) {
   final opinion = creditor.donorId != null
       ? (s.resources.publicOpinion + t.brokenDonorPromiseOpinion).clamp(0, 100)
       : s.resources.publicOpinion;
-  return s.copyWith(
+  // Breaking a faction donor's demand cools the faction's councillors.
+  final cooled = creditor.donorId != null
+      ? _factionTrust(s, creditor.factionId, t.factionBrokenTrust)
+      : s;
+  return cooled.copyWith(
     ious: called,
     characters: [
-      for (final x in s.characters)
+      for (final x in cooled.characters)
         x.id == creditor.id
             ? x.copyWith(
                 trust: (x.trust + t.brokenPromiseTrust).clamp(-100, 100),

@@ -92,6 +92,8 @@
   "rivalDestroySeverity": 3,
   "draftActionCost": 1,
   "allyShare": 0.3,
+  "factionFundTrust": 5,
+  "factionBrokenTrust": -10,
   "whipLean": 30,
   "defyWhipMoney": 5,
   "defyWhipLoyalty": -20,

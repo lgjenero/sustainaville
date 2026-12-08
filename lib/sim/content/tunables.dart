@@ -116,6 +116,8 @@ abstract class Tunables with _$Tunables {
 
     // Factions and whip.
     @Default(0.3) double allyShare,
+    @Default(5) int factionFundTrust,
+    @Default(-10) int factionBrokenTrust,
     @Default(30) int whipLean,
     @Default(5) int defyWhipMoney,
     @Default(-20) int defyWhipLoyalty,
