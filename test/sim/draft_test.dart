@@ -4,6 +4,7 @@ import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/draft.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
@@ -99,15 +100,57 @@ void main() {
     expect(out.currentBill!.priceMetFor, contains(voterId(s)));
   });
 
-  test('a price met by a cut is dropped if the draft re-adds the clause', () {
+  /// [tier2] with nothing latched and room for several actions.
+  CareerState fresh() {
     final s = tier2();
-    final bill = s.currentBill!.copyWith(clauseIds: ['factory_retrofit']);
-    final out = reduce(
-      s.copyWith(currentBill: bill),
-      pack,
-      const PlayerAction.draft(['solar_grid', 'factory_retrofit']),
+    return s.copyWith(
+      actionsLeft: 5,
+      currentBill: s.currentBill!.copyWith(priceMetFor: {}, leanShift: {}),
     );
-    expect(out.currentBill!.priceMetFor, isNot(contains(voterId(s))));
+  }
+
+  /// One real meeting with the councillor: the moves, then leave.
+  CareerState meeting(CareerState s, List<Move> moves) {
+    var out = reduce(s, pack, PlayerAction.meet(voterId(s)));
+    for (final m in [...moves, const Move.leave()]) {
+      out = reduce(out, pack, PlayerAction.move(m));
+    }
+    return out;
+  }
+
+  test('a draft that leaves the tagged clause alone keeps a latched price', () {
+    var s = meeting(fresh(), [const Move.cutClause('solar_grid')]);
+    expect(s.currentBill!.priceMetFor, contains(voterId(s)));
+    s = reduce(
+      s,
+      pack,
+      const PlayerAction.draft(['factory_retrofit', 'smoke_filters']),
+    );
+    expect(s.currentBill!.priceMetFor, contains(voterId(s)));
+  });
+
+  test('a latch reverted in a meeting survives an unrelated draft', () {
+    var s = meeting(fresh(), [const Move.cutClause('solar_grid')]);
+    s = meeting(s, [const Move.addClause('solar_grid')]);
+    expect(s.currentBill!.clauseIds, contains('solar_grid'));
+    expect(s.currentBill!.priceMetFor, contains(voterId(s)));
+    s = reduce(
+      s,
+      pack,
+      const PlayerAction.draft(['solar_grid', 'smoke_filters']),
+    );
+    expect(s.currentBill!.priceMetFor, contains(voterId(s)));
+  });
+
+  test('a draft that re-adds the cut clause drops the price it met', () {
+    var s = meeting(fresh(), [const Move.cutClause('solar_grid')]);
+    expect(s.currentBill!.priceMetFor, contains(voterId(s)));
+    s = reduce(
+      s,
+      pack,
+      const PlayerAction.draft(['solar_grid', 'smoke_filters']),
+    );
+    expect(s.currentBill!.priceMetFor, isNot(contains(voterId(s))));
   });
 
   test('draft rejects clauses outside the template pool', () {

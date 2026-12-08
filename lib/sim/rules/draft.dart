@@ -41,16 +41,14 @@ bool validDraft(CareerState s, ContentPack c, List<String> clauseIds) {
 }
 
 /// Rewrites the player's bill to [clauseIds]. Riders and lean shifts stay;
-/// a clause price counted as met is dropped if the new bill no longer meets
-/// it. Costs `draftActionCost` actions.
+/// a latched clause price is dropped only if this draft itself broke it. Costs `draftActionCost` actions.
 CareerState draft(CareerState s, ContentPack c, List<String> clauseIds) {
   final bill = s.currentBill!;
   final next = bill.copyWith(clauseIds: List.of(clauseIds));
   final stale = <String>{
     for (final ch in s.characters)
       if (bill.priceMetFor.contains(ch.id) &&
-          (ch.price.kind == 'cutClauseTag' ||
-              ch.price.kind == 'addClauseTag') &&
+          priceMetByBill(bill, ch, c) &&
           !priceMetByBill(next, ch, c))
         ch.id,
   };

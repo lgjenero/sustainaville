@@ -50,6 +50,7 @@ List<String> _addPool(CareerState s, ContentPack c) {
 /// Whether [bill] still satisfies [ch]'s clause price: a cut price needs a
 /// pool clause carrying the tag to be out of the bill, an add price needs
 /// one in it. Other price kinds are not about clauses and read as met.
+/// Meetings latch a price on the event; drafts re-check only what they change.
 bool priceMetByBill(Bill bill, SimCharacter ch, ContentPack c) {
   final p = ch.price;
   if (p.kind != 'cutClauseTag' && p.kind != 'addClauseTag') return true;
