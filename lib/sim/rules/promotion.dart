@@ -13,6 +13,11 @@ import 'score.dart';
 /// same for a seed as it was before secrets existed).
 const _tier1SecretsSalt = 0x5EC12E7;
 
+/// Salts the stream a promotion draws from. The election that came before
+/// reads its noise from `rngState` without advancing it, so drawing the new
+/// chamber from `rngState` itself would tie both to the same draw.
+const _promotionSalt = 0x9A0E1D3;
+
 /// Roles that sit in, or hang around, one tier's chamber and leave it at
 /// promotion. The chief and the journalist follow the player.
 const _chamberRoles = {'councillor', 'donor', 'media', 'moderator'};
@@ -47,7 +52,8 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
   }
   final t = c.tunables;
   final tier = s.tier + 1;
-  final rng = SimRng(s.rngState);
+  // The career stream continues from this one's end (`rngState` below).
+  final rng = SimRng(s.rngState ^ _promotionSalt);
   final secrets = c.secretsFor(tier);
   Archetype? archetypeOf(SimCharacter ch) =>
       c.archetypes.where((a) => a.id == ch.archetypeId).firstOrNull;

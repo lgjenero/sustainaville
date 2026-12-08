@@ -485,6 +485,48 @@ void main() {
     expect(promoteCareer(won, pack), climb(tier1(9)));
   });
 
+  test('promotion draws from its own stream, not the election noise', () {
+    // The election reads its noise from rngState without advancing it. Were
+    // promotion to draw from rngState too, its first pick (the first fresh
+    // councillor) would be fixed by the very draw that gave the noise.
+    final pool = [
+      for (final a in pack.archetypesFor(2))
+        if (a.role == 'councillor') a.id,
+    ];
+    expect(pool.length, greaterThanOrEqualTo(3));
+    var same = 0;
+    const n = 200;
+    for (var i = 0; i < n; i++) {
+      final won = reduce(
+        atElection(tier1(1)).copyWith(rngState: i * 0x9E3779B1 + 7),
+        pack,
+        const PlayerAction.holdElection(),
+      );
+      expect(won.phase, WeekPhase.promotion);
+      final up = promoteCareer(won, pack);
+      final first = up.characters.firstWhere(
+        (x) =>
+            x.role == 'councillor' && !won.characters.any((y) => y.id == x.id),
+      );
+      final shared = pool[SimRng(won.rngState).nextInt(pool.length)];
+      if (first.archetypeId == shared) same++;
+    }
+    // Independent streams agree about 1 time in pool.length.
+    expect(same, lessThan(n ~/ 2));
+
+    // A save made at the promotion screen promotes the same once resumed.
+    final won = reduce(
+      atElection(tier1(4)),
+      pack,
+      const PlayerAction.holdElection(),
+    );
+    final resumed = CareerState.fromJson(jsonDecode(jsonEncode(won.toJson())));
+    expect(
+      reduce(resumed, pack, const PlayerAction.promote()),
+      reduce(won, pack, const PlayerAction.promote()),
+    );
+  });
+
   test('winning tier 3 completes the career', () {
     final top = climb(climb(tier1(3)));
     final before = atElection(top);
