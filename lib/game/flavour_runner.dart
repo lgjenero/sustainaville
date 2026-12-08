@@ -17,6 +17,7 @@ import '../ai/llm_provider.dart';
 import '../dialogue/flavour.dart';
 import '../dialogue/narration.dart';
 import '../sim/content/content.dart';
+import '../sim/engine.dart' show meetable;
 import '../sim/model/career.dart';
 import 'ai_status.dart';
 import 'dialogue_store.dart';
@@ -57,16 +58,6 @@ Future<FlavourRunner> flavourRunner(Ref ref) async {
   unawaited(runner.sync());
   return runner;
 }
-
-/// Whether flavour re-voices [ch]'s bio: the people the player deals with
-/// (the bio heads a meeting). Councillors always; from tier 2 the journalist
-/// and the donors (old colleagues among them); at tier 3 the media owners.
-/// Never the retired, the player, the chief or the moderator.
-bool _revoiced(CareerState s, SimCharacter ch) => switch (ch.role) {
-  'councillor' || 'media' => true,
-  'donor' => s.tier >= 2,
-  _ => s.tier >= 2 && ch.id == s.journalistId && ch.role != 'retired',
-};
 
 /// One piece of flavour: what to ask, and what to store under [key].
 class _Job {
@@ -110,9 +101,9 @@ class FlavourRunner {
   Completer<void>? _yield;
 
   /// Brings the queue in step with the career: stops on a new, abandoned or
-  /// ended career; while the model is ready, queues the bios ([_revoiced])
-  /// with none stored and, at the recap, the week's news, to run once no
-  /// meeting is open (an open meeting gives up the call in flight). Call
+  /// ended career; while the model is ready, queues the bios of the people
+  /// the player can meet (`meetable`) with none stored and, at the recap,
+  /// the week's news, to run once no meeting is open (an open meeting gives up the call in flight). Call
   /// on every career or model change.
   Future<void> sync() async {
     final generation = career.generation;
@@ -132,8 +123,9 @@ class FlavourRunner {
     }
     if (!live || aiStatus() != AiStatus.ready) return;
 
-    for (final ch in s.characters) {
-      if (!_revoiced(s, ch)) continue;
+    // Only the people the player can meet: their bio heads the meeting.
+    // Anyone else's (a donor's, say) is never shown, so never paid for.
+    for (final ch in meetable(s)) {
       final key = bioKey(ch.id);
       if (store[key] != null) continue;
       final archetype = content.archetype(ch.archetypeId);

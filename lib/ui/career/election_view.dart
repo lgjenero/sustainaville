@@ -4,6 +4,7 @@ import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/election.dart';
+import 'debate_view.dart';
 import 'greybox.dart';
 
 /// Election night, before the count. Shows only what the player already
@@ -36,17 +37,35 @@ class ElectionView extends StatelessWidget {
               'Election night',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
+            Text(seatName(s.tier)),
             const SizedBox(height: 12),
-            const Text(
-              'The town votes on your term. Public opinion, campaign money, '
-              'endorsements and scandals all count.',
+            Text(
+              'The voters judge your term. Public opinion, campaign money, '
+              'endorsements and scandals all count'
+              '${s.tier >= 3 ? ', and so do your party and the debate' : ''}.',
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),
             Text('Public opinion: ${r.publicOpinion}%'),
             Text('Campaign money: ${money(r.money)}'),
-            Text('Endorsements: ${s.endorsements.length}'),
+            // The party's endorsement counts with the others (tier 3).
+            Text(
+              'Endorsements: '
+              '${s.endorsements.length + (s.partyEndorsed ? 1 : 0)}',
+            ),
             Text('Scandals: ${s.playerScandals.length}'),
+            if (s.tier >= 3) ...[
+              if (partyTitle(content, s.playerPartyId) case final party?)
+                Text(
+                  s.partyEndorsed
+                      ? 'Your party: $party, behind you'
+                      : 'Your party: $party, cool on you',
+                ),
+              if (s.debate case final d?) ...[
+                Text('The debate: audience ${signed(d.meter)}'),
+                DebateTranscript(state: s, content: content),
+              ],
+            ],
             const SizedBox(height: 24),
             for (final a in actions.whereType<HoldElection>())
               FilledButton(

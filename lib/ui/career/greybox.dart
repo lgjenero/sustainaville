@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
 import '../../sim/model/world.dart';
+import '../../sim/rules/ending.dart';
 import '../../sim/rules/heat.dart';
 import '../../sim/rules/journalist.dart';
 import '../../sim/rules/lean.dart';
@@ -247,11 +248,61 @@ String sponsorText(String sponsor) => switch (sponsor) {
   _ => sponsor,
 };
 
-String endingTitle(Ending e) => switch (e) {
-  Ending.promoted => 'Promoted: the region awaits',
-  Ending.votedOut => 'Voted out',
-  Ending.disgraced => 'Disgraced',
-  Ending.completed => 'Career complete',
+/// How the career is remembered (`careerEndingTitle`).
+String endingTitle(EndingTitle t) => switch (t) {
+  EndingTitle.cleanWin => 'A clean win',
+  EndingTitle.fixer => 'The fixer',
+  EndingTitle.saint => 'The saint',
+  EndingTitle.survivor => 'The survivor',
+  EndingTitle.votedOut => 'Voted out',
+  EndingTitle.disgraced => 'Disgraced',
+};
+
+/// The seat the player holds at [tier]. The tier number itself is never
+/// shown.
+String seatName(int tier) => switch (tier) {
+  1 => 'Sustainaville Town Council',
+  2 => 'Regional Assembly',
+  _ => 'Climate Committee',
+};
+
+/// What the map shows at [tier]: it zooms out as the career climbs.
+String mapLabel(int tier) => switch (tier) {
+  1 => 'Map: the town of Sustainaville',
+  2 => 'Map: the region',
+  _ => 'Map: the nation',
+};
+
+/// "Regional Assembly, week 3", with " of 5" when [weeks] is given.
+String weekLabel(int tier, int week, {int? weeks}) =>
+    '${seatName(tier)}, week $week${weeks == null ? '' : ' of $weeks'}';
+
+/// Dig odds from here up read as "decent", below as a "long shot".
+/// Presentation only, not balance: the odds themselves are `digChance`.
+const digDecentFrom = 0.34;
+
+/// Dig odds from here up read as "good".
+const digGoodFrom = 0.6;
+
+/// The odds of a dig in words, never as a number.
+String digChanceWords(double chance) => chance < digDecentFrom
+    ? 'long shot'
+    : chance < digGoodFrom
+    ? 'decent'
+    : 'good';
+
+/// A dig spend as the player picks it: "Nothing", "$5k", "$10k".
+String spendLabel(int spend) => spend == 0 ? 'Nothing' : money(spend);
+
+/// The title of party [id], or null.
+String? partyTitle(ContentPack c, String? id) =>
+    id == null ? null : c.parties.where((p) => p.id == id).firstOrNull?.title;
+
+/// "Whipped yes" / "Whipped no" for a whip of +1 / -1; null for none.
+String? whipText(int whip) => switch (whip) {
+  > 0 => 'Whipped yes',
+  < 0 => 'Whipped no',
+  _ => null,
 };
 
 SimCharacter character(CareerState s, String id) =>
@@ -407,4 +458,16 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
     LogKind.paidJournalist =>
       'You paid ${who()} ${amount is int ? money(amount) : 'money'} to drop a story.',
   };
+}
+
+/// A dig's result from its log entry: the secret found, or "Nothing turned
+/// up".
+String digResultText(CareerState s, ContentPack c, LogEntry e) {
+  final ch = s.characters.where((x) => x.id == e.characterId).firstOrNull;
+  final name = ch?.name ?? 'them';
+  final secretId = ch?.secretId;
+  if (e.kind != LogKind.dug || secretId == null) {
+    return 'Nothing turned up on $name.';
+  }
+  return 'On $name: ${c.secret(secretId).text}';
 }

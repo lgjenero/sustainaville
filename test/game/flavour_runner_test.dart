@@ -482,7 +482,8 @@ void main() {
     }
   });
 
-  test('re-roled characters get a fresh bio', () async {
+  test('only characters the player can meet are re-voiced; the re-roled '
+      'lose their old bio', () async {
     final store = MemorySaveStore();
     final before = atElection(generateCareer(content: pack, seed: 3), pack);
     await SaveRepository(store).saveCareer(before);
@@ -517,14 +518,13 @@ void main() {
         if (ch.role == 'donor' && was(ch.id)?.role == 'councillor') ch,
     ];
     expect(rerolled, isNotEmpty);
-    // Asked for: the re-roled, the new faces (council and donors) and the
-    // journalist, met from tier 2. The rival's tier-1 bio stands; the
-    // retired and the chief are never asked for.
+    // Asked for: only those the player can meet, new to the council or met
+    // from tier 2 (the journalist). The rival's tier-1 bio stands. Donors,
+    // old colleagues among them, are never met, so their bios are never
+    // shown or paid for; the re-roled lose their stale tier-1 bio.
     final voiced = [
-      ...rerolled,
       for (final ch in after.characters)
-        if ((was(ch.id) == null &&
-                (ch.role == 'councillor' || ch.role == 'donor')) ||
+        if ((was(ch.id) == null && ch.role == 'councillor') ||
             ch.id == after.journalistId)
           ch,
     ];
@@ -536,7 +536,7 @@ void main() {
       expect(dialogue[bioKey(ch.id)], 'Reworded. ${ch.bio}', reason: ch.id);
     }
     for (final ch in after.characters) {
-      if (ch.role == 'retired' || ch.role == 'chief') {
+      if (ch.role == 'retired' || ch.role == 'chief' || ch.role == 'donor') {
         expect(dialogue[bioKey(ch.id)], isNull, reason: ch.id);
       }
     }

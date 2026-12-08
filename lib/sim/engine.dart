@@ -33,7 +33,7 @@ class IllegalAction implements Exception {
 /// Who the player can meet: the councillors (the rival is one), the
 /// journalist from tier 2 and the media barons at tier 3. Retired characters
 /// never.
-Iterable<SimCharacter> _meetable(CareerState s) => s.characters.where(
+Iterable<SimCharacter> meetable(CareerState s) => s.characters.where(
   (c) =>
       c.role != 'retired' &&
       (c.role == 'councillor' ||
@@ -55,7 +55,7 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
     case WeekPhase.actions:
       return [
         if (s.actionsLeft > 0) ...[
-          for (final ch in _meetable(s)) PlayerAction.meet(ch.id),
+          for (final ch in meetable(s)) PlayerAction.meet(ch.id),
           for (final d in c.donorsFor(s.tier))
             if (!s.donorsTapped.contains(d.id)) PlayerAction.fundraise(d.id),
           for (final camp in c.campaignsFor(s.tier))

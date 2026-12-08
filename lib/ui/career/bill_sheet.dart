@@ -24,6 +24,12 @@ class BillSheet extends StatelessWidget {
         Text(
           '${sponsorText(bill.sponsor)} · public support ${bill.publicSupport}%',
         ),
+        if (bill.whip == 'yes' || bill.whip == 'no')
+          Text(
+            'Whip: '
+            '${bill.sponsor == 'crisis' ? 'both parties' : "the sponsor's party"}'
+            ' told to vote ${bill.whip}.',
+          ),
         const SizedBox(height: 8),
         for (final id in bill.clauseIds) ClauseCard(clause: content.clause(id)),
         for (final id in bill.riderClauseIds)

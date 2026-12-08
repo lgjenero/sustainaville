@@ -70,6 +70,25 @@ void main() {
     expect(problems, contains('leave'));
   });
 
+  test('validator requires exactly a card and a reminder per intro', () {
+    final p = _pack();
+    LineBank withIntro(List<String> lines) =>
+        p.lines.copyWith(lines: {...p.lines.lines, 'intro_dig': lines});
+    for (final lines in [
+      const <String>[],
+      const ['Card only.'],
+      const ['Card.', 'Reminder.', 'One too many.'],
+    ]) {
+      final problems = validateContent(p.copyWith(lines: withIntro(lines)))
+          .join('\n');
+      expect(problems, contains('intro_dig'), reason: '$lines');
+    }
+    expect(
+      validateContent(p.copyWith(lines: withIntro(const ['Card.', 'Line.']))),
+      isEmpty,
+    );
+  });
+
   test('validator requires 4 councillors, a chief and a journalist', () {
     final p = _pack();
     final bad = p.copyWith(

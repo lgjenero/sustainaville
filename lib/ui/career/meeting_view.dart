@@ -415,7 +415,7 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (_distress) const _HelpNotice(),
+                      if (_distress) const HelpNotice(),
                       if (_suggestions.isNotEmpty) ...[
                         const Text('Did you mean…?'),
                         const SizedBox(height: 4),
@@ -467,7 +467,7 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
                   ),
                 ),
                 if (canListen)
-                  _MicButton(held: _holding, onDown: _micDown, onUp: _micUp),
+                  MicButton(held: _holding, onDown: _micDown, onUp: _micUp),
                 IconButton(
                   key: const ValueKey('meeting-send'),
                   tooltip: 'Send',
@@ -484,11 +484,12 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
 
 /// Hold to talk, let go to stop: one primary-button pointer at a time. A
 /// screen reader taps once to start and once to stop.
-class _MicButton extends StatefulWidget {
-  const _MicButton({
+class MicButton extends StatefulWidget {
+  const MicButton({
     required this.held,
     required this.onDown,
     required this.onUp,
+    super.key,
   });
 
   final bool held;
@@ -496,10 +497,10 @@ class _MicButton extends StatefulWidget {
   final VoidCallback onUp;
 
   @override
-  State<_MicButton> createState() => _MicButtonState();
+  State<MicButton> createState() => _MicButtonState();
 }
 
-class _MicButtonState extends State<_MicButton> {
+class _MicButtonState extends State<MicButton> {
   /// The pointer holding the mic.
   int? _pointer;
 
@@ -546,8 +547,8 @@ class _MicButtonState extends State<_MicButton> {
 }
 
 /// Shown when the player's words suggest they are at risk outside the game.
-class _HelpNotice extends StatelessWidget {
-  const _HelpNotice();
+class HelpNotice extends StatelessWidget {
+  const HelpNotice({super.key});
 
   @override
   Widget build(BuildContext context) => Card(
@@ -604,7 +605,8 @@ class _Header extends StatelessWidget {
             spacing: 16,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              if (s.currentBill != null) ...[
+              // Only a council member has a vote to lean with.
+              if (s.currentBill != null && ch.role == 'councillor') ...[
                 const Text('On the bill:'),
                 LeanLabel(
                   known: visibleStep(s, content, ch.id),
@@ -678,7 +680,11 @@ class _ExchangeTile extends StatelessWidget {
           ),
           if (!closing || e.deltas.isNotEmpty)
             Text(
-              deltaText(e.deltas, heatAfter: heatAfter),
+              [
+                deltaText(e.deltas, heatAfter: heatAfter),
+                if (e.outcomeKey == 'threaten_backfires')
+                  'They leaked your threat to the press',
+              ].join(' · '),
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
         ],

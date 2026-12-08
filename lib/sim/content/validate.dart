@@ -213,9 +213,11 @@ List<String> validateContent(ContentPack p) {
       problems.add('Outcome key "$k" has no lines');
     }
   }
+  // Each intro is its card, then its one-line reminder.
   for (final k in introKeys) {
-    if ((p.lines.lines[k] ?? const []).isEmpty) {
-      problems.add('Intro key "$k" has no lines');
+    final n = (p.lines.lines[k] ?? const []).length;
+    if (n != 2) {
+      problems.add('Intro key "$k" needs 2 lines (card, reminder), has $n');
     }
   }
   for (final e in p.lines.archetypeOverrides.entries) {
