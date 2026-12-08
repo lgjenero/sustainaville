@@ -7,14 +7,25 @@ import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flame_audio/flame_audio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:sustainaville/dialogue/debate_menu.dart';
 import 'package:sustainaville/game/ai_bootstrap.dart';
+import 'package:sustainaville/game/providers.dart';
+import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/main.dart' as app;
+import 'package:sustainaville/sim/content/content.dart';
+import 'package:sustainaville/sim/content/content_loader.dart';
+import 'package:sustainaville/sim/engine.dart';
+import 'package:sustainaville/sim/model/action.dart';
+import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/rules/ending.dart';
+import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/ui/career/election_view.dart';
+import 'package:sustainaville/ui/career/greybox.dart';
 import 'package:sustainaville/ui/career/vote_view.dart';
 
 Future<void> shot(WidgetTester tester, String name) async {
@@ -71,50 +82,42 @@ bool has(String text) => find.text(text).evaluate().isNotEmpty;
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('a real career plays to its ending on device', (tester) async {
-    // The chip playthrough: the model stays off (no-model mode).
+  testWidgets('a scripted career plays all three tiers on device', (
+    tester,
+  ) async {
+    // Shipped content, a seed whose scripted career completes all three
+    // tiers (so the run is deterministic), saved into memory so the player's
+    // real save is untouched. Chips only: the model stays off.
+    final pack = await loadShippedPack();
+    final seed = completingSeed(pack);
+    final ended = playScripted(pack, generateCareer(content: pack, seed: seed));
+    final store = MemorySaveStore();
+    await SaveRepository(store)
+        .saveCareer(generateCareer(content: pack, seed: seed));
     await app.runGame(
-      overrides: [aiBootstrapProvider.overrideWith((ref) async {})],
+      overrides: [
+        aiBootstrapProvider.overrideWith((ref) async {}),
+        saveRepositoryProvider.overrideWith(
+          (ref) async => SaveRepository(store),
+        ),
+      ],
     );
-    await waitFor(tester, find.text('New career'));
-    await tap(tester, find.text('New career'));
-    await waitFor(tester, find.text('Start as Activist'));
-    await tap(tester, find.text('Start as Activist'));
+    await waitFor(tester, find.text('Continue'));
+    await tap(tester, find.text('Continue'));
     await waitFor(tester, find.text('Start week'));
 
-    final meetButtons = find.byWidgetPredicate(
-      (w) =>
-          w.key is ValueKey<String> &&
-          (w.key! as ValueKey<String>).value.startsWith('meet-'),
-    );
-    var shotHub = false, shotMeeting = false, electionShown = false;
-    var meetingsThisWeek = 0;
-
-    for (var step = 0; step < 200 && !has('Back to the menu'); step++) {
-      if (has('Start week')) {
-        await tap(tester, find.text('Start week'));
-        meetingsThisWeek = 0;
-      } else if (has('Back to the week')) {
-        await tap(tester, find.text('Back to the week'));
-      } else if (has('Leave')) {
-        // In a meeting: one or two chips, then leave.
-        for (final chip in ['What would it take?', 'Make the case']) {
-          if (has(chip) && !has('Back to the week')) {
-            await tap(tester, find.text(chip));
-          }
-        }
-        if (!shotMeeting) {
-          await shot(tester, 'meeting');
-          shotMeeting = true;
-        }
-        if (has('Leave')) await tap(tester, find.text('Leave'));
-      } else if (meetButtons.evaluate().isNotEmpty && meetingsThisWeek < 2) {
+    final answer = debateMoveLabel(scriptedDebateAnswer);
+    var shotHub = false, shotPromotion = false, shotDebate = false;
+    var promoted = 0, debated = 0, electionShown = false;
+    for (var step = 0; step < 400 && !has('Back to the menu'); step++) {
+      if (has('Got it')) {
+        await tap(tester, find.text('Got it'));
+      } else if (has('Start week')) {
         if (!shotHub) {
           await shot(tester, 'hub');
           shotHub = true;
         }
-        meetingsThisWeek++;
-        await tap(tester, meetButtons.at(meetingsThisWeek % 4 == 0 ? 0 : 1));
+        await tap(tester, find.text('Start week'));
       } else if (has('Go to the vote')) {
         await tap(tester, find.text('Go to the vote'));
       } else if (has('Vote yes')) {
@@ -126,6 +129,13 @@ void main() {
         await tap(tester, find.text('Next week'));
       } else if (has('On to election night')) {
         await tap(tester, find.text('On to election night'));
+      } else if (has(answer)) {
+        if (!shotDebate) {
+          await shot(tester, 'debate');
+          shotDebate = true;
+        }
+        debated++;
+        await tap(tester, find.text(answer));
       } else if (has('Count the votes')) {
         await tap(tester, find.text('Count the votes'));
         await pumpFor(tester, ElectionResultView.countUp * 1.5);
@@ -133,6 +143,13 @@ void main() {
         await shot(tester, 'election');
         electionShown = true;
         await tap(tester, find.text('Continue'));
+      } else if (find.textContaining('Take your seat').evaluate().isNotEmpty) {
+        promoted++;
+        if (!shotPromotion) {
+          await shot(tester, 'promotion');
+          shotPromotion = true;
+        }
+        await tap(tester, find.textContaining('Take your seat'));
       } else {
         await pumpFor(tester, const Duration(seconds: 1));
       }
@@ -140,12 +157,60 @@ void main() {
 
     expect(find.text('Back to the menu'), findsOneWidget);
     await shot(tester, 'ending');
-    expect(shotHub && shotMeeting, isTrue);
-    debugPrint('DEVICE_RESULT electionShown=$electionShown');
-    if (kDebugMode) debugPrint('DEVICE_RESULT done');
+    expect(promoted, 2);
+    expect(debated, pack.tunables.debateQuestions);
+    expect(electionShown, isTrue);
+    expect(
+      find.text(endingTitle(careerEndingTitle(ended, pack)!)),
+      findsOneWidget,
+    );
+    expect(
+      find.text('World fixed: ${ended.finalScore!.round()}%'),
+      findsOneWidget,
+    );
+    debugPrint(
+      'DEVICE_RESULT seed=$seed promoted=$promoted debated=$debated '
+      'ending=${ended.ending} score=${ended.finalScore!.round()}',
+    );
     // Background music keeps a frame ticker alive; stop it before teardown.
     await FlameAudio.bgm.stop();
     FlameAudio.bgm.dispose();
     await pumpFor(tester, const Duration(milliseconds: 500));
   });
+}
+
+Future<ContentPack> loadShippedPack() async => parseContent({
+  for (final f in contentFileNames)
+    '$f.json': await rootBundle.loadString('assets/content/$f.json'),
+});
+
+/// The answer the scripted career gives every debate question.
+const scriptedDebateAnswer = DebateMove.promise;
+
+/// Straight to the vote each week, votes yes, answers every debate question
+/// the same way; every other phase has one way on.
+PlayerAction scriptedAction(CareerState s, ContentPack pack) =>
+    switch (s.phase) {
+      WeekPhase.actions => const PlayerAction.toVote(),
+      WeekPhase.vote => const PlayerAction.castVote(true),
+      WeekPhase.debate => const PlayerAction.debate(scriptedDebateAnswer),
+      _ => legalActions(s, pack).single,
+    };
+
+CareerState playScripted(ContentPack pack, CareerState s) {
+  while (s.phase != WeekPhase.ended) {
+    s = reduce(s, pack, scriptedAction(s, pack));
+  }
+  return s;
+}
+
+/// The first seed whose scripted career completes all three tiers.
+int completingSeed(ContentPack pack) {
+  for (var seed = 1; seed <= 200; seed++) {
+    if (playScripted(pack, generateCareer(content: pack, seed: seed)).ending ==
+        Ending.completed) {
+      return seed;
+    }
+  }
+  fail('no completing seed');
 }
