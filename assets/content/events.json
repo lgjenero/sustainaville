@@ -385,7 +385,9 @@
     ],
     "baseWeight": 0.8,
     "weightIfBelow": {},
-    "weightIfAbove": {},
+    "weightIfAbove": {
+      "jobs": 55
+    },
     "statEffects": {
       "jobs": 1
     },

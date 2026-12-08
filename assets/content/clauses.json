@@ -935,7 +935,7 @@
     "tags": {
       "farming": 2,
       "nature": 2,
-      "tax": 2
+      "tax": 1
     },
     "budgetCost": 3,
     "isRider": false,
@@ -1088,6 +1088,110 @@
       "housing": 3,
       "growth": 2,
       "nature": -3
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "basin_restoration_crews",
+    "title": "Basin restoration crews",
+    "text": "Hire station workers and farm hands to plant woodland and mend the riverbanks.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 3,
+      "jobs": 3,
+      "emissions": -1
+    },
+    "tags": {
+      "jobs": 2,
+      "nature": 2,
+      "farming": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "coal_yard_homes",
+    "title": "Homes on the Hollow Moor coal yard",
+    "text": "Two thousand homes on the old coal yard once the station closes.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -3,
+      "jobs": 1,
+      "nature": 1
+    },
+    "tags": {
+      "housing": 3,
+      "growth": 1,
+      "jobs": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "floodsafe_homes",
+    "title": "Flood-safe homes above the river",
+    "text": "New homes above the flood line for families in the wettest streets.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -2,
+      "nature": 2
+    },
+    "tags": {
+      "housing": 2,
+      "nature": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "village_bus_routes",
+    "title": "Buses for the basin villages",
+    "text": "Daily buses from the farm villages to the Kingsford markets.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "transit": 2,
+      "farming": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "valley_greenway",
+    "title": "The Valley Line greenway",
+    "text": "A path for walking and cycling beside the line, with hedges and wild verges.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -1,
+      "nature": 2,
+      "airWater": 1
+    },
+    "tags": {
+      "transit": 2,
+      "nature": 1,
+      "health": 1
     },
     "budgetCost": 1,
     "isRider": false,

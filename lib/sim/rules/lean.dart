@@ -18,11 +18,17 @@ List<ClauseDef> _billClauses(CareerState s, ContentPack c) {
   ];
 }
 
-int _agendaTerm(SimCharacter ch, List<ClauseDef> clauses, Tunables t) {
+/// The lean term an [agenda] (tag -> -3..3) gives a bill of [clauses]:
+/// agenda weight x clause tag x `leanPerTagPoint`, summed.
+int agendaTerm(
+  Map<String, int> agenda,
+  Iterable<ClauseDef> clauses,
+  Tunables t,
+) {
   var sum = 0;
   for (final clause in clauses) {
     for (final e in clause.tags.entries) {
-      sum += (ch.agenda[e.key] ?? 0) * e.value * t.leanPerTagPoint;
+      sum += (agenda[e.key] ?? 0) * e.value * t.leanPerTagPoint;
     }
   }
   return sum;
@@ -67,7 +73,7 @@ int computeLean(CareerState s, ContentPack c, String characterId) {
   final bill = s.currentBill;
   final clauses = _billClauses(s, c);
   final ch = _character(s, characterId);
-  var lean = _agendaTerm(ch, clauses, t);
+  var lean = agendaTerm(ch.agenda, clauses, t);
   lean += ch.trust ~/ t.trustToLeanDivisor;
   if (priceMet(bill!, ch)) lean += t.priceMetBonus;
   lean += bill.leanShift[characterId] ?? 0;
@@ -104,8 +110,8 @@ LeanStep? visibleStep(CareerState s, ContentPack c, String id) {
 
 /// Public-profile guess: only the agenda x clause term.
 LeanStep estimatedStep(CareerState s, ContentPack c, String id) {
-  final lean = _agendaTerm(
-    _character(s, id),
+  final lean = agendaTerm(
+    _character(s, id).agenda,
     _billClauses(s, c),
     c.tunables,
   ).clamp(-100, 100);

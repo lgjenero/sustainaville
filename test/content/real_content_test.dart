@@ -4,12 +4,88 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/content/validate.dart';
+import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/world.dart';
+import 'package:sustainaville/sim/rules/lean.dart';
+import 'package:sustainaville/sim/rules/meeting.dart';
 
 ContentPack _shipped() => parseContent({
   for (final f in contentFileNames)
     '$f.json': File('assets/content/$f.json').readAsStringSync(),
 });
+
+/// Every legal starting set of non-rider clauses for [b]: each subset of its
+/// pool with a size in minClauses..maxClauses.
+List<List<String>> _clauseSets(BillTemplate b, ContentPack c) {
+  final pool = [
+    for (final id in b.clausePool)
+      if (!c.clause(id).isRider) id,
+  ];
+  final sets = <List<String>>[];
+  void grow(int from, List<String> chosen) {
+    if (chosen.length >= b.minClauses) sets.add(List.of(chosen));
+    if (chosen.length == b.maxClauses) return;
+    for (var i = from; i < pool.length; i++) {
+      grow(i + 1, [...chosen, pool[i]]);
+    }
+  }
+
+  grow(0, []);
+  return sets;
+}
+
+/// A councillor of [a] whose rolled price is [price].
+SimCharacter _withPrice(Archetype a, PriceDef price) => SimCharacter(
+  id: 'x',
+  archetypeId: a.id,
+  name: a.namePool.first.name,
+  bio: a.bioPool.first,
+  role: a.role,
+  agenda: a.agenda,
+  price: price,
+  fear: a.fears.first,
+);
+
+Bill _bill(BillTemplate b, List<String> clauseIds) => Bill(
+  id: 'b',
+  templateId: b.id,
+  title: b.title,
+  sponsor: b.sponsor,
+  clauseIds: clauseIds,
+  publicSupport: b.publicSupport,
+);
+
+const _clausePriceKinds = {'addClauseTag', 'cutClauseTag'};
+
+/// The best lean a councillor of [a] whose price is [price] can have on any
+/// of [bills]: the agenda term (lean.dart) over every legal clause set, plus
+/// the price bonus when the price can be met. A rider price brings its rider.
+int _bestLean(
+  ContentPack c,
+  Archetype a,
+  PriceDef price,
+  List<BillTemplate> bills,
+) {
+  final t = c.tunables;
+  final ch = _withPrice(a, price);
+  final rider = price.riderClauseId;
+  var best = -1 << 30;
+  for (final b in bills) {
+    for (final ids in _clauseSets(b, c)) {
+      final clauses = [
+        for (final id in [...ids, ?rider]) c.clause(id),
+      ];
+      // Clause prices are met by the bill; the others can always be paid.
+      final met =
+          !_clausePriceKinds.contains(price.kind) ||
+          priceMetByBill(_bill(b, ids), ch, c);
+      final lean =
+          agendaTerm(a.agenda, clauses, t) + (met ? t.priceMetBonus : 0);
+      if (lean > best) best = lean;
+    }
+  }
+  return best;
+}
 
 void main() {
   test('shipped content is valid and meets M1 minimums', () {
@@ -173,7 +249,7 @@ void main() {
     );
 
     final clauses = p.clausesFor(2);
-    expect(clauses.length, greaterThanOrEqualTo(20));
+    expect(clauses.where((c) => !c.isRider).length, greaterThanOrEqualTo(20));
     expect(clauses.where((c) => c.isRider).length, greaterThanOrEqualTo(4));
     expect(clauses.every((c) => only2(c.tiers)), isTrue);
     // Every tier-2 rider is somebody's price.
@@ -208,14 +284,13 @@ void main() {
 
     final events = p.eventsFor(2);
     expect(events.length, greaterThanOrEqualTo(10));
-    expect(
-      events
-          .where(
-            (e) => e.weightIfBelow.isNotEmpty || e.weightIfAbove.isNotEmpty,
-          )
-          .length,
-      greaterThanOrEqualTo(8),
-    );
+    for (final e in events) {
+      expect(
+        e.weightIfBelow.isNotEmpty || e.weightIfAbove.isNotEmpty,
+        isTrue,
+        reason: '${e.id} is not weighted by a world stat',
+      );
+    }
 
     final factionIds = {'fossil_lobby', 'unions', 'developers', 'green_ngos'};
     expect(p.factions.map((f) => f.id), containsAll(factionIds));
@@ -264,7 +339,7 @@ void main() {
 
   test('tier 2 councillors have balanced voices and neutral bios', () {
     final gendered = RegExp(
-      r'\b(he|she|him|her|his|hers|himself|herself)\b',
+      r'\b(he|she|him|her|his|hers|himself|herself|man|woman|mr|mrs)\b',
       caseSensitive: false,
     );
     final p = _shipped();
@@ -282,6 +357,77 @@ void main() {
       expect(a.voiceStyle!.length, lessThanOrEqualTo(80), reason: a.id);
       for (final bio in a.bioPool) {
         expect(gendered.hasMatch(bio), isFalse, reason: '${a.id}: $bio');
+      }
+    }
+  });
+
+  // Tier 1 is frozen M1 content whose clause prices fit some bills only (13
+  // misses), and tier 3 still holds Task 1 placeholders; Task 12 adds 3.
+  test('tier-2 clause prices can be met on every player bill', () {
+    final c = _shipped();
+    for (final tier in const [2]) {
+      final bills = [
+        for (final b in c.billsFor(tier))
+          if (b.sponsor == 'player') b,
+      ];
+      for (final a in c.archetypesFor(tier)) {
+        if (a.role != 'councillor') continue;
+        for (final price in a.prices) {
+          if (!_clausePriceKinds.contains(price.kind)) continue;
+          final ch = _withPrice(a, price);
+          for (final b in bills) {
+            // An add price needs a tagged clause to put in; a cut price a
+            // tagged one the bill can start with, to take out.
+            final all = [
+              for (final id in b.clausePool)
+                if (!c.clause(id).isRider) id,
+            ];
+            final bill = _bill(b, price.kind == 'addClauseTag' ? all : []);
+            expect(
+              priceMetByBill(bill, ch, c),
+              isTrue,
+              reason: '${a.id} ${price.kind} ${price.tag} on ${b.id}',
+            );
+          }
+        }
+      }
+    }
+  });
+
+  test('every councillor price can reach a Yes on some bill', () {
+    final c = _shipped();
+    for (var tier = 1; tier <= 3; tier++) {
+      final bills = [
+        for (final b in c.billsFor(tier))
+          if (b.sponsor == 'player' || b.sponsor == 'rival') b,
+      ];
+      for (final a in c.archetypesFor(tier)) {
+        if (a.role != 'councillor') continue;
+        for (final price in a.prices) {
+          expect(
+            _bestLean(c, a, price, bills),
+            greaterThan(0),
+            reason: 'tier $tier ${a.id} with a ${price.kind} price',
+          );
+        }
+      }
+    }
+  });
+
+  // Stricter for tier 2: no councillor is a fixed No on a player bill.
+  test('tier-2 councillors can reach a Yes on every player bill', () {
+    final c = _shipped();
+    for (final b in c.billsFor(2)) {
+      if (b.sponsor != 'player') continue;
+      for (final a in c.archetypesFor(2)) {
+        if (a.role != 'councillor') continue;
+        for (final price in a.prices) {
+          expect(
+            _bestLean(c, a, price, [b]),
+            greaterThan(0),
+            reason: '${a.id} with a ${price.kind} price on ${b.id}',
+          );
+        }
       }
     }
   });
@@ -318,7 +464,7 @@ void main() {
 
   test('bios are pronoun-neutral, since any name in the pool may get one', () {
     final gendered = RegExp(
-      r'\b(he|she|him|her|his|hers|himself|herself)\b',
+      r'\b(he|she|him|her|his|hers|himself|herself|man|woman|mr|mrs)\b',
       caseSensitive: false,
     );
     for (final a in _shipped().archetypes) {

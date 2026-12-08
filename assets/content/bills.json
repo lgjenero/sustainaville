@@ -230,7 +230,9 @@
       "power_workers_fund",
       "carbon_capture_trial",
       "ash_lagoon_cleanup",
-      "electric_buses"
+      "electric_buses",
+      "basin_restoration_crews",
+      "coal_yard_homes"
     ],
     "minClauses": 3,
     "maxClauses": 4,
@@ -248,7 +250,10 @@
       "basin_slurry_rules",
       "sewage_fines",
       "floodplain_farms",
-      "ash_lagoon_cleanup"
+      "ash_lagoon_cleanup",
+      "basin_restoration_crews",
+      "floodsafe_homes",
+      "village_bus_routes"
     ],
     "minClauses": 3,
     "maxClauses": 4,
@@ -266,7 +271,10 @@
       "bus_franchise",
       "electric_buses",
       "kingsford_congestion_charge",
-      "power_workers_fund"
+      "power_workers_fund",
+      "coal_yard_homes",
+      "village_bus_routes",
+      "valley_greenway"
     ],
     "minClauses": 3,
     "maxClauses": 4,

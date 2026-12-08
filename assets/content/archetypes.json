@@ -1466,7 +1466,7 @@
     "agenda": {
       "farming": 3,
       "nature": 1,
-      "tax": -2,
+      "tax": -1,
       "growth": -1
     },
     "prices": [
