@@ -252,9 +252,9 @@ CareerState _nextWeek(CareerState s, ContentPack c) {
 CareerState _papersDrift(CareerState s, ContentPack c) {
   final amount =
       actions.hostileBaronCount(s, c) * c.tunables.mediaHostileOpinion;
-  if (amount == 0) return s;
   final opinion = s.resources.publicOpinion;
   final after = (opinion + amount).clamp(0, 100);
+  if (after == opinion) return s;
   return s.copyWith(
     resources: s.resources.copyWith(publicOpinion: after),
     log: [

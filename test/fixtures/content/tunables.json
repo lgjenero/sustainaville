@@ -103,6 +103,7 @@
   "mediaFriendlyTrust": 30,
   "mediaCampaignBoost": 1.5,
   "mediaHostileOpinion": -1,
+  "mediaPriceTrust": 20,
   "debateQuestions": 3,
   "debateFactor": 0.2,
   "debateAttackStrong": 20,

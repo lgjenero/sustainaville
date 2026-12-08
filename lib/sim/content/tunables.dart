@@ -129,6 +129,8 @@ abstract class Tunables with _$Tunables {
     @Default(30) int mediaFriendlyTrust,
     @Default(1.5) double mediaCampaignBoost,
     @Default(-1) int mediaHostileOpinion,
+    // Trust a baron gains when their price is met.
+    @Default(20) int mediaPriceTrust,
 
     // Debate.
     @Default(3) int debateQuestions,

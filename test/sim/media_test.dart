@@ -64,10 +64,8 @@ void main() {
     const id = 'town_hall_t3';
     final base = campaignGain(cool, pack, id);
     expect(base, 3);
-    expect(
-      campaignGain(friendly, pack, id),
-      (3 * t.mediaCampaignBoost).round(),
-    );
+    expect(t.mediaCampaignBoost, 1.5);
+    expect(campaignGain(friendly, pack, id), 5);
     final n = reduce(friendly, pack, const PlayerAction.goPublic(id));
     expect(
       n.resources.publicOpinion,
@@ -130,23 +128,70 @@ void main() {
     }
   });
 
-  test('a baron meeting has no clause edits or support asks', () {
+  test('a baron meeting offers only the baron move set', () {
     var s = atTier3();
     final baron = s.characters.firstWhere((c) => c.role == 'media');
     s = reduce(s, pack, PlayerAction.meet(baron.id));
     final moves = [for (final a in legalActions(s, pack)) (a as MakeMove).move];
-    expect(moves, contains(const Move.rapport()));
     for (final m in moves) {
       expect(
-        m is MoveCutClause ||
-            m is MoveAddClause ||
-            m is MoveAskSupport ||
-            m is MoveFeedDirt ||
-            m is MovePayJournalist,
-        isFalse,
+        m is MoveAppeal ||
+            m is MoveRapport ||
+            m is MoveProbe ||
+            m is MoveOfferRider ||
+            m is MoveCallInFavour ||
+            m is MovePromiseFavour ||
+            m is MoveOfferMoney ||
+            m is MoveThreaten ||
+            m is MoveOfferToBury ||
+            m is MoveLeave ||
+            m is MoveOutOfLine,
+        isTrue,
         reason: '$m',
       );
     }
+    expect(moves, contains(const Move.rapport()));
+    expect(moves, contains(const Move.promiseFavour()));
+    expect(moves, contains(const Move.leave()));
+  });
+
+  test('meeting a baron price earns trust, once', () {
+    var s = atTier3();
+    final baron = s.characters.firstWhere((c) => c.role == 'media');
+    s = s.copyWith(
+      characters: [
+        for (final c in s.characters)
+          c.id == baron.id
+              ? c.copyWith(
+                  incorruptible: false,
+                  price: const PriceDef(kind: 'money', amount: 1),
+                )
+              : c,
+      ],
+    );
+    s = reduce(s, pack, PlayerAction.meet(baron.id));
+    s = reduce(s, pack, const PlayerAction.move(Move.offerMoney('small')));
+    final after = s.characters.firstWhere((c) => c.id == baron.id);
+    expect(s.currentBill!.priceMetFor, contains(baron.id));
+    expect(after.trust - baron.trust, greaterThanOrEqualTo(t.mediaPriceTrust));
+    final again = reduce(
+      s,
+      pack,
+      const PlayerAction.move(Move.offerMoney('small')),
+    );
+    final twice = again.characters.firstWhere((c) => c.id == baron.id);
+    expect(twice.trust - after.trust, lessThan(t.mediaPriceTrust));
+  });
+
+  test('no drift, and no log, when opinion is already 0', () {
+    final s = atTier3(trust: -t.mediaFriendlyTrust, opinion: 0);
+    final n = reduce(
+      s.copyWith(phase: WeekPhase.recap),
+      pack,
+      const PlayerAction.nextWeek(),
+    );
+    expect(n.resources.publicOpinion, 0);
+    expect(n.log.any((e) => e.kind == LogKind.papersDrift), isFalse);
   });
 
   test('a media archetype cannot ask for clause prices', () {

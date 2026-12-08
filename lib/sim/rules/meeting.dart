@@ -213,7 +213,14 @@ bool _isBad(String key) => const {
     bill = bill.copyWith(leanShift: shifts);
   }
 
-  void met() => bill = bill.copyWith(priceMetFor: {...bill.priceMetFor, ch.id});
+  void met() {
+    // A baron has no vote: meeting their price earns trust, once a bill.
+    if (ch.role == 'media' && !bill.priceMetFor.contains(ch.id)) {
+      trust += t.mediaPriceTrust;
+    }
+    bill = bill.copyWith(priceMetFor: {...bill.priceMetFor, ch.id});
+  }
+
   void addEvidence(LogKind kind, int severity, {bool leaked = false}) =>
       evidence = [
         ...evidence,
