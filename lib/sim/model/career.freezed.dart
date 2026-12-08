@@ -3603,6 +3603,306 @@ as List<DebateTurn>,
 
 
 /// @nodoc
+mixin _$BackgroundEffects {
+
+ int get startMoney; int get startOpinion; int get donorTrust; int get journalistTrust; int get rivalTrust; int get councillorTrust;/// Added to the dig chance (before its cap).
+ double get digChance;/// Added to every campaign's opinion gain.
+ int get goPublicOpinion;/// Added to the journalist's weekly publish chance.
+ double get publishChance;
+/// Create a copy of BackgroundEffects
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BackgroundEffectsCopyWith<BackgroundEffects> get copyWith => _$BackgroundEffectsCopyWithImpl<BackgroundEffects>(this as BackgroundEffects, _$identity);
+
+  /// Serializes this BackgroundEffects to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as BackgroundEffects;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackgroundEffects&&(identical(other.startMoney, _this.startMoney) || other.startMoney == _this.startMoney)&&(identical(other.startOpinion, _this.startOpinion) || other.startOpinion == _this.startOpinion)&&(identical(other.donorTrust, _this.donorTrust) || other.donorTrust == _this.donorTrust)&&(identical(other.journalistTrust, _this.journalistTrust) || other.journalistTrust == _this.journalistTrust)&&(identical(other.rivalTrust, _this.rivalTrust) || other.rivalTrust == _this.rivalTrust)&&(identical(other.councillorTrust, _this.councillorTrust) || other.councillorTrust == _this.councillorTrust)&&(identical(other.digChance, _this.digChance) || other.digChance == _this.digChance)&&(identical(other.goPublicOpinion, _this.goPublicOpinion) || other.goPublicOpinion == _this.goPublicOpinion)&&(identical(other.publishChance, _this.publishChance) || other.publishChance == _this.publishChance));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as BackgroundEffects;
+  return Object.hash(runtimeType,_this.startMoney,_this.startOpinion,_this.donorTrust,_this.journalistTrust,_this.rivalTrust,_this.councillorTrust,_this.digChance,_this.goPublicOpinion,_this.publishChance);
+}
+
+@override
+String toString() {
+  final _this = this as BackgroundEffects;
+  return 'BackgroundEffects(startMoney: ${_this.startMoney}, startOpinion: ${_this.startOpinion}, donorTrust: ${_this.donorTrust}, journalistTrust: ${_this.journalistTrust}, rivalTrust: ${_this.rivalTrust}, councillorTrust: ${_this.councillorTrust}, digChance: ${_this.digChance}, goPublicOpinion: ${_this.goPublicOpinion}, publishChance: ${_this.publishChance})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BackgroundEffectsCopyWith<$Res>  {
+  factory $BackgroundEffectsCopyWith(BackgroundEffects value, $Res Function(BackgroundEffects) _then) = _$BackgroundEffectsCopyWithImpl;
+@useResult
+$Res call({
+ int startMoney, int startOpinion, int donorTrust, int journalistTrust, int rivalTrust, int councillorTrust, double digChance, int goPublicOpinion, double publishChance
+});
+
+
+
+
+}
+/// @nodoc
+class _$BackgroundEffectsCopyWithImpl<$Res>
+    implements $BackgroundEffectsCopyWith<$Res> {
+  _$BackgroundEffectsCopyWithImpl(this._self, this._then);
+
+  final BackgroundEffects _self;
+  final $Res Function(BackgroundEffects) _then;
+
+/// Create a copy of BackgroundEffects
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? startMoney = null,Object? startOpinion = null,Object? donorTrust = null,Object? journalistTrust = null,Object? rivalTrust = null,Object? councillorTrust = null,Object? digChance = null,Object? goPublicOpinion = null,Object? publishChance = null,}) {
+  return _then(BackgroundEffects(
+startMoney: null == startMoney ? _self.startMoney : startMoney // ignore: cast_nullable_to_non_nullable
+as int,startOpinion: null == startOpinion ? _self.startOpinion : startOpinion // ignore: cast_nullable_to_non_nullable
+as int,donorTrust: null == donorTrust ? _self.donorTrust : donorTrust // ignore: cast_nullable_to_non_nullable
+as int,journalistTrust: null == journalistTrust ? _self.journalistTrust : journalistTrust // ignore: cast_nullable_to_non_nullable
+as int,rivalTrust: null == rivalTrust ? _self.rivalTrust : rivalTrust // ignore: cast_nullable_to_non_nullable
+as int,councillorTrust: null == councillorTrust ? _self.councillorTrust : councillorTrust // ignore: cast_nullable_to_non_nullable
+as int,digChance: null == digChance ? _self.digChance : digChance // ignore: cast_nullable_to_non_nullable
+as double,goPublicOpinion: null == goPublicOpinion ? _self.goPublicOpinion : goPublicOpinion // ignore: cast_nullable_to_non_nullable
+as int,publishChance: null == publishChance ? _self.publishChance : publishChance // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [BackgroundEffects].
+extension BackgroundEffectsPatterns on BackgroundEffects {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BackgroundEffects value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BackgroundEffects() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BackgroundEffects value)  $default,){
+final _that = this;
+switch (_that) {
+case _BackgroundEffects():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BackgroundEffects value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BackgroundEffects() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int startMoney,  int startOpinion,  int donorTrust,  int journalistTrust,  int rivalTrust,  int councillorTrust,  double digChance,  int goPublicOpinion,  double publishChance)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BackgroundEffects() when $default != null:
+return $default(_that.startMoney,_that.startOpinion,_that.donorTrust,_that.journalistTrust,_that.rivalTrust,_that.councillorTrust,_that.digChance,_that.goPublicOpinion,_that.publishChance);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int startMoney,  int startOpinion,  int donorTrust,  int journalistTrust,  int rivalTrust,  int councillorTrust,  double digChance,  int goPublicOpinion,  double publishChance)  $default,) {final _that = this;
+switch (_that) {
+case _BackgroundEffects():
+return $default(_that.startMoney,_that.startOpinion,_that.donorTrust,_that.journalistTrust,_that.rivalTrust,_that.councillorTrust,_that.digChance,_that.goPublicOpinion,_that.publishChance);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int startMoney,  int startOpinion,  int donorTrust,  int journalistTrust,  int rivalTrust,  int councillorTrust,  double digChance,  int goPublicOpinion,  double publishChance)?  $default,) {final _that = this;
+switch (_that) {
+case _BackgroundEffects() when $default != null:
+return $default(_that.startMoney,_that.startOpinion,_that.donorTrust,_that.journalistTrust,_that.rivalTrust,_that.councillorTrust,_that.digChance,_that.goPublicOpinion,_that.publishChance);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _BackgroundEffects implements BackgroundEffects {
+  const _BackgroundEffects({this.startMoney = 0, this.startOpinion = 0, this.donorTrust = 0, this.journalistTrust = 0, this.rivalTrust = 0, this.councillorTrust = 0, this.digChance = 0, this.goPublicOpinion = 0, this.publishChance = 0});
+  factory _BackgroundEffects.fromJson(Map<String, dynamic> json) => _$BackgroundEffectsFromJson(json);
+
+@override@JsonKey() final  int startMoney;
+@override@JsonKey() final  int startOpinion;
+@override@JsonKey() final  int donorTrust;
+@override@JsonKey() final  int journalistTrust;
+@override@JsonKey() final  int rivalTrust;
+@override@JsonKey() final  int councillorTrust;
+/// Added to the dig chance (before its cap).
+@override@JsonKey() final  double digChance;
+/// Added to every campaign's opinion gain.
+@override@JsonKey() final  int goPublicOpinion;
+/// Added to the journalist's weekly publish chance.
+@override@JsonKey() final  double publishChance;
+
+/// Create a copy of BackgroundEffects
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BackgroundEffectsCopyWith<_BackgroundEffects> get copyWith => __$BackgroundEffectsCopyWithImpl<_BackgroundEffects>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$BackgroundEffectsToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackgroundEffects&&(identical(other.startMoney, startMoney) || other.startMoney == startMoney)&&(identical(other.startOpinion, startOpinion) || other.startOpinion == startOpinion)&&(identical(other.donorTrust, donorTrust) || other.donorTrust == donorTrust)&&(identical(other.journalistTrust, journalistTrust) || other.journalistTrust == journalistTrust)&&(identical(other.rivalTrust, rivalTrust) || other.rivalTrust == rivalTrust)&&(identical(other.councillorTrust, councillorTrust) || other.councillorTrust == councillorTrust)&&(identical(other.digChance, digChance) || other.digChance == digChance)&&(identical(other.goPublicOpinion, goPublicOpinion) || other.goPublicOpinion == goPublicOpinion)&&(identical(other.publishChance, publishChance) || other.publishChance == publishChance));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,startMoney,startOpinion,donorTrust,journalistTrust,rivalTrust,councillorTrust,digChance,goPublicOpinion,publishChance);
+}
+
+@override
+String toString() {
+    return 'BackgroundEffects(startMoney: $startMoney, startOpinion: $startOpinion, donorTrust: $donorTrust, journalistTrust: $journalistTrust, rivalTrust: $rivalTrust, councillorTrust: $councillorTrust, digChance: $digChance, goPublicOpinion: $goPublicOpinion, publishChance: $publishChance)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BackgroundEffectsCopyWith<$Res> implements $BackgroundEffectsCopyWith<$Res> {
+  factory _$BackgroundEffectsCopyWith(_BackgroundEffects value, $Res Function(_BackgroundEffects) _then) = __$BackgroundEffectsCopyWithImpl;
+@override @useResult
+$Res call({
+ int startMoney, int startOpinion, int donorTrust, int journalistTrust, int rivalTrust, int councillorTrust, double digChance, int goPublicOpinion, double publishChance
+});
+
+
+
+
+}
+/// @nodoc
+class __$BackgroundEffectsCopyWithImpl<$Res>
+    implements _$BackgroundEffectsCopyWith<$Res> {
+  __$BackgroundEffectsCopyWithImpl(this._self, this._then);
+
+  final _BackgroundEffects _self;
+  final $Res Function(_BackgroundEffects) _then;
+
+/// Create a copy of BackgroundEffects
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? startMoney = null,Object? startOpinion = null,Object? donorTrust = null,Object? journalistTrust = null,Object? rivalTrust = null,Object? councillorTrust = null,Object? digChance = null,Object? goPublicOpinion = null,Object? publishChance = null,}) {
+  return _then(_BackgroundEffects(
+startMoney: null == startMoney ? _self.startMoney : startMoney // ignore: cast_nullable_to_non_nullable
+as int,startOpinion: null == startOpinion ? _self.startOpinion : startOpinion // ignore: cast_nullable_to_non_nullable
+as int,donorTrust: null == donorTrust ? _self.donorTrust : donorTrust // ignore: cast_nullable_to_non_nullable
+as int,journalistTrust: null == journalistTrust ? _self.journalistTrust : journalistTrust // ignore: cast_nullable_to_non_nullable
+as int,rivalTrust: null == rivalTrust ? _self.rivalTrust : rivalTrust // ignore: cast_nullable_to_non_nullable
+as int,councillorTrust: null == councillorTrust ? _self.councillorTrust : councillorTrust // ignore: cast_nullable_to_non_nullable
+as int,digChance: null == digChance ? _self.digChance : digChance // ignore: cast_nullable_to_non_nullable
+as double,goPublicOpinion: null == goPublicOpinion ? _self.goPublicOpinion : goPublicOpinion // ignore: cast_nullable_to_non_nullable
+as int,publishChance: null == publishChance ? _self.publishChance : publishChance // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$CareerState {
 
  int get schemaVersion; int get seed; int get rngState; int get tier; int get week; WeekPhase get phase; int get actionsLeft; String get backgroundId; List<SimCharacter> get characters; String get playerId; String get rivalId; String get chiefId; String get journalistId;/// One slot kind per week: 'player' | 'rival' | 'crisisOrPlayer'.

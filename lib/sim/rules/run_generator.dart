@@ -2,6 +2,7 @@ import '../content/content.dart';
 import '../content/tunables.dart';
 import '../model/career.dart';
 import '../rng.dart';
+import 'background.dart';
 
 const _playerId = 'player';
 
@@ -18,11 +19,13 @@ List<String> billScheduleFor(int weeks) => [
 PriceDef drawPrice(SimRng rng, Archetype a) =>
     a.prices.isEmpty ? const PriceDef(kind: 'none') : rng.pick(a.prices);
 
-/// Builds a fresh tier-1 career deterministically from [seed].
+/// Builds a fresh tier-1 career deterministically from [seed]. The
+/// background ([backgroundOr]) is applied after every draw, so it never
+/// changes the cast, bills or events a seed gives.
 CareerState generateCareer({
   required ContentPack content,
   required int seed,
-  String backgroundId = 'activist',
+  String backgroundId = defaultBackgroundId,
 }) {
   final rng = SimRng(seed);
   final t = content.tunables;
@@ -74,7 +77,7 @@ CareerState generateCareer({
 
   final characters = [player, ...councillors, chief, journalist, ...donors];
 
-  return CareerState(
+  final state = CareerState(
     seed: seed,
     rngState: rng.state,
     week: 1,
@@ -93,4 +96,5 @@ CareerState generateCareer({
     resources: Resources(money: t.startMoney, publicOpinion: t.startOpinion),
     knowledge: {for (final c in characters) c.id: const Knowledge()},
   );
+  return applyBackground(state, backgroundOr(content, backgroundId));
 }

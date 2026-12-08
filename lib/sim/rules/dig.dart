@@ -1,12 +1,15 @@
 import '../content/content.dart';
 import '../model/career.dart';
 import '../rng.dart';
+import 'background.dart';
 
 SimCharacter _character(CareerState s, String id) =>
     s.characters.firstWhere((x) => x.id == id);
 
 /// The player's chance of finding dirt on [characterId] when spending
-/// [spend]. A character with no secret always fails, whatever this says.
+/// [spend], the background's `digChance` included, capped at
+/// `digMaxChance`. A character with no secret always fails, whatever this
+/// says.
 double digChance(CareerState s, ContentPack c, String characterId, int spend) {
   final t = c.tunables;
   final target = _character(s, characterId);
@@ -22,7 +25,8 @@ double digChance(CareerState s, ContentPack c, String characterId, int spend) {
   return (t.digBaseChance +
           spend * t.digPerMoney -
           (s.tier - 2) * t.digTierPenalty +
-          (tied ? t.digTieBonus : 0))
+          (tied ? t.digTieBonus : 0) +
+          effectsOf(s, c).digChance)
       .clamp(0.0, t.digMaxChance);
 }
 

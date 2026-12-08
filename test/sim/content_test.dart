@@ -6,6 +6,7 @@ import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/content/tunables.dart';
 import 'package:sustainaville/sim/content/validate.dart';
+import 'package:sustainaville/sim/rules/ending.dart';
 
 Map<String, String> _load() => {
   for (final f in contentFileNames)
@@ -15,6 +16,8 @@ Map<String, String> _load() => {
 ContentPack _pack() => parseContent(_load());
 
 void main() {
+  _backgroundTests();
+
   test('parses the fixture pack', () {
     final p = _pack();
     // Tier-1 content, then the tier-2 and tier-3 copies.
@@ -987,5 +990,104 @@ void main() {
       'tiers': {...tiers, 'x': tiers['1']},
     });
     expect(() => parseContent(files), namesWorld);
+  });
+}
+
+void _backgroundTests() {
+  test('EndingTitle names match endingTitleNames', () {
+    expect(EndingTitle.values.map((e) => e.name).toList(), endingTitleNames);
+  });
+
+  test('parses the fixture backgrounds', () {
+    final p = _pack();
+    expect(p.backgrounds.map((b) => b.id), [
+      'activist',
+      'lawyer',
+      'businessHeir',
+      'journalist',
+    ]);
+    expect(p.background('lawyer').unlock.tier, 2);
+    expect(p.background('businessHeir').unlock.titles, ['fixer', 'kingmaker']);
+    expect(p.background('lawyer').effects.digChance, 0.1);
+  });
+
+  test('validator rejects an unknown background effect key', () {
+    final files = _load();
+    final list = jsonDecode(files['backgrounds.json']!) as List;
+    ((list.first as Map)['effects'] as Map)['startMony'] = 3;
+    files['backgrounds.json'] = jsonEncode(list);
+    expect(
+      validateContent(parseContent(files)),
+      contains('Background "activist" has unknown effect "startMony"'),
+    );
+  });
+
+  test('validator needs exactly one start background', () {
+    final p = _pack();
+    BackgroundDef start(BackgroundDef b) =>
+        b.copyWith(unlock: const BackgroundUnlock(kind: 'start'));
+    final two = p.copyWith(
+      backgrounds: [
+        for (final b in p.backgrounds) b.id == 'lawyer' ? start(b) : b,
+      ],
+    );
+    expect(
+      validateContent(two),
+      contains('Exactly one background must unlock at the start (found 2)'),
+    );
+    final none = p.copyWith(backgrounds: p.backgrounds.skip(1).toList());
+    expect(
+      validateContent(none),
+      contains('Exactly one background must unlock at the start (found 0)'),
+    );
+  });
+
+  test('validator needs a background unlock title to be an ending title', () {
+    final p = _pack();
+    final bad = p.copyWith(
+      backgrounds: [
+        for (final b in p.backgrounds)
+          b.id == 'businessHeir'
+              ? b.copyWith(
+                  unlock: const BackgroundUnlock(
+                    kind: 'title',
+                    titles: ['fixer', 'tycoon'],
+                  ),
+                )
+              : b,
+      ],
+    );
+    expect(
+      validateContent(bad),
+      contains(
+        'Background "businessHeir" unlock title "tycoon" is not an ending '
+        'title',
+      ),
+    );
+  });
+
+  test('validator needs a background unlock tier of 2 or 3', () {
+    final p = _pack();
+    String check(int? tier) => validateContent(
+      p.copyWith(
+        backgrounds: [
+          for (final b in p.backgrounds)
+            b.id == 'lawyer'
+                ? b.copyWith(
+                    unlock: BackgroundUnlock(kind: 'tier', tier: tier),
+                  )
+                : b,
+        ],
+      ),
+    ).join('\n');
+    for (final tier in [null, 1, 4]) {
+      expect(
+        check(tier),
+        contains('Background "lawyer" unlock tier $tier must be 2 or 3'),
+      );
+    }
+    for (final tier in [2, 3]) {
+      expect(check(tier), isNot(contains('unlock tier')));
+    }
   });
 }

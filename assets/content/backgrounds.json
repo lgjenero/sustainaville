@@ -1,0 +1,68 @@
+[
+  {
+    "id": "activist",
+    "title": "Activist",
+    "blurb": "You came up through street campaigns and packed town meetings.",
+    "perk": "People know your name before the campaign even starts.",
+    "flaw": "Donors keep their distance, so you start with less money.",
+    "unlock": {
+      "kind": "start"
+    },
+    "effects": {
+      "startOpinion": 1,
+      "startMoney": -2,
+      "donorTrust": -20
+    }
+  },
+  {
+    "id": "lawyer",
+    "title": "Lawyer",
+    "blurb": "You spent years reading the small print for a living.",
+    "perk": "You find dirt more easily, and the papers tread carefully around you.",
+    "flaw": "Councillors find you cold.",
+    "unlock": {
+      "kind": "tier",
+      "tier": 2
+    },
+    "effects": {
+      "digChance": 0.1,
+      "publishChance": -0.05,
+      "councillorTrust": -10
+    }
+  },
+  {
+    "id": "businessHeir",
+    "title": "Business heir",
+    "blurb": "You grew up around the family firm and its money.",
+    "perk": "You start with extra cash, and the press likes you.",
+    "flaw": "Voters see you as born rich.",
+    "unlock": {
+      "kind": "title",
+      "titles": [
+        "fixer",
+        "kingmaker"
+      ]
+    },
+    "effects": {
+      "startMoney": 10,
+      "journalistTrust": 20,
+      "startOpinion": -5
+    }
+  },
+  {
+    "id": "journalist",
+    "title": "Journalist",
+    "blurb": "You covered the council for years before you ran for it.",
+    "perk": "The press trusts one of its own, and your campaigns read well.",
+    "flaw": "Your rival remembers what you wrote about them.",
+    "unlock": {
+      "kind": "tier",
+      "tier": 3
+    },
+    "effects": {
+      "journalistTrust": 30,
+      "goPublicOpinion": 2,
+      "rivalTrust": -30
+    }
+  }
+]

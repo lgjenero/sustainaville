@@ -5,6 +5,7 @@ import '../content/tunables.dart';
 import '../model/career.dart';
 import '../model/world.dart';
 import '../rng.dart';
+import 'background.dart';
 import 'run_generator.dart';
 import 'score.dart';
 
@@ -177,9 +178,18 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
     for (final ch in characters)
       if (_chamberRoles.contains(ch.role) && !byId.containsKey(ch.id)) ch.id,
   ];
+  // Newcomers take the background's trust as they enter; anyone already in
+  // the career keeps what they think of the player.
+  final effects = effectsOf(s, c);
   final newcomers = [
     for (final ch in [...seated, ...donors, ...extras])
-      if (!characters.any((x) => x.id == ch.id)) ch,
+      if (!characters.any((x) => x.id == ch.id))
+        withEntryTrust(
+          ch,
+          effects,
+          rivalId: rivalId,
+          journalistId: s.journalistId,
+        ),
   ];
   final cast = [
     for (final ch in characters)

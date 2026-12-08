@@ -293,6 +293,34 @@ abstract class DebateState with _$DebateState {
       _$DebateStateFromJson(json);
 }
 
+/// What a background changes. Start money and opinion apply once, when the
+/// career is generated; each trust value applies to a character of that
+/// kind when they first enter the career (councillors are the chamber
+/// minus the rival). The rest are read by the rules through `effectsOf`.
+@freezed
+abstract class BackgroundEffects with _$BackgroundEffects {
+  const factory BackgroundEffects({
+    @Default(0) int startMoney,
+    @Default(0) int startOpinion,
+    @Default(0) int donorTrust,
+    @Default(0) int journalistTrust,
+    @Default(0) int rivalTrust,
+    @Default(0) int councillorTrust,
+
+    /// Added to the dig chance (before its cap).
+    @Default(0) double digChance,
+
+    /// Added to every campaign's opinion gain.
+    @Default(0) int goPublicOpinion,
+
+    /// Added to the journalist's weekly publish chance.
+    @Default(0) double publishChance,
+  }) = _BackgroundEffects;
+
+  factory BackgroundEffects.fromJson(Map<String, dynamic> json) =>
+      _$BackgroundEffectsFromJson(json);
+}
+
 extension PlayerScandals on CareerState {
   /// The scandals that are the player's own (not leaked dirt on others).
   List<Scandal> get playerScandals => [

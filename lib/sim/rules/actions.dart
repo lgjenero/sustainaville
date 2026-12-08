@@ -2,6 +2,7 @@ import 'dart:math';
 
 import '../content/content.dart';
 import '../model/career.dart';
+import 'background.dart';
 import 'lean.dart';
 
 /// The serving donor character for [donorId]. A donor def that spans tiers
@@ -94,14 +95,15 @@ CareerState fundraise(CareerState s, ContentPack c, String donorId) {
 }
 
 /// Opinion the next run of [campaignId] would add: its `opinionDelta` scaled
-/// by `campaignRepeatDecay` once per earlier run this career, rounded.
-/// Before clamping to 0..100.
+/// by `campaignRepeatDecay` once per earlier run this career, rounded, plus
+/// the background's `goPublicOpinion`. Before clamping to 0..100.
 int campaignGain(CareerState s, ContentPack c, String campaignId) {
   final camp = c.campaign(campaignId);
   final uses = s.campaignUses[campaignId] ?? 0;
   final boost = hasFriendlyBaron(s, c) ? c.tunables.mediaCampaignBoost : 1.0;
   return (camp.opinionDelta * pow(c.tunables.campaignRepeatDecay, uses) * boost)
-      .round();
+          .round() +
+      effectsOf(s, c).goPublicOpinion;
 }
 
 /// Media barons still in the chamber.

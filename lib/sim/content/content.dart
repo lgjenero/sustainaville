@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../model/career.dart';
 import '../model/world.dart';
 import 'tunables.dart';
 
@@ -128,6 +129,18 @@ const logKindNames = [
   'defiedWhip',
   'papersDrift',
   'debateHeld',
+];
+
+/// Names of the `EndingTitle` enum values (rules/ending.dart); a
+/// background's title unlock must name one.
+const endingTitleNames = [
+  'cleanWin',
+  'fixer',
+  'kingmaker',
+  'saint',
+  'survivor',
+  'votedOut',
+  'disgraced',
 ];
 
 /// The one tag vocabulary shared by agendas, clause tags, price tags, donor
@@ -396,6 +409,43 @@ abstract class CodexEntry with _$CodexEntry {
       _$CodexEntryFromJson(json);
 }
 
+/// The background every career falls back to: the one open from the
+/// start, and the one saves from before backgrounds carry.
+const defaultBackgroundId = 'activist';
+
+/// How a background becomes available: [kind] `start` (from the first
+/// career), `tier` (once [tier] has been reached) or `title` (once any of
+/// [titles], `EndingTitle` names, has been earned).
+@freezed
+abstract class BackgroundUnlock with _$BackgroundUnlock {
+  const factory BackgroundUnlock({
+    required String kind,
+    int? tier,
+    @Default([]) List<String> titles,
+  }) = _BackgroundUnlock;
+
+  factory BackgroundUnlock.fromJson(Map<String, dynamic> json) =>
+      _$BackgroundUnlockFromJson(json);
+}
+
+/// A career background: one perk and one flaw, both in [effects]. [blurb],
+/// [perk] and [flaw] are shown on the picker.
+@freezed
+abstract class BackgroundDef with _$BackgroundDef {
+  const factory BackgroundDef({
+    required String id,
+    required String title,
+    required String blurb,
+    required String perk,
+    required String flaw,
+    required BackgroundUnlock unlock,
+    @Default(BackgroundEffects()) BackgroundEffects effects,
+  }) = _BackgroundDef;
+
+  factory BackgroundDef.fromJson(Map<String, dynamic> json) =>
+      _$BackgroundDefFromJson(json);
+}
+
 @freezed
 abstract class LineBank with _$LineBank {
   /// [lines]: outcomeKey -> templates with {name} {clause} {amount} slots.
@@ -430,6 +480,7 @@ abstract class ContentPack with _$ContentPack {
     @Default([]) List<FactionDef> factions,
     @Default([]) List<PartyDef> parties,
     @Default([]) List<DebateQuestion> debate,
+    @Default([]) List<BackgroundDef> backgrounds,
 
     /// Speakers for character voices.
     @Default(VoiceCast()) VoiceCast voices,
@@ -448,6 +499,8 @@ abstract class ContentPack with _$ContentPack {
   SecretDef secret(String id) => secrets.firstWhere((s) => s.id == id);
   FactionDef faction(String id) => factions.firstWhere((f) => f.id == id);
   PartyDef party(String id) => parties.firstWhere((p) => p.id == id);
+  BackgroundDef background(String id) =>
+      backgrounds.firstWhere((b) => b.id == id);
 
   WorldStats worldStart(int tier) => worlds[tier]!.start;
   WorldStats worldTarget(int tier) => worlds[tier]!.target;

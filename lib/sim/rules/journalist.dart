@@ -2,9 +2,36 @@ import '../content/content.dart';
 import '../content/tunables.dart';
 import '../model/career.dart';
 import '../rng.dart';
+import 'background.dart';
 import 'lines.dart';
 import 'money.dart';
 import 'seats.dart';
+
+/// The journalist's chance this week to publish one piece of evidence
+/// ([leaked] or not) at [heat]: capped at `journalistMax`, then the
+/// background's `publishChance` added, within 0..1. At tier 1 the
+/// journalist's trust and leaks play no part.
+double publishChance(
+  CareerState s,
+  ContentPack c, {
+  required int heat,
+  required bool leaked,
+}) {
+  final t = c.tunables;
+  final full = s.tier >= 2;
+  final journalist = s.characters
+      .where((x) => x.id == s.journalistId)
+      .firstOrNull;
+  final trust = full ? journalist?.trust ?? 0 : 0;
+  final p =
+      (t.journalistBase +
+              t.journalistTierBase[s.tier - 1] +
+              heat * t.journalistPerHeat -
+              trust * t.journalistTrustFactor +
+              (full && leaked ? t.leakedChanceBonus : 0.0))
+          .clamp(0.0, t.journalistMax);
+  return (p + effectsOf(s, c).publishChance).clamp(0.0, 1.0);
+}
 
 /// Week-end heat decay and the journalist's chance to publish evidence.
 CareerState journalistRoll(CareerState s, ContentPack c) {
@@ -33,17 +60,7 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   }
   if (target == null) return out;
 
-  final journalist = out.characters
-      .where((x) => x.id == out.journalistId)
-      .firstOrNull;
-  final trust = full ? journalist?.trust ?? 0 : 0;
-  final p =
-      (t.journalistBase +
-              t.journalistTierBase[out.tier - 1] +
-              heat * t.journalistPerHeat -
-              trust * t.journalistTrustFactor +
-              (full && target.leaked ? t.leakedChanceBonus : 0.0))
-          .clamp(0.0, t.journalistMax);
+  final p = publishChance(out, c, heat: heat, leaked: target.leaked);
   final rng = SimRng(out.rngState);
   final hit = rng.chance(p);
   out = out.copyWith(rngState: rng.state);

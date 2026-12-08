@@ -376,6 +376,48 @@ Map<String, dynamic> _$CodexEntryToJson(_CodexEntry instance) =>
       'reviewed': instance.reviewed,
     };
 
+_BackgroundUnlock _$BackgroundUnlockFromJson(Map<String, dynamic> json) =>
+    _BackgroundUnlock(
+      kind: json['kind'] as String,
+      tier: (json['tier'] as num?)?.toInt(),
+      titles:
+          (json['titles'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+    );
+
+Map<String, dynamic> _$BackgroundUnlockToJson(_BackgroundUnlock instance) =>
+    <String, dynamic>{
+      'kind': instance.kind,
+      'tier': instance.tier,
+      'titles': instance.titles,
+    };
+
+_BackgroundDef _$BackgroundDefFromJson(Map<String, dynamic> json) =>
+    _BackgroundDef(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      blurb: json['blurb'] as String,
+      perk: json['perk'] as String,
+      flaw: json['flaw'] as String,
+      unlock: BackgroundUnlock.fromJson(json['unlock'] as Map<String, dynamic>),
+      effects: json['effects'] == null
+          ? const BackgroundEffects()
+          : BackgroundEffects.fromJson(json['effects'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$BackgroundDefToJson(_BackgroundDef instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'title': instance.title,
+      'blurb': instance.blurb,
+      'perk': instance.perk,
+      'flaw': instance.flaw,
+      'unlock': instance.unlock.toJson(),
+      'effects': instance.effects.toJson(),
+    };
+
 _LineBank _$LineBankFromJson(Map<String, dynamic> json) => _LineBank(
   lines: (json['lines'] as Map<String, dynamic>).map(
     (k, e) =>

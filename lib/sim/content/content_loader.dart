@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../model/career.dart';
 import '../model/world.dart';
 import 'content.dart';
 import 'tunables.dart';
@@ -21,6 +22,7 @@ const contentFileNames = [
   'factions',
   'parties',
   'debate',
+  'backgrounds',
 ];
 
 /// Parses a content pack from raw JSON file contents keyed by file name
@@ -38,11 +40,18 @@ ContentPack parseContent(Map<String, String> filesByName) {
 
   final rawTunables = read('tunables.json') as Map<String, dynamic>;
   final expected = Tunables().toJson().keys.toSet();
+  final rawBackgrounds = (read('backgrounds.json') as List)
+      .cast<Map<String, dynamic>>();
+  final effectKeys = const BackgroundEffects().toJson().keys.toSet();
   final loadProblems = [
     for (final k in rawTunables.keys)
       if (!expected.contains(k)) 'tunables.json has unknown key "$k"',
     for (final k in expected)
       if (!rawTunables.containsKey(k)) 'tunables.json is missing key "$k"',
+    for (final b in rawBackgrounds)
+      for (final k in (b['effects'] as Map<String, dynamic>? ?? {}).keys)
+        if (!effectKeys.contains(k))
+          'Background "${b['id']}" has unknown effect "$k"',
   ];
 
   ({WorldStats start, WorldStats target}) world(Map<String, dynamic> w) => (
@@ -82,6 +91,7 @@ ContentPack parseContent(Map<String, String> filesByName) {
     factions: list('factions.json', FactionDef.fromJson),
     parties: list('parties.json', PartyDef.fromJson),
     debate: list('debate.json', DebateQuestion.fromJson),
+    backgrounds: [for (final b in rawBackgrounds) BackgroundDef.fromJson(b)],
     voices: VoiceCast.fromJson(read('voices.json') as Map<String, dynamic>),
     loadProblems: loadProblems,
   );

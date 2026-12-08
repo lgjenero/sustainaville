@@ -319,6 +319,32 @@ Map<String, dynamic> _$DebateStateToJson(_DebateState instance) =>
       'turns': instance.turns.map((e) => e.toJson()).toList(),
     };
 
+_BackgroundEffects _$BackgroundEffectsFromJson(Map<String, dynamic> json) =>
+    _BackgroundEffects(
+      startMoney: (json['startMoney'] as num?)?.toInt() ?? 0,
+      startOpinion: (json['startOpinion'] as num?)?.toInt() ?? 0,
+      donorTrust: (json['donorTrust'] as num?)?.toInt() ?? 0,
+      journalistTrust: (json['journalistTrust'] as num?)?.toInt() ?? 0,
+      rivalTrust: (json['rivalTrust'] as num?)?.toInt() ?? 0,
+      councillorTrust: (json['councillorTrust'] as num?)?.toInt() ?? 0,
+      digChance: (json['digChance'] as num?)?.toDouble() ?? 0,
+      goPublicOpinion: (json['goPublicOpinion'] as num?)?.toInt() ?? 0,
+      publishChance: (json['publishChance'] as num?)?.toDouble() ?? 0,
+    );
+
+Map<String, dynamic> _$BackgroundEffectsToJson(_BackgroundEffects instance) =>
+    <String, dynamic>{
+      'startMoney': instance.startMoney,
+      'startOpinion': instance.startOpinion,
+      'donorTrust': instance.donorTrust,
+      'journalistTrust': instance.journalistTrust,
+      'rivalTrust': instance.rivalTrust,
+      'councillorTrust': instance.councillorTrust,
+      'digChance': instance.digChance,
+      'goPublicOpinion': instance.goPublicOpinion,
+      'publishChance': instance.publishChance,
+    };
+
 _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
   schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
   seed: (json['seed'] as num).toInt(),

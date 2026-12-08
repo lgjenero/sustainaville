@@ -36,6 +36,7 @@ List<String> validateContent(ContentPack p) {
   unique('faction', p.factions.map((e) => e.id));
   unique('party', p.parties.map((e) => e.id));
   unique('debate question', p.debate.map((e) => e.id));
+  unique('background', p.backgrounds.map((e) => e.id));
 
   final clauseById = {for (final c in p.clauses) c.id: c};
   final archetypeIds = p.archetypes.map((a) => a.id).toSet();
@@ -245,6 +246,8 @@ List<String> validateContent(ContentPack p) {
     }
   }
 
+  _validateBackgrounds(p, problems);
+
   for (final f in p.factions) {
     range('Faction "${f.id}" agenda', f.agenda);
   }
@@ -325,6 +328,55 @@ List<String> validateContent(ContentPack p) {
   }
 
   return problems;
+}
+
+/// Unlocks: exactly one background (the activist) is open from the start;
+/// the rest unlock at tier 2 or 3, or on reaching an ending title.
+void _validateBackgrounds(ContentPack p, List<String> problems) {
+  final starts = [
+    for (final b in p.backgrounds)
+      if (b.unlock.kind == 'start') b.id,
+  ];
+  if (starts.length != 1) {
+    problems.add(
+      'Exactly one background must unlock at the start (found '
+      '${starts.length})',
+    );
+  } else if (starts.single != defaultBackgroundId) {
+    problems.add(
+      'The start background must be "$defaultBackgroundId", not '
+      '"${starts.single}"',
+    );
+  }
+  for (final b in p.backgrounds) {
+    final u = b.unlock;
+    switch (u.kind) {
+      case 'start':
+        break;
+      case 'tier':
+        if (u.tier != 2 && u.tier != 3) {
+          problems.add(
+            'Background "${b.id}" unlock tier ${u.tier} must be 2 or 3',
+          );
+        }
+      case 'title':
+        if (u.titles.isEmpty) {
+          problems.add('Background "${b.id}" title unlock names no title');
+        }
+        for (final x in u.titles) {
+          if (!endingTitleNames.contains(x)) {
+            problems.add(
+              'Background "${b.id}" unlock title "$x" is not an ending title',
+            );
+          }
+        }
+      default:
+        problems.add(
+          'Background "${b.id}" unlock kind "${u.kind}" is not one of '
+          'start, tier, title',
+        );
+    }
+  }
 }
 
 /// The bill sponsors each tier's schedule asks for (crisis slots fall back
