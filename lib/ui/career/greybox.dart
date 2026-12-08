@@ -8,6 +8,9 @@ import '../../sim/rules/heat.dart';
 import '../../sim/rules/journalist.dart';
 import '../../sim/rules/lean.dart';
 import '../../sim/rules/money.dart';
+import '../../sim/rules/seats.dart';
+
+export '../../sim/rules/seats.dart' show seatName, seatTitle;
 
 /// Shared greybox helpers: a readable text scale for the existing pixel font,
 /// and the plain-language labels every career screen uses. No final styling.
@@ -263,14 +266,6 @@ String endingTitle(EndingTitle t) => switch (t) {
   EndingTitle.survivor => 'The survivor',
   EndingTitle.votedOut => 'Voted out',
   EndingTitle.disgraced => 'Disgraced',
-};
-
-/// The seat the player holds at [tier]. The tier number itself is never
-/// shown.
-String seatName(int tier) => switch (tier) {
-  1 => 'Sustainaville Town Council',
-  2 => 'Regional Assembly',
-  _ => 'Climate Committee',
 };
 
 /// What the map shows at [tier]: it zooms out as the career climbs.

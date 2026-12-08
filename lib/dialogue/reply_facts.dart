@@ -6,6 +6,7 @@ import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/money.dart';
+import 'package:sustainaville/sim/rules/seats.dart';
 
 /// Who is speaking.
 class ReplyPersona {
@@ -35,12 +36,15 @@ class ReplyFacts {
     required this.cleared,
     required this.allowedNames,
     required this.allowedNumbers,
+    this.playerTitle = 'Councillor',
+    this.playerSeat = 'Sustainaville Town Council',
   });
 
   final ReplyPersona persona;
 
   /// What the move came to, in plain words from the character's side:
-  /// "you" is the character, "the Councillor" the player.
+  /// "you" is the character, "the Councillor" (the tier's [playerTitle])
+  /// the player.
   final String outcome;
 
   /// The hand-written line for this outcome: what the reply should mean,
@@ -52,16 +56,24 @@ class ReplyFacts {
   final List<String> cleared;
 
   /// Lower-case words a capitalised word in the reply may be: the speaker's
-  /// name, title and bio, the Councillor, the town, the words of the gist,
+  /// name, title and bio, the player's seat title, the town, the words of
+  /// the gist,
   /// and every word of the cleared facts (so the bill and clause titles with their place names).
   final Set<String> allowedNames;
 
   /// Digit runs the reply may contain.
   final Set<String> allowedNumbers;
+
+  /// How the character addresses the player: their tier's `seatTitle`.
+  final String playerTitle;
+
+  /// The chamber the player sits in: their tier's `seatName`.
+  final String playerSeat;
 }
 
 /// What each outcome key means, from the character's side. Plain English:
-/// no tag words, ids or numbers.
+/// no tag words, ids or numbers. "Councillor" is the tier-1 seat title;
+/// [buildReplyFacts] puts the player's own `seatTitle` in its place.
 const Map<String, String> outcomeSentences = {
   'appeal_good':
       'The Councillor made the case for the bill, and it struck a chord with '
@@ -342,19 +354,23 @@ ReplyFacts buildReplyFacts(
   }
   if (know?.fearKnown ?? false) cleared.add(_fearFact(ch.fear));
 
+  // The fixed sentences say "Councillor"; the player may sit higher.
+  final playerTitle = seatTitle(before.tier);
   final outcome = [
     outcomeSentences[ex.outcomeKey] ??
         'The Councillor made a move, and you respond.',
     ..._deltaSentences(ex.deltas),
-  ].join(' ');
+  ].join(' ').replaceAll('Councillor', playerTitle);
 
   return ReplyFacts(
     persona: persona,
     outcome: outcome,
     gist: ex.line,
     cleared: cleared,
+    playerTitle: playerTitle,
+    playerSeat: seatName(before.tier),
     allowedNames: {
-      'councillor',
+      ...nameWords(playerTitle),
       'sustainaville',
       ...nameWords(ch.name),
       ...nameWords(title),

@@ -10,6 +10,7 @@ import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/meeting.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
+import 'package:sustainaville/sim/rules/seats.dart';
 
 import '../sim/fixture.dart';
 
@@ -205,6 +206,55 @@ void main() {
       }
     });
 
+    test('the player is called by the seat title of their tier', () {
+      for (final (tier, title) in [
+        (1, 'Councillor'),
+        (2, 'Assembly Member'),
+        (3, 'Committee Member'),
+      ]) {
+        expect(seatTitle(tier), title);
+        final s = _meeting(pack).copyWith(tier: tier);
+        final f = _facts(s, pack, const Move.rapport()).facts;
+        expect(f.playerTitle, title);
+        expect(f.outcome, startsWith('The $title made friendly small talk'));
+        expect(f.outcome, contains('You warm to the $title a little.'));
+        for (final w in title.toLowerCase().split(' ')) {
+          expect(f.allowedNames, contains(w), reason: '$tier $w');
+        }
+        final r = buildReplyRequest(f, [
+          Exchange(
+            move: const Move.appeal(),
+            outcomeKey: 'appeal_good',
+            line: 'Fair point.',
+          ),
+        ]);
+        expect(r.system, contains('Address the player only as "$title"'));
+        expect(r.prompt, contains('- The $title made the case for the bill.'));
+        expect(
+          r.prompt,
+          endsWith(
+            'Say your reply to the $title, in your own '
+            'words.',
+          ),
+        );
+        if (tier > 1) {
+          expect(f.outcome, isNot(contains('Councillor')));
+          expect(f.allowedNames, isNot(contains('councillor')));
+          expect(r.system, isNot(contains('Councillor')));
+          expect(r.system, isNot(contains('town councillor')));
+          expect(r.system, contains(seatName(tier)));
+        }
+      }
+      // An outcome with no sentence falls back, in the seat title too.
+      final s = _meeting(pack).copyWith(tier: 3);
+      final r = applyMove(s, pack, const Move.rapport());
+      final odd = r.exchanges.first.copyWith(outcomeKey: 'no_such_key');
+      expect(
+        buildReplyFacts(s, r.state, pack, odd).outcome,
+        startsWith('The Committee Member made a move, and you respond.'),
+      );
+    });
+
     test('probe clears the price in plain words with its number', () {
       final money = _meeting(
         pack,
@@ -311,7 +361,7 @@ void main() {
       expect(f.outcome, isNot(matches(RegExp(r'\d'))));
     });
 
-    test('a buried secret puts them in the Councillor\'s debt, in words', () {
+    test('a buried secret puts them in the player\'s debt, in words', () {
       final t2 = s.copyWith(
         tier: 2,
         characters: [
@@ -321,8 +371,17 @@ void main() {
         knowledge: {ch.id: const Knowledge(secretKnown: true)},
       );
       final f = _facts(t2, pack, const Move.offerToBury()).facts;
-      expect(f.outcome, contains(outcomeSentences['bury_accepted']));
-      expect(f.outcome, contains('You now owe the Councillor a favour.'));
+      // At tier 2 the player is an Assembly Member.
+      expect(
+        f.outcome,
+        contains(
+          outcomeSentences['bury_accepted']!.replaceAll(
+            'Councillor',
+            'Assembly Member',
+          ),
+        ),
+      );
+      expect(f.outcome, contains('You now owe the Assembly Member a favour.'));
       expect(f.outcome, isNot(matches(RegExp(r'\d'))));
       expect(f.outcome, isNot(contains(pack.secrets.first.text)));
     });

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/dialogue/reply_facts.dart';
 import 'package:sustainaville/sim/rules/money.dart';
+import 'package:sustainaville/sim/rules/seats.dart';
 import 'package:sustainaville/voice/normalizer.dart';
 import 'package:sustainaville/voice/phonemizer.dart';
 import 'package:sustainaville/voice/pronunciation_dictionary.dart';
@@ -49,6 +50,8 @@ List<String> _spokenContent() {
               .replaceAll('{amount}', formatMoney(15)),
     // The help notice is shown, never spoken (and holds a web address).
     ...outcomeSentences.values,
+    // How characters address the player at each tier.
+    for (var tier = 1; tier <= 3; tier++) seatTitle(tier),
   ];
 }
 
