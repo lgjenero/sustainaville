@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:flutter/gestures.dart' show kPrimaryButton;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -19,6 +18,7 @@ import '../../sim/model/move.dart';
 import '../../sim/rules/lean.dart';
 import '../../sim/rules/move_labels.dart';
 import 'greybox.dart';
+import 'push_to_talk.dart';
 
 /// A meeting with one character: who they are, the transcript with what each
 /// exchange changed, and the move chips; with the model ready, also a text
@@ -52,7 +52,8 @@ class MeetingView extends ConsumerStatefulWidget {
   ConsumerState<MeetingView> createState() => _MeetingViewState();
 }
 
-class _MeetingViewState extends ConsumerState<MeetingView> {
+class _MeetingViewState extends ConsumerState<MeetingView>
+    with PushToTalk<MeetingView> {
   final _text = TextEditingController();
   final _textFocus = FocusNode();
   late final AppLifecycleListener _lifecycle;
@@ -74,14 +75,6 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
   /// Completes when the turn in flight has ended.
   Completer<void>? _idle;
 
-  /// The mic is held here; [_draft] is what the field had before.
-  bool _holding = false;
-  String _draft = '';
-
-  /// The push-to-talk controller, kept for [dispose] (where `ref` may no
-  /// longer be used).
-  late final Listen _listen;
-
   /// What the last typed turn came to when nothing was dispatched.
   List<Move> _suggestions = const [];
   bool _distress = false;
@@ -90,18 +83,10 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onHide: () => _turn?.cancel());
-    _listen = ref.read(listenProvider.notifier);
+    initPushToTalk();
     // An open meeting is where the player may talk: load the recogniser now
     // if it may load without asking (see Listen.prepare).
-    if (widget.actions.isNotEmpty) unawaited(_listen.prepare());
-    // While the mic is held, the field shows the words heard so far.
-    ref.listenManual(listenProvider.select((l) => l.partial), (_, partial) {
-      if (!_holding || partial.isEmpty) return;
-      _text.value = TextEditingValue(
-        text: partial,
-        selection: TextSelection.collapsed(offset: partial.length),
-      );
-    });
+    if (widget.actions.isNotEmpty) unawaited(talk.prepare());
     ref.listenManual(meetingTurnProvider, (_, next) {
       final turn = next.value;
       if (turn == null || identical(turn, _turn)) return;
@@ -120,18 +105,29 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
   void didUpdateWidget(MeetingView old) {
     super.didUpdateWidget(old);
     // The meeting ended while the mic was held.
-    if (widget.actions.isEmpty) _dropListen();
+    if (widget.actions.isEmpty) dropListen();
   }
 
-  /// Drops a listen this meeting started; nothing is sent.
-  void _dropListen() {
-    if (_holding) unawaited(_listen.cancel());
-  }
+  @override
+  TextEditingController get talkField => _text;
+
+  @override
+  FocusNode get talkFocus => _textFocus;
+
+  @override
+  List<String> get hotwords => hotwordsFor(widget.state, widget.content);
+
+  /// The character stops talking and any turn in flight stops (barge-in).
+  @override
+  void beforeListen() => _turn?.cancel();
+
+  @override
+  void onTalkFailed(Object e, StackTrace s) => _report(e, s);
 
   @override
   void dispose() {
     // Leaving the meeting drops whatever was being said.
-    _dropListen();
+    dropListen();
     _lifecycle.dispose();
     _sentences?.cancel();
     _turn?.cancel();
@@ -225,62 +221,6 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
         if (mounted) _textFocus.requestFocus();
       });
     }
-  }
-
-  /// The mic is held: the character stops talking and any turn in flight
-  /// stops (barge-in), then the player's words are heard until they let go.
-  /// Words heard stay in the field for the player to edit and send.
-  Future<void> _micDown() async {
-    if (_holding || ref.read(listenProvider).listening) return;
-    try {
-      await _hold();
-    } catch (e, s) {
-      if (mounted && _holding) setState(() => _holding = false);
-      _report(e, s);
-    }
-  }
-
-  Future<void> _hold() async {
-    _draft = _text.text;
-    _turn?.cancel();
-    setState(() => _holding = true);
-    final words = await _listen.listen(
-      hotwordsFor(widget.state, widget.content),
-    );
-    if (!mounted) return;
-    setState(() => _holding = false);
-    if (words != null) {
-      // The words wait in the field for the player to correct, then Send
-      // (spec §5.4: a live transcript the player can correct before sending).
-      _text.value = TextEditingValue(
-        text: words,
-        selection: TextSelection.collapsed(offset: words.length),
-      );
-      _textFocus.requestFocus();
-      return;
-    }
-    _text.text = _draft;
-    final notice = switch (_listen.lastEnd) {
-      // The mic is hidden from now on (and after a relaunch), so this is
-      // said once.
-      ListenEnd.denied => 'Microphone is off — you can type instead.',
-      // The recogniser could not load: the mic is hidden for the session.
-      ListenEnd.failed when ref.read(listenProvider).unavailable =>
-        "Listening isn't working here — you can type instead.",
-      ListenEnd.nothingHeard || ListenEnd.failed => "Didn't catch that",
-      // Let go before recording (as when the permission prompt took the
-      // touch), or dropped by the app: nothing to say.
-      _ => null,
-    };
-    if (notice != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(notice)));
-    }
-  }
-
-  /// The player let go of the mic.
-  void _micUp() {
-    if (_holding) unawaited(_listen.stop());
   }
 
   /// Heat right after exchange [i]: today's heat less every later change.
@@ -458,16 +398,12 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
                     onSubmitted: (_) => _send(),
                     decoration: InputDecoration(
                       labelText: 'Talk to ${ch.name}',
-                      hintText: !_holding
-                          ? 'Say something…'
-                          : listen.ready
-                          ? 'Listening…'
-                          : 'Getting ready to listen…',
+                      hintText: talkHint(listen),
                     ),
                   ),
                 ),
                 if (canListen)
-                  MicButton(held: _holding, onDown: _micDown, onUp: _micUp),
+                  MicButton(held: holding, onDown: micDown, onUp: micUp),
                 IconButton(
                   key: const ValueKey('meeting-send'),
                   tooltip: 'Send',
@@ -478,70 +414,6 @@ class _MeetingViewState extends ConsumerState<MeetingView> {
             ),
           ),
       ],
-    );
-  }
-}
-
-/// Hold to talk, let go to stop: one primary-button pointer at a time. A
-/// screen reader taps once to start and once to stop.
-class MicButton extends StatefulWidget {
-  const MicButton({
-    required this.held,
-    required this.onDown,
-    required this.onUp,
-    super.key,
-  });
-
-  final bool held;
-  final VoidCallback onDown;
-  final VoidCallback onUp;
-
-  @override
-  State<MicButton> createState() => _MicButtonState();
-}
-
-class _MicButtonState extends State<MicButton> {
-  /// The pointer holding the mic.
-  int? _pointer;
-
-  void _down(PointerDownEvent e) {
-    if (_pointer != null || e.buttons & kPrimaryButton == 0) return;
-    _pointer = e.pointer;
-    widget.onDown();
-  }
-
-  void _up(PointerEvent e) {
-    if (e.pointer != _pointer) return;
-    _pointer = null;
-    widget.onUp();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final held = widget.held;
-    final label = held ? 'Listening… let go to stop' : 'Hold to talk';
-    return Semantics(
-      key: const ValueKey('meeting-mic'),
-      button: true,
-      enabled: true,
-      label: label,
-      excludeSemantics: true,
-      onTap: held ? widget.onUp : widget.onDown,
-      child: Listener(
-        onPointerDown: _down,
-        onPointerUp: _up,
-        onPointerCancel: _up,
-        child: Tooltip(
-          message: label,
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Icon(
-              held ? Icons.mic : Icons.mic_none,
-              color: held ? Theme.of(context).colorScheme.error : null,
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

@@ -78,7 +78,7 @@ class EndingView extends StatelessWidget {
             null => '',
           }),
           Section(
-            title: 'Career score: ${(s.finalScore ?? 0).round()}',
+            title: 'World fixed: ${(s.finalScore ?? 0).round()}%',
             children: [
               for (final x in scores)
                 Text('${seatName(x.tier)}: ${x.score.round()}% fixed'),

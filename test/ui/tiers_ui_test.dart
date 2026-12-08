@@ -12,6 +12,7 @@ import 'package:sustainaville/game/profile.dart';
 import 'package:sustainaville/game/providers.dart';
 import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/sim/content/content.dart';
+import 'package:sustainaville/sim/content/tunables.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
@@ -23,12 +24,15 @@ import 'package:sustainaville/sim/rules/move_labels.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/ui/career/career_screen.dart';
 import 'package:sustainaville/ui/career/debate_view.dart';
+import 'package:sustainaville/ui/career/draft_sheet.dart';
 import 'package:sustainaville/ui/career/greybox.dart';
+import 'package:sustainaville/ui/career/hub_view.dart';
 import 'package:sustainaville/ui/career/intro_card.dart';
 import 'package:sustainaville/ui/career/recap_view.dart';
 
 import '../game/tiers.dart';
 import '../helpers/career_helpers.dart';
+import '../helpers/scripted_career.dart';
 
 /// A fresh fixture career of [seed] promoted to [tier]'s first briefing.
 CareerState _atTier(int tier, {int seed = 3}) {
@@ -184,7 +188,20 @@ void main() {
     await settle(tester);
     await tapVisible(tester, find.text('Draft'));
     expect(find.text('Votes as they would stand'), findsOneWidget);
+    // The preview board is the bill as it would stand.
+    Bill preview() => tester
+        .widget<VoteBoard>(
+          find.descendant(
+            of: find.byType(DraftSheet),
+            matching: find.byType(VoteBoard),
+          ),
+        )
+        .state
+        .currentBill!;
+    expect(preview().clauseIds, bill.clauseIds);
     await tapVisible(tester, find.byKey(ValueKey('draft-$toggled')));
+    expect(preview().clauseIds, ids);
+    expect(preview(), reduce(s, pack, PlayerAction.draft(ids)).currentBill);
     expect(
       find.text(
         effectsText(sumEffects(pack, [...ids, ...bill.riderClauseIds])),
@@ -373,28 +390,118 @@ void main() {
   }
 
   testWidgets('ending shows the title', (tester) async {
-    var s = generateCareer(content: pack, seed: 4);
-    while (s.phase != WeekPhase.ended) {
-      s = reduce(s, pack, switch (s.phase) {
-        WeekPhase.actions => const PlayerAction.toVote(),
-        WeekPhase.vote => const PlayerAction.castVote(true),
-        WeekPhase.debate => const PlayerAction.debate(DebateMove.promise),
-        _ => legalActions(s, pack).first,
-      });
+    // A completing career with one deal made in its first meeting.
+    var s = _inHub(generateCareer(content: pack, seed: completingSeed()));
+    final who = council(s)[1].id;
+    for (final a in [
+      PlayerAction.meet(who),
+      const PlayerAction.move(Move.promiseFavour()),
+      const PlayerAction.move(Move.leave()),
+    ]) {
+      s = reduce(s, pack, a);
     }
-    expect(s.ending, Ending.completed);
+    final deal = s.log.firstWhere((e) => e.kind == LogKind.favourPromised);
+    s = playScripted(s);
     await tester.pumpWidget(harness(await _saved(s), const CareerScreen()));
     await settle(tester);
 
     expect(find.text(endingTitle(careerEndingTitle(s, pack)!)), findsOneWidget);
-    expect(find.text('Career score: ${s.finalScore!.round()}'), findsOneWidget);
-    for (final (i, x) in [...s.tierScores, s.finalScore!].indexed) {
+    expect(find.text('World fixed: ${s.finalScore!.round()}%'), findsOneWidget);
+    final scores = [...s.tierScores];
+    if (scores.length < s.tier) scores.add(s.finalScore!);
+    for (final (i, x) in scores.indexed) {
       expect(
         find.text('${seatName(i + 1)}: ${x.round()}% fixed'),
         findsOneWidget,
       );
     }
     expect(find.text('Deals that mattered'), findsOneWidget);
+    expect(
+      find.text('${weekLabel(1, 1)}: ${logText(deal, s, pack)}'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('an M1 save that ended promoted shows its ending', (
+    tester,
+  ) async {
+    final won = reduce(
+      atElection(generateCareer(content: pack, seed: 3), pack),
+      pack,
+      const PlayerAction.holdElection(),
+    );
+    // M1 ended a tier-1 win as `promoted`, with no tier scores.
+    final s = won.copyWith(
+      phase: WeekPhase.ended,
+      ending: Ending.promoted,
+      finalScore: won.tierScores.single,
+      tierScores: const [],
+    );
+    await tester.pumpWidget(harness(await _saved(s), const CareerScreen()));
+    await settle(tester);
+
+    final title = careerEndingTitle(s, pack)!;
+    expect(title, anyOf(EndingTitle.saint, EndingTitle.survivor));
+    expect(find.text(endingTitle(title)), findsOneWidget);
+    expect(find.text('The town re-elected you.'), findsOneWidget);
+    expect(find.text('World fixed: ${s.finalScore!.round()}%'), findsOneWidget);
+    expect(
+      find.text('${seatName(1)}: ${s.finalScore!.round()}% fixed'),
+      findsOneWidget,
+    );
+    expect(find.text('Back to the menu'), findsOneWidget);
+  });
+
+  test('closingWeekEntries finds what landed as a week closed', () {
+    // Tier 3's last week, with a hostile media owner and the rival digging.
+    var s = _atTier(3);
+    final weeks = pack.tunables.weeksFor(3);
+    final baron = s.characters.firstWhere((x) => x.role == 'media');
+    s = s.copyWith(
+      phase: WeekPhase.recap,
+      week: weeks,
+      characters: [
+        for (final x in s.characters)
+          x.id == baron.id ? x.copyWith(trust: -100) : x,
+      ],
+    );
+    final closed = reduce(s, pack, const PlayerAction.nextWeek());
+    final entries = closingWeekEntries(closed, weeks);
+    expect(entries.map((e) => e.kind), contains(LogKind.papersDrift));
+    expect(entries, [
+      for (final e in closed.log.skip(s.log.length))
+        if (e.kind == LogKind.papersDrift || e.kind == LogKind.rivalDug) e,
+    ]);
+    expect(closingWeekEntries(closed, weeks - 1), isEmpty);
+  });
+
+  testWidgets('election night shows what landed after the last recap', (
+    tester,
+  ) async {
+    var s = _atTier(2);
+    final weeks = pack.tunables.weeksFor(2);
+    s = s.copyWith(
+      phase: WeekPhase.recap,
+      week: weeks,
+      log: [
+        ...s.log,
+        LogEntry(
+          kind: LogKind.rivalDug,
+          week: weeks,
+          tier: 2,
+          characterId: s.rivalId,
+        ),
+      ],
+    );
+    s = reduce(s, pack, const PlayerAction.nextWeek());
+    expect(s.phase, WeekPhase.election);
+    await tester.pumpWidget(harness(await _saved(s), const CareerScreen()));
+    await settle(tester);
+
+    expect(find.text('Since the last recap'), findsOneWidget);
+    for (final e in closingWeekEntries(s, weeks)) {
+      expect(find.text('• ${logText(e, s, pack)}'), findsOneWidget);
+    }
   });
 
   testWidgets('recap shows whip defiance and the papers', (tester) async {

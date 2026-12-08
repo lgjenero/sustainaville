@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../game/dialogue_store.dart';
 import '../../sim/content/content.dart';
 import '../../sim/content/tunables.dart';
+import '../../sim/engine.dart' show closingWeekEntries;
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/actions.dart' show hostileBaronCount;
@@ -51,14 +52,14 @@ class RecapView extends StatelessWidget {
     ];
     // Weekly drift and the rival's digging land as a week closes, after its
     // recap: last week's show here.
-    bool sinceLast(LogEntry e) => e.tier == s.tier && e.week == s.week - 1;
+    final closing = closingWeekEntries(s, s.week - 1);
     final papers = [
-      for (final e in s.log)
-        if (e.kind == LogKind.papersDrift && sinceLast(e)) e,
+      for (final e in closing)
+        if (e.kind == LogKind.papersDrift) e,
     ];
     final rivalDug = [
-      for (final e in s.log)
-        if (e.kind == LogKind.rivalDug && sinceLast(e)) e,
+      for (final e in closing)
+        if (e.kind == LogKind.rivalDug) e,
     ];
     happened.insertAll(0, rivalDug);
     final hostile = hostileBaronCount(s, c);

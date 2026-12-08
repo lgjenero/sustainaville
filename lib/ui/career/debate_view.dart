@@ -17,7 +17,8 @@ import '../../sim/rng.dart';
 import '../../sim/rules/debate.dart';
 import '../../sim/rules/lines.dart';
 import 'greybox.dart';
-import 'meeting_view.dart' show HelpNotice, MicButton;
+import 'meeting_view.dart' show HelpNotice;
+import 'push_to_talk.dart';
 
 /// One hand-written debate line ([key], one of `debateKeys`) in its
 /// speaker's words: the moderator's or the rival's. The pick is fixed by
@@ -130,21 +131,24 @@ class DebateView extends ConsumerStatefulWidget {
   ConsumerState<DebateView> createState() => _DebateViewState();
 }
 
-class _DebateViewState extends ConsumerState<DebateView> {
+class _DebateViewState extends ConsumerState<DebateView>
+    with PushToTalk<DebateView> {
   final _text = TextEditingController();
-  late final Listen _listen;
+  final _textFocus = FocusNode();
+  late final AppLifecycleListener _lifecycle;
   MeetingTurn? _turn;
   bool _inFlight = false;
-  bool _holding = false;
   bool _distress = false;
 
   @override
   void initState() {
     super.initState();
-    _listen = ref.read(listenProvider.notifier);
+    // Hidden, the app stops the answer being heard.
+    _lifecycle = AppLifecycleListener(onHide: () => _turn?.cancel());
+    initPushToTalk();
     // The player may talk here: load the recogniser now if it may load
     // without asking (see Listen.prepare).
-    unawaited(_listen.prepare());
+    unawaited(talk.prepare());
     ref.listenManual(meetingTurnProvider, (_, next) {
       final turn = next.value;
       if (turn == null || identical(turn, _turn)) return;
@@ -158,10 +162,32 @@ class _DebateViewState extends ConsumerState<DebateView> {
 
   @override
   void dispose() {
-    if (_holding) unawaited(_listen.cancel());
+    // Leaving the debate drops whatever was being said.
+    dropListen();
+    _lifecycle.dispose();
     _turn?.cancel();
     _text.dispose();
+    _textFocus.dispose();
     super.dispose();
+  }
+
+  @override
+  TextEditingController get talkField => _text;
+
+  @override
+  FocusNode get talkFocus => _textFocus;
+
+  @override
+  List<String> get hotwords => hotwordsFor(widget.state, widget.content);
+
+  /// Any answer being heard by the model stops (barge-in).
+  @override
+  void beforeListen() => _turn?.cancel();
+
+  @override
+  void onTalkFailed(Object e, StackTrace s) {
+    log('Debate mic failed', error: e, stackTrace: s, name: 'DebateView');
+    _notice("That didn't go through. Try again, or pick an answer.");
   }
 
   void _notice(String text) {
@@ -195,30 +221,6 @@ class _DebateViewState extends ConsumerState<DebateView> {
     } finally {
       if (mounted) setState(() => _inFlight = false);
     }
-  }
-
-  Future<void> _micDown() async {
-    if (_holding || ref.read(listenProvider).listening) return;
-    final draft = _text.text;
-    _turn?.cancel();
-    setState(() => _holding = true);
-    final words = await _listen.listen(
-      hotwordsFor(widget.state, widget.content),
-    );
-    if (!mounted) return;
-    setState(() => _holding = false);
-    if (words != null) {
-      _text.text = words;
-      return;
-    }
-    _text.text = draft;
-    if (_listen.lastEnd == ListenEnd.nothingHeard) {
-      _notice("Didn't catch that");
-    }
-  }
-
-  void _micUp() {
-    if (_holding) unawaited(_listen.stop());
   }
 
   @override
@@ -297,17 +299,18 @@ class _DebateViewState extends ConsumerState<DebateView> {
                     child: TextField(
                       key: const ValueKey('debate-text'),
                       controller: _text,
+                      focusNode: _textFocus,
                       enabled: !_inFlight,
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _send(),
                       decoration: InputDecoration(
                         labelText: 'Answer the question',
-                        hintText: _holding ? 'Listening…' : 'Say something…',
+                        hintText: talkHint(listen),
                       ),
                     ),
                   ),
                   if (canListen)
-                    MicButton(held: _holding, onDown: _micDown, onUp: _micUp),
+                    MicButton(held: holding, onDown: micDown, onUp: micUp),
                   IconButton(
                     key: const ValueKey('debate-send'),
                     tooltip: 'Send',

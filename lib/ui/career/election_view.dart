@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../sim/content/content.dart';
+import '../../sim/engine.dart' show closingWeekEntries;
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/election.dart';
@@ -54,6 +55,15 @@ class ElectionView extends StatelessWidget {
               '${s.endorsements.length + (s.partyEndorsed ? 1 : 0)}',
             ),
             Text('Scandals: ${s.playerScandals.length}'),
+            if (closingWeekEntries(s, s.week) case final closing
+                when closing.isNotEmpty)
+              Section(
+                title: 'Since the last recap',
+                children: [
+                  for (final e in closing)
+                    LogLine(entry: e, state: s, content: content),
+                ],
+              ),
             if (s.tier >= 3) ...[
               if (partyTitle(content, s.playerPartyId) case final party?)
                 Text(

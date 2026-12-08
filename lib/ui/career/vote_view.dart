@@ -57,7 +57,7 @@ class VoteView extends StatelessWidget {
               ),
             ),
           Section(
-            title: 'Where the council stands',
+            title: 'Where the chamber stands',
             children: [VoteBoard(state: s, content: content)],
           ),
           Wrap(

@@ -1,51 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/dialogue/debate_menu.dart';
 import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
-import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/ending.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/ui/career/career_screen.dart';
-import 'package:sustainaville/dialogue/debate_menu.dart';
 import 'package:sustainaville/ui/career/election_view.dart';
 import 'package:sustainaville/ui/career/greybox.dart';
 import 'package:sustainaville/ui/career/vote_view.dart';
 import 'package:sustainaville/ui/screens/menu/widgets/menu_content.dart';
 
 import '../helpers/career_helpers.dart';
-
-/// The answer the scripted career gives every debate question.
-const _debateAnswer = DebateMove.promise;
-
-/// The scripted player of the three-tier flow, as the sim sees it: straight
-/// to the vote each week, votes yes, answers every debate question with
-/// [_debateAnswer]; every other phase has one way on. The UI script below
-/// taps exactly these.
-PlayerAction _scripted(CareerState s) => switch (s.phase) {
-  WeekPhase.actions => const PlayerAction.toVote(),
-  WeekPhase.vote => const PlayerAction.castVote(true),
-  WeekPhase.debate => const PlayerAction.debate(_debateAnswer),
-  _ => legalActions(s, pack).single,
-};
-
-CareerState _playOut(CareerState s) {
-  while (s.phase != WeekPhase.ended) {
-    s = reduce(s, pack, _scripted(s));
-  }
-  return s;
-}
-
-/// The first fixture seed whose scripted career completes all three tiers.
-int _completingSeed() {
-  for (var seed = 1; ; seed++) {
-    if (_playOut(generateCareer(content: pack, seed: seed)).ending ==
-        Ending.completed) {
-      return seed;
-    }
-  }
-}
+import '../helpers/scripted_career.dart';
 
 void main() {
   testWidgets('new career shows the briefing', (tester) async {
@@ -227,8 +196,8 @@ void main() {
   testWidgets('career_flow plays a scripted 3-tier career to completed', (
     tester,
   ) async {
-    final seed = _completingSeed();
-    final ended = _playOut(generateCareer(content: pack, seed: seed));
+    final seed = completingSeed();
+    final ended = playScripted(generateCareer(content: pack, seed: seed));
     final (store, _) = await savedCareer(const [], seed: seed);
     await tester.pumpWidget(harness(store, const CareerScreen()));
     await settle(tester);
@@ -258,9 +227,12 @@ void main() {
         await tapVisible(tester, find.text('Next week'));
       } else if (has('On to election night')) {
         await tapVisible(tester, find.text('On to election night'));
-      } else if (has(debateMoveLabel(_debateAnswer))) {
+      } else if (has(debateMoveLabel(scriptedDebateAnswer))) {
         debated++;
-        await tapVisible(tester, find.text(debateMoveLabel(_debateAnswer)));
+        await tapVisible(
+          tester,
+          find.text(debateMoveLabel(scriptedDebateAnswer)),
+        );
       } else if (has('Count the votes')) {
         await tapVisible(tester, find.text('Count the votes'));
         await tester.pump(ElectionResultView.countUp);
@@ -287,7 +259,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text('Career score: ${ended.finalScore!.round()}'),
+      find.text('World fixed: ${ended.finalScore!.round()}%'),
       findsOneWidget,
     );
   });

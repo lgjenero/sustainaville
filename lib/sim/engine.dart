@@ -248,6 +248,18 @@ CareerState _nextWeek(CareerState s, ContentPack c) {
   );
 }
 
+/// What happened as [week] of the current tier closed, after its recap:
+/// the papers' drift and the rival's digging (logged by `nextWeek`), in log
+/// order. After the last week they come before the election (or the
+/// debate), so no recap shows them.
+List<LogEntry> closingWeekEntries(CareerState s, int week) => [
+  for (final e in s.log)
+    if (e.tier == s.tier &&
+        e.week == week &&
+        (e.kind == LogKind.papersDrift || e.kind == LogKind.rivalDug))
+      e,
+];
+
 /// Each hostile media baron drags opinion once a week.
 CareerState _papersDrift(CareerState s, ContentPack c) {
   final amount =
