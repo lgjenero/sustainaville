@@ -271,6 +271,7 @@ const _$LogKindEnumMap = {
   LogKind.rivalDug: 'rivalDug',
   LogKind.drafted: 'drafted',
   LogKind.defiedWhip: 'defiedWhip',
+  LogKind.papersDrift: 'papersDrift',
 };
 
 _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(

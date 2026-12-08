@@ -99,9 +99,22 @@ CareerState fundraise(CareerState s, ContentPack c, String donorId) {
 int campaignGain(CareerState s, ContentPack c, String campaignId) {
   final camp = c.campaign(campaignId);
   final uses = s.campaignUses[campaignId] ?? 0;
-  return (camp.opinionDelta * pow(c.tunables.campaignRepeatDecay, uses))
+  final boost = hasFriendlyBaron(s, c) ? c.tunables.mediaCampaignBoost : 1.0;
+  return (camp.opinionDelta * pow(c.tunables.campaignRepeatDecay, uses) * boost)
       .round();
 }
+
+/// Media barons still in the chamber.
+Iterable<SimCharacter> _barons(CareerState s) =>
+    s.characters.where((x) => x.role == 'media');
+
+/// Some media baron trusts the player at least `mediaFriendlyTrust`.
+bool hasFriendlyBaron(CareerState s, ContentPack c) =>
+    _barons(s).any((x) => x.trust >= c.tunables.mediaFriendlyTrust);
+
+/// How many barons trust the player at most -`mediaFriendlyTrust`.
+int hostileBaronCount(CareerState s, ContentPack c) =>
+    _barons(s).where((x) => x.trust <= -c.tunables.mediaFriendlyTrust).length;
 
 /// Spends money on a campaign. Each earlier run of the same campaign this
 /// career scales its opinion gain by `campaignRepeatDecay`. Does not charge
@@ -118,6 +131,9 @@ CareerState goPublic(CareerState s, ContentPack c, String campaignId) {
   }
   if (s.resources.money < camp.cost) {
     throw ArgumentError.value(campaignId, 'campaignId', 'not enough money');
+  }
+  if (camp.tv && !hasFriendlyBaron(s, c)) {
+    throw ArgumentError.value(campaignId, 'campaignId', 'no friendly baron');
   }
   final uses = s.campaignUses[campaignId] ?? 0;
   final opinion = s.resources.publicOpinion;

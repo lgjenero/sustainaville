@@ -116,6 +116,17 @@ List<String> validateContent(ContentPack p) {
         'Archetype "${a.id}" fear "whip" is for tier-3 archetypes only',
       );
     }
+    // A baron has no bill to edit: no clause prices.
+    if (a.role == 'media') {
+      for (final price in a.prices) {
+        if (price.kind == 'cutClauseTag' || price.kind == 'addClauseTag') {
+          problems.add(
+            'Archetype "${a.id}" is media and cannot have a ${price.kind} '
+            'price',
+          );
+        }
+      }
+    }
     for (final price in a.prices) {
       oneOf('Archetype "${a.id}" price kind', price.kind, {
         'cutClauseTag',

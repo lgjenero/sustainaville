@@ -90,6 +90,32 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
     ];
   }
   final secret = canLeak(s, ch);
+  // A media baron has no vote and no bill: no clause edits, no endorsement.
+  if (ch.role == 'media') {
+    return [
+      const Move.appeal(),
+      const Move.rapport(),
+      const Move.probe(),
+      if (ch.price.kind == 'rider' &&
+          ch.price.riderClauseId != null &&
+          !bill.riderClauseIds.contains(ch.price.riderClauseId) &&
+          s.resources.money >= c.clause(ch.price.riderClauseId!).budgetCost)
+        Move.offerRider(ch.price.riderClauseId!),
+      for (final iou in s.ious)
+        if (!iou.calledIn &&
+            iou.creditorId == 'player' &&
+            iou.debtorId == ch.id)
+          Move.callInFavour(iou.id),
+      const Move.promiseFavour(),
+      for (final size in const ['small', 'large'])
+        if (s.resources.money >= _moneyAmount(c, size)) Move.offerMoney(size),
+      if (secret) const Move.threaten(),
+      if (secret && !(s.knowledge[ch.id]?.secretBuried ?? false))
+        const Move.offerToBury(),
+      const Move.leave(),
+      const Move.outOfLine(),
+    ];
+  }
   final buried = s.knowledge[ch.id]?.secretBuried ?? false;
   return [
     const Move.appeal(),
@@ -186,6 +212,7 @@ bool _isBad(String key) => const {
     }
     bill = bill.copyWith(leanShift: shifts);
   }
+
   void met() => bill = bill.copyWith(priceMetFor: {...bill.priceMetFor, ch.id});
   void addEvidence(LogKind kind, int severity, {bool leaked = false}) =>
       evidence = [

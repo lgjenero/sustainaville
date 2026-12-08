@@ -58,7 +58,9 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
           for (final d in c.donorsFor(s.tier))
             if (!s.donorsTapped.contains(d.id)) PlayerAction.fundraise(d.id),
           for (final camp in c.campaignsFor(s.tier))
-            if (s.resources.money >= camp.cost) PlayerAction.goPublic(camp.id),
+            if (s.resources.money >= camp.cost &&
+                (!camp.tv || actions.hasFriendlyBaron(s, c)))
+              PlayerAction.goPublic(camp.id),
           if (canDraft(s, c)) const PlayerAction.draft([]),
           if (s.tier >= 2)
             for (final ch in _digTargets(s)) ...[
@@ -229,6 +231,7 @@ CareerState _castVote(CareerState s, ContentPack c, bool yes) {
 
 CareerState _nextWeek(CareerState s, ContentPack c) {
   s = rivalDigRoll(s, c);
+  s = _papersDrift(s, c);
   if (s.week >= c.tunables.weeksFor(s.tier)) {
     return s.copyWith(phase: WeekPhase.election);
   }
@@ -238,6 +241,27 @@ CareerState _nextWeek(CareerState s, ContentPack c) {
     currentBill: null,
     crisisTag: null,
     currentEventId: null,
+  );
+}
+
+/// Each hostile media baron drags opinion once a week.
+CareerState _papersDrift(CareerState s, ContentPack c) {
+  final amount =
+      actions.hostileBaronCount(s, c) * c.tunables.mediaHostileOpinion;
+  if (amount == 0) return s;
+  final opinion = s.resources.publicOpinion;
+  final after = (opinion + amount).clamp(0, 100);
+  return s.copyWith(
+    resources: s.resources.copyWith(publicOpinion: after),
+    log: [
+      ...s.log,
+      LogEntry(
+        kind: LogKind.papersDrift,
+        week: s.week,
+        tier: s.tier,
+        data: {'amount': after - opinion},
+      ),
+    ],
   );
 }
 

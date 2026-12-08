@@ -1,0 +1,171 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/sim/content/content.dart';
+import 'package:sustainaville/sim/content/tunables.dart';
+import 'package:sustainaville/sim/content/validate.dart';
+import 'package:sustainaville/sim/engine.dart';
+import 'package:sustainaville/sim/model/action.dart';
+import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
+import 'package:sustainaville/sim/rules/actions.dart';
+import 'package:sustainaville/sim/rules/run_generator.dart';
+
+import 'fixture.dart';
+
+void main() {
+  final pack = loadFixturePack();
+  final t = pack.tunables;
+
+  CareerState climb(CareerState s) {
+    s = reduce(
+      s.copyWith(
+        phase: WeekPhase.election,
+        week: t.weeksFor(s.tier),
+        resources: s.resources.copyWith(publicOpinion: 100),
+      ),
+      pack,
+      const PlayerAction.holdElection(),
+    );
+    return reduce(s, pack, const PlayerAction.promote());
+  }
+
+  /// A tier-3 career at week 1's action phase with one baron of [trust].
+  CareerState atTier3({int trust = 0, int opinion = 50, int money = 20}) {
+    var s = climb(climb(generateCareer(content: pack, seed: 3)));
+    s = reduce(s, pack, const PlayerAction.startWeek());
+    return s.copyWith(
+      resources: s.resources.copyWith(publicOpinion: opinion, money: money),
+      characters: [
+        for (final c in s.characters)
+          c.role == 'media' ? c.copyWith(trust: trust) : c,
+      ],
+    );
+  }
+
+  ContentPack withTv() => pack.copyWith(
+    campaigns: [
+      ...pack.campaigns,
+      const CampaignDef(
+        id: 'tv_spot',
+        title: 'TV spot',
+        cost: 2,
+        tiers: [3],
+        opinionDelta: 4,
+        tv: true,
+      ),
+    ],
+  );
+
+  bool hasGoPublic(CareerState s, ContentPack c, String id) =>
+      legalActions(s, c).any((a) => a is GoPublic && a.campaignId == id);
+
+  test('a friendly baron boosts campaigns', () {
+    final friendly = atTier3(trust: t.mediaFriendlyTrust);
+    final cool = atTier3(trust: t.mediaFriendlyTrust - 1);
+    const id = 'town_hall_t3';
+    final base = campaignGain(cool, pack, id);
+    expect(base, 3);
+    expect(
+      campaignGain(friendly, pack, id),
+      (3 * t.mediaCampaignBoost).round(),
+    );
+    final n = reduce(friendly, pack, const PlayerAction.goPublic(id));
+    expect(
+      n.resources.publicOpinion,
+      friendly.resources.publicOpinion + campaignGain(friendly, pack, id),
+    );
+  });
+
+  test('TV needs a friendly baron', () {
+    final c = withTv();
+    expect(hasGoPublic(atTier3(trust: 0), c, 'tv_spot'), isFalse);
+    expect(hasGoPublic(atTier3(trust: -50), c, 'tv_spot'), isFalse);
+    final friendly = atTier3(trust: t.mediaFriendlyTrust);
+    expect(hasGoPublic(friendly, c, 'tv_spot'), isTrue);
+    expect(hasGoPublic(friendly, c, 'town_hall_t3'), isTrue);
+    expect(
+      () => reduce(atTier3(), c, const PlayerAction.goPublic('tv_spot')),
+      throwsA(anything),
+    );
+  });
+
+  test('a hostile baron drags opinion weekly', () {
+    final s = atTier3(trust: -t.mediaFriendlyTrust)
+        .copyWith(phase: WeekPhase.actions);
+    final n = reduce(
+      s.copyWith(phase: WeekPhase.recap),
+      pack,
+      const PlayerAction.nextWeek(),
+    );
+    expect(
+      n.resources.publicOpinion,
+      s.resources.publicOpinion + t.mediaHostileOpinion,
+    );
+    expect(n.log.last.kind, LogKind.papersDrift);
+    expect(n.log.last.data['amount'], t.mediaHostileOpinion);
+    // A merely cool baron does not.
+    final calm = atTier3(trust: -t.mediaFriendlyTrust + 1);
+    final m = reduce(
+      calm.copyWith(phase: WeekPhase.recap),
+      pack,
+      const PlayerAction.nextWeek(),
+    );
+    expect(m.resources.publicOpinion, calm.resources.publicOpinion);
+    expect(m.log.any((e) => e.kind == LogKind.papersDrift), isFalse);
+  });
+
+  test('barons only at tier 3', () {
+    final s = atTier3();
+    final baron = s.characters.firstWhere((c) => c.role == 'media');
+    expect(legalActions(s, pack), contains(PlayerAction.meet(baron.id)));
+    final low = s.copyWith(tier: 2);
+    expect(
+      legalActions(low, pack),
+      isNot(contains(PlayerAction.meet(baron.id))),
+    );
+    // Tier 1 and 2 pools hold no baron.
+    for (final tier in [1, 2]) {
+      var c = generateCareer(content: pack, seed: 3);
+      if (tier == 2) c = climb(c);
+      expect(c.characters.where((x) => x.role == 'media'), isEmpty);
+    }
+  });
+
+  test('a baron meeting has no clause edits or support asks', () {
+    var s = atTier3();
+    final baron = s.characters.firstWhere((c) => c.role == 'media');
+    s = reduce(s, pack, PlayerAction.meet(baron.id));
+    final moves = [for (final a in legalActions(s, pack)) (a as MakeMove).move];
+    expect(moves, contains(const Move.rapport()));
+    for (final m in moves) {
+      expect(
+        m is MoveCutClause ||
+            m is MoveAddClause ||
+            m is MoveAskSupport ||
+            m is MoveFeedDirt ||
+            m is MovePayJournalist,
+        isFalse,
+        reason: '$m',
+      );
+    }
+  });
+
+  test('a media archetype cannot ask for clause prices', () {
+    for (final kind in ['cutClauseTag', 'addClauseTag']) {
+      final bad = pack.copyWith(
+        archetypes: [
+          for (final a in pack.archetypes)
+            a.role == 'media'
+                ? a.copyWith(
+                    prices: [PriceDef(kind: kind, tag: 'jobs')],
+                  )
+                : a,
+        ],
+      );
+      expect(
+        validateContent(bad).join('\n'),
+        contains('is media and cannot have a $kind price'),
+      );
+    }
+    expect(validateContent(pack), isEmpty);
+  });
+}

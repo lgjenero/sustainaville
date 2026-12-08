@@ -74,6 +74,7 @@ const logKindNames = [
   'rivalDug',
   'drafted',
   'defiedWhip',
+  'papersDrift',
 ];
 
 @freezed
@@ -242,6 +243,8 @@ abstract class CampaignDef with _$CampaignDef {
     @Default([1]) List<int> tiers,
     @Default(0) int opinionDelta,
     @Default(0) int billSupportDelta,
+    // A TV campaign is legal only while a media baron is friendly.
+    @Default(false) bool tv,
   }) = _CampaignDef;
 
   factory CampaignDef.fromJson(Map<String, dynamic> json) =>

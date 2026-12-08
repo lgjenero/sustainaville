@@ -265,6 +265,7 @@ _CampaignDef _$CampaignDefFromJson(Map<String, dynamic> json) => _CampaignDef(
       const [1],
   opinionDelta: (json['opinionDelta'] as num?)?.toInt() ?? 0,
   billSupportDelta: (json['billSupportDelta'] as num?)?.toInt() ?? 0,
+  tv: json['tv'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$CampaignDefToJson(_CampaignDef instance) =>
@@ -275,6 +276,7 @@ Map<String, dynamic> _$CampaignDefToJson(_CampaignDef instance) =>
       'tiers': instance.tiers,
       'opinionDelta': instance.opinionDelta,
       'billSupportDelta': instance.billSupportDelta,
+      'tv': instance.tv,
     };
 
 _SecretDef _$SecretDefFromJson(Map<String, dynamic> json) => _SecretDef(

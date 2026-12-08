@@ -2458,7 +2458,7 @@ as String?,
 /// @nodoc
 mixin _$CampaignDef {
 
- String get id; String get title; int get cost; List<int> get tiers; int get opinionDelta; int get billSupportDelta;
+ String get id; String get title; int get cost; List<int> get tiers; int get opinionDelta; int get billSupportDelta; bool get tv;
 /// Create a copy of CampaignDef
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2472,20 +2472,20 @@ $CampaignDefCopyWith<CampaignDef> get copyWith => _$CampaignDefCopyWithImpl<Camp
 @override
 bool operator ==(Object other) {
   final _this = this as CampaignDef;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CampaignDef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.cost, _this.cost) || other.cost == _this.cost)&&const DeepCollectionEquality().equals(other.tiers, _this.tiers)&&(identical(other.opinionDelta, _this.opinionDelta) || other.opinionDelta == _this.opinionDelta)&&(identical(other.billSupportDelta, _this.billSupportDelta) || other.billSupportDelta == _this.billSupportDelta));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CampaignDef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.cost, _this.cost) || other.cost == _this.cost)&&const DeepCollectionEquality().equals(other.tiers, _this.tiers)&&(identical(other.opinionDelta, _this.opinionDelta) || other.opinionDelta == _this.opinionDelta)&&(identical(other.billSupportDelta, _this.billSupportDelta) || other.billSupportDelta == _this.billSupportDelta)&&(identical(other.tv, _this.tv) || other.tv == _this.tv));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CampaignDef;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.cost,const DeepCollectionEquality().hash(_this.tiers),_this.opinionDelta,_this.billSupportDelta);
+  return Object.hash(runtimeType,_this.id,_this.title,_this.cost,const DeepCollectionEquality().hash(_this.tiers),_this.opinionDelta,_this.billSupportDelta,_this.tv);
 }
 
 @override
 String toString() {
   final _this = this as CampaignDef;
-  return 'CampaignDef(id: ${_this.id}, title: ${_this.title}, cost: ${_this.cost}, tiers: ${_this.tiers}, opinionDelta: ${_this.opinionDelta}, billSupportDelta: ${_this.billSupportDelta})';
+  return 'CampaignDef(id: ${_this.id}, title: ${_this.title}, cost: ${_this.cost}, tiers: ${_this.tiers}, opinionDelta: ${_this.opinionDelta}, billSupportDelta: ${_this.billSupportDelta}, tv: ${_this.tv})';
 }
 
 
@@ -2496,7 +2496,7 @@ abstract mixin class $CampaignDefCopyWith<$Res>  {
   factory $CampaignDefCopyWith(CampaignDef value, $Res Function(CampaignDef) _then) = _$CampaignDefCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, int cost, List<int> tiers, int opinionDelta, int billSupportDelta
+ String id, String title, int cost, List<int> tiers, int opinionDelta, int billSupportDelta, bool tv
 });
 
 
@@ -2513,7 +2513,7 @@ class _$CampaignDefCopyWithImpl<$Res>
 
 /// Create a copy of CampaignDef
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? cost = null,Object? tiers = null,Object? opinionDelta = null,Object? billSupportDelta = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? cost = null,Object? tiers = null,Object? opinionDelta = null,Object? billSupportDelta = null,Object? tv = null,}) {
   return _then(CampaignDef(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -2521,7 +2521,8 @@ as String,cost: null == cost ? _self.cost : cost // ignore: cast_nullable_to_non
 as int,tiers: null == tiers ? _self.tiers : tiers // ignore: cast_nullable_to_non_nullable
 as List<int>,opinionDelta: null == opinionDelta ? _self.opinionDelta : opinionDelta // ignore: cast_nullable_to_non_nullable
 as int,billSupportDelta: null == billSupportDelta ? _self.billSupportDelta : billSupportDelta // ignore: cast_nullable_to_non_nullable
-as int,
+as int,tv: null == tv ? _self.tv : tv // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -2606,10 +2607,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  int cost,  List<int> tiers,  int opinionDelta,  int billSupportDelta)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  int cost,  List<int> tiers,  int opinionDelta,  int billSupportDelta,  bool tv)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CampaignDef() when $default != null:
-return $default(_that.id,_that.title,_that.cost,_that.tiers,_that.opinionDelta,_that.billSupportDelta);case _:
+return $default(_that.id,_that.title,_that.cost,_that.tiers,_that.opinionDelta,_that.billSupportDelta,_that.tv);case _:
   return orElse();
 
 }
@@ -2627,10 +2628,10 @@ return $default(_that.id,_that.title,_that.cost,_that.tiers,_that.opinionDelta,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  int cost,  List<int> tiers,  int opinionDelta,  int billSupportDelta)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  int cost,  List<int> tiers,  int opinionDelta,  int billSupportDelta,  bool tv)  $default,) {final _that = this;
 switch (_that) {
 case _CampaignDef():
-return $default(_that.id,_that.title,_that.cost,_that.tiers,_that.opinionDelta,_that.billSupportDelta);case _:
+return $default(_that.id,_that.title,_that.cost,_that.tiers,_that.opinionDelta,_that.billSupportDelta,_that.tv);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2647,10 +2648,10 @@ return $default(_that.id,_that.title,_that.cost,_that.tiers,_that.opinionDelta,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  int cost,  List<int> tiers,  int opinionDelta,  int billSupportDelta)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  int cost,  List<int> tiers,  int opinionDelta,  int billSupportDelta,  bool tv)?  $default,) {final _that = this;
 switch (_that) {
 case _CampaignDef() when $default != null:
-return $default(_that.id,_that.title,_that.cost,_that.tiers,_that.opinionDelta,_that.billSupportDelta);case _:
+return $default(_that.id,_that.title,_that.cost,_that.tiers,_that.opinionDelta,_that.billSupportDelta,_that.tv);case _:
   return null;
 
 }
@@ -2662,7 +2663,7 @@ return $default(_that.id,_that.title,_that.cost,_that.tiers,_that.opinionDelta,_
 @JsonSerializable()
 
 class _CampaignDef implements CampaignDef {
-  const _CampaignDef({required this.id, required this.title, required this.cost,  List<int> tiers = const [1], this.opinionDelta = 0, this.billSupportDelta = 0}): _tiers = tiers;
+  const _CampaignDef({required this.id, required this.title, required this.cost,  List<int> tiers = const [1], this.opinionDelta = 0, this.billSupportDelta = 0, this.tv = false}): _tiers = tiers;
   factory _CampaignDef.fromJson(Map<String, dynamic> json) => _$CampaignDefFromJson(json);
 
 @override final  String id;
@@ -2677,6 +2678,7 @@ class _CampaignDef implements CampaignDef {
 
 @override@JsonKey() final  int opinionDelta;
 @override@JsonKey() final  int billSupportDelta;
+@override@JsonKey() final  bool tv;
 
 /// Create a copy of CampaignDef
 /// with the given fields replaced by the non-null parameter values.
@@ -2691,18 +2693,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CampaignDef&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.cost, cost) || other.cost == cost)&&const DeepCollectionEquality().equals(other.tiers, _tiers)&&(identical(other.opinionDelta, opinionDelta) || other.opinionDelta == opinionDelta)&&(identical(other.billSupportDelta, billSupportDelta) || other.billSupportDelta == billSupportDelta));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CampaignDef&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.cost, cost) || other.cost == cost)&&const DeepCollectionEquality().equals(other.tiers, _tiers)&&(identical(other.opinionDelta, opinionDelta) || other.opinionDelta == opinionDelta)&&(identical(other.billSupportDelta, billSupportDelta) || other.billSupportDelta == billSupportDelta)&&(identical(other.tv, tv) || other.tv == tv));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,cost,const DeepCollectionEquality().hash(_tiers),opinionDelta,billSupportDelta);
+    return Object.hash(runtimeType,id,title,cost,const DeepCollectionEquality().hash(_tiers),opinionDelta,billSupportDelta,tv);
 }
 
 @override
 String toString() {
-    return 'CampaignDef(id: $id, title: $title, cost: $cost, tiers: $tiers, opinionDelta: $opinionDelta, billSupportDelta: $billSupportDelta)';
+    return 'CampaignDef(id: $id, title: $title, cost: $cost, tiers: $tiers, opinionDelta: $opinionDelta, billSupportDelta: $billSupportDelta, tv: $tv)';
 }
 
 
@@ -2713,7 +2715,7 @@ abstract mixin class _$CampaignDefCopyWith<$Res> implements $CampaignDefCopyWith
   factory _$CampaignDefCopyWith(_CampaignDef value, $Res Function(_CampaignDef) _then) = __$CampaignDefCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, int cost, List<int> tiers, int opinionDelta, int billSupportDelta
+ String id, String title, int cost, List<int> tiers, int opinionDelta, int billSupportDelta, bool tv
 });
 
 
@@ -2730,7 +2732,7 @@ class __$CampaignDefCopyWithImpl<$Res>
 
 /// Create a copy of CampaignDef
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? cost = null,Object? tiers = null,Object? opinionDelta = null,Object? billSupportDelta = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? cost = null,Object? tiers = null,Object? opinionDelta = null,Object? billSupportDelta = null,Object? tv = null,}) {
   return _then(_CampaignDef(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -2738,7 +2740,8 @@ as String,cost: null == cost ? _self.cost : cost // ignore: cast_nullable_to_non
 as int,tiers: null == tiers ? _self._tiers : tiers // ignore: cast_nullable_to_non_nullable
 as List<int>,opinionDelta: null == opinionDelta ? _self.opinionDelta : opinionDelta // ignore: cast_nullable_to_non_nullable
 as int,billSupportDelta: null == billSupportDelta ? _self.billSupportDelta : billSupportDelta // ignore: cast_nullable_to_non_nullable
-as int,
+as int,tv: null == tv ? _self.tv : tv // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
