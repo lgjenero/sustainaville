@@ -1,11 +1,17 @@
 import '../content/content.dart';
 import '../model/career.dart';
 
-/// Ids of Codex entries whose trigger `LogKind` appears in the career log.
+/// Ids of Codex entries whose trigger `LogKind` appears in the career log;
+/// an entry with a `triggerClauseId` needs a log entry about that clause.
 List<String> unlockCodex(CareerState s, ContentPack c) {
-  final seen = {for (final e in s.log) e.kind.name};
+  bool seen(CodexEntry entry) => s.log.any(
+    (e) =>
+        e.kind.name == entry.trigger &&
+        (entry.triggerClauseId == null ||
+            e.data['clauseId'] == entry.triggerClauseId),
+  );
   return [
     for (final entry in c.codex)
-      if (seen.contains(entry.trigger)) entry.id,
+      if (seen(entry)) entry.id,
   ];
 }

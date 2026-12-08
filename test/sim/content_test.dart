@@ -697,6 +697,27 @@ void main() {
     expect(check(onlyTier2), isNot(contains('has no tier-2 donor')));
   });
 
+  test('validator rejects a codex trigger clause that does not exist', () {
+    final p = _pack();
+    final entry = p.codex.first;
+    String check(String clauseId) => validateContent(
+      p.copyWith(
+        codex: [
+          entry.copyWith(trigger: 'clauseCut', triggerClauseId: clauseId),
+          ...p.codex.skip(1),
+        ],
+      ),
+    ).join('\n');
+    expect(
+      check('no_such_clause'),
+      contains(
+        'Codex entry "${entry.id}" triggers on unknown clause '
+        '"no_such_clause"',
+      ),
+    );
+    expect(check(p.clauses.first.id), isNot(contains('triggers on unknown')));
+  });
+
   test('validator rejects a rider price from another tier', () {
     final p = _pack();
     final a3 = p

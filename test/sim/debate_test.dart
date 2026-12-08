@@ -61,9 +61,15 @@ void main() {
     );
     for (var i = 0; i < t.debateQuestions; i++) {
       expect(s.phase, WeekPhase.debate);
+      expect(s.log.where((e) => e.kind == LogKind.debateHeld), isEmpty);
       s = reduce(s, pack, const PlayerAction.debate(DebateMove.evade));
     }
     expect(s.phase, WeekPhase.election);
+    // The last answer records the debate, once, against the rival.
+    final held = s.log.where((e) => e.kind == LogKind.debateHeld).toList();
+    expect(held, hasLength(1));
+    expect(held.single.tier, 3);
+    expect(held.single.characterId, s.rivalId);
     expect(s.debate!.turns, hasLength(t.debateQuestions));
     expect(s.debate!.turns.map((x) => x.questionId), s.debate!.questionIds);
     for (final turn in s.debate!.turns) {

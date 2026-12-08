@@ -361,6 +361,7 @@ _CodexEntry _$CodexEntryFromJson(Map<String, dynamic> json) => _CodexEntry(
   body: json['body'] as String,
   sources: (json['sources'] as List<dynamic>).map((e) => e as String).toList(),
   trigger: json['trigger'] as String,
+  triggerClauseId: json['triggerClauseId'] as String?,
   reviewed: json['reviewed'] as bool? ?? false,
 );
 
@@ -371,6 +372,7 @@ Map<String, dynamic> _$CodexEntryToJson(_CodexEntry instance) =>
       'body': instance.body,
       'sources': instance.sources,
       'trigger': instance.trigger,
+      'triggerClauseId': instance.triggerClauseId,
       'reviewed': instance.reviewed,
     };
 

@@ -272,6 +272,7 @@ const _$LogKindEnumMap = {
   LogKind.drafted: 'drafted',
   LogKind.defiedWhip: 'defiedWhip',
   LogKind.papersDrift: 'papersDrift',
+  LogKind.debateHeld: 'debateHeld',
 };
 
 _DebateTurn _$DebateTurnFromJson(Map<String, dynamic> json) => _DebateTurn(

@@ -95,6 +95,7 @@ const logKindNames = [
   'drafted',
   'defiedWhip',
   'papersDrift',
+  'debateHeld',
 ];
 
 /// The one tag vocabulary shared by agendas, clause tags, price tags, donor
@@ -346,13 +347,16 @@ abstract class DebateQuestion with _$DebateQuestion {
 
 @freezed
 abstract class CodexEntry with _$CodexEntry {
-  /// [trigger] is a `LogKind` name (see [logKindNames]).
+  /// [trigger] is a `LogKind` name (see [logKindNames]). With
+  /// [triggerClauseId] set, only a log entry about that clause (its
+  /// `data['clauseId']`) unlocks it.
   const factory CodexEntry({
     required String id,
     required String title,
     required String body,
     required List<String> sources,
     required String trigger,
+    String? triggerClauseId,
     @Default(false) bool reviewed,
   }) = _CodexEntry;
 

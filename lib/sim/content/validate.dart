@@ -226,6 +226,12 @@ List<String> validateContent(ContentPack p) {
     if (!logKindNames.contains(c.trigger)) {
       problems.add('Codex entry "${c.id}" has unknown trigger "${c.trigger}"');
     }
+    final clauseId = c.triggerClauseId;
+    if (clauseId != null && !clauseById.containsKey(clauseId)) {
+      problems.add(
+        'Codex entry "${c.id}" triggers on unknown clause "$clauseId"',
+      );
+    }
   }
 
   for (final f in p.factions) {

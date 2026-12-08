@@ -35,7 +35,7 @@ CareerState startDebate(CareerState s, ContentPack c) {
 }
 
 /// Answers the current question with [move]; after the last question the
-/// phase is `election`.
+/// phase is `election` and the log records `debateHeld`.
 CareerState answerDebate(CareerState s, ContentPack c, DebateMove move) {
   final d = s.debate!;
   final question = c.debate.firstWhere((q) => q.id == d.questionIds[d.index]);
@@ -51,11 +51,20 @@ CareerState answerDebate(CareerState s, ContentPack c, DebateMove move) {
     meter: (d.meter + delta).clamp(-100, 100),
     turns: [...d.turns, turn],
   );
+  final done = next.index >= next.questionIds.length;
   return s.copyWith(
     debate: next,
-    phase: next.index >= next.questionIds.length
-        ? WeekPhase.election
-        : WeekPhase.debate,
+    phase: done ? WeekPhase.election : WeekPhase.debate,
+    log: [
+      ...s.log,
+      if (done)
+        LogEntry(
+          kind: LogKind.debateHeld,
+          week: s.week,
+          tier: s.tier,
+          characterId: s.rivalId,
+        ),
+    ],
   );
 }
 

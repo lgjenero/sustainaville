@@ -3895,7 +3895,7 @@ as List<int>,
 /// @nodoc
 mixin _$CodexEntry {
 
- String get id; String get title; String get body; List<String> get sources; String get trigger; bool get reviewed;
+ String get id; String get title; String get body; List<String> get sources; String get trigger; String? get triggerClauseId; bool get reviewed;
 /// Create a copy of CodexEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3909,20 +3909,20 @@ $CodexEntryCopyWith<CodexEntry> get copyWith => _$CodexEntryCopyWithImpl<CodexEn
 @override
 bool operator ==(Object other) {
   final _this = this as CodexEntry;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CodexEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.body, _this.body) || other.body == _this.body)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&(identical(other.trigger, _this.trigger) || other.trigger == _this.trigger)&&(identical(other.reviewed, _this.reviewed) || other.reviewed == _this.reviewed));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CodexEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.body, _this.body) || other.body == _this.body)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&(identical(other.trigger, _this.trigger) || other.trigger == _this.trigger)&&(identical(other.triggerClauseId, _this.triggerClauseId) || other.triggerClauseId == _this.triggerClauseId)&&(identical(other.reviewed, _this.reviewed) || other.reviewed == _this.reviewed));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CodexEntry;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.body,const DeepCollectionEquality().hash(_this.sources),_this.trigger,_this.reviewed);
+  return Object.hash(runtimeType,_this.id,_this.title,_this.body,const DeepCollectionEquality().hash(_this.sources),_this.trigger,_this.triggerClauseId,_this.reviewed);
 }
 
 @override
 String toString() {
   final _this = this as CodexEntry;
-  return 'CodexEntry(id: ${_this.id}, title: ${_this.title}, body: ${_this.body}, sources: ${_this.sources}, trigger: ${_this.trigger}, reviewed: ${_this.reviewed})';
+  return 'CodexEntry(id: ${_this.id}, title: ${_this.title}, body: ${_this.body}, sources: ${_this.sources}, trigger: ${_this.trigger}, triggerClauseId: ${_this.triggerClauseId}, reviewed: ${_this.reviewed})';
 }
 
 
@@ -3933,7 +3933,7 @@ abstract mixin class $CodexEntryCopyWith<$Res>  {
   factory $CodexEntryCopyWith(CodexEntry value, $Res Function(CodexEntry) _then) = _$CodexEntryCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String body, List<String> sources, String trigger, bool reviewed
+ String id, String title, String body, List<String> sources, String trigger, String? triggerClauseId, bool reviewed
 });
 
 
@@ -3950,14 +3950,15 @@ class _$CodexEntryCopyWithImpl<$Res>
 
 /// Create a copy of CodexEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? body = null,Object? sources = null,Object? trigger = null,Object? reviewed = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? body = null,Object? sources = null,Object? trigger = null,Object? triggerClauseId = freezed,Object? reviewed = null,}) {
   return _then(CodexEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,sources: null == sources ? _self.sources : sources // ignore: cast_nullable_to_non_nullable
 as List<String>,trigger: null == trigger ? _self.trigger : trigger // ignore: cast_nullable_to_non_nullable
-as String,reviewed: null == reviewed ? _self.reviewed : reviewed // ignore: cast_nullable_to_non_nullable
+as String,triggerClauseId: freezed == triggerClauseId ? _self.triggerClauseId : triggerClauseId // ignore: cast_nullable_to_non_nullable
+as String?,reviewed: null == reviewed ? _self.reviewed : reviewed // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -4043,10 +4044,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String body,  List<String> sources,  String trigger,  bool reviewed)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String body,  List<String> sources,  String trigger,  String? triggerClauseId,  bool reviewed)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CodexEntry() when $default != null:
-return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_that.reviewed);case _:
+return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_that.triggerClauseId,_that.reviewed);case _:
   return orElse();
 
 }
@@ -4064,10 +4065,10 @@ return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String body,  List<String> sources,  String trigger,  bool reviewed)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String body,  List<String> sources,  String trigger,  String? triggerClauseId,  bool reviewed)  $default,) {final _that = this;
 switch (_that) {
 case _CodexEntry():
-return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_that.reviewed);case _:
+return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_that.triggerClauseId,_that.reviewed);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -4084,10 +4085,10 @@ return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String body,  List<String> sources,  String trigger,  bool reviewed)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String body,  List<String> sources,  String trigger,  String? triggerClauseId,  bool reviewed)?  $default,) {final _that = this;
 switch (_that) {
 case _CodexEntry() when $default != null:
-return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_that.reviewed);case _:
+return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_that.triggerClauseId,_that.reviewed);case _:
   return null;
 
 }
@@ -4099,7 +4100,7 @@ return $default(_that.id,_that.title,_that.body,_that.sources,_that.trigger,_tha
 @JsonSerializable()
 
 class _CodexEntry implements CodexEntry {
-  const _CodexEntry({required this.id, required this.title, required this.body, required  List<String> sources, required this.trigger, this.reviewed = false}): _sources = sources;
+  const _CodexEntry({required this.id, required this.title, required this.body, required  List<String> sources, required this.trigger, this.triggerClauseId, this.reviewed = false}): _sources = sources;
   factory _CodexEntry.fromJson(Map<String, dynamic> json) => _$CodexEntryFromJson(json);
 
 @override final  String id;
@@ -4113,6 +4114,7 @@ class _CodexEntry implements CodexEntry {
 }
 
 @override final  String trigger;
+@override final  String? triggerClauseId;
 @override@JsonKey() final  bool reviewed;
 
 /// Create a copy of CodexEntry
@@ -4128,18 +4130,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CodexEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&const DeepCollectionEquality().equals(other.sources, _sources)&&(identical(other.trigger, trigger) || other.trigger == trigger)&&(identical(other.reviewed, reviewed) || other.reviewed == reviewed));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CodexEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&const DeepCollectionEquality().equals(other.sources, _sources)&&(identical(other.trigger, trigger) || other.trigger == trigger)&&(identical(other.triggerClauseId, triggerClauseId) || other.triggerClauseId == triggerClauseId)&&(identical(other.reviewed, reviewed) || other.reviewed == reviewed));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,body,const DeepCollectionEquality().hash(_sources),trigger,reviewed);
+    return Object.hash(runtimeType,id,title,body,const DeepCollectionEquality().hash(_sources),trigger,triggerClauseId,reviewed);
 }
 
 @override
 String toString() {
-    return 'CodexEntry(id: $id, title: $title, body: $body, sources: $sources, trigger: $trigger, reviewed: $reviewed)';
+    return 'CodexEntry(id: $id, title: $title, body: $body, sources: $sources, trigger: $trigger, triggerClauseId: $triggerClauseId, reviewed: $reviewed)';
 }
 
 
@@ -4150,7 +4152,7 @@ abstract mixin class _$CodexEntryCopyWith<$Res> implements $CodexEntryCopyWith<$
   factory _$CodexEntryCopyWith(_CodexEntry value, $Res Function(_CodexEntry) _then) = __$CodexEntryCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String body, List<String> sources, String trigger, bool reviewed
+ String id, String title, String body, List<String> sources, String trigger, String? triggerClauseId, bool reviewed
 });
 
 
@@ -4167,14 +4169,15 @@ class __$CodexEntryCopyWithImpl<$Res>
 
 /// Create a copy of CodexEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? body = null,Object? sources = null,Object? trigger = null,Object? reviewed = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? body = null,Object? sources = null,Object? trigger = null,Object? triggerClauseId = freezed,Object? reviewed = null,}) {
   return _then(_CodexEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,sources: null == sources ? _self._sources : sources // ignore: cast_nullable_to_non_nullable
 as List<String>,trigger: null == trigger ? _self.trigger : trigger // ignore: cast_nullable_to_non_nullable
-as String,reviewed: null == reviewed ? _self.reviewed : reviewed // ignore: cast_nullable_to_non_nullable
+as String,triggerClauseId: freezed == triggerClauseId ? _self.triggerClauseId : triggerClauseId // ignore: cast_nullable_to_non_nullable
+as String?,reviewed: null == reviewed ? _self.reviewed : reviewed // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

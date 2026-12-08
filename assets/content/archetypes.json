@@ -2365,9 +2365,7 @@
     "tiers": [
       3
     ],
-    "agenda": {
-      "health": 1
-    },
+    "agenda": {},
     "prices": [
       {
         "kind": "publicSupport",

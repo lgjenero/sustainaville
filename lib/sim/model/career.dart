@@ -56,6 +56,7 @@ enum LogKind {
   drafted,
   defiedWhip,
   papersDrift,
+  debateHeld,
 }
 
 @freezed

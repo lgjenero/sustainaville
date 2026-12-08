@@ -500,9 +500,16 @@ void main() {
       containsAll(['nature', 'air', 'emissions', 'jobs', 'cost_of_living']),
     );
 
-    for (final trigger in ['defiedWhip', 'papersDrift', 'electionWon']) {
+    for (final trigger in ['defiedWhip', 'papersDrift', 'debateHeld']) {
       expect(p.codex.where((e) => e.trigger == trigger), isNotEmpty);
     }
+    // The carbon-tax repeal unlocks on cutting the levy, not any clause.
+    expect(
+      p.codex.where(
+        (e) => e.trigger == 'clauseCut' && e.triggerClauseId == 'carbon_levy',
+      ),
+      isNotEmpty,
+    );
 
     final tier3Ids = {for (final a in councillors) a.id};
     expect(
