@@ -17,6 +17,18 @@ String bioKey(String characterId) => 'bio:$characterId';
 String newsKey(int week, String eventId, {int tier = 1}) =>
     tier == 1 ? 'news:w$week:$eventId' : 'news:t$tier:w$week:$eventId';
 
+/// The [bioKey]s of characters of [before] whose role or archetype [after]
+/// changed: a councillor back as a donor, or retired.
+List<String> rerolledBioKeys(CareerState before, CareerState after) {
+  final was = {for (final ch in before.characters) ch.id: ch};
+  return [
+    for (final ch in after.characters)
+      if (was[ch.id] case final old?
+          when old.role != ch.role || old.archetypeId != ch.archetypeId)
+        bioKey(ch.id),
+  ];
+}
+
 /// AI-written lines beside the save: exchange key to the character's line,
 /// [playerWordsKey] to what the player said, and the run's flavour
 /// ([bioKey], [newsKey]). The sim never reads it.
@@ -47,6 +59,15 @@ class DialogueStore {
 
   DialogueStore withLines(Map<String, String> more) =>
       DialogueStore({...lines, ...more});
+
+  /// This store without [keys].
+  DialogueStore without(Iterable<String> keys) {
+    final drop = keys.toSet();
+    return DialogueStore({
+      for (final e in lines.entries)
+        if (!drop.contains(e.key)) e.key: e.value,
+    });
+  }
 
   Map<String, dynamic> toJson() => lines;
 }

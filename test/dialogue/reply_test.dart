@@ -327,6 +327,28 @@ void main() {
       expect(f.outcome, isNot(contains(pack.secrets.first.text)));
     });
 
+    test('fed dirt clears the target\'s name, never the secret', () {
+      final secret = pack.secrets.first;
+      final j = s.copyWith(
+        tier: 2,
+        meeting: MeetingState(characterId: s.journalistId, patience: 3),
+        characters: [
+          for (final c in s.characters)
+            c.id == ch.id ? c.copyWith(secretId: secret.id) : c,
+        ],
+        knowledge: {ch.id: const Knowledge(secretKnown: true)},
+      );
+      final f = _facts(j, pack, Move.feedDirt(ch.id)).facts;
+      final cleared = f.cleared.join(' ');
+      expect(cleared, contains(ch.name));
+      expect(cleared, contains('something they would rather keep quiet'));
+      expect(f.allowedNames, containsAll(nameWords(ch.name)));
+      for (final text in [f.outcome, cleared, f.gist]) {
+        expect(text, isNot(contains(secret.text)));
+      }
+      expect(f.allowedNumbers, isEmpty);
+    });
+
     test('paying the journalist clears the amount paid', () {
       final j = s.copyWith(
         tier: 2,

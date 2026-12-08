@@ -64,6 +64,31 @@ const debateKeys = [
   'debate_appeal_bad',
 ];
 
+/// The chief of staff's intro cards, one per system that unlocks above
+/// tier 1: `intro_<system>` for each of [introSystems]. Each holds two
+/// lines: the card, shown the first time the system unlocks, then the
+/// one-line reminder shown afterwards. Shown, never spoken.
+const introKeys = [
+  'intro_dig',
+  'intro_journalist',
+  'intro_draft',
+  'intro_factions',
+  'intro_whip',
+  'intro_media',
+  'intro_debate',
+];
+
+/// The systems that unlock above tier 1, in the order their intros show.
+const introSystems = [
+  'dig',
+  'journalist',
+  'draft',
+  'factions',
+  'whip',
+  'media',
+  'debate',
+];
+
 /// Names of the `LogKind` enum values (Task 4); codex triggers must be one.
 const logKindNames = [
   'billPassed',

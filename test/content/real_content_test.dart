@@ -538,6 +538,39 @@ void main() {
     );
   });
 
+  test('every intro has a short card and a one-line reminder', () {
+    final lines = _shipped().lines.lines;
+    expect(introKeys, [for (final s in introSystems) 'intro_$s']);
+    for (final k in introKeys) {
+      final intro = lines[k];
+      expect(intro, hasLength(2), reason: k);
+      final [card, reminder] = intro!;
+      final sentences = RegExp(r'[.!?](\s|$)');
+      expect(
+        sentences.allMatches(card).length,
+        inInclusiveRange(1, 3),
+        reason: k,
+      );
+      expect(card.split(' ').length, lessThanOrEqualTo(30), reason: k);
+      expect(
+        sentences.allMatches(reminder).length,
+        inInclusiveRange(1, 2),
+        reason: k,
+      );
+      expect(reminder.split(' ').length, lessThanOrEqualTo(14), reason: k);
+      expect(reminder.length, lessThan(card.length), reason: k);
+      // A note from the chief of staff: no slots, no lecturing.
+      for (final line in intro) {
+        expect(line, isNot(contains('{')), reason: k);
+        expect(
+          line.toLowerCase(),
+          isNot(matches(RegExp(r'\b(should|must|planet|remember to)\b'))),
+          reason: k,
+        );
+      }
+    }
+  });
+
   test('tier 2 and 3 casts have balanced voices and neutral bios', () {
     final gendered = RegExp(
       r'\b(he|she|him|her|his|hers|himself|herself|man|woman|mr|mrs)\b',

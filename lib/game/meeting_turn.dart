@@ -12,6 +12,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../ai/llm_client.dart';
 import '../ai/llm_provider.dart';
 import '../dialogue/classifier.dart';
+import '../dialogue/debate_menu.dart';
 import '../dialogue/move_menu.dart';
 import '../dialogue/reply_facts.dart';
 import '../dialogue/reply_prompt.dart';
@@ -200,6 +201,46 @@ class MeetingTurn {
       utterance: utterance.trim(),
     );
     return TurnOutcome(understood: move, line: line);
+  }
+
+  /// The player's spoken answer in the debate: classified
+  /// ([understandDebate]) and dispatched as the answer to the question it
+  /// was said to. Nothing is dispatched when it came to no move, the turn
+  /// was cancelled, or the debate has moved on; the result's move is then
+  /// null. The moderator's and rival's lines stay hand-written.
+  Future<DebateHeard> debate(String utterance) =>
+      _watchingMemory(() => _debate(utterance));
+
+  Future<DebateHeard> _debate(String utterance) async {
+    if (aiStatus() != AiStatus.ready) throw StateError('AI not ready');
+    final token = _begin();
+    final generation = career.generation;
+    final current = await career.loaded;
+    final d = current?.debate;
+    if (current == null || current.phase != WeekPhase.debate || d == null) {
+      throw StateError('No debate under way');
+    }
+    final question = content.debate
+        .firstWhere((q) => q.id == d.questionIds[d.index])
+        .text;
+    final heard = await understandDebate(
+      _CancellableLlm(llm, token, _health),
+      utterance,
+      question: question,
+    );
+    final move = heard.move;
+    if (token.cancelled) return const DebateHeard();
+    if (identical(_inFlight, token)) _inFlight = null;
+    if (move == null) return heard;
+    final result = await career.dispatchWithResult(
+      PlayerAction.debate(move),
+      precondition: (s) =>
+          !token.cancelled &&
+          career.generation == generation &&
+          s.phase == WeekPhase.debate &&
+          s.debate?.index == d.index,
+    );
+    return result == null ? const DebateHeard() : heard;
   }
 
   /// A chip: dispatched as is, then replied to like [say]. With the model

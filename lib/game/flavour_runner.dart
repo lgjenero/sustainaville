@@ -58,6 +58,16 @@ Future<FlavourRunner> flavourRunner(Ref ref) async {
   return runner;
 }
 
+/// Whether flavour re-voices [ch]'s bio: the people the player deals with
+/// (the bio heads a meeting). Councillors always; from tier 2 the journalist
+/// and the donors (old colleagues among them); at tier 3 the media owners.
+/// Never the retired, the player, the chief or the moderator.
+bool _revoiced(CareerState s, SimCharacter ch) => switch (ch.role) {
+  'councillor' || 'media' => true,
+  'donor' => s.tier >= 2,
+  _ => s.tier >= 2 && ch.id == s.journalistId && ch.role != 'retired',
+};
+
 /// One piece of flavour: what to ask, and what to store under [key].
 class _Job {
   _Job(this.key, this.generation, this.epoch, this.write);
@@ -100,7 +110,7 @@ class FlavourRunner {
   Completer<void>? _yield;
 
   /// Brings the queue in step with the career: stops on a new, abandoned or
-  /// ended career; while the model is ready, queues the bios of councillors
+  /// ended career; while the model is ready, queues the bios ([_revoiced])
   /// with none stored and, at the recap, the week's news, to run once no
   /// meeting is open (an open meeting gives up the call in flight). Call
   /// on every career or model change.
@@ -122,16 +132,19 @@ class FlavourRunner {
     }
     if (!live || aiStatus() != AiStatus.ready) return;
 
-    // Councillors' bios are the ones shown (the meeting header).
     for (final ch in s.characters) {
-      if (ch.role != 'councillor') continue;
+      if (!_revoiced(s, ch)) continue;
       final key = bioKey(ch.id);
       if (store[key] != null) continue;
       final archetype = content.archetype(ch.archetypeId);
-      _add(key, generation, (llm) async {
+      Future<String?> write(LlmClient llm) async {
         final bio = await revoiceBio(llm, ch, archetype);
         return bio == ch.bio ? null : bio;
-      });
+      }
+
+      // A promotion that gives them a new role drops their bio: tried again
+      // in the new role.
+      _add(key, generation, write, tried: '$key:${ch.role}:${ch.archetypeId}');
     }
     final eventId = s.currentEventId;
     if (s.phase == WeekPhase.recap && eventId != null) {
@@ -151,12 +164,17 @@ class FlavourRunner {
     unawaited(_pump());
   }
 
+  /// Queues [write] for [key] unless [tried] (default [key]) was queued
+  /// before for this career.
   void _add(
     String key,
     int generation,
-    Future<String?> Function(LlmClient) write,
-  ) {
-    if (_tried.add(key)) _queue.add(_Job(key, generation, _epoch, write));
+    Future<String?> Function(LlmClient) write, {
+    String? tried,
+  }) {
+    if (_tried.add(tried ?? key)) {
+      _queue.add(_Job(key, generation, _epoch, write));
+    }
   }
 
   /// Drops the queue and gives up the call in flight; nothing more is

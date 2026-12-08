@@ -314,6 +314,13 @@ ReplyFacts buildReplyFacts(
       cleared.add(
         'The money offered: campaign help worth ${formatMoney(amount)}.',
       );
+    case MoveFeedDirt(:final targetId):
+      // Who the story is about, never what it is.
+      final target = before.characters.firstWhere((x) => x.id == targetId);
+      cleared.add(
+        'The story is about ${target.name}: something they would rather '
+        'keep quiet.',
+      );
     case MovePayJournalist():
       cleared.add(
         'The money offered: '

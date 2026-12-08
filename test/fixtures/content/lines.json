@@ -187,6 +187,34 @@
     "debate_appeal_bad": [
       "Strong feelings, but nothing on the record to back them up.",
       "{name} raises an eyebrow. 'You never passed anything on that, did you?'"
+    ],
+    "intro_dig": [
+      "You can dig on people now. The more you spend, the better your odds of finding what they'd rather hide.",
+      "Dig: look for what someone would rather keep quiet."
+    ],
+    "intro_journalist": [
+      "The press will see you now. Hand them a story, or pay to make one go away. They remember both.",
+      "The journalist takes meetings: trade a story, or pay one off."
+    ],
+    "intro_draft": [
+      "This term you can write your own bill. Pick the clauses and see where the votes land before you commit.",
+      "Draft: rewrite your own bill before the vote."
+    ],
+    "intro_factions": [
+      "Some members answer to a lobby. Win one over, or fall out with their backers, and the rest of the bloc hears about it.",
+      "Lobby blocs move together. Lean on one and the others notice."
+    ],
+    "intro_whip": [
+      "Your party whips the big votes here. Go against the whip and they remember it at the election.",
+      "Watch the whip. Defy it and the party cools on you."
+    ],
+    "intro_media": [
+      "Media owners run the papers at this level. Keep them friendly and the coverage follows. Cross them and it turns.",
+      "The media owners take meetings. Friendly papers open up the TV campaigns."
+    ],
+    "intro_debate": [
+      "Before the election you face your rival on stage. Every answer moves the audience, so choose your ground.",
+      "The debate comes before the vote. Each answer moves the room."
     ]
   },
   "archetypeOverrides": {
