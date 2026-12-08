@@ -279,11 +279,15 @@ List<String> validateContent(ContentPack p) {
     }
   }
 
-  if (t.journalistTierBase.length != 3) {
-    problems.add(
-      'Tunable "journalistTierBase" needs 3 values, one per tier '
-      '(got ${t.journalistTierBase.length})',
-    );
+  for (final e in {
+    'journalistTierBase': t.journalistTierBase.length,
+    'electionMoneyCaps': t.electionMoneyCaps.length,
+  }.entries) {
+    if (e.value != 3) {
+      problems.add(
+        'Tunable "${e.key}" needs 3 values, one per tier (got ${e.value})',
+      );
+    }
   }
 
   return problems;

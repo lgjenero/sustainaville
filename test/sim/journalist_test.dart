@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/content/content.dart';
+import 'package:sustainaville/sim/content/tunables.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
@@ -88,6 +89,23 @@ void main() {
     expect(n.log.last.kind, LogKind.disgraced);
     final early = journalistRoll(journalistRoll(s, always), always);
     expect(early.ending, isNull);
+  });
+
+  test('the disgrace threshold rises by disgraceSeverityPerTier a tier', () {
+    final t = always.tunables;
+    final pack = always.copyWith(
+      tunables: t.copyWith(disgraceSeverity: 4, disgraceSeverityPerTier: 2),
+    );
+    expect(pack.tunables.disgraceAt(1), 4);
+    expect(pack.tunables.disgraceAt(2), 6);
+    expect(pack.tunables.disgraceAt(3), 8);
+    // Two sev-2 stories (4 in all): the end at tier 1, survivable at tier 2.
+    for (final (tier, ended) in [(1, true), (2, false)]) {
+      final s = state(evidence: [ev('a', 2), ev('b', 2)]).copyWith(tier: tier);
+      final n = journalistRoll(journalistRoll(s, pack), pack);
+      expect(n.playerScandals, hasLength(2), reason: 'tier $tier');
+      expect(n.ending == Ending.disgraced, ended, reason: 'tier $tier');
+    }
   });
 
   test('resources stay in range under stacked scandals', () {

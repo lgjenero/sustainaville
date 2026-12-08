@@ -29,10 +29,15 @@
   "scandalOpinionPerSeverity": 8,
   "scandalHeatRelief": 20,
   "disgraceSeverity": 8,
+  "disgraceSeverityPerTier": 0,
   "brokenPromiseTrust": -40,
   "electionOpinionFactor": 0.6,
   "electionMoneyDivisor": 2,
-  "electionMoneyCap": 10,
+  "electionMoneyCaps": [
+    10,
+    10,
+    10
+  ],
   "endorsementPoints": 3,
   "scandalElectionPenalty": 4,
   "populistJobsBelow": 50,

@@ -557,6 +557,18 @@ void main() {
     );
   });
 
+  test('electionMoneyCaps needs one cap per tier', () {
+    final p = parseContent(_load());
+    expect(validateContent(p).join('\n'), isNot(contains('electionMoneyCaps')));
+    final short = p.copyWith(
+      tunables: p.tunables.copyWith(electionMoneyCaps: const [6, 15]),
+    );
+    expect(
+      validateContent(short).join('\n'),
+      contains('"electionMoneyCaps" needs 3 values'),
+    );
+  });
+
   test('shipped content validates', () {
     final shipped = parseContent({
       for (final f in contentFileNames)

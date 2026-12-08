@@ -1,4 +1,5 @@
 import '../content/content.dart';
+import '../content/tunables.dart';
 import '../model/career.dart';
 import '../rng.dart';
 import 'lines.dart';
@@ -58,7 +59,7 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   final total = scandals
       .where((x) => x.subjectId == null)
       .fold<int>(0, (a, x) => a + x.severity);
-  final disgraced = total >= t.disgraceSeverity;
+  final disgraced = total >= t.disgraceAt(out.tier);
   return out.copyWith(
     evidence: [
       for (final e in out.evidence)

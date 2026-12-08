@@ -40,11 +40,17 @@ _Tunables _$TunablesFromJson(Map<String, dynamic> json) => _Tunables(
       (json['scandalOpinionPerSeverity'] as num?)?.toInt() ?? 8,
   scandalHeatRelief: (json['scandalHeatRelief'] as num?)?.toInt() ?? 20,
   disgraceSeverity: (json['disgraceSeverity'] as num?)?.toInt() ?? 8,
+  disgraceSeverityPerTier:
+      (json['disgraceSeverityPerTier'] as num?)?.toInt() ?? 0,
   brokenPromiseTrust: (json['brokenPromiseTrust'] as num?)?.toInt() ?? -40,
   electionOpinionFactor:
       (json['electionOpinionFactor'] as num?)?.toDouble() ?? 0.6,
   electionMoneyDivisor: (json['electionMoneyDivisor'] as num?)?.toInt() ?? 2,
-  electionMoneyCap: (json['electionMoneyCap'] as num?)?.toInt() ?? 10,
+  electionMoneyCaps:
+      (json['electionMoneyCaps'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList() ??
+      const [10, 10, 10],
   endorsementPoints: (json['endorsementPoints'] as num?)?.toInt() ?? 3,
   scandalElectionPenalty:
       (json['scandalElectionPenalty'] as num?)?.toInt() ?? 4,
@@ -172,10 +178,11 @@ Map<String, dynamic> _$TunablesToJson(_Tunables instance) => <String, dynamic>{
   'scandalOpinionPerSeverity': instance.scandalOpinionPerSeverity,
   'scandalHeatRelief': instance.scandalHeatRelief,
   'disgraceSeverity': instance.disgraceSeverity,
+  'disgraceSeverityPerTier': instance.disgraceSeverityPerTier,
   'brokenPromiseTrust': instance.brokenPromiseTrust,
   'electionOpinionFactor': instance.electionOpinionFactor,
   'electionMoneyDivisor': instance.electionMoneyDivisor,
-  'electionMoneyCap': instance.electionMoneyCap,
+  'electionMoneyCaps': instance.electionMoneyCaps,
   'endorsementPoints': instance.endorsementPoints,
   'scandalElectionPenalty': instance.scandalElectionPenalty,
   'populistJobsBelow': instance.populistJobsBelow,

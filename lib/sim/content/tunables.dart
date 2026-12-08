@@ -37,10 +37,16 @@ abstract class Tunables with _$Tunables {
     @Default(8) int scandalOpinionPerSeverity,
     @Default(20) int scandalHeatRelief,
     @Default(8) int disgraceSeverity,
+
+    /// Extra scandal severity a career weathers per tier above the first:
+    /// see [TunablesTiers.disgraceAt].
+    @Default(0) int disgraceSeverityPerTier,
     @Default(-40) int brokenPromiseTrust,
     @Default(0.6) double electionOpinionFactor,
     @Default(2) int electionMoneyDivisor,
-    @Default(10) int electionMoneyCap,
+
+    /// Most vote share campaign money can buy, per tier (index 0 is tier 1).
+    @Default([10, 10, 10]) List<int> electionMoneyCaps,
     @Default(3) int endorsementPoints,
     @Default(4) int scandalElectionPenalty,
     @Default(50) int populistJobsBelow,
@@ -162,6 +168,11 @@ abstract class Tunables with _$Tunables {
 }
 
 extension TunablesTiers on Tunables {
+  /// Total severity of the player's published scandals that ends a career
+  /// at [tier] (1..3).
+  int disgraceAt(int tier) =>
+      disgraceSeverity + (tier - 1) * disgraceSeverityPerTier;
+
   /// Weeks in a term at [tier] (1..3).
   int weeksFor(int tier) => switch (tier) {
     1 => weeksTier1,

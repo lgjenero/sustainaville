@@ -22,7 +22,7 @@ import '../rng.dart';
     'opinion': (s.resources.publicOpinion - 50) * t.electionOpinionFactor,
     'money': min(
       s.resources.money / t.electionMoneyDivisor,
-      t.electionMoneyCap.toDouble(),
+      t.electionMoneyCaps[s.tier - 1].toDouble(),
     ),
     'endorsements':
         ((s.endorsements.length + (s.partyEndorsed ? 1 : 0)) *

@@ -66,7 +66,7 @@ void main() {
       expect(
         r.breakdown['money'],
         closeTo(
-          (seed / t.electionMoneyDivisor).clamp(0, t.electionMoneyCap),
+          (seed / t.electionMoneyDivisor).clamp(0, t.electionMoneyCaps[0]),
           1e-9,
         ),
       );
@@ -78,7 +78,17 @@ void main() {
 
   test('money contribution is capped', () {
     final r = electionResult(state(money: 1000), pack);
-    expect(r.breakdown['money'], t.electionMoneyCap);
+    expect(r.breakdown['money'], t.electionMoneyCaps[0]);
+  });
+
+  test('the money cap is the election tier\'s', () {
+    final capped = pack.copyWith(
+      tunables: t.copyWith(electionMoneyCaps: const [6, 15, 20]),
+    );
+    for (final (tier, cap) in [(1, 6), (2, 15), (3, 20)]) {
+      final s = state(money: 1000).copyWith(tier: tier);
+      expect(electionResult(s, capped).breakdown['money'], cap);
+    }
   });
 
   test('populist challenger appears when jobs fall', () {

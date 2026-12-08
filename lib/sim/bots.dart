@@ -64,7 +64,8 @@ class CleanBot extends _SkilledBot {
 
 /// Buys the cheapest undecided voters with money, riders and favours, and
 /// takes dirty donations. From tier 2 it digs every week, threatens, pays
-/// the journalist to kill a leaked story and follows the whip.
+/// the journalist to kill a leaked story and follows the whip; it takes
+/// dirty money only while its heat band is cool.
 class DirtyBot extends _SkilledBot {
   @override
   bool dirtyNow(CareerState s, ContentPack c) => true;
@@ -90,6 +91,13 @@ class OpportunistBot extends _SkilledBot {
       s.partyLoyalty + c.tunables.defyWhipLoyalty <
           c.tunables.partyEndorseLoyaltyMin;
 }
+
+/// Where the heat band the player sees turns from cool to warm.
+const _warmHeat = 25;
+
+/// Whether more heat is affordable: always at tier 1 (the M1 bots); from
+/// tier 2, only while the visible heat band is cool.
+bool _coolEnough(CareerState s) => s.tier == 1 || s.resources.heat < _warmHeat;
 
 /// Councillor yes votes a bill needs on top of the player's own.
 const _yesNeeded = 2;
@@ -337,7 +345,7 @@ abstract class _SkilledBot implements Bot {
     if (s.actionsLeft == 0) return const PlayerAction.toVote();
     final dirty = dirtyNow(s, c);
     if (dirty) {
-      final donation = _donation(s, c, legal, dirtyOk: true);
+      final donation = _donation(s, c, legal, dirtyOk: _coolEnough(s));
       if (donation != null && s.resources.money < c.tunables.moneyLarge) {
         return donation;
       }
@@ -385,7 +393,7 @@ abstract class _SkilledBot implements Bot {
       if (target != null) {
         final spend = [
           for (final x in t.digSpends)
-            if (x <= s.resources.money ~/ 2) x,
+            if (x <= s.resources.money ~/ 4) x,
         ].fold<int>(0, math.max);
         final a = ifLegal(PlayerAction.dig(target.id, spend));
         if (a != null) return a;
@@ -593,7 +601,7 @@ abstract class _SkilledBot implements Bot {
       final meet = baron == null ? null : PlayerAction.meet(baron.id);
       if (meet != null && legal.contains(meet)) return meet;
     }
-    final donation = _donation(s, c, legal, dirtyOk: dirty);
+    final donation = _donation(s, c, legal, dirtyOk: dirty && _coolEnough(s));
     if (donation != null) return donation;
     final friend = _cultivate(s, c, maxMeetings: _actionsLeftInTerm(s, c));
     if (friend != null) return PlayerAction.meet(friend.id);
