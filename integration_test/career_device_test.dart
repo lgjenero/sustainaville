@@ -10,6 +10,7 @@ import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:sustainaville/dialogue/debate_menu.dart';
@@ -81,6 +82,53 @@ bool has(String text) => find.text(text).evaluate().isNotEmpty;
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('a new career plays a chip meeting on device', (tester) async {
+    // Chips only, model off, in-memory saves.
+    await app.runGame(
+      overrides: [
+        aiBootstrapProvider.overrideWith((ref) async {}),
+        saveRepositoryProvider.overrideWith(
+          (ref) async => SaveRepository(MemorySaveStore()),
+        ),
+      ],
+    );
+    await waitFor(tester, find.text('New career'));
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(MaterialApp).first),
+    );
+    await tap(tester, find.text('New career'));
+    await waitFor(tester, find.text('Start as Activist'));
+    await tap(tester, find.text('Start as Activist'));
+    await waitFor(tester, find.text('Start week'));
+    await tap(tester, find.text('Start week'));
+
+    final meetButtons = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key! as ValueKey<String>).value.startsWith('meet-'),
+    );
+    await waitFor(tester, meetButtons);
+    await tap(tester, meetButtons.first);
+    await waitFor(tester, find.text('Leave'));
+    for (final chip in ['What would it take?', 'Make the case']) {
+      if (has(chip)) await tap(tester, find.text(chip));
+    }
+    await shot(tester, 'meeting');
+    final s = c.read(careerProvider).requireValue!;
+    final m = s.meeting ?? s.lastMeeting!;
+    expect(m.transcript, isNotEmpty);
+    if (has('Leave')) await tap(tester, find.text('Leave'));
+    if (has('Back to the week'))
+      await tap(tester, find.text('Back to the week'));
+    await waitFor(tester, find.text('Go to the vote'));
+    expect(meetButtons, findsWidgets);
+    expect(c.read(careerProvider).requireValue!.meeting, isNull);
+    debugPrint('DEVICE_RESULT chip meeting exchanges=${m.transcript.length}');
+    // Stopped, not disposed: the next test starts the game again.
+    await FlameAudio.bgm.stop();
+    await pumpFor(tester, const Duration(milliseconds: 500));
+  });
 
   testWidgets('a scripted career plays all three tiers on device', (
     tester,

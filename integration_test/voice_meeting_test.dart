@@ -20,6 +20,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:sustainaville/game/ai_status.dart';
 import 'package:sustainaville/game/meeting_turn.dart';
 import 'package:sustainaville/game/providers.dart';
+import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/main.dart' as app;
 import 'package:sustainaville/voice/audio_sink.dart';
 import 'package:sustainaville/voice/voice_provider.dart';
@@ -101,7 +102,13 @@ void main() {
 
   testWidgets('typed meetings with voice on', (tester) async {
     await app.runGame(
-      overrides: [audioSinkFactoryProvider.overrideWithValue(_TimedSink.new)],
+      overrides: [
+        audioSinkFactoryProvider.overrideWithValue(_TimedSink.new),
+        // In-memory saves: the developer's real career.json is never touched.
+        saveRepositoryProvider.overrideWith(
+          (ref) async => SaveRepository(MemorySaveStore()),
+        ),
+      ],
     );
     await waitUntil(
       tester,

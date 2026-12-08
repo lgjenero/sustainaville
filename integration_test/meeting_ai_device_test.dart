@@ -18,6 +18,7 @@ import 'package:sustainaville/game/ai_status.dart';
 import 'package:sustainaville/game/dialogue_store.dart';
 import 'package:sustainaville/game/meeting_turn.dart';
 import 'package:sustainaville/game/providers.dart';
+import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/main.dart' as app;
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
@@ -70,7 +71,14 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('typed conversation with the on-device model', (tester) async {
-    await app.main();
+    // In-memory saves: the developer's real career.json is never touched.
+    await app.runGame(
+      overrides: [
+        saveRepositoryProvider.overrideWith(
+          (ref) async => SaveRepository(MemorySaveStore()),
+        ),
+      ],
+    );
     await waitUntil(
       tester,
       () => has('New career'),
