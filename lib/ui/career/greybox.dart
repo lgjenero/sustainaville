@@ -240,6 +240,7 @@ String fearText(String fear) => switch (fear) {
   'voters' => 'Fears the voters',
   'donor' => 'Fears their donor',
   'secret' => 'Has a secret to keep',
+  'whip' => 'Fears the party whip',
   _ => 'Fears: $fear',
 };
 
@@ -386,6 +387,13 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
     LogKind.secretLeaked => 'You leaked ${who()}\'s secret to the press.',
     LogKind.rivalDug => '${who()} has been digging into your past.',
     LogKind.drafted => 'You redrafted ${bill()}.',
+    LogKind.defiedWhip => () {
+      final id = e.data['partyId'];
+      final party = id is String
+          ? c.parties.where((p) => p.id == id).firstOrNull?.title
+          : null;
+      return 'You defied the ${party ?? 'party'} whip.';
+    }(),
     LogKind.rivalDestroyed => '${who()} was finished by the leak.',
     LogKind.threatened => 'You threatened ${who()} with what you know.',
     LogKind.secretBuried =>

@@ -121,6 +121,7 @@ abstract class Tunables with _$Tunables {
     @Default(30) int whipLean,
     @Default(5) int defyWhipMoney,
     @Default(-20) int defyWhipLoyalty,
+    @Default(40) int partyEndorseLoyaltyMin,
     @Default(60) int partyLoyaltyStart,
     @Default(0.1) double partyLoyaltyElectionFactor,
 

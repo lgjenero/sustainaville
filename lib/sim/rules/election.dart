@@ -24,7 +24,10 @@ import '../rng.dart';
       s.resources.money / t.electionMoneyDivisor,
       t.electionMoneyCap.toDouble(),
     ),
-    'endorsements': (s.endorsements.length * t.endorsementPoints).toDouble(),
+    'endorsements':
+        ((s.endorsements.length + (s.partyEndorsed ? 1 : 0)) *
+                t.endorsementPoints)
+            .toDouble(),
     'scandals':
         -(s.playerScandals.where((x) => x.tier == s.tier).length *
                 t.scandalElectionPenalty)

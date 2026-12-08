@@ -103,7 +103,18 @@ List<String> validateContent(ContentPack p) {
       );
     }
     for (final f in a.fears) {
-      oneOf('Archetype "${a.id}" fear', f, {'voters', 'donor', 'secret'});
+      oneOf('Archetype "${a.id}" fear', f, {
+        'voters',
+        'donor',
+        'secret',
+        'whip',
+      });
+    }
+    // Only a tier-3 seat has a party whip to fear.
+    if (a.fears.contains('whip') && a.tiers.any((tier) => tier != 3)) {
+      problems.add(
+        'Archetype "${a.id}" fear "whip" is for tier-3 archetypes only',
+      );
     }
     for (final price in a.prices) {
       oneOf('Archetype "${a.id}" price kind', price.kind, {

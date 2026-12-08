@@ -2,6 +2,7 @@ import 'dart:math';
 
 import '../content/content.dart';
 import '../model/career.dart';
+import 'lean.dart';
 
 /// The serving donor character for [donorId]. A donor def that spans tiers
 /// gets a fresh character each tier; the earlier one is retired.
@@ -171,9 +172,40 @@ Iou? demandForBill(CareerState s, ContentPack c) {
   return null;
 }
 
-/// Settles the player's vote against any demand: keeping the promise clears
-/// the IOU; breaking it costs the creditor's trust (and opinion for donors).
-CareerState resolvePlayerVote(CareerState s, ContentPack c, bool playerYes) {
+/// Settles the player's vote against any demand and their party's whip.
+CareerState resolvePlayerVote(CareerState s, ContentPack c, bool playerYes) =>
+    _settleWhip(_settleDemand(s, c, playerYes), c, playerYes);
+
+/// Voting against your own party's whip costs money and party loyalty, and
+/// the party's endorsement once loyalty falls under the line. A free vote,
+/// or a whip on another party, cannot be defied.
+CareerState _settleWhip(CareerState s, ContentPack c, bool playerYes) {
+  final whip = whipFor(s, s.playerId);
+  if (whip == 0 || (whip > 0) == playerYes) return s;
+  final t = c.tunables;
+  final loyalty = (s.partyLoyalty + t.defyWhipLoyalty).clamp(0, 100);
+  return s.copyWith(
+    resources: s.resources.copyWith(
+      money: max(0, s.resources.money - t.defyWhipMoney),
+    ),
+    partyLoyalty: loyalty,
+    partyEndorsed: s.partyEndorsed && loyalty >= t.partyEndorseLoyaltyMin,
+    log: [
+      ...s.log,
+      LogEntry(
+        kind: LogKind.defiedWhip,
+        week: s.week,
+        tier: s.tier,
+        billId: s.currentBill!.id,
+        data: {'partyId': s.playerPartyId},
+      ),
+    ],
+  );
+}
+
+/// Keeping the promise clears the IOU; breaking it costs the creditor's
+/// trust (and opinion for donors).
+CareerState _settleDemand(CareerState s, ContentPack c, bool playerYes) {
   final iou = demandForBill(s, c);
   if (iou == null) return s;
   final wantsYes = _netWeight(s, c, iou.demandTag!) > 0;

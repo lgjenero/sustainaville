@@ -232,6 +232,7 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
     donorsTapped: const {},
     partyLoyalty: tier == 3 ? t.partyLoyaltyStart : s.partyLoyalty,
     playerPartyId: playerPartyId,
+    partyEndorsed: tier == 3 ? playerPartyId != null : s.partyEndorsed,
     retiredIds: [...s.retiredIds, ...retiring],
   );
 }

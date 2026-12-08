@@ -74,6 +74,7 @@ _Bill _$BillFromJson(Map<String, dynamic> json) => _Bill(
           ?.map((e) => e as String)
           .toSet() ??
       const {},
+  whip: json['whip'] as String?,
 );
 
 Map<String, dynamic> _$BillToJson(_Bill instance) => <String, dynamic>{
@@ -86,6 +87,7 @@ Map<String, dynamic> _$BillToJson(_Bill instance) => <String, dynamic>{
   'publicSupport': instance.publicSupport,
   'leanShift': instance.leanShift,
   'priceMetFor': instance.priceMetFor.toList(),
+  'whip': instance.whip,
 };
 
 _Iou _$IouFromJson(Map<String, dynamic> json) => _Iou(
@@ -268,6 +270,7 @@ const _$LogKindEnumMap = {
   LogKind.paidJournalist: 'paidJournalist',
   LogKind.rivalDug: 'rivalDug',
   LogKind.drafted: 'drafted',
+  LogKind.defiedWhip: 'defiedWhip',
 };
 
 _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
@@ -377,6 +380,7 @@ _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
       const [],
   partyLoyalty: (json['partyLoyalty'] as num?)?.toInt() ?? 60,
   playerPartyId: json['playerPartyId'] as String?,
+  partyEndorsed: json['partyEndorsed'] as bool? ?? false,
   rivalDestroyed: json['rivalDestroyed'] as bool? ?? false,
   retiredIds:
       (json['retiredIds'] as List<dynamic>?)
@@ -434,6 +438,7 @@ Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
       'tierScores': instance.tierScores,
       'partyLoyalty': instance.partyLoyalty,
       'playerPartyId': instance.playerPartyId,
+      'partyEndorsed': instance.partyEndorsed,
       'rivalDestroyed': instance.rivalDestroyed,
       'retiredIds': instance.retiredIds,
       'leakedCharacterIds': instance.leakedCharacterIds.toList(),

@@ -254,6 +254,7 @@ String _fearFact(String fear) => switch (fear) {
   'voters' => 'What worries you: the voters turning on you.',
   'donor' => 'What worries you: upsetting the people who fund you.',
   'secret' => 'What worries you: something from your past coming out.',
+  'whip' => 'What worries you: crossing your party whip.',
   _ => 'What worries you: losing your seat.',
 };
 

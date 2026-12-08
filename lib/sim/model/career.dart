@@ -54,6 +54,7 @@ enum LogKind {
   paidJournalist,
   rivalDug,
   drafted,
+  defiedWhip,
 }
 
 @freezed
@@ -106,6 +107,10 @@ abstract class Bill with _$Bill {
     /// charId -> accumulated meeting shift this week.
     @Default({}) Map<String, int> leanShift,
     @Default({}) Set<String> priceMetFor,
+
+    /// The party whip on the bill (yes | no | free), from the template at
+    /// tier 3; null below tier 3.
+    String? whip,
   }) = _Bill;
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
@@ -324,6 +329,11 @@ abstract class CareerState with _$CareerState {
 
     /// The player's party, drawn at promotion to tier 3.
     String? playerPartyId,
+
+    /// The player's party backs them: granted at promotion to tier 3, lost
+    /// when [partyLoyalty] falls under `partyEndorseLoyaltyMin`. Counts as
+    /// one endorsement at the election.
+    @Default(false) bool partyEndorsed,
 
     /// The rival was ruined and does not climb with the player.
     @Default(false) bool rivalDestroyed,

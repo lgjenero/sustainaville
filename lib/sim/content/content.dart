@@ -73,6 +73,7 @@ const logKindNames = [
   'paidJournalist',
   'rivalDug',
   'drafted',
+  'defiedWhip',
 ];
 
 @freezed
@@ -121,7 +122,8 @@ abstract class VoiceCast with _$VoiceCast {
 abstract class Archetype with _$Archetype {
   /// [role]: councillor | donor | journalist | rival | chief | media |
   /// moderator, or retired (never authored; assigned at runtime).
-  /// [agenda]: tag -> -3..3. [fears]: voters | donor | secret.
+  /// [agenda]: tag -> -3..3. [fears]: voters | donor | secret | whip
+  /// (whip only on tier-3 archetypes).
   const factory Archetype({
     required String id,
     required String title,

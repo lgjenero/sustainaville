@@ -38,6 +38,29 @@ bool priceMet(Bill bill, SimCharacter ch) {
       bill.publicSupport >= p.threshold!;
 }
 
+/// The party whip on [charId] for the current bill: +1 whipped yes, -1
+/// whipped no, 0 for a free vote, no whip, or no party. A bill whips its
+/// sponsor's party: the player's for a player bill, the rival's for a rival
+/// bill; a crisis bill whips both parties yes. [charId] may be the player.
+int whipFor(CareerState s, String charId) {
+  final bill = s.currentBill;
+  final direction = switch (bill?.whip) {
+    'yes' => 1,
+    'no' => -1,
+    _ => 0,
+  };
+  if (direction == 0) return 0;
+  final party = charId == s.playerId
+      ? s.playerPartyId
+      : _character(s, charId).partyId;
+  if (party == null) return 0;
+  return switch (bill!.sponsor) {
+    'player' => party == s.playerPartyId ? direction : 0,
+    'rival' => party == _character(s, s.rivalId).partyId ? direction : 0,
+    _ => 1,
+  };
+}
+
 /// Exact lean of [characterId] on the current bill, clamped to -100..100.
 int computeLean(CareerState s, ContentPack c, String characterId) {
   final t = c.tunables;
@@ -56,6 +79,11 @@ int computeLean(CareerState s, ContentPack c, String characterId) {
         .where((cl) => cl.crisisTag != null && cl.crisisTag == s.crisisTag)
         .length;
     lean += t.crisisClauseBonus * crisisClauses;
+  }
+  final whip = whipFor(s, characterId);
+  if (whip != 0) {
+    final pull = ch.fear == 'whip' ? t.whipLean : t.whipLean ~/ 2;
+    lean += pull * whip;
   }
   return lean.clamp(-100, 100);
 }

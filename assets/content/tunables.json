@@ -97,6 +97,7 @@
   "whipLean": 30,
   "defyWhipMoney": 5,
   "defyWhipLoyalty": -20,
+  "partyEndorseLoyaltyMin": 40,
   "partyLoyaltyStart": 60,
   "partyLoyaltyElectionFactor": 0.1,
   "mediaFriendlyTrust": 30,

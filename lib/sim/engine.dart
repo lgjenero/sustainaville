@@ -152,6 +152,7 @@ CareerState _startWeek(CareerState s, ContentPack c) {
       sponsor: template.sponsor,
       clauseIds: clauseIds,
       publicSupport: template.publicSupport,
+      whip: s.tier >= 3 ? template.whip : null,
     ),
     phase: WeekPhase.actions,
     actionsLeft: c.tunables.actionsPerWeek,

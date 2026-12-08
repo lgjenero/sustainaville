@@ -115,6 +115,8 @@ _Tunables _$TunablesFromJson(Map<String, dynamic> json) => _Tunables(
   whipLean: (json['whipLean'] as num?)?.toInt() ?? 30,
   defyWhipMoney: (json['defyWhipMoney'] as num?)?.toInt() ?? 5,
   defyWhipLoyalty: (json['defyWhipLoyalty'] as num?)?.toInt() ?? -20,
+  partyEndorseLoyaltyMin:
+      (json['partyEndorseLoyaltyMin'] as num?)?.toInt() ?? 40,
   partyLoyaltyStart: (json['partyLoyaltyStart'] as num?)?.toInt() ?? 60,
   partyLoyaltyElectionFactor:
       (json['partyLoyaltyElectionFactor'] as num?)?.toDouble() ?? 0.1,
@@ -216,6 +218,7 @@ Map<String, dynamic> _$TunablesToJson(_Tunables instance) => <String, dynamic>{
   'whipLean': instance.whipLean,
   'defyWhipMoney': instance.defyWhipMoney,
   'defyWhipLoyalty': instance.defyWhipLoyalty,
+  'partyEndorseLoyaltyMin': instance.partyEndorseLoyaltyMin,
   'partyLoyaltyStart': instance.partyLoyaltyStart,
   'partyLoyaltyElectionFactor': instance.partyLoyaltyElectionFactor,
   'mediaFriendlyTrust': instance.mediaFriendlyTrust,
