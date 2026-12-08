@@ -217,6 +217,35 @@ void main() {
     expect(dup, isEmpty);
   });
 
+  test('a surname belongs to one archetype (a family) only', () {
+    // Replies may use any word of the character's own name, so a surname
+    // (or a part of a double-barrelled one) shared with another archetype
+    // would let the model name the wrong person.
+    final raw = jsonDecode(
+      File('assets/content/archetypes.json').readAsStringSync(),
+    ) as List;
+    final owners = <String, Set<String>>{};
+    final surnames = <String, Set<String>>{};
+    for (final a in raw.cast<Map<String, dynamic>>()) {
+      for (final n in (a['namePool'] as List).cast<Map<String, dynamic>>()) {
+        final words = (n['name'] as String)
+            .replaceFirst(RegExp(r'^(Dr|Lord|Lady|Sir|Dame) '), '')
+            .split(' ');
+        for (final w in words.expand((w) => w.split('-'))) {
+          owners.putIfAbsent(w, () => {}).add(a['id'] as String);
+        }
+        for (final s in words.last.split('-')) {
+          surnames.putIfAbsent(s, () => {}).add(a['id'] as String);
+        }
+      }
+    }
+    final shared = {
+      for (final s in surnames.keys)
+        if (owners[s]!.length > 1) s: owners[s],
+    };
+    expect(shared, isEmpty);
+  });
+
   test('tier 2 meets its minimums', () {
     final p = _shipped();
     expect(validateContent(p), isEmpty);
