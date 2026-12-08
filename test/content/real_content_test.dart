@@ -663,15 +663,14 @@ void main() {
           if (!_clausePriceKinds.contains(price.kind)) continue;
           final ch = _withPrice(a, price);
           for (final b in bills) {
-            // An add price needs a tagged clause to put in; a cut price a
-            // tagged one the bill can start with, to take out.
-            final all = [
-              for (final id in b.clausePool)
-                if (!c.clause(id).isRider) id,
-            ];
-            final bill = _bill(b, price.kind == 'addClauseTag' ? all : []);
+            // Some bill the player can draft (a legal clause set, by the
+            // sim's own price predicate) meets the price: an add price has
+            // a tagged clause in, a cut price leaves one of the pool out.
             expect(
-              priceMetByBill(bill, ch, c),
+              _clauseSets(
+                b,
+                c,
+              ).any((ids) => priceMetByBill(_bill(b, ids), ch, c)),
               isTrue,
               reason: '${a.id} ${price.kind} ${price.tag} on ${b.id}',
             );
