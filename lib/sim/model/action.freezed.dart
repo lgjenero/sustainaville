@@ -44,6 +44,10 @@ PlayerAction _$PlayerActionFromJson(
           return Leak.fromJson(
             json
           );
+                case 'draft':
+          return Draft.fromJson(
+            json
+          );
                 case 'toVote':
           return ToVote.fromJson(
             json
@@ -122,7 +126,7 @@ extension PlayerActionPatterns on PlayerAction {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( StartWeek value)?  startWeek,TResult Function( Meet value)?  meet,TResult Function( MakeMove value)?  move,TResult Function( Fundraise value)?  fundraise,TResult Function( GoPublic value)?  goPublic,TResult Function( Dig value)?  dig,TResult Function( Leak value)?  leak,TResult Function( ToVote value)?  toVote,TResult Function( CastVote value)?  castVote,TResult Function( NextWeek value)?  nextWeek,TResult Function( HoldElection value)?  holdElection,TResult Function( Promote value)?  promote,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( StartWeek value)?  startWeek,TResult Function( Meet value)?  meet,TResult Function( MakeMove value)?  move,TResult Function( Fundraise value)?  fundraise,TResult Function( GoPublic value)?  goPublic,TResult Function( Dig value)?  dig,TResult Function( Leak value)?  leak,TResult Function( Draft value)?  draft,TResult Function( ToVote value)?  toVote,TResult Function( CastVote value)?  castVote,TResult Function( NextWeek value)?  nextWeek,TResult Function( HoldElection value)?  holdElection,TResult Function( Promote value)?  promote,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case StartWeek() when startWeek != null:
@@ -132,7 +136,8 @@ return move(_that);case Fundraise() when fundraise != null:
 return fundraise(_that);case GoPublic() when goPublic != null:
 return goPublic(_that);case Dig() when dig != null:
 return dig(_that);case Leak() when leak != null:
-return leak(_that);case ToVote() when toVote != null:
+return leak(_that);case Draft() when draft != null:
+return draft(_that);case ToVote() when toVote != null:
 return toVote(_that);case CastVote() when castVote != null:
 return castVote(_that);case NextWeek() when nextWeek != null:
 return nextWeek(_that);case HoldElection() when holdElection != null:
@@ -155,7 +160,7 @@ return promote(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( StartWeek value)  startWeek,required TResult Function( Meet value)  meet,required TResult Function( MakeMove value)  move,required TResult Function( Fundraise value)  fundraise,required TResult Function( GoPublic value)  goPublic,required TResult Function( Dig value)  dig,required TResult Function( Leak value)  leak,required TResult Function( ToVote value)  toVote,required TResult Function( CastVote value)  castVote,required TResult Function( NextWeek value)  nextWeek,required TResult Function( HoldElection value)  holdElection,required TResult Function( Promote value)  promote,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( StartWeek value)  startWeek,required TResult Function( Meet value)  meet,required TResult Function( MakeMove value)  move,required TResult Function( Fundraise value)  fundraise,required TResult Function( GoPublic value)  goPublic,required TResult Function( Dig value)  dig,required TResult Function( Leak value)  leak,required TResult Function( Draft value)  draft,required TResult Function( ToVote value)  toVote,required TResult Function( CastVote value)  castVote,required TResult Function( NextWeek value)  nextWeek,required TResult Function( HoldElection value)  holdElection,required TResult Function( Promote value)  promote,}){
 final _that = this;
 switch (_that) {
 case StartWeek():
@@ -165,7 +170,8 @@ return move(_that);case Fundraise():
 return fundraise(_that);case GoPublic():
 return goPublic(_that);case Dig():
 return dig(_that);case Leak():
-return leak(_that);case ToVote():
+return leak(_that);case Draft():
+return draft(_that);case ToVote():
 return toVote(_that);case CastVote():
 return castVote(_that);case NextWeek():
 return nextWeek(_that);case HoldElection():
@@ -184,7 +190,7 @@ return promote(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( StartWeek value)?  startWeek,TResult? Function( Meet value)?  meet,TResult? Function( MakeMove value)?  move,TResult? Function( Fundraise value)?  fundraise,TResult? Function( GoPublic value)?  goPublic,TResult? Function( Dig value)?  dig,TResult? Function( Leak value)?  leak,TResult? Function( ToVote value)?  toVote,TResult? Function( CastVote value)?  castVote,TResult? Function( NextWeek value)?  nextWeek,TResult? Function( HoldElection value)?  holdElection,TResult? Function( Promote value)?  promote,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( StartWeek value)?  startWeek,TResult? Function( Meet value)?  meet,TResult? Function( MakeMove value)?  move,TResult? Function( Fundraise value)?  fundraise,TResult? Function( GoPublic value)?  goPublic,TResult? Function( Dig value)?  dig,TResult? Function( Leak value)?  leak,TResult? Function( Draft value)?  draft,TResult? Function( ToVote value)?  toVote,TResult? Function( CastVote value)?  castVote,TResult? Function( NextWeek value)?  nextWeek,TResult? Function( HoldElection value)?  holdElection,TResult? Function( Promote value)?  promote,}){
 final _that = this;
 switch (_that) {
 case StartWeek() when startWeek != null:
@@ -194,7 +200,8 @@ return move(_that);case Fundraise() when fundraise != null:
 return fundraise(_that);case GoPublic() when goPublic != null:
 return goPublic(_that);case Dig() when dig != null:
 return dig(_that);case Leak() when leak != null:
-return leak(_that);case ToVote() when toVote != null:
+return leak(_that);case Draft() when draft != null:
+return draft(_that);case ToVote() when toVote != null:
 return toVote(_that);case CastVote() when castVote != null:
 return castVote(_that);case NextWeek() when nextWeek != null:
 return nextWeek(_that);case HoldElection() when holdElection != null:
@@ -216,7 +223,7 @@ return promote(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  startWeek,TResult Function( String characterId)?  meet,TResult Function( Move move)?  move,TResult Function( String donorId)?  fundraise,TResult Function( String campaignId)?  goPublic,TResult Function( String characterId,  int spend)?  dig,TResult Function( String characterId)?  leak,TResult Function()?  toVote,TResult Function( bool yes)?  castVote,TResult Function()?  nextWeek,TResult Function()?  holdElection,TResult Function()?  promote,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  startWeek,TResult Function( String characterId)?  meet,TResult Function( Move move)?  move,TResult Function( String donorId)?  fundraise,TResult Function( String campaignId)?  goPublic,TResult Function( String characterId,  int spend)?  dig,TResult Function( String characterId)?  leak,TResult Function( List<String> clauseIds)?  draft,TResult Function()?  toVote,TResult Function( bool yes)?  castVote,TResult Function()?  nextWeek,TResult Function()?  holdElection,TResult Function()?  promote,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case StartWeek() when startWeek != null:
 return startWeek();case Meet() when meet != null:
@@ -225,7 +232,8 @@ return move(_that.move);case Fundraise() when fundraise != null:
 return fundraise(_that.donorId);case GoPublic() when goPublic != null:
 return goPublic(_that.campaignId);case Dig() when dig != null:
 return dig(_that.characterId,_that.spend);case Leak() when leak != null:
-return leak(_that.characterId);case ToVote() when toVote != null:
+return leak(_that.characterId);case Draft() when draft != null:
+return draft(_that.clauseIds);case ToVote() when toVote != null:
 return toVote();case CastVote() when castVote != null:
 return castVote(_that.yes);case NextWeek() when nextWeek != null:
 return nextWeek();case HoldElection() when holdElection != null:
@@ -248,7 +256,7 @@ return promote();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  startWeek,required TResult Function( String characterId)  meet,required TResult Function( Move move)  move,required TResult Function( String donorId)  fundraise,required TResult Function( String campaignId)  goPublic,required TResult Function( String characterId,  int spend)  dig,required TResult Function( String characterId)  leak,required TResult Function()  toVote,required TResult Function( bool yes)  castVote,required TResult Function()  nextWeek,required TResult Function()  holdElection,required TResult Function()  promote,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  startWeek,required TResult Function( String characterId)  meet,required TResult Function( Move move)  move,required TResult Function( String donorId)  fundraise,required TResult Function( String campaignId)  goPublic,required TResult Function( String characterId,  int spend)  dig,required TResult Function( String characterId)  leak,required TResult Function( List<String> clauseIds)  draft,required TResult Function()  toVote,required TResult Function( bool yes)  castVote,required TResult Function()  nextWeek,required TResult Function()  holdElection,required TResult Function()  promote,}) {final _that = this;
 switch (_that) {
 case StartWeek():
 return startWeek();case Meet():
@@ -257,7 +265,8 @@ return move(_that.move);case Fundraise():
 return fundraise(_that.donorId);case GoPublic():
 return goPublic(_that.campaignId);case Dig():
 return dig(_that.characterId,_that.spend);case Leak():
-return leak(_that.characterId);case ToVote():
+return leak(_that.characterId);case Draft():
+return draft(_that.clauseIds);case ToVote():
 return toVote();case CastVote():
 return castVote(_that.yes);case NextWeek():
 return nextWeek();case HoldElection():
@@ -276,7 +285,7 @@ return promote();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  startWeek,TResult? Function( String characterId)?  meet,TResult? Function( Move move)?  move,TResult? Function( String donorId)?  fundraise,TResult? Function( String campaignId)?  goPublic,TResult? Function( String characterId,  int spend)?  dig,TResult? Function( String characterId)?  leak,TResult? Function()?  toVote,TResult? Function( bool yes)?  castVote,TResult? Function()?  nextWeek,TResult? Function()?  holdElection,TResult? Function()?  promote,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  startWeek,TResult? Function( String characterId)?  meet,TResult? Function( Move move)?  move,TResult? Function( String donorId)?  fundraise,TResult? Function( String campaignId)?  goPublic,TResult? Function( String characterId,  int spend)?  dig,TResult? Function( String characterId)?  leak,TResult? Function( List<String> clauseIds)?  draft,TResult? Function()?  toVote,TResult? Function( bool yes)?  castVote,TResult? Function()?  nextWeek,TResult? Function()?  holdElection,TResult? Function()?  promote,}) {final _that = this;
 switch (_that) {
 case StartWeek() when startWeek != null:
 return startWeek();case Meet() when meet != null:
@@ -285,7 +294,8 @@ return move(_that.move);case Fundraise() when fundraise != null:
 return fundraise(_that.donorId);case GoPublic() when goPublic != null:
 return goPublic(_that.campaignId);case Dig() when dig != null:
 return dig(_that.characterId,_that.spend);case Leak() when leak != null:
-return leak(_that.characterId);case ToVote() when toVote != null:
+return leak(_that.characterId);case Draft() when draft != null:
+return draft(_that.clauseIds);case ToVote() when toVote != null:
 return toVote();case CastVote() when castVote != null:
 return castVote(_that.yes);case NextWeek() when nextWeek != null:
 return nextWeek();case HoldElection() when holdElection != null:
@@ -792,6 +802,87 @@ class _$LeakCopyWithImpl<$Res>
   return _then(Leak(
 null == characterId ? _self.characterId : characterId // ignore: cast_nullable_to_non_nullable
 as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class Draft implements PlayerAction {
+  const Draft( List<String> clauseIds, { String? $type}): _clauseIds = clauseIds,$type = $type ?? 'draft';
+  factory Draft.fromJson(Map<String, dynamic> json) => _$DraftFromJson(json);
+
+ final  List<String> _clauseIds;
+ List<String> get clauseIds {
+  if (_clauseIds is EqualUnmodifiableListView) return _clauseIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_clauseIds);
+}
+
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+/// Create a copy of PlayerAction
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DraftCopyWith<Draft> get copyWith => _$DraftCopyWithImpl<Draft>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$DraftToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is Draft&&const DeepCollectionEquality().equals(other.clauseIds, _clauseIds));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_clauseIds));
+}
+
+@override
+String toString() {
+    return 'PlayerAction.draft(clauseIds: $clauseIds)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DraftCopyWith<$Res> implements $PlayerActionCopyWith<$Res> {
+  factory $DraftCopyWith(Draft value, $Res Function(Draft) _then) = _$DraftCopyWithImpl;
+@useResult
+$Res call({
+ List<String> clauseIds
+});
+
+
+
+
+}
+/// @nodoc
+class _$DraftCopyWithImpl<$Res>
+    implements $DraftCopyWith<$Res> {
+  _$DraftCopyWithImpl(this._self, this._then);
+
+  final Draft _self;
+  final $Res Function(Draft) _then;
+
+/// Create a copy of PlayerAction
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? clauseIds = null,}) {
+  return _then(Draft(
+null == clauseIds ? _self._clauseIds : clauseIds // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

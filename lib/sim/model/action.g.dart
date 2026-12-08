@@ -67,6 +67,16 @@ Map<String, dynamic> _$LeakToJson(Leak instance) => <String, dynamic>{
   'type': instance.$type,
 };
 
+Draft _$DraftFromJson(Map<String, dynamic> json) => Draft(
+  (json['clauseIds'] as List<dynamic>).map((e) => e as String).toList(),
+  $type: json['type'] as String?,
+);
+
+Map<String, dynamic> _$DraftToJson(Draft instance) => <String, dynamic>{
+  'clauseIds': instance.clauseIds,
+  'type': instance.$type,
+};
+
 ToVote _$ToVoteFromJson(Map<String, dynamic> json) =>
     ToVote($type: json['type'] as String?);
 

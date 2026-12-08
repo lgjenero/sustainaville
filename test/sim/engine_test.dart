@@ -235,7 +235,11 @@ void main() {
         return actions;
       }
       expect(legal, isNotEmpty, reason: 'seed $seed step $i ${s.phase}');
-      final a = rng.pick(legal);
+      // The empty draft only says drafting is possible; it is never played.
+      final a = rng.pick([
+        for (final x in legal)
+          if (!(x is Draft && x.clauseIds.isEmpty)) x,
+      ]);
       actions.add(a);
       s = reduce(s, pack, a);
     }

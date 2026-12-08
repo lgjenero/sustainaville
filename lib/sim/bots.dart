@@ -8,6 +8,7 @@ import 'model/career.dart';
 import 'model/move.dart';
 import 'model/world.dart';
 import 'rng.dart';
+import 'rules/draft.dart';
 import 'rules/lean.dart';
 import 'rules/meeting.dart';
 import 'rules/run_generator.dart';
@@ -21,8 +22,20 @@ abstract class Bot {
 /// Picks uniformly among the legal actions.
 class RandomBot implements Bot {
   @override
-  PlayerAction choose(CareerState s, ContentPack c, SimRng rng) =>
-      rng.pick(legalActions(s, c));
+  PlayerAction choose(CareerState s, ContentPack c, SimRng rng) {
+    final action = rng.pick(legalActions(s, c));
+    if (action is! Draft || action.clauseIds.isNotEmpty) return action;
+    // The empty draft is only a sentinel: build a real one.
+    final pool = draftable(s, c);
+    final bill = s.currentBill!;
+    final t = c.bill(bill.templateId);
+    for (var i = 0; i < 20; i++) {
+      final n = t.minClauses + rng.nextInt(t.maxClauses - t.minClauses + 1);
+      final ids = rng.sample(pool, n < pool.length ? n : pool.length);
+      if (validDraft(s, c, ids)) return PlayerAction.draft(ids);
+    }
+    return const PlayerAction.toVote();
+  }
 }
 
 /// Never pays, rides or promises: probes, appeals, edits clauses to meet

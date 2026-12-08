@@ -384,6 +384,7 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
     LogKind.digFailed => 'Your digging on ${who()} turned up nothing.',
     LogKind.secretLeaked => 'You leaked ${who()}\'s secret to the press.',
     LogKind.rivalDug => '${who()} has been digging into your past.',
+    LogKind.drafted => 'You redrafted ${bill()}.',
     LogKind.rivalDestroyed => '${who()} was finished by the leak.',
     LogKind.threatened => 'You threatened ${who()} with what you know.',
     LogKind.secretBuried =>

@@ -53,6 +53,7 @@ enum LogKind {
   dirtFed,
   paidJournalist,
   rivalDug,
+  drafted,
 }
 
 @freezed

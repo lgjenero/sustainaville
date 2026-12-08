@@ -8,6 +8,7 @@ import 'model/world.dart';
 import 'rng.dart';
 import 'rules/actions.dart' as actions;
 import 'rules/codex.dart';
+import 'rules/draft.dart';
 import 'rules/dig.dart';
 import 'rules/election.dart';
 import 'rules/events.dart';
@@ -58,6 +59,7 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
             if (!s.donorsTapped.contains(d.id)) PlayerAction.fundraise(d.id),
           for (final camp in c.campaignsFor(s.tier))
             if (s.resources.money >= camp.cost) PlayerAction.goPublic(camp.id),
+          if (canDraft(s, c)) const PlayerAction.draft([]),
           if (s.tier >= 2)
             for (final ch in _digTargets(s)) ...[
               if (!(s.knowledge[ch.id]?.secretKnown ?? false))
@@ -90,7 +92,14 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
 /// Applies [a] to [s]. Throws [IllegalAction] unless [a] is in
 /// [legalActions] (by equality).
 CareerState reduce(CareerState s, ContentPack c, PlayerAction a) {
-  if (!legalActions(s, c).contains(a)) throw IllegalAction(a, s.phase);
+  // Drafts are not enumerated: the sentinel says one is possible, and any
+  // non-empty list is checked on its own.
+  final legal = a is Draft
+      ? a.clauseIds.isNotEmpty &&
+            canDraft(s, c) &&
+            validDraft(s, c, a.clauseIds)
+      : legalActions(s, c).contains(a);
+  if (!legal) throw IllegalAction(a, s.phase);
   return switch (a) {
     StartWeek() => _startWeek(s, c),
     Meet(:final characterId) => _meet(s, characterId),
@@ -112,6 +121,7 @@ CareerState reduce(CareerState s, ContentPack c, PlayerAction a) {
       spend,
     ),
     Leak(:final characterId) => leak(_spendAction(s), c, characterId),
+    Draft(:final clauseIds) => draft(s, c, clauseIds),
     Promote() => promoteCareer(s, c),
   };
 }

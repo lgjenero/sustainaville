@@ -47,6 +47,23 @@ List<String> _addPool(CareerState s, ContentPack c) {
   ];
 }
 
+/// Whether [bill] still satisfies [ch]'s clause price: a cut price needs a
+/// pool clause carrying the tag to be out of the bill, an add price needs
+/// one in it. Other price kinds are not about clauses and read as met.
+bool priceMetByBill(Bill bill, SimCharacter ch, ContentPack c) {
+  final p = ch.price;
+  if (p.kind != 'cutClauseTag' && p.kind != 'addClauseTag') return true;
+  final template = c.bills.where((b) => b.id == bill.templateId);
+  final pool = template.isEmpty ? bill.clauseIds : template.first.clausePool;
+  final tagged = [
+    for (final id in pool)
+      if (!c.clause(id).isRider && (c.clause(id).tags[p.tag] ?? 0) > 0) id,
+  ];
+  return p.kind == 'cutClauseTag'
+      ? tagged.any((id) => !bill.clauseIds.contains(id))
+      : tagged.any(bill.clauseIds.contains);
+}
+
 /// Moves legal in the current meeting. `outOfLine` is always legal, but it is
 /// never a chip: it only comes from the free-speech classifier.
 List<Move> legalMoves(CareerState s, ContentPack c) {

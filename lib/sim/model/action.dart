@@ -30,6 +30,12 @@ sealed class PlayerAction with _$PlayerAction {
   /// Publishes a character's known secret. Costs 1 action; tier 2 and up.
   const factory PlayerAction.leak(String characterId) = Leak;
 
+  /// Rewrites the player's own bill to exactly [clauseIds] (non-rider pool
+  /// clauses); riders stay. Costs `draftActionCost` actions; tier 2 and up.
+  /// The empty list is the legal-actions sentinel for "draft is available"
+  /// and is never accepted by `reduce`.
+  const factory PlayerAction.draft(List<String> clauseIds) = Draft;
+
   /// actions -> vote, allowed with actions left.
   const factory PlayerAction.toVote() = ToVote;
 
