@@ -167,7 +167,11 @@ List<String> validateContent(ContentPack p) {
         );
       }
     }
-    if (a.prices.isEmpty) problems.add('Archetype "${a.id}" has no prices');
+    // A journalist's price is only whether money moves them
+    // ([Archetype.incorruptible]): they may have none.
+    if (a.prices.isEmpty && a.role != 'journalist') {
+      problems.add('Archetype "${a.id}" has no prices');
+    }
     if (a.fears.isEmpty) problems.add('Archetype "${a.id}" has no fears');
     if (a.namePool.isEmpty) problems.add('Archetype "${a.id}" has no names');
     for (final n in a.namePool) {

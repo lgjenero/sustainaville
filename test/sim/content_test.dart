@@ -44,6 +44,24 @@ void main() {
     expect(validateContent(_pack()), isEmpty);
   });
 
+  test('a journalist may have no prices; no one else may', () {
+    final p = _pack();
+    List<Archetype> emptied(bool Function(Archetype) which) => [
+      for (final a in p.archetypes)
+        which(a) ? a.copyWith(prices: const []) : a,
+    ];
+    final journalists = p.copyWith(
+      archetypes: emptied((a) => a.role == 'journalist'),
+    );
+    expect(validateContent(journalists), isEmpty);
+    final councillor = p.archetypes.firstWhere((a) => a.role == 'councillor');
+    final bad = p.copyWith(archetypes: emptied((a) => a.id == councillor.id));
+    expect(
+      validateContent(bad),
+      contains('Archetype "${councillor.id}" has no prices'),
+    );
+  });
+
   test('validator reports dangling references', () {
     final p = _pack();
     final bad = p.copyWith(

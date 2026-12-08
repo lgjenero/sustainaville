@@ -49,6 +49,23 @@ void main() {
   SimCharacter byId(CareerState s, String id) =>
       s.characters.firstWhere((x) => x.id == id);
 
+  test('a journalist with no prices is drawn with none at every tier', () {
+    final bare = pack.copyWith(
+      archetypes: [
+        for (final a in pack.archetypes)
+          a.role == 'journalist' ? a.copyWith(prices: const []) : a,
+      ],
+    );
+    for (var seed = 0; seed < 10; seed++) {
+      var s = generateCareer(content: bare, seed: seed);
+      for (var tier = 2; tier <= 3; tier++) {
+        s = climb(s, bare);
+        final j = byId(s, s.journalistId);
+        expect(j.price, const PriceDef(kind: 'none'), reason: 'tier $tier');
+      }
+    }
+  });
+
   test('winning tier 1 goes to promotion, not ended', () {
     final before = atElection(tier1(1));
     final s = reduce(before, pack, const PlayerAction.holdElection());

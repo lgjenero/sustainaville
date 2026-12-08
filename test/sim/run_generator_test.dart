@@ -80,6 +80,20 @@ void main() {
     }
   });
 
+  test('a journalist with no prices is drawn with none', () {
+    final bare = pack.copyWith(
+      archetypes: [
+        for (final a in pack.archetypes)
+          a.role == 'journalist' ? a.copyWith(prices: const []) : a,
+      ],
+    );
+    for (var seed = 0; seed < 10; seed++) {
+      final s = generateCareer(content: bare, seed: seed);
+      final j = s.characters.firstWhere((c) => c.id == s.journalistId);
+      expect(j.price, const PriceDef(kind: 'none'));
+    }
+  });
+
   test("every character's price comes from its archetype", () {
     final s = generateCareer(content: pack, seed: 11);
     for (final c in s.characters.where((c) => c.id != s.playerId)) {

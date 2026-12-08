@@ -692,12 +692,7 @@
       "health": 1,
       "tax": -1
     },
-    "prices": [
-      {
-        "kind": "publicSupport",
-        "threshold": 60
-      }
-    ],
+    "prices": [],
     "fears": [
       "secret"
     ],
@@ -736,12 +731,7 @@
       "business": 1,
       "housing": 1
     },
-    "prices": [
-      {
-        "kind": "money",
-        "amount": 10
-      }
-    ],
+    "prices": [],
     "fears": [
       "secret"
     ],

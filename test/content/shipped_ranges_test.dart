@@ -58,10 +58,11 @@ void main() {
   // tool reports clean-quiet and the opportunist.
   //
   // Margins after the deferred minors (betrayal, salted promotion stream,
-  // election money caps 10/20/20): clean won 6.8% (band 2-8), dirty
-  // completed 35.2% (30-50) and disgraced 34.0% (>= 25), random completed
-  // 1.1% (< 2). Tier 1: clean promoted 57.0% (30-60), clean score 33.1 <
-  // dirty 40.4, dirty disgraced 15.3% (>= 10), random promoted 23.2% (< 25).
+  // election money caps 10/20/20, journalists drawn without a price):
+  // clean won 5.1% (band 2-8), dirty completed 33.3% (30-50) and disgraced
+  // 34.1% (>= 25), random completed 0.9% (< 2). Tier 1: clean promoted
+  // 54.9% (30-60), clean score 33.4 < dirty 40.5, dirty disgraced 15.5%
+  // (>= 10), random promoted 22.6% (< 25).
   test('shipped balance meets the M3 targets', () {
     const n = 2000;
     SweepReport sweep(Bot Function() bot, {int maxTier = 3}) =>

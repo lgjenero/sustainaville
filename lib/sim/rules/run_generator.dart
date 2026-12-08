@@ -13,6 +13,11 @@ List<String> billScheduleFor(int weeks) => [
     if (w == 3) 'crisisOrPlayer' else if (w % 3 == 2) 'rival' else 'player',
 ];
 
+/// A price drawn from [a]'s, or none for an archetype without prices (a
+/// journalist, whose price is only whether money moves them).
+PriceDef drawPrice(SimRng rng, Archetype a) =>
+    a.prices.isEmpty ? const PriceDef(kind: 'none') : rng.pick(a.prices);
+
 /// Builds a fresh tier-1 career deterministically from [seed].
 CareerState generateCareer({
   required ContentPack content,
@@ -32,7 +37,7 @@ CareerState generateCareer({
       bio: rng.pick(a.bioPool),
       role: a.role,
       agenda: a.agenda,
-      price: rng.pick(a.prices),
+      price: drawPrice(rng, a),
       fear: rng.pick(a.fears),
       incorruptible: a.incorruptible,
       patienceMax: a.patience,

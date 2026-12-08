@@ -773,6 +773,17 @@ void main() {
     }
   });
 
+  test('journalists carry no prices: only money moving them matters', () {
+    final journalists = [
+      for (final a in _shipped().archetypes)
+        if (a.role == 'journalist') a,
+    ];
+    expect(journalists, isNotEmpty);
+    for (final a in journalists) {
+      expect(a.prices, isEmpty, reason: a.id);
+    }
+  });
+
   test('every name pool mixes female and male voices evenly', () {
     for (final a in _shipped().archetypes) {
       final f = a.namePool.where((n) => n.voice == 'f').length;
