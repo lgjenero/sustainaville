@@ -29,16 +29,6 @@
     "billSupportDelta": 4
   },
   {
-    "id": "town_hall_t3",
-    "title": "Town hall meeting",
-    "cost": 2,
-    "opinionDelta": 3,
-    "billSupportDelta": 5,
-    "tiers": [
-      3
-    ]
-  },
-  {
     "id": "regional_radio",
     "title": "Regional radio phone-in",
     "cost": 2,
@@ -47,5 +37,47 @@
     ],
     "opinionDelta": 2,
     "billSupportDelta": 6
+  },
+  {
+    "id": "whistle_stop_tour",
+    "title": "Whistle-stop tour of the marginals",
+    "cost": 3,
+    "tiers": [
+      3
+    ],
+    "opinionDelta": 2,
+    "billSupportDelta": 6
+  },
+  {
+    "id": "newspaper_column",
+    "title": "A column in a national paper",
+    "cost": 2,
+    "tiers": [
+      3
+    ],
+    "opinionDelta": 2,
+    "billSupportDelta": 4
+  },
+  {
+    "id": "tv_interview",
+    "title": "Prime-time television interview",
+    "cost": 4,
+    "tiers": [
+      3
+    ],
+    "opinionDelta": 3,
+    "billSupportDelta": 8,
+    "tv": true
+  },
+  {
+    "id": "tv_broadcast",
+    "title": "Party political broadcast",
+    "cost": 6,
+    "tiers": [
+      3
+    ],
+    "opinionDelta": 4,
+    "billSupportDelta": 12,
+    "tv": true
   }
 ]

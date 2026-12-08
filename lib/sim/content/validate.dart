@@ -417,6 +417,19 @@ void _validateTiers(ContentPack p, List<String> problems) {
       );
     }
   }
+  for (final a in p.archetypes) {
+    for (final price in a.prices) {
+      final id = price.riderClauseId;
+      if (id == null) continue;
+      final missing = notIn(a.tiers, clauseById[id]?.tiers ?? a.tiers);
+      if (missing.isNotEmpty) {
+        problems.add(
+          'Archetype "${a.id}" price uses rider "$id", which is not in '
+          'tier $missing',
+        );
+      }
+    }
+  }
   for (final e in p.events) {
     final id = e.spawnsBillTemplateId;
     if (id == null) continue;

@@ -119,47 +119,61 @@
     "factionId": "green_ngos"
   },
   {
-    "id": "fossil_lobby_t3",
-    "archetypeId": "donor_lobby_t3",
+    "id": "brannock_energy",
+    "archetypeId": "donor_brannock_energy",
     "tiers": [
       3
     ],
-    "amount": 3,
-    "strings": false,
-    "dirty": false,
+    "amount": 25,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "business",
     "factionId": "fossil_lobby"
   },
   {
-    "id": "unions_t3",
-    "archetypeId": "donor_lobby_t3",
+    "id": "energy_workers_fund",
+    "archetypeId": "donor_energy_workers",
     "tiers": [
       3
     ],
-    "amount": 3,
-    "strings": false,
+    "amount": 10,
+    "strings": true,
     "dirty": false,
+    "demandTag": "jobs",
     "factionId": "unions"
   },
   {
-    "id": "developers_t3",
-    "archetypeId": "donor_lobby_t3",
+    "id": "castlegate_infrastructure",
+    "archetypeId": "donor_castlegate",
     "tiers": [
       3
     ],
-    "amount": 3,
-    "strings": false,
-    "dirty": false,
+    "amount": 20,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "growth",
     "factionId": "developers"
   },
   {
-    "id": "green_ngos_t3",
-    "archetypeId": "donor_lobby_t3",
+    "id": "tidewater_climate_fund",
+    "archetypeId": "donor_tidewater",
     "tiers": [
       3
     ],
-    "amount": 3,
-    "strings": false,
-    "dirty": false,
+    "amount": 18,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "emissions",
     "factionId": "green_ngos"
+  },
+  {
+    "id": "party_dinner_club",
+    "archetypeId": "donor_party_dinner_club",
+    "tiers": [
+      3
+    ],
+    "amount": 8,
+    "strings": false,
+    "dirty": false
   }
 ]

@@ -337,15 +337,211 @@ void main() {
     expect(target.nature, greaterThan(start.nature));
   });
 
-  test('tier 2 councillors have balanced voices and neutral bios', () {
+  test('tier 3 meets its minimums', () {
+    final p = _shipped();
+    expect(validateContent(p), isEmpty);
+    expect(unknownTags(p), isEmpty);
+    bool only3(List<int> tiers) => tiers.length == 1 && tiers.single == 3;
+
+    // The Task 1 and Task 11 placeholders are gone.
+    final ids = [
+      ...p.archetypes.map((x) => x.id),
+      ...p.clauses.map((x) => x.id),
+      ...p.bills.map((x) => x.id),
+      ...p.events.map((x) => x.id),
+      ...p.donors.map((x) => x.id),
+      ...p.campaigns.map((x) => x.id),
+      ...p.debate.map((x) => x.id),
+    ];
+    expect(ids.where((id) => id.endsWith('_t3')), isEmpty);
+    expect(
+      p.parties.map((x) => x.id),
+      isNot(anyOf(contains('party_valley'), contains('party_meadow'))),
+    );
+
+    final councillors = [
+      for (final a in p.archetypesFor(3))
+        if (a.role == 'councillor') a,
+    ];
+    expect(councillors.length, greaterThanOrEqualTo(8));
+    for (final a in councillors) {
+      expect(only3(a.tiers), isTrue, reason: a.id);
+      expect(a.prices.length, inInclusiveRange(2, 3), reason: a.id);
+      expect(a.voiceStyle, isNotNull, reason: a.id);
+      expect(a.bioPool.length, 3, reason: a.id);
+      // A green-leaning member has a dirty price too.
+      final green = [
+        'nature',
+        'air',
+        'transit',
+        'emissions',
+      ].any((tag) => (a.agenda[tag] ?? 0) >= 2);
+      if (green) {
+        expect(
+          a.prices.any((x) => x.kind == 'money' || x.kind == 'rider'),
+          isTrue,
+          reason: '${a.id} leans green and needs a flaw with a price',
+        );
+      }
+    }
+    expect(
+      councillors.where((a) => a.fears.contains('whip')).length,
+      greaterThanOrEqualTo(2),
+    );
+    expect(councillors.where((a) => a.incorruptible), isNotEmpty);
+
+    // Two fictional parties, neither of them the green one.
+    expect(p.parties.length, 2);
+    for (final party in p.parties) {
+      for (final tag in const ['nature', 'air', 'emissions']) {
+        expect(party.agenda[tag] ?? 0, lessThan(2), reason: party.id);
+      }
+      expect(party.agenda.values.any((v) => v > 0), isTrue, reason: party.id);
+      expect(party.agenda.values.any((v) => v < 0), isTrue, reason: party.id);
+    }
+
+    final barons = [
+      for (final a in p.archetypesFor(3))
+        if (a.role == 'media') a,
+    ];
+    expect(barons.length, greaterThanOrEqualTo(2));
+    expect(barons.where((a) => a.incorruptible).length, lessThanOrEqualTo(1));
+    for (final a in barons) {
+      expect(
+        a.prices.every(
+          (x) => {'rider', 'money', 'publicSupport'}.contains(x.kind),
+        ),
+        isTrue,
+        reason: a.id,
+      );
+    }
+    final moderators = [
+      for (final a in p.archetypesFor(3))
+        if (a.role == 'moderator') a,
+    ];
+    expect(moderators, hasLength(1));
+    expect(moderators.single.incorruptible, isTrue);
+
+    final clauses = p.clausesFor(3);
+    expect(clauses.where((c) => !c.isRider).length, greaterThanOrEqualTo(22));
+    expect(clauses.where((c) => c.isRider).length, greaterThanOrEqualTo(4));
+    expect(clauses.every((c) => only3(c.tiers)), isTrue);
+    // Every tier-3 rider is somebody's price.
+    final riderPrices = {
+      for (final a in p.archetypesFor(3))
+        for (final x in a.prices)
+          if (x.riderClauseId != null) x.riderClauseId,
+    };
+    for (final c in clauses.where((c) => c.isRider)) {
+      expect(riderPrices, contains(c.id), reason: c.id);
+    }
+
+    final bills = p.billsFor(3);
+    expect(bills.length, greaterThanOrEqualTo(6));
+    int sponsored(String sponsor) =>
+        bills.where((b) => b.sponsor == sponsor).length;
+    expect(sponsored('player'), greaterThanOrEqualTo(3));
+    expect(sponsored('rival'), greaterThanOrEqualTo(2));
+    expect(sponsored('crisis'), greaterThanOrEqualTo(1));
+    for (final b in bills) {
+      expect(only3(b.tiers), isTrue, reason: b.id);
+      expect(b.whip, isNotNull, reason: b.id);
+      // A crisis whips both parties yes; a "no" would read the other way.
+      if (b.sponsor == 'crisis') {
+        expect(b.whip, isNot('no'), reason: b.id);
+      }
+    }
+    final pooled = {for (final b in bills) ...b.clausePool};
+    for (final c in clauses.where((c) => !c.isRider)) {
+      expect(pooled, contains(c.id), reason: c.id);
+    }
+    for (final b in bills.where((b) => b.sponsor == 'crisis')) {
+      expect(
+        p.eventsFor(3).where((e) => e.spawnsBillTemplateId == b.id),
+        isNotEmpty,
+        reason: b.id,
+      );
+    }
+
+    final events = p.eventsFor(3);
+    expect(events.length, greaterThanOrEqualTo(10));
+    for (final e in events) {
+      expect(only3(e.tiers), isTrue, reason: e.id);
+      expect(
+        e.weightIfBelow.isNotEmpty || e.weightIfAbove.isNotEmpty,
+        isTrue,
+        reason: '${e.id} is not weighted by a world stat',
+      );
+    }
+
+    // One lobby donor per faction, plus the party's own fundraising.
+    final donors = p.donorsFor(3);
+    expect(donors.every((d) => only3(d.tiers)), isTrue);
+    for (final f in p.factions) {
+      expect(
+        donors.where((d) => d.factionId == f.id),
+        hasLength(1),
+        reason: f.id,
+      );
+    }
+    expect(donors.where((d) => d.factionId == null), hasLength(1));
+    expect(donors.where((d) => d.dirty), isNotEmpty);
+    expect(donors.where((d) => !d.dirty), isNotEmpty);
+
+    final campaigns = p.campaignsFor(3);
+    expect(campaigns.where((c) => c.tv).length, greaterThanOrEqualTo(2));
+    // Go public still works with no friendly baron.
+    expect(campaigns.where((c) => !c.tv), isNotEmpty);
+
+    final questions = p.debateFor(3);
+    expect(questions.length, greaterThanOrEqualTo(10));
+    expect(
+      questions.map((q) => q.topicTag),
+      containsAll(['nature', 'air', 'emissions', 'jobs', 'cost_of_living']),
+    );
+
+    for (final trigger in ['defiedWhip', 'papersDrift', 'electionWon']) {
+      expect(p.codex.where((e) => e.trigger == trigger), isNotEmpty);
+    }
+
+    final tier3Ids = {for (final a in councillors) a.id};
+    expect(
+      p.lines.archetypeOverrides.keys.where(tier3Ids.contains).length,
+      greaterThanOrEqualTo(3),
+    );
+
+    final start = p.worldStart(3);
+    final target = p.worldTarget(3);
+    expect(start, isNot(p.worldStart(1)));
+    expect(start, isNot(p.worldStart(2)));
+    expect(target.emissions, lessThan(start.emissions));
+    expect(target.airWater, greaterThan(start.airWater));
+    expect(target.nature, greaterThan(start.nature));
+  });
+
+  test('debate lines accuse no one and do not lecture', () {
+    final lines = _shipped().lines.lines;
+    expect(
+      lines['debate_rival_attack']!.join(' '),
+      isNot(contains('deals behind closed doors')),
+    );
+    expect(
+      lines['debate_defendRecord_bad']!.join(' '),
+      isNot(contains('only worth what it changed')),
+    );
+  });
+
+  test('tier 2 and 3 casts have balanced voices and neutral bios', () {
     final gendered = RegExp(
       r'\b(he|she|him|her|his|hers|himself|herself|man|woman|mr|mrs)\b',
       caseSensitive: false,
     );
     final p = _shipped();
     final cast = [
-      for (final a in p.archetypesFor(2))
-        if (a.role == 'councillor' || a.role == 'donor') a,
+      for (final tier in const [2, 3])
+        for (final a in p.archetypesFor(tier))
+          if (a.role != 'rival' && a.role != 'chief' && a.role != 'journalist')
+            a,
     ];
     expect(cast, isNotEmpty);
     for (final a in cast) {
@@ -362,10 +558,10 @@ void main() {
   });
 
   // Tier 1 is frozen M1 content whose clause prices fit some bills only (13
-  // misses), and tier 3 still holds Task 1 placeholders; Task 12 adds 3.
-  test('tier-2 clause prices can be met on every player bill', () {
+  // misses).
+  test('tier-2 and tier-3 clause prices can be met on every player bill', () {
     final c = _shipped();
-    for (final tier in const [2]) {
+    for (final tier in const [2, 3]) {
       final bills = [
         for (final b in c.billsFor(tier))
           if (b.sponsor == 'player') b,
@@ -414,23 +610,30 @@ void main() {
     }
   });
 
-  // Stricter for tier 2: no councillor is a fixed No on a player bill.
-  test('tier-2 councillors can reach a Yes on every player bill', () {
-    final c = _shipped();
-    for (final b in c.billsFor(2)) {
-      if (b.sponsor != 'player') continue;
-      for (final a in c.archetypesFor(2)) {
-        if (a.role != 'councillor') continue;
-        for (final price in a.prices) {
-          expect(
-            _bestLean(c, a, price, [b]),
-            greaterThan(0),
-            reason: '${a.id} with a ${price.kind} price on ${b.id}',
-          );
+  // Stricter for tiers 2 and 3: no councillor is a fixed No on a player
+  // bill. The whip is left out: it depends on the seats drawn, not content.
+  test(
+    'tier-2 and tier-3 councillors can reach a Yes on every player bill',
+    () {
+      final c = _shipped();
+      for (final tier in const [2, 3]) {
+        for (final b in c.billsFor(tier)) {
+          if (b.sponsor != 'player') continue;
+          for (final a in c.archetypesFor(tier)) {
+            if (a.role != 'councillor') continue;
+            for (final price in a.prices) {
+              expect(
+                _bestLean(c, a, price, [b]),
+                greaterThan(0),
+                reason:
+                    'tier $tier ${a.id} with a ${price.kind} price on ${b.id}',
+              );
+            }
+          }
         }
       }
-    }
-  });
+    },
+  );
 
   test('probe price lines promise no money they cannot back', () {
     final lines = _shipped().lines.lines['probe_price']!;

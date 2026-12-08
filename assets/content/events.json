@@ -204,21 +204,6 @@
     "opinionDelta": 1
   },
   {
-    "id": "county_fair_t3",
-    "title": "County fair breaks records",
-    "text": "Sun, cider and a prize marrow. For one weekend, nobody is angry about anything.",
-    "baseWeight": 0.8,
-    "weightIfBelow": {},
-    "weightIfAbove": {},
-    "statEffects": {
-      "jobs": 1
-    },
-    "opinionDelta": 2,
-    "tiers": [
-      3
-    ]
-  },
-  {
     "id": "basin_flood",
     "title": "The Wend basin floods",
     "text": "The river is over the fields from Ashby Bridge to Kingsford, and the rain has not stopped.",
@@ -391,6 +376,179 @@
     "statEffects": {
       "jobs": 1
     },
+    "opinionDelta": 2
+  },
+  {
+    "id": "gas_price_shock",
+    "title": "Wholesale gas prices treble",
+    "text": "A cold winter abroad and a pipeline outage send gas prices to a record. The first bills land next month.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 52
+    },
+    "statEffects": {
+      "costOfLiving": 3
+    },
+    "opinionDelta": -3,
+    "crisisTag": "price_spike",
+    "spawnsBillTemplateId": "energy_emergency_act"
+  },
+  {
+    "id": "winter_blackout",
+    "title": "Rolling blackouts in the cold snap",
+    "text": "Three still, freezing evenings in a row, and the grid runs short. Whole towns go dark for an hour at a time.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 60
+    },
+    "statEffects": {
+      "jobs": -1,
+      "costOfLiving": 1
+    },
+    "opinionDelta": -3,
+    "crisisTag": "blackout"
+  },
+  {
+    "id": "moorland_wildfire",
+    "title": "The high moors burn for a week",
+    "text": "Fires on the dried-out peat send smoke over three cities. Firefighters say the bogs used to be too wet to burn.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "nature": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "nature": -3,
+      "airWater": -2
+    },
+    "opinionDelta": -2,
+    "crisisTag": "wildfire"
+  },
+  {
+    "id": "refinery_closure",
+    "title": "Thornmouth refinery to close",
+    "text": "The owners blame falling demand. Eight hundred jobs go, and the town loses its biggest employer.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {
+      "jobs": 58
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": -3
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "turbine_order",
+    "title": "A turbine order for the Carrow yards",
+    "text": "The old shipyards win a contract to build towers for an offshore wind farm.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "emissions": 62
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 2
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "fuel_protests",
+    "title": "Lorry drivers block the fuel depots",
+    "text": "Convoys crawl along the motorways in protest at the price of diesel. Petrol stations start to run dry.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 55
+    },
+    "statEffects": {
+      "costOfLiving": 1
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "river_report",
+    "title": "Half the nation's rivers fail their tests",
+    "text": "A national survey finds sewage and farm run-off in most of the rivers it sampled.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.9,
+    "weightIfBelow": {
+      "airWater": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -2
+  },
+  {
+    "id": "record_heat",
+    "title": "The hottest day on record",
+    "text": "Rails buckle, schools close early and the hospitals fill up.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 64
+    },
+    "statEffects": {
+      "airWater": -1,
+      "nature": -1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "steelworks_warning",
+    "title": "Carrow steelworks threatens to close",
+    "text": "The owners say energy costs make the blast furnaces unprofitable, and ask the government for help.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {
+      "jobs": 60
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": -2
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "climate_summit",
+    "title": "The capital hosts a climate summit",
+    "text": "Forty heads of government arrive for three days of talks. The country is praised for its targets and asked about its record.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "emissions": 60
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
     "opinionDelta": 2
   }
 ]

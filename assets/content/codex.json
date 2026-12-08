@@ -154,5 +154,51 @@
     ],
     "trigger": "threatened",
     "reviewed": false
+  },
+  {
+    "id": "canada_carbon_price",
+    "title": "Switched off: Canada's consumer carbon price",
+    "body": "From April 2019 Canada charged a federal carbon price on fuel in provinces without a scheme of their own, and paid most of the money back to households as a quarterly rebate. The opposition Conservatives, led by Pierre Poilievre, campaigned to \"axe the tax\". On 14 March 2025, his first day as prime minister, Mark Carney announced the end of the consumer carbon price. The rate, due to rise from $80 to $95 a tonne on 1 April, was set to zero that day instead, and households received one final rebate. The carbon price on large industrial emitters stayed in place.",
+    "sources": [
+      "https://www.canada.ca/en/department-finance/news/2025/03/removing-the-consumer-carbon-price-effective-april-1-2025.html",
+      "https://www.bnnbloomberg.ca/business/politics/2025/03/14/prime-minister-mark-carneys-government-terminates-consumer-carbon-price/",
+      "https://en.wikipedia.org/wiki/Carbon_pricing_in_Canada"
+    ],
+    "trigger": "clauseCut",
+    "reviewed": false
+  },
+  {
+    "id": "whip_rebels_2019",
+    "title": "Losing the whip: twenty-one rebels in one night",
+    "body": "A party whip tells members how to vote, and defying it can carry a price. On 3 September 2019, MPs voted 328 to 301 to take control of the House of Commons timetable, so that they could pass a bill to stop the United Kingdom leaving the European Union without a deal. Twenty-one Conservative MPs voted against their own government. That evening the party withdrew the whip from all of them, among them two former Chancellors, Kenneth Clarke and Philip Hammond, and Winston Churchill's grandson, Nicholas Soames. They could no longer stand as Conservative candidates, and the government lost its working majority. Ten had the whip restored on 29 October.",
+    "sources": [
+      "https://www.politicshome.com/news/article/twentyone-tory-rebels-lose-party-whip-after-backing-bid-to-block-nodeal-brexit",
+      "https://en.wikipedia.org/wiki/2019_suspension_of_rebel_Conservative_MPs"
+    ],
+    "trigger": "defiedWhip",
+    "reviewed": false
+  },
+  {
+    "id": "sun_wot_won_it",
+    "title": "\"It's The Sun Wot Won It\"",
+    "body": "On polling day in the 1992 UK general election, The Sun, owned by Rupert Murdoch and edited by Kelvin MacKenzie, printed the Labour leader Neil Kinnock's head inside a light bulb, under the headline \"If Kinnock wins today will the last person to leave Britain please turn out the lights\". John Major's Conservatives won. On 11 April the paper's front page declared \"It's The Sun Wot Won It\". Researchers have since disputed how many votes the paper actually moved. In 2012, giving evidence to the Leveson Inquiry, Murdoch called the headline \"tasteless and wrong\" and denied that newspapers have the power to win elections.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/It%27s_The_Sun_Wot_Won_It",
+      "https://www.thedrum.com/news/2012/04/25/it-s-sun-wot-won-it-rupert-murdoch-denies-newspapers-have-power-win-elections"
+    ],
+    "trigger": "papersDrift",
+    "reviewed": false
+  },
+  {
+    "id": "kennedy_nixon_1960",
+    "title": "The first televised presidential debate",
+    "body": "On 26 September 1960, John F. Kennedy and Richard Nixon met in a Chicago television studio for the first televised debate between US presidential candidates. Nixon had recently been in hospital with an infected knee, turned down television makeup and looked pale and tired; Kennedy looked tanned and rested. Tens of millions watched. Kennedy won in November by about 118,000 votes. In a 1961 book, the journalist Theodore H. White argued that the broadcast had been crucial, and the story that Nixon lost on his looks became political legend. Reactions at the time were more mixed, and several commentators called the debate about even.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1960_United_States_presidential_debates",
+      "https://www.nationalgeographic.com/history/article/behind-scenes-first-televised-presidential-debates-nixon-jfk-1960",
+      "https://theconversation.com/what-people-say-today-about-the-first-televised-presidential-debate-between-nixon-and-jfk-doesnt-match-first-reactions-in-1960-231765"
+    ],
+    "trigger": "electionWon",
+    "reviewed": false
   }
 ]

@@ -118,7 +118,12 @@
     },
     "budgetCost": 1,
     "isRider": true,
-    "crisisTag": null
+    "crisisTag": null,
+    "tiers": [
+      1,
+      2,
+      3
+    ]
   },
   {
     "id": "rider_rebate",

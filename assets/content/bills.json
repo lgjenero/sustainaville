@@ -187,38 +187,6 @@
     "requiresEventTag": "dumpfire"
   },
   {
-    "id": "clean_air_act_t3",
-    "title": "Clean Air for Sustainaville",
-    "sponsor": "player",
-    "clausePool": [
-      "bus_lanes_t3",
-      "clean_air_zone_t3"
-    ],
-    "minClauses": 1,
-    "maxClauses": 2,
-    "publicSupport": 52,
-    "tiers": [
-      3
-    ],
-    "whip": "yes"
-  },
-  {
-    "id": "northern_bypass_act_t3",
-    "title": "Northern Bypass Act",
-    "sponsor": "rival",
-    "clausePool": [
-      "northern_bypass_t3",
-      "free_parking_t3"
-    ],
-    "minClauses": 1,
-    "maxClauses": 2,
-    "publicSupport": 56,
-    "tiers": [
-      3
-    ],
-    "whip": "free"
-  },
-  {
     "id": "hollow_moor_transition",
     "title": "Hollow Moor Transition Plan",
     "sponsor": "player",
@@ -331,5 +299,124 @@
     "maxClauses": 3,
     "publicSupport": 63,
     "requiresEventTag": "flood"
+  },
+  {
+    "id": "carbon_levy_act",
+    "title": "National Carbon Levy Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "carbon_levy",
+      "carbon_dividend",
+      "border_carbon_charge",
+      "farm_diesel_relief",
+      "home_insulation_drive",
+      "clean_air_standard",
+      "peatland_restoration"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 46,
+    "whip": "yes"
+  },
+  {
+    "id": "fossil_phase_out_act",
+    "title": "Fossil Fuel Phase-Out Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "coal_power_ban",
+      "gas_licence_freeze",
+      "coalfield_transition_fund",
+      "peatland_restoration",
+      "low_methane_herds",
+      "clean_air_standard",
+      "rail_electrification"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 48,
+    "whip": "free"
+  },
+  {
+    "id": "national_grid_act",
+    "title": "National Grid Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "national_grid_upgrade",
+      "offshore_wind_auction",
+      "pylon_fast_track",
+      "undersea_cables",
+      "community_energy",
+      "grid_storage",
+      "rail_electrification"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 52,
+    "whip": "yes"
+  },
+  {
+    "id": "energy_security_act",
+    "title": "Energy Security Act",
+    "sponsor": "rival",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "brannock_gas_field",
+      "fuel_duty_freeze",
+      "coalfield_transition_fund",
+      "grid_storage",
+      "pylon_fast_track"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 56,
+    "whip": "yes"
+  },
+  {
+    "id": "cost_of_living_act",
+    "title": "Cost of Living Relief Act",
+    "sponsor": "rival",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "levy_repeal",
+      "fuel_duty_freeze",
+      "motorway_widening",
+      "carbon_dividend"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 58,
+    "whip": "free"
+  },
+  {
+    "id": "energy_emergency_act",
+    "title": "Energy Price Emergency Act",
+    "sponsor": "crisis",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "carbon_dividend",
+      "home_insulation_drive",
+      "fuel_duty_freeze",
+      "grid_storage"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 62,
+    "whip": "yes",
+    "requiresEventTag": "price_spike"
   }
 ]

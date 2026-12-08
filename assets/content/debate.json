@@ -1,24 +1,80 @@
 [
   {
-    "id": "debate_river",
-    "text": "What will you do about the river?",
-    "topicTag": "nature",
+    "id": "debate_emissions",
+    "text": "How will you cut the country's carbon emissions, and how fast?",
+    "topicTag": "emissions",
     "tiers": [
       3
     ]
   },
   {
-    "id": "debate_jobs",
-    "text": "How will you bring jobs back?",
+    "id": "debate_bills",
+    "text": "Energy bills have doubled in two years. What will you do about them?",
+    "topicTag": "cost_of_living",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_minimum_wage",
+    "text": "A care worker on the minimum wage asks why they should pay more to heat their home. What do you say?",
+    "topicTag": "cost_of_living",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_gas_jobs",
+    "text": "What do you say to a gas worker whose job is going?",
     "topicTag": "jobs",
     "tiers": [
       3
     ]
   },
   {
-    "id": "debate_homes",
-    "text": "Where will the new homes go?",
+    "id": "debate_pylons",
+    "text": "Would you build pylons and wind farms across protected hills?",
+    "topicTag": "nature",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_city_air",
+    "text": "How will you clean up the air in our cities?",
+    "topicTag": "air",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_farmers",
+    "text": "What will you ask of farmers, and what will you give them in return?",
+    "topicTag": "farming",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_commute",
+    "text": "How should people get to work in ten years' time?",
+    "topicTag": "transit",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_cold_homes",
+    "text": "Who should pay to insulate the country's cold, draughty homes?",
     "topicTag": "housing",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_taxes",
+    "text": "Would you raise any tax to pay for the energy transition? Which one?",
+    "topicTag": "tax",
     "tiers": [
       3
     ]

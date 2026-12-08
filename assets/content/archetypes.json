@@ -1070,334 +1070,6 @@
     "voiceStyle": "gracious and high-minded, steers away from where the money came from"
   },
   {
-    "id": "green_purist_t3",
-    "title": "Green Purist",
-    "role": "councillor",
-    "agenda": {
-      "nature": 3,
-      "air": 1,
-      "growth": -2,
-      "housing": -1
-    },
-    "prices": [
-      {
-        "kind": "cutClauseTag",
-        "tag": "growth"
-      },
-      {
-        "kind": "addClauseTag",
-        "tag": "nature"
-      },
-      {
-        "kind": "publicSupport",
-        "threshold": 60
-      }
-    ],
-    "fears": [
-      "voters",
-      "secret"
-    ],
-    "incorruptible": false,
-    "patience": 3,
-    "namePool": [
-      {
-        "name": "Rowan Achterberg",
-        "voice": "m"
-      },
-      {
-        "name": "Imogen Hale",
-        "voice": "f"
-      },
-      {
-        "name": "Tariq Bello",
-        "voice": "m"
-      },
-      {
-        "name": "Saoirse Lund",
-        "voice": "f"
-      },
-      {
-        "name": "Wren Okafor",
-        "voice": "f"
-      }
-    ],
-    "bioPool": [
-      "Spent a night chained to the Fenwick willows in 2009, and has the photo framed in the office.",
-      "Refuses to drive, refuses to compromise, and drafts every motion in pencil on recycled paper.",
-      "Ran on a one-word leaflet: 'River.' Won by eleven votes."
-    ],
-    "voiceStyle": "earnest and clipped, won't budge an inch, talks of the river",
-    "tiers": [
-      3
-    ]
-  },
-  {
-    "id": "union_steward_t3",
-    "title": "Union Steward",
-    "role": "councillor",
-    "agenda": {
-      "jobs": 3,
-      "health": 1,
-      "business": -1,
-      "air": -1
-    },
-    "prices": [
-      {
-        "kind": "addClauseTag",
-        "tag": "jobs"
-      },
-      {
-        "kind": "rider",
-        "riderClauseId": "rider_depot_jobs"
-      },
-      {
-        "kind": "money",
-        "amount": 5
-      }
-    ],
-    "fears": [
-      "voters",
-      "donor"
-    ],
-    "incorruptible": false,
-    "patience": 3,
-    "namePool": [
-      {
-        "name": "Dennis Pyle",
-        "voice": "m"
-      },
-      {
-        "name": "Grace Adeyemi",
-        "voice": "f"
-      },
-      {
-        "name": "Kieran Walsh",
-        "voice": "m"
-      },
-      {
-        "name": "Marisol Ortega",
-        "voice": "f"
-      },
-      {
-        "name": "Bogdan Nowak",
-        "voice": "m"
-      }
-    ],
-    "bioPool": [
-      "Thirty years on the Rivermill shop floor. Knows every shift pattern by heart.",
-      "Negotiated the last plant pay deal at four in the morning and still talks about it.",
-      "Will back anything green that comes with a payslip attached."
-    ],
-    "voiceStyle": "blunt, warm, Northern turns of phrase, distrusts posh words",
-    "tiers": [
-      3
-    ]
-  },
-  {
-    "id": "shopkeeper_t3",
-    "title": "High Street Shopkeeper",
-    "role": "councillor",
-    "agenda": {
-      "business": 3,
-      "tax": -2,
-      "transit": -1
-    },
-    "prices": [
-      {
-        "kind": "cutClauseTag",
-        "tag": "tax"
-      },
-      {
-        "kind": "rider",
-        "riderClauseId": "rider_parking_amnesty"
-      },
-      {
-        "kind": "money",
-        "amount": 5
-      }
-    ],
-    "fears": [
-      "voters"
-    ],
-    "incorruptible": false,
-    "patience": 3,
-    "namePool": [
-      {
-        "name": "Fatima Haddad",
-        "voice": "f"
-      },
-      {
-        "name": "Colin Brierley",
-        "voice": "m"
-      },
-      {
-        "name": "Mei Lin Chau",
-        "voice": "f"
-      },
-      {
-        "name": "Arturo Benedetti",
-        "voice": "m"
-      }
-    ],
-    "bioPool": [
-      "Runs the hardware shop on Market Row that has outlived three supermarkets.",
-      "Counts parking spaces like other people count blessings.",
-      "Wants the high street back, and is not fussy about how."
-    ],
-    "voiceStyle": "chatty and practical, thinks in tills and parking spaces",
-    "tiers": [
-      3
-    ]
-  },
-  {
-    "id": "retired_judge_t3",
-    "title": "Retired Judge",
-    "role": "councillor",
-    "agenda": {
-      "tax": -2,
-      "health": 1,
-      "nature": 1,
-      "business": 1
-    },
-    "prices": [
-      {
-        "kind": "publicSupport",
-        "threshold": 60
-      },
-      {
-        "kind": "cutClauseTag",
-        "tag": "tax"
-      }
-    ],
-    "fears": [
-      "voters"
-    ],
-    "incorruptible": true,
-    "patience": 4,
-    "namePool": [
-      {
-        "name": "Margaret Oyelaran",
-        "voice": "f"
-      },
-      {
-        "name": "Henry Castellane",
-        "voice": "m"
-      },
-      {
-        "name": "Ruth Abernethy",
-        "voice": "f"
-      },
-      {
-        "name": "Samuel Achebe",
-        "voice": "m"
-      }
-    ],
-    "bioPool": [
-      "Forty years on the bench. Reads every clause twice and the footnotes three times.",
-      "Took the seat because 'somebody honest ought to be bored in that chamber.'",
-      "Has never accepted so much as a biscuit at a site visit."
-    ],
-    "voiceStyle": "precise and dry, measured sentences, faintly amused, never hurried",
-    "tiers": [
-      3
-    ]
-  },
-  {
-    "id": "local_reporter_t3",
-    "title": "Reporter, Wend Valley Courier",
-    "role": "media",
-    "agenda": {
-      "health": 1,
-      "tax": -1
-    },
-    "prices": [
-      {
-        "kind": "publicSupport",
-        "threshold": 60
-      }
-    ],
-    "fears": [
-      "secret"
-    ],
-    "incorruptible": true,
-    "patience": 3,
-    "namePool": [
-      {
-        "name": "Hannah Wexley",
-        "voice": "f"
-      },
-      {
-        "name": "Diego Arrieta",
-        "voice": "m"
-      },
-      {
-        "name": "Yusuf Karim",
-        "voice": "m"
-      },
-      {
-        "name": "Bryony Teague",
-        "voice": "f"
-      }
-    ],
-    "bioPool": [
-      "The Courier's last full-time reporter. Covers the council, the courts and the pumpkin show.",
-      "Broke the 2019 bin-contract story with a Freedom of Information request and a thermos.",
-      "Not your enemy. Not your friend either."
-    ],
-    "voiceStyle": "neutral and curious, short questions, gives nothing away",
-    "tiers": [
-      3
-    ]
-  },
-  {
-    "id": "chief_of_staff_t3",
-    "title": "Chief of Staff",
-    "role": "moderator",
-    "agenda": {
-      "growth": 1,
-      "jobs": 1
-    },
-    "prices": [
-      {
-        "kind": "publicSupport",
-        "threshold": 50
-      }
-    ],
-    "fears": [
-      "voters",
-      "secret"
-    ],
-    "incorruptible": false,
-    "patience": 3,
-    "namePool": [
-      {
-        "name": "Maeve Donnelly",
-        "voice": "f"
-      },
-      {
-        "name": "Ravi Chandrasekar",
-        "voice": "m"
-      },
-      {
-        "name": "Ottilie Brandt",
-        "voice": "f"
-      },
-      {
-        "name": "Kwame Asante",
-        "voice": "m"
-      }
-    ],
-    "bioPool": [
-      "Has run three campaigns, lost two, and remembers why.",
-      "Knows where every body in the town hall is buried, and who holds the spade.",
-      "Fiercely loyal, keeps a second phone, and never writes anything down."
-    ],
-    "voiceStyle": "brisk and low-voiced, pragmatic, never commits anything on record",
-    "tiers": [
-      3
-    ]
-  },
-  {
     "id": "coal_town_member",
     "title": "Coal-Town Member",
     "role": "councillor",
@@ -2131,14 +1803,803 @@
     "secretChance": 0.5
   },
   {
-    "id": "donor_lobby_t3",
-    "title": "Lobby Fund",
+    "id": "carbon_tax_hawk",
+    "title": "Carbon-Tax Hawk",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "emissions": 3,
+      "tax": 1,
+      "business": -1,
+      "cost_of_living": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "emissions"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_wind_seabed_discount"
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Helena Marchetti",
+        "voice": "f"
+      },
+      {
+        "name": "Oliver Brandon",
+        "voice": "m"
+      },
+      {
+        "name": "Nkechi Obi",
+        "voice": "f"
+      },
+      {
+        "name": "Tobias Wren",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Wrote the textbook chapter on carbon pricing, and quotes it in the chamber.",
+      "Thinks every problem has a price signal, including the ones that vote.",
+      "Sits on the advisory board of an offshore wind fund, which is declared, in small print."
+    ],
+    "voiceStyle": "cool and academic, cites models, impatient with household bills",
+    "secretChance": 0.4
+  },
+  {
+    "id": "whip_loyalist",
+    "title": "Party Whip Loyalist",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "jobs": 1,
+      "growth": 1,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_steelworks_rescue"
+      }
+    ],
+    "fears": [
+      "whip"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Gillian Thorpe",
+        "voice": "f"
+      },
+      {
+        "name": "Stuart Pellow",
+        "voice": "m"
+      },
+      {
+        "name": "Amara Kendrick",
+        "voice": "f"
+      },
+      {
+        "name": "Vikram Sethi",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Has voted with the party line four hundred times, and against it never.",
+      "Keeps the whip's number on speed dial and the party manifesto in a coat pocket.",
+      "Hopes for a junior ministry, and knows exactly who hands them out."
+    ],
+    "voiceStyle": "smooth and careful, repeats the party line, wants a job",
+    "secretChance": 0.5
+  },
+  {
+    "id": "grid_engineer_mp",
+    "title": "Grid Engineer Turned MP",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "emissions": 2,
+      "growth": 1,
+      "jobs": 1,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 10
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 50
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Ingrid Solberg",
+        "voice": "f"
+      },
+      {
+        "name": "Patrick Ainsley",
+        "voice": "m"
+      },
+      {
+        "name": "Lerato Dube",
+        "voice": "f"
+      },
+      {
+        "name": "Callum Reid",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Spent twenty years keeping the lights on, and has no patience for anyone who has not.",
+      "Draws circuit diagrams on committee papers, and wants pylons on every hill that needs one.",
+      "Still takes consultancy fees from the cable maker that used to employ them."
+    ],
+    "voiceStyle": "technical and blunt, talks megawatts, waves away landscapes",
+    "secretChance": 0.5
+  },
+  {
+    "id": "fossil_backbencher",
+    "title": "Fossil-Funded Backbencher",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "jobs": 2,
+      "business": 2,
+      "emissions": -2,
+      "cost_of_living": 1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "emissions"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_gas_terminal_guarantee"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "donor",
+      "whip"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Rupert Allingham",
+        "voice": "m"
+      },
+      {
+        "name": "Sandra Cole",
+        "voice": "f"
+      },
+      {
+        "name": "Desmond Achterberg",
+        "voice": "m"
+      },
+      {
+        "name": "Lorna Fitch",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Represents the seat with the gas terminal, and the terminal knows it.",
+      "Lists two paid directorships and a shooting weekend in the register of interests.",
+      "Says the country should run on its own gas, and has never said whose."
+    ],
+    "voiceStyle": "hearty and reasonable, talks energy security, never says climate",
+    "secretChance": 0.7
+  },
+  {
+    "id": "rural_populist",
+    "title": "Rural Populist",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "farming": 3,
+      "cost_of_living": 2,
+      "tax": -2,
+      "transit": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "farming"
+      },
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Bernard Haig",
+        "voice": "m"
+      },
+      {
+        "name": "Tessa Moorcroft",
+        "voice": "f"
+      },
+      {
+        "name": "Owain Pritchard",
+        "voice": "m"
+      },
+      {
+        "name": "Kerry Ann Dowd",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Drives a tractor to the count every election night, and wins by more each time.",
+      "Says the capital has never met a farmer, and keeps inviting it to try.",
+      "Owns more land than any other member, and talks about it the least."
+    ],
+    "voiceStyle": "folksy and loud, speaks for the countryside, loves a grievance",
+    "secretChance": 0.5
+  },
+  {
+    "id": "activist_minister",
+    "title": "Former Activist Minister",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "nature": 3,
+      "air": 2,
+      "emissions": 1,
+      "business": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 10
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Freya Lindqvist",
+        "voice": "f"
+      },
+      {
+        "name": "Joel Amankwah",
+        "voice": "m"
+      },
+      {
+        "name": "Rosalind Teo",
+        "voice": "f"
+      },
+      {
+        "name": "Marcus Devlin",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Was arrested twice outside this building, and now has a pass to the members' bar.",
+      "Lost the climate brief in a reshuffle, and has been looking for a headline since.",
+      "Still raises money for an old campaign group, whose accounts are a little vague."
+    ],
+    "voiceStyle": "passionate and media-wise, misses being in charge",
+    "secretChance": 0.6
+  },
+  {
+    "id": "treasury_hawk",
+    "title": "Treasury Hawk",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "tax": -3,
+      "business": 1,
+      "cost_of_living": 1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      }
+    ],
+    "fears": [
+      "whip",
+      "voters"
+    ],
+    "incorruptible": true,
+    "patience": 4,
+    "namePool": [
+      {
+        "name": "Eleanor Pryce",
+        "voice": "f"
+      },
+      {
+        "name": "Ashok Varma",
+        "voice": "m"
+      },
+      {
+        "name": "Judith Kerr-Lowe",
+        "voice": "f"
+      },
+      {
+        "name": "Graham Tull",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Ran the spending review twice, and still costs every idea before saying hello.",
+      "Has never claimed a penny in expenses, and mentions it often.",
+      "Asks who pays for it, then asks again, more slowly."
+    ],
+    "voiceStyle": "dry and exact, asks who pays, never raises their voice",
+    "secretChance": 0.2
+  },
+  {
+    "id": "celebrity_mp",
+    "title": "Celebrity MP",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "health": 2,
+      "cost_of_living": 1,
+      "nature": 1,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "health"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 50
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Jasmine Rowe",
+        "voice": "f"
+      },
+      {
+        "name": "Danny Okonkwo",
+        "voice": "m"
+      },
+      {
+        "name": "Poppy Lancaster",
+        "voice": "f"
+      },
+      {
+        "name": "Leo Hartigan",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Was famous for a cooking show long before anyone heard them speak in the chamber.",
+      "Has two million followers and an agent who reads every bill first.",
+      "Votes the way the comments go, and the comments go every which way."
+    ],
+    "voiceStyle": "warm and camera-ready, speaks in soundbites, checks the polls",
+    "secretChance": 0.6
+  },
+  {
+    "id": "press_baron",
+    "title": "Newspaper Proprietor",
+    "role": "media",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "tax": -3,
+      "business": 2,
+      "growth": 1
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_press_relief"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret",
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Lord Ambrose Hale",
+        "voice": "m"
+      },
+      {
+        "name": "Dame Celia Voss",
+        "voice": "f"
+      },
+      {
+        "name": "Sir Hector Wynn",
+        "voice": "m"
+      },
+      {
+        "name": "Margot Sinclair",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Owns three national papers, lives abroad for tax reasons, and calls the editor every night.",
+      "Has backed the winner at every election for thirty years, and likes to be thanked.",
+      "Never tells an editor what to print. Never has to."
+    ],
+    "voiceStyle": "languid and amused, talks of readers, expects a favour back",
+    "secretChance": 0.5
+  },
+  {
+    "id": "broadcast_mogul",
+    "title": "Broadcast Mogul",
+    "role": "media",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "growth": 2,
+      "cost_of_living": 1,
+      "emissions": -1
+    },
+    "prices": [
+      {
+        "kind": "money",
+        "amount": 15
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Vivian Castellano",
+        "voice": "f"
+      },
+      {
+        "name": "Hugo Brandt",
+        "voice": "m"
+      },
+      {
+        "name": "Annika Rhodes",
+        "voice": "f"
+      },
+      {
+        "name": "Felix Ogunwale",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs the news channel everyone watches in airports, and the one that sets the morning agenda.",
+      "Cares about ratings first, and will put anyone on air who brings them.",
+      "Bought the channel with borrowed money, and the lenders want a return."
+    ],
+    "voiceStyle": "fast and charming, thinks in ratings, loves a winner",
+    "secretChance": 0.5
+  },
+  {
+    "id": "debate_moderator",
+    "title": "Debate Moderator",
+    "role": "moderator",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "health": 1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": true,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Catherine Ashby",
+        "voice": "f"
+      },
+      {
+        "name": "Samuel Mensah",
+        "voice": "m"
+      },
+      {
+        "name": "Ruth Calloway",
+        "voice": "f"
+      },
+      {
+        "name": "Daniel Fairweather",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Has chaired every leaders' debate for a decade, and is still not sure who won any of them.",
+      "A former foreign correspondent who keeps time to the second.",
+      "Asks the question, then asks it again if it was not answered."
+    ],
+    "voiceStyle": "calm and even-handed, keeps time, presses for answers",
+    "secretChance": 0.0
+  },
+  {
+    "id": "donor_brannock_energy",
+    "title": "Brannock Energy",
     "role": "donor",
     "tiers": [
       3
     ],
     "agenda": {
-      "jobs": 1
+      "business": 3,
+      "jobs": 2,
+      "emissions": -3
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "emissions"
+      },
+      {
+        "kind": "money",
+        "amount": 25
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Gerald Brannock",
+        "voice": "m"
+      },
+      {
+        "name": "Imelda Shaw",
+        "voice": "f"
+      },
+      {
+        "name": "Victor Lyle",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs the Brannock gas field and terminal, and lends the nation's politicians its private box at the races."
+    ],
+    "voiceStyle": "urbane and patient, talks supply, means profit",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_energy_workers",
+    "title": "United Energy Workers",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "jobs": 3,
+      "health": 1,
+      "cost_of_living": 1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Maureen Tierney",
+        "voice": "f"
+      },
+      {
+        "name": "Kofi Mensah-Bright",
+        "voice": "m"
+      },
+      {
+        "name": "Siobhan Clarke",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "A hundred thousand members in gas, power and the grid, and a political fund to match."
+    ],
+    "voiceStyle": "firm and plain, speaks for the members, counts every job",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_castlegate",
+    "title": "Castlegate Infrastructure",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "growth": 3,
+      "business": 2,
+      "nature": -2
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 20
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Julian Castle",
+        "voice": "m"
+      },
+      {
+        "name": "Fenella Marsh",
+        "voice": "f"
+      },
+      {
+        "name": "Theo Gaunt",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Builds motorways, pylons and power stations, whichever the government is paying for this year."
+    ],
+    "voiceStyle": "brisk and genial, talks pipelines of work, hates delays",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_tidewater",
+    "title": "Tidewater Climate Fund",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "emissions": 3,
+      "nature": 1,
+      "business": 1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "emissions"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Clementine Ashe",
+        "voice": "f"
+      },
+      {
+        "name": "Rafael Moreno",
+        "voice": "m"
+      },
+      {
+        "name": "Hester Quayle",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "A climate charity endowed by a hedge fund that profits whenever coal and gas shares fall."
+    ],
+    "voiceStyle": "polished and earnest, talks of the planet, not the portfolio",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_party_dinner_club",
+    "title": "Party Fundraising Dinner Club",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "business": 2,
+      "tax": -1,
+      "growth": 1
     },
     "prices": [
       {
@@ -2153,21 +2614,22 @@
     "patience": 3,
     "namePool": [
       {
-        "name": "Doreen Fairley",
+        "name": "Arabella Finch",
         "voice": "f"
       },
       {
-        "name": "Ahmed Siddiqui",
+        "name": "Nigel Ashworth-Lea",
         "voice": "m"
       },
       {
-        "name": "Lucy Tran",
+        "name": "Priya Sandhu",
         "voice": "f"
       }
     ],
     "bioPool": [
-      "A lobby fund with a long thank-you list."
+      "Five hundred a head for dinner with the front bench, and a seat by the leader for a little more."
     ],
-    "voiceStyle": "warm and homely, a little nervous, grateful for any attention"
+    "voiceStyle": "gracious and well connected, drops names, expects loyalty",
+    "secretChance": 0.5
   }
 ]

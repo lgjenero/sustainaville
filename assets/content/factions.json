@@ -10,7 +10,7 @@
     "donorIds": [
       "hollow_moor_power",
       "valley_gas_network",
-      "fossil_lobby_t3"
+      "brannock_energy"
     ]
   },
   {
@@ -23,7 +23,7 @@
     },
     "donorIds": [
       "power_workers_union",
-      "unions_t3"
+      "energy_workers_fund"
     ]
   },
   {
@@ -37,7 +37,7 @@
     "donorIds": [
       "lambert_civil",
       "northgate_housing",
-      "developers_t3"
+      "castlegate_infrastructure"
     ]
   },
   {
@@ -50,7 +50,7 @@
     },
     "donorIds": [
       "wild_valleys_foundation",
-      "green_ngos_t3"
+      "tidewater_climate_fund"
     ]
   }
 ]

@@ -697,6 +697,36 @@ void main() {
     expect(check(onlyTier2), isNot(contains('has no tier-2 donor')));
   });
 
+  test('validator rejects a rider price from another tier', () {
+    final p = _pack();
+    final a3 = p
+        .archetypesFor(3)
+        .firstWhere((a) => a.prices.any((x) => x.kind == 'rider'));
+    final tier1Rider = p.clauses.firstWhere(
+      (c) => c.isRider && !c.tiers.contains(3),
+    );
+    final bad = p.copyWith(
+      archetypes: [
+        for (final a in p.archetypes)
+          a.id == a3.id
+              ? a.copyWith(
+                  prices: [
+                    PriceDef(kind: 'rider', riderClauseId: tier1Rider.id),
+                  ],
+                )
+              : a,
+      ],
+    );
+    expect(
+      validateContent(bad).join('\n'),
+      contains(
+        'Archetype "${a3.id}" price uses rider "${tier1Rider.id}", which is '
+        'not in tier 3',
+      ),
+    );
+    expect(validateContent(p), isEmpty);
+  });
+
   test('unknownTags reports tags outside the vocabulary', () {
     final p = _pack();
     // The fixture pack speaks its own small vocabulary.

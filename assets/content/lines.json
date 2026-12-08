@@ -212,7 +212,7 @@
       "All that time in that chair, and what changed? Ask the people in this room.",
       "My opponent talks a great deal. I'd rather talk about what they actually did.",
       "{name} turns to face you. 'You made promises last time too. How did those go?'",
-      "Let's be honest. My opponent made deals behind closed doors and hoped you would not notice."
+      "Let's be honest about my opponent's record. Judge it on what changed, not on what was promised."
     ],
     "debate_rival_reply": [
       "That's a cheap shot, and everyone here knows it.",
@@ -239,8 +239,8 @@
       "That's a strong answer. Your opponent will find it hard to argue with."
     ],
     "debate_defendRecord_bad": [
-      "A record is only worth what it changed, and the room knows it.",
-      "{name} looks at the notes. 'Some would say there's not much to defend.'",
+      "Not much reaction to that one. The room seems unconvinced.",
+      "{name} checks the clock. 'A quiet response from the hall. Let's move on.'",
       "Quiet in the hall. That record did not win many hearts.",
       "The audience doesn't seem sold on that record, I'm afraid."
     ],
@@ -484,6 +484,78 @@
       "probe_fear": [
         "The Foundation pays for my office. I'd rather they didn't stop.",
         "Let's just say I answer to a board, not only to voters."
+      ]
+    },
+    "whip_loyalist": {
+      "appeal_good": [
+        "If the leadership agrees, then so do I. I think they will.",
+        "That's very close to the party line. I can work with that."
+      ],
+      "probe_fear": [
+        "I don't cross the whips. Nobody who wants a career does.",
+        "Ask the whips' office how I'm voting. I'll do what they say."
+      ],
+      "rider_accepted": [
+        "{clause}? The leadership will be pleased, and so am I.",
+        "Carrow keeps its furnaces, and I keep my seat. Done."
+      ],
+      "leave": [
+        "I'll let the whips' office know we spoke.",
+        "Good chat. I'll see which way the party goes."
+      ]
+    },
+    "carbon_tax_hawk": {
+      "appeal_good": [
+        "Finally, someone who understands a price signal.",
+        "That's what the models say too. Good."
+      ],
+      "add_pleased": [
+        "{clause}. Now the numbers start to add up.",
+        "Put {clause} in and I'll vote for it with both hands."
+      ],
+      "cut_neutral": [
+        "Cut what you like, but don't cut the carbon price.",
+        "That one I can live without. Keep the levy."
+      ],
+      "probe_price": [
+        "Show me a carbon price that bites, and you have my vote.",
+        "Make it cost more to pollute. That's all I ask."
+      ]
+    },
+    "celebrity_mp": {
+      "appeal_good": [
+        "Oh, that would play beautifully. People would love it.",
+        "That's a great story. I can see the clip already."
+      ],
+      "appeal_bad": [
+        "Nobody's going to share that, are they?",
+        "My followers would hate it. Sorry."
+      ],
+      "support_given": [
+        "Fine, I'll post about you. Smile for the photo.",
+        "You've got my endorsement. And my followers, for what they're worth."
+      ],
+      "money_accepted": [
+        "{amount}? My agent will be thrilled.",
+        "Call it an appearance fee. Everybody else does."
+      ]
+    },
+    "press_baron": {
+      "appeal_good": [
+        "My readers might even like that. I'll have a word with the editor.",
+        "Interesting. It could make a front page, if you're lucky."
+      ],
+      "probe_price": [
+        "Newspapers are expensive to run. Help me with the bills and I'll help you with the headlines.",
+        "Everyone wants a good front page. Few people ask what it costs."
+      ],
+      "rider_accepted": [
+        "{clause}. My editors will remember who looked after them.",
+        "Very kind. You'll find the coverage warmer from Monday."
+      ],
+      "money_accepted": [
+        "{amount}? For the advertising budget, naturally.",
+        "Most generous. I never interfere with my editors, of course."
       ]
     }
   }
