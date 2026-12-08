@@ -569,6 +569,38 @@ void main() {
     );
   });
 
+  test('journalistTierBase must not fall as the tiers rise', () {
+    final p = parseContent(_load());
+    String check(List<double> bases) => validateContent(
+      p.copyWith(tunables: p.tunables.copyWith(journalistTierBase: bases)),
+    ).join('\n');
+    expect(check(const [0.0, 0.02, 0.08]), isNot(contains('must not fall')));
+    expect(check(const [0.05, 0.05, 0.05]), isNot(contains('must not fall')));
+    expect(
+      check(const [0.3, 0.02, 0.08]),
+      contains('"journalistTierBase" must not fall from tier 1 to tier 2'),
+    );
+    expect(
+      check(const [0.0, 0.1, 0.05]),
+      contains('"journalistTierBase" must not fall from tier 2 to tier 3'),
+    );
+  });
+
+  test('disgrace step and election money caps must not be negative', () {
+    final p = parseContent(_load());
+    String check(Tunables t) =>
+        validateContent(p.copyWith(tunables: t)).join('\n');
+    expect(
+      check(p.tunables.copyWith(disgraceSeverityPerTier: -1)),
+      contains('"disgraceSeverityPerTier" is -1; must be >= 0'),
+    );
+    expect(
+      check(p.tunables.copyWith(electionMoneyCaps: const [6, -1, 10])),
+      contains('"electionMoneyCaps[1]" is -1; must be >= 0'),
+    );
+    expect(check(p.tunables), isNot(contains('must be >= 0')));
+  });
+
   test('shipped content validates', () {
     final shipped = parseContent({
       for (final f in contentFileNames)

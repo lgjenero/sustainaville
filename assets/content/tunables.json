@@ -28,7 +28,7 @@
   "journalistHeatFloor": 20,
   "scandalOpinionPerSeverity": 6,
   "scandalHeatRelief": 5,
-  "disgraceSeverity": 4,
+  "disgraceSeverity": 3,
   "brokenPromiseTrust": -40,
   "electionOpinionFactor": 0.6,
   "electionMoneyDivisor": 3,
@@ -84,7 +84,7 @@
   "dirtJournalistTrust": 10,
   "journalistTrustFactor": 0.004,
   "journalistTierBase": [
-    0.3,
+    0.0,
     0.02,
     0.08
   ],
@@ -122,5 +122,5 @@
   "debateEvadeScandal": -8,
   "debateAppealGood": 15,
   "debateAppealWeak": -3,
-  "disgraceSeverityPerTier": 1
+  "disgraceSeverityPerTier": 2
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
 import '../../sim/model/world.dart';
+import '../../sim/rules/heat.dart';
 import '../../sim/rules/journalist.dart';
 import '../../sim/rules/lean.dart';
 import '../../sim/rules/money.dart';
@@ -131,13 +132,8 @@ String tagsText(Map<String, int> tags) => tags.isEmpty
     ? ''
     : tags.entries.map((e) => '${e.key} ${signed(e.value)}').join(', ');
 
-/// UI thresholds for the fuzzy heat band.
-String heatBand(int heat) {
-  if (heat < 25) return 'cool';
-  if (heat < 50) return 'warm';
-  if (heat < 75) return 'hot';
-  return 'burning';
-}
+/// The fuzzy heat band's name.
+String heatBand(int heat) => heatBandOf(heat).name;
 
 String leanSymbol(LeanStep step) => switch (step) {
   LeanStep.strongNo => '✘✘',

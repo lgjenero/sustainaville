@@ -13,6 +13,7 @@ import 'rules/debate.dart';
 import 'rules/dig.dart';
 import 'rules/draft.dart';
 import 'rules/ending.dart';
+import 'rules/heat.dart';
 import 'rules/lean.dart';
 import 'rules/meeting.dart';
 import 'rules/run_generator.dart';
@@ -92,12 +93,10 @@ class OpportunistBot extends _SkilledBot {
           c.tunables.partyEndorseLoyaltyMin;
 }
 
-/// Where the heat band the player sees turns from cool to warm.
-const _warmHeat = 25;
-
 /// Whether more heat is affordable: always at tier 1 (the M1 bots); from
-/// tier 2, only while the visible heat band is cool.
-bool _coolEnough(CareerState s) => s.tier == 1 || s.resources.heat < _warmHeat;
+/// tier 2, only while the heat band the player sees is cool.
+bool _coolEnough(CareerState s) =>
+    s.tier == 1 || heatBandOf(s.resources.heat) == HeatBand.cool;
 
 /// Councillor yes votes a bill needs on top of the player's own.
 const _yesNeeded = 2;

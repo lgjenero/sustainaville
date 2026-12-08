@@ -213,6 +213,11 @@ List<String> validateContent(ContentPack p) {
       problems.add('Outcome key "$k" has no lines');
     }
   }
+  for (final k in introKeys) {
+    if ((p.lines.lines[k] ?? const []).isEmpty) {
+      problems.add('Intro key "$k" has no lines');
+    }
+  }
   for (final e in p.lines.archetypeOverrides.entries) {
     if (!archetypeIds.contains(e.key)) {
       problems.add('Line override references unknown archetype "${e.key}"');
@@ -287,6 +292,29 @@ List<String> validateContent(ContentPack p) {
       problems.add(
         'Tunable "${e.key}" needs 3 values, one per tier (got ${e.value})',
       );
+    }
+  }
+
+  // The journalist only gets sharper as the player climbs: with only the
+  // tier base varying by tier, this keeps the chance at any heat
+  // non-decreasing from tier 1 to tier 3.
+  final bases = t.journalistTierBase;
+  for (var i = 1; i < bases.length; i++) {
+    if (bases[i] < bases[i - 1]) {
+      problems.add(
+        'Tunable "journalistTierBase" must not fall from tier $i to '
+        'tier ${i + 1} (${bases[i - 1]} > ${bases[i]})',
+      );
+    }
+  }
+  final nonNegative = {
+    'disgraceSeverityPerTier': t.disgraceSeverityPerTier,
+    for (final (i, v) in t.electionMoneyCaps.indexed)
+      'electionMoneyCaps[$i]': v,
+  };
+  for (final e in nonNegative.entries) {
+    if (e.value < 0) {
+      problems.add('Tunable "${e.key}" is ${e.value}; must be >= 0');
     }
   }
 

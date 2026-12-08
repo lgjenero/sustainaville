@@ -116,10 +116,11 @@ void main() {
     expect(later[3] ?? 0, greaterThan(0));
   });
 
-  // 400 careers per bot (seeds 1000..1399). Margins at the time of tuning:
-  // clean promoted 46.3% (band 30-60), clean score 32.5 < dirty 41.3, dirty
-  // disgraced 15.0% (>= 10), random promoted 12.3% (< 25), clean goPublic
-  // 30.6% of actions (< 40), quiet clean promoted 30.5% (>= 15).
+  // 400 careers per bot (seeds 1000..1399), tier 1 only. Margins at the
+  // M3 tuning (task 13): clean promoted 55.3% (band 30-60), clean score
+  // 32.5 < dirty 40.1, dirty disgraced 16.8% (>= 10), random promoted 20.5%
+  // (< 25), clean goPublic 30.6% of actions (< 40), quiet clean promoted
+  // 42.5% (>= 15).
   test('sweep of 400 careers per bot is within M1 bands', () {
     const n = 400;
     SweepReport sweep(Bot Function() bot) =>
