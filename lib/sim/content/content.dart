@@ -64,29 +64,36 @@ const debateKeys = [
   'debate_appeal_bad',
 ];
 
-/// The chief of staff's intro cards, one per system that unlocks above
-/// tier 1: `intro_<system>` for each of [introSystems]. Each holds two
-/// lines: the card, shown the first time the system unlocks, then the
-/// one-line reminder shown afterwards. Shown, never spoken.
-const introKeys = [
-  'intro_dig',
-  'intro_journalist',
-  'intro_draft',
-  'intro_factions',
-  'intro_whip',
-  'intro_media',
-  'intro_debate',
-];
+/// The systems that unlock above tier 1, in the order their intros show,
+/// with the tier each unlocks at. The one source of truth for intros:
+/// [introSystems], [introKeys] and [introsUnlocked] derive from it.
+const Map<String, int> introUnlockTier = {
+  'dig': 2,
+  'journalist': 2,
+  'draft': 2,
+  'factions': 2,
+  'whip': 3,
+  'media': 3,
+  'debate': 3,
+};
 
 /// The systems that unlock above tier 1, in the order their intros show.
-const introSystems = [
-  'dig',
-  'journalist',
-  'draft',
-  'factions',
-  'whip',
-  'media',
-  'debate',
+final List<String> introSystems = List.unmodifiable(introUnlockTier.keys);
+
+/// The lines.json key of [system]'s intro.
+String introKey(String system) => 'intro_$system';
+
+/// The chief of staff's intro cards, one per system that unlocks above
+/// tier 1: [introKey] of each of [introSystems]. Each holds two lines: the
+/// card, shown the first time the system unlocks, then the one-line
+/// reminder shown afterwards. Shown, never spoken.
+final List<String> introKeys = List.unmodifiable(introSystems.map(introKey));
+
+/// The systems unlocked at [tier], in [introSystems] order: each has its
+/// card (first time) or its reminder line ([introKey] in lines.json).
+List<String> introsUnlocked(int tier) => [
+  for (final x in introSystems)
+    if (introUnlockTier[x]! <= tier) x,
 ];
 
 /// Names of the `LogKind` enum values (Task 4); codex triggers must be one.

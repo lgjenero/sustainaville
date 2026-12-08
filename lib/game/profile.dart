@@ -41,24 +41,6 @@ abstract class Profile with _$Profile {
       _$ProfileFromJson(json);
 }
 
-/// The tier each of `introSystems` unlocks at.
-const Map<String, int> introUnlockTier = {
-  'dig': 2,
-  'journalist': 2,
-  'draft': 2,
-  'factions': 2,
-  'whip': 3,
-  'media': 3,
-  'debate': 3,
-};
-
-/// The systems unlocked at [tier], in `introSystems` order: each has its
-/// card (first time) or its reminder line (`intro_<system>` in lines.json).
-List<String> introsUnlocked(int tier) => [
-  for (final x in introSystems)
-    if (introUnlockTier[x]! <= tier) x,
-];
-
 /// The systems of [s]'s tier whose intro card [p] has not seen yet.
 List<String> introsDue(CareerState s, Profile p) => [
   for (final x in introsUnlocked(s.tier))

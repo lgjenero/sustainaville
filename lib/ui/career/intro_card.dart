@@ -4,13 +4,13 @@ import '../../sim/content/content.dart';
 import 'greybox.dart';
 
 /// The chief of staff's card for a system the player meets for the first
-/// time: `intro_<system>` line 0.
+/// time: [introKey] line 0.
 String introCardText(ContentPack c, String system) =>
-    c.lines.lines['intro_$system']![0];
+    c.lines.lines[introKey(system)]![0];
 
 /// The one-line reminder for a system already introduced: line 1.
 String introReminderText(ContentPack c, String system) =>
-    c.lines.lines['intro_$system']![1];
+    c.lines.lines[introKey(system)]![1];
 
 /// Shown at a briefing before the week starts: the cards of the systems
 /// new to the player, from their chief of staff.
