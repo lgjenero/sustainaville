@@ -1,8 +1,22 @@
 import '../content/content.dart';
+import '../content/tunables.dart';
 import '../model/career.dart';
 import '../rng.dart';
 
 const _playerId = 'player';
+
+/// One bill slot per week of a [weeks]-week term: the rival's bill in week 2
+/// and every third week after, a crisis (or the player's bill) in week 3,
+/// the player's bill otherwise.
+List<String> billScheduleFor(int weeks) => [
+  for (var w = 1; w <= weeks; w++)
+    if (w == 3) 'crisisOrPlayer' else if (w % 3 == 2) 'rival' else 'player',
+];
+
+/// A price drawn from [a]'s, or none for an archetype without prices (a
+/// journalist, whose price is only whether money moves them).
+PriceDef drawPrice(SimRng rng, Archetype a) =>
+    a.prices.isEmpty ? const PriceDef(kind: 'none') : rng.pick(a.prices);
 
 /// Builds a fresh tier-1 career deterministically from [seed].
 CareerState generateCareer({
@@ -23,7 +37,7 @@ CareerState generateCareer({
       bio: rng.pick(a.bioPool),
       role: a.role,
       agenda: a.agenda,
-      price: rng.pick(a.prices),
+      price: drawPrice(rng, a),
       fear: rng.pick(a.fears),
       incorruptible: a.incorruptible,
       patienceMax: a.patience,
@@ -32,7 +46,7 @@ CareerState generateCareer({
   }
 
   List<Archetype> byRole(String role) => [
-    for (final a in content.archetypes)
+    for (final a in content.archetypesFor(1))
       if (a.role == role) a,
   ];
 
@@ -43,8 +57,9 @@ CareerState generateCareer({
   final chief = draw(rng.pick(byRole('chief')));
   final journalist = draw(rng.pick(byRole('journalist')));
   final donors = [
-    for (final d in content.donors)
-      draw(content.archetype(d.archetypeId)).copyWith(donorId: d.id),
+    for (final d in content.donorsFor(1))
+      draw(content.archetype(d.archetypeId))
+          .copyWith(donorId: d.id, factionId: d.factionId),
   ];
 
   const player = SimCharacter(
@@ -71,17 +86,10 @@ CareerState generateCareer({
     rivalId: rival.id,
     chiefId: chief.id,
     journalistId: journalist.id,
-    billSchedule: [
-      for (var w = 1; w <= t.weeksTier1; w++)
-        switch (w) {
-          2 => 'rival',
-          3 => 'crisisOrPlayer',
-          _ => 'player',
-        },
-    ],
-    worldStart: content.tier1Start,
-    world: content.tier1Start,
-    worldTarget: content.tier1Target,
+    billSchedule: billScheduleFor(t.weeksFor(1)),
+    worldStart: content.worldStart(1),
+    world: content.worldStart(1),
+    worldTarget: content.worldTarget(1),
     resources: Resources(money: t.startMoney, publicOpinion: t.startOpinion),
     knowledge: {for (final c in characters) c.id: const Knowledge()},
   );

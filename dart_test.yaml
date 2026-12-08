@@ -1,0 +1,5 @@
+# Tags for `fvm flutter test`. Quick runs skip the slow ones:
+#   fvm flutter test --exclude-tags slow
+tags:
+  # Balance sweeps of thousands of careers (over a minute).
+  slow:

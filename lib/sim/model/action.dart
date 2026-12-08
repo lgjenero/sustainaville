@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'career.dart';
 import 'move.dart';
 
 part 'action.freezed.dart';
@@ -23,6 +24,19 @@ sealed class PlayerAction with _$PlayerAction {
   /// Runs a campaign. Costs 1 action.
   const factory PlayerAction.goPublic(String campaignId) = GoPublic;
 
+  /// Looks for dirt on a character. Costs 1 action and [spend] money
+  /// (0, 5 or 10); tier 2 and up.
+  const factory PlayerAction.dig(String characterId, int spend) = Dig;
+
+  /// Publishes a character's known secret. Costs 1 action; tier 2 and up.
+  const factory PlayerAction.leak(String characterId) = Leak;
+
+  /// Rewrites the player's own bill to exactly [clauseIds] (non-rider pool
+  /// clauses); riders stay. Costs `draftActionCost` actions; tier 2 and up.
+  /// The empty list is the legal-actions sentinel for "draft is available"
+  /// and is never accepted by `reduce`.
+  const factory PlayerAction.draft(List<String> clauseIds) = Draft;
+
   /// actions -> vote, allowed with actions left.
   const factory PlayerAction.toVote() = ToVote;
 
@@ -32,8 +46,14 @@ sealed class PlayerAction with _$PlayerAction {
   /// recap -> next briefing, or election after the last week.
   const factory PlayerAction.nextWeek() = NextWeek;
 
-  /// election -> ended.
+  /// election -> promotion (a win at tier 1 or 2) or ended.
   const factory PlayerAction.holdElection() = HoldElection;
+
+  /// promotion -> briefing of the next tier.
+  const factory PlayerAction.promote() = Promote;
+
+  /// Answers the current debate question; after the last one, the election.
+  const factory PlayerAction.debate(DebateMove move) = DebateAnswer;
 
   factory PlayerAction.fromJson(Map<String, dynamic> json) =>
       _$PlayerActionFromJson(json);

@@ -1,25 +1,16 @@
-// Balance sweep: plays tier-1 careers with scripted bots and prints one
-// table per bot.
+// Balance sweep: plays careers through all three tiers with scripted bots
+// and prints one table row per bot, then each bot's details.
 //
 //   fvm dart run tool/sim_sweep.dart --careers 2000 --bot all [--seed 1000]
+//       [--max-tier 3]
+//
+// `--max-tier 1` stops each career at its first promotion: the M1 tier-1
+// sweep.
 import 'dart:io';
 
 import 'package:sustainaville/sim/bots.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
-
-const _files = [
-  'archetypes',
-  'clauses',
-  'bills',
-  'events',
-  'donors',
-  'campaigns',
-  'codex',
-  'lines',
-  'tunables',
-  'world',
-  'voices',
-];
+import 'package:sustainaville/sim/sweep.dart';
 
 final _bots = <String, Bot Function()>{
   'clean': CleanBot.new,
@@ -33,6 +24,7 @@ void main(List<String> args) {
   var careers = 2000;
   var which = 'all';
   var seed = 1000;
+  var maxTier = 3;
   for (var i = 0; i + 1 < args.length; i += 2) {
     switch (args[i]) {
       case '--careers':
@@ -41,6 +33,8 @@ void main(List<String> args) {
         which = args[i + 1];
       case '--seed':
         seed = int.parse(args[i + 1]);
+      case '--max-tier':
+        maxTier = int.parse(args[i + 1]);
       default:
         stderr.writeln('unknown option ${args[i]}');
         exit(64);
@@ -51,14 +45,25 @@ void main(List<String> args) {
     exit(64);
   }
   final pack = parseContent({
-    for (final f in _files)
+    for (final f in contentFileNames)
       '$f.json': File('assets/content/$f.json').readAsStringSync(),
   });
+  final rows = <String>[];
+  final details = <String>[];
   for (final MapEntry(key: name, value: make) in _bots.entries) {
     if (which != 'all' && which != name) continue;
     final watch = Stopwatch()..start();
-    final report = runSweep(pack, make, careers, seed);
-    stdout.writeln(report.toTable(name));
-    stdout.writeln('  (${watch.elapsedMilliseconds} ms)');
+    final report = runSweep(pack, make, careers, seed, maxTier: maxTier);
+    rows.add(report.toRow(name));
+    details
+      ..add(report.toTable(name))
+      ..add('  (${watch.elapsedMilliseconds} ms)');
   }
+  stdout
+    ..writeln('$careers careers per bot, seeds $seed.., max tier $maxTier')
+    ..writeln()
+    ..writeln(SweepReport.tableHeader)
+    ..writeln(rows.join('\n'))
+    ..writeln()
+    ..writeln(details.join('\n'));
 }

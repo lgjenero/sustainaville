@@ -7,9 +7,23 @@ import 'world.dart';
 part 'career.freezed.dart';
 part 'career.g.dart';
 
-enum WeekPhase { briefing, actions, meeting, vote, recap, election, ended }
+/// `promotion` follows an election won at tier 1 or 2; `debate` comes
+/// between the last week of tier 3 and its election.
+enum WeekPhase {
+  briefing,
+  actions,
+  meeting,
+  vote,
+  recap,
+  election,
+  promotion,
+  debate,
+  ended,
+}
 
-enum Ending { promoted, votedOut, disgraced }
+/// `promoted` ended M1 careers at tier 1; it is kept so their saves still
+/// load, but is never produced again. A won tier-3 election is `completed`.
+enum Ending { promoted, votedOut, disgraced, completed }
 
 /// Names must match `logKindNames` in content.dart.
 enum LogKind {
@@ -30,6 +44,19 @@ enum LogKind {
   electionWon,
   electionLost,
   disgraced,
+  dug,
+  digFailed,
+  secretLeaked,
+  rivalDestroyed,
+  threatened,
+  secretBuried,
+  dirtFed,
+  paidJournalist,
+  rivalDug,
+  drafted,
+  defiedWhip,
+  papersDrift,
+  debateHeld,
 }
 
 @freezed
@@ -53,6 +80,15 @@ abstract class SimCharacter with _$SimCharacter {
     /// "f" or "m": the voice the name was written for. Null in careers
     /// saved before voices.
     String? voice,
+
+    /// The `SecretDef` id of the dirt they carry, if any.
+    String? secretId,
+
+    /// The `PartyDef` id of a tier-3 councillor.
+    String? partyId,
+
+    /// The `FactionDef` id they are tied to (donors and tier-2+ councillors).
+    String? factionId,
   }) = _SimCharacter;
 
   factory SimCharacter.fromJson(Map<String, dynamic> json) =>
@@ -73,6 +109,10 @@ abstract class Bill with _$Bill {
     /// charId -> accumulated meeting shift this week.
     @Default({}) Map<String, int> leanShift,
     @Default({}) Set<String> priceMetFor,
+
+    /// The party whip on the bill (yes | no | free), from the template at
+    /// tier 3; null below tier 3.
+    String? whip,
   }) = _Bill;
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
@@ -106,6 +146,16 @@ abstract class Evidence with _$Evidence {
     required int severity,
     required int week,
     @Default(false) bool published,
+
+    /// The tier the deal was made at; with [week] it names the moment.
+    @Default(1) int tier,
+
+    /// Already in someone's hands: the journalist ignores the heat floor
+    /// for it (Task 5).
+    @Default(false) bool leaked,
+
+    /// Paid away: never published.
+    @Default(false) bool buried,
   }) = _Evidence;
 
   factory Evidence.fromJson(Map<String, dynamic> json) =>
@@ -118,6 +168,13 @@ abstract class Scandal with _$Scandal {
     required String evidenceId,
     required int severity,
     required int week,
+
+    /// The tier it broke at; only this tier's scandals weigh on its election.
+    @Default(1) int tier,
+
+    /// Whose scandal it is: a character id, or null for the player's own.
+    /// Only the player's count toward disgrace and the election.
+    String? subjectId,
   }) = _Scandal;
 
   factory Scandal.fromJson(Map<String, dynamic> json) =>
@@ -144,6 +201,10 @@ abstract class Knowledge with _$Knowledge {
 
     /// -1 = never.
     @Default(-1) int leanKnownWeek,
+    @Default(false) bool secretKnown,
+
+    /// The player has offered to keep their secret quiet (once only).
+    @Default(false) bool secretBuried,
   }) = _Knowledge;
 
   factory Knowledge.fromJson(Map<String, dynamic> json) =>
@@ -190,10 +251,54 @@ abstract class LogEntry with _$LogEntry {
     String? characterId,
     String? billId,
     @Default({}) Map<String, Object?> data,
+
+    /// The tier it happened at; weeks restart at 1 each tier.
+    @Default(1) int tier,
   }) = _LogEntry;
 
   factory LogEntry.fromJson(Map<String, dynamic> json) =>
       _$LogEntryFromJson(json);
+}
+
+/// How the player answers a debate question.
+enum DebateMove { attack, defendRecord, promise, evade, appeal }
+
+/// One answered debate question: [outcomeKey] names its lines
+/// (`debate_<move>_good` or `_bad`), [delta] is what it did to the meter.
+@freezed
+abstract class DebateTurn with _$DebateTurn {
+  const factory DebateTurn({
+    required String questionId,
+    required DebateMove move,
+    required String outcomeKey,
+    required int delta,
+  }) = _DebateTurn;
+
+  factory DebateTurn.fromJson(Map<String, dynamic> json) =>
+      _$DebateTurnFromJson(json);
+}
+
+/// The tier-3 debate: [questionIds] in the order asked, [index] the next
+/// one, and the audience [meter] (-100..100) that feeds the election.
+@freezed
+abstract class DebateState with _$DebateState {
+  const factory DebateState({
+    required List<String> questionIds,
+    @Default(0) int index,
+    @Default(0) int meter,
+    @Default([]) List<DebateTurn> turns,
+  }) = _DebateState;
+
+  factory DebateState.fromJson(Map<String, dynamic> json) =>
+      _$DebateStateFromJson(json);
+}
+
+extension PlayerScandals on CareerState {
+  /// The scandals that are the player's own (not leaked dirt on others).
+  List<Scandal> get playerScandals => [
+    for (final x in scandals)
+      if (x.subjectId == null) x,
+  ];
 }
 
 @freezed
@@ -250,6 +355,32 @@ abstract class CareerState with _$CareerState {
     Ending? ending,
     double? finalScore,
     @Default([]) List<String> codexUnlocked,
+
+    /// World-fixed score of each tier whose election was won, in order.
+    @Default([]) List<double> tierScores,
+
+    /// The player's standing with their party (tier 3).
+    @Default(60) int partyLoyalty,
+
+    /// The player's party, drawn at promotion to tier 3.
+    String? playerPartyId,
+
+    /// The player's party backs them: granted at promotion to tier 3, lost
+    /// when [partyLoyalty] falls under `partyEndorseLoyaltyMin`. Counts as
+    /// one endorsement at the election.
+    @Default(false) bool partyEndorsed,
+
+    /// The rival was ruined and does not climb with the player.
+    @Default(false) bool rivalDestroyed,
+
+    /// Characters who left a chamber, in the order they left.
+    @Default([]) List<String> retiredIds,
+
+    /// Characters whose secret is already published, so each leaks once.
+    @Default({}) Set<String> leakedCharacterIds,
+
+    /// The tier-3 debate, drawn after the last week of tier 3.
+    DebateState? debate,
   }) = _CareerState;
 
   factory CareerState.fromJson(Map<String, dynamic> json) =>

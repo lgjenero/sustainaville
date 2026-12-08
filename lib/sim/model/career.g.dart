@@ -25,6 +25,9 @@ _SimCharacter _$SimCharacterFromJson(Map<String, dynamic> json) =>
       patienceMax: (json['patienceMax'] as num?)?.toInt() ?? 3,
       donorId: json['donorId'] as String?,
       voice: json['voice'] as String?,
+      secretId: json['secretId'] as String?,
+      partyId: json['partyId'] as String?,
+      factionId: json['factionId'] as String?,
     );
 
 Map<String, dynamic> _$SimCharacterToJson(_SimCharacter instance) =>
@@ -42,6 +45,9 @@ Map<String, dynamic> _$SimCharacterToJson(_SimCharacter instance) =>
       'patienceMax': instance.patienceMax,
       'donorId': instance.donorId,
       'voice': instance.voice,
+      'secretId': instance.secretId,
+      'partyId': instance.partyId,
+      'factionId': instance.factionId,
     };
 
 _Bill _$BillFromJson(Map<String, dynamic> json) => _Bill(
@@ -68,6 +74,7 @@ _Bill _$BillFromJson(Map<String, dynamic> json) => _Bill(
           ?.map((e) => e as String)
           .toSet() ??
       const {},
+  whip: json['whip'] as String?,
 );
 
 Map<String, dynamic> _$BillToJson(_Bill instance) => <String, dynamic>{
@@ -80,6 +87,7 @@ Map<String, dynamic> _$BillToJson(_Bill instance) => <String, dynamic>{
   'publicSupport': instance.publicSupport,
   'leanShift': instance.leanShift,
   'priceMetFor': instance.priceMetFor.toList(),
+  'whip': instance.whip,
 };
 
 _Iou _$IouFromJson(Map<String, dynamic> json) => _Iou(
@@ -105,6 +113,9 @@ _Evidence _$EvidenceFromJson(Map<String, dynamic> json) => _Evidence(
   severity: (json['severity'] as num).toInt(),
   week: (json['week'] as num).toInt(),
   published: json['published'] as bool? ?? false,
+  tier: (json['tier'] as num?)?.toInt() ?? 1,
+  leaked: json['leaked'] as bool? ?? false,
+  buried: json['buried'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$EvidenceToJson(_Evidence instance) => <String, dynamic>{
@@ -114,18 +125,25 @@ Map<String, dynamic> _$EvidenceToJson(_Evidence instance) => <String, dynamic>{
   'severity': instance.severity,
   'week': instance.week,
   'published': instance.published,
+  'tier': instance.tier,
+  'leaked': instance.leaked,
+  'buried': instance.buried,
 };
 
 _Scandal _$ScandalFromJson(Map<String, dynamic> json) => _Scandal(
   evidenceId: json['evidenceId'] as String,
   severity: (json['severity'] as num).toInt(),
   week: (json['week'] as num).toInt(),
+  tier: (json['tier'] as num?)?.toInt() ?? 1,
+  subjectId: json['subjectId'] as String?,
 );
 
 Map<String, dynamic> _$ScandalToJson(_Scandal instance) => <String, dynamic>{
   'evidenceId': instance.evidenceId,
   'severity': instance.severity,
   'week': instance.week,
+  'tier': instance.tier,
+  'subjectId': instance.subjectId,
 };
 
 _Resources _$ResourcesFromJson(Map<String, dynamic> json) => _Resources(
@@ -145,6 +163,8 @@ _Knowledge _$KnowledgeFromJson(Map<String, dynamic> json) => _Knowledge(
   priceKnown: json['priceKnown'] as bool? ?? false,
   fearKnown: json['fearKnown'] as bool? ?? false,
   leanKnownWeek: (json['leanKnownWeek'] as num?)?.toInt() ?? -1,
+  secretKnown: json['secretKnown'] as bool? ?? false,
+  secretBuried: json['secretBuried'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$KnowledgeToJson(_Knowledge instance) =>
@@ -152,6 +172,8 @@ Map<String, dynamic> _$KnowledgeToJson(_Knowledge instance) =>
       'priceKnown': instance.priceKnown,
       'fearKnown': instance.fearKnown,
       'leanKnownWeek': instance.leanKnownWeek,
+      'secretKnown': instance.secretKnown,
+      'secretBuried': instance.secretBuried,
     };
 
 _Exchange _$ExchangeFromJson(Map<String, dynamic> json) => _Exchange(
@@ -208,6 +230,7 @@ _LogEntry _$LogEntryFromJson(Map<String, dynamic> json) => _LogEntry(
   characterId: json['characterId'] as String?,
   billId: json['billId'] as String?,
   data: json['data'] as Map<String, dynamic>? ?? const {},
+  tier: (json['tier'] as num?)?.toInt() ?? 1,
 );
 
 Map<String, dynamic> _$LogEntryToJson(_LogEntry instance) => <String, dynamic>{
@@ -216,6 +239,7 @@ Map<String, dynamic> _$LogEntryToJson(_LogEntry instance) => <String, dynamic>{
   'characterId': instance.characterId,
   'billId': instance.billId,
   'data': instance.data,
+  'tier': instance.tier,
 };
 
 const _$LogKindEnumMap = {
@@ -236,7 +260,64 @@ const _$LogKindEnumMap = {
   LogKind.electionWon: 'electionWon',
   LogKind.electionLost: 'electionLost',
   LogKind.disgraced: 'disgraced',
+  LogKind.dug: 'dug',
+  LogKind.digFailed: 'digFailed',
+  LogKind.secretLeaked: 'secretLeaked',
+  LogKind.rivalDestroyed: 'rivalDestroyed',
+  LogKind.threatened: 'threatened',
+  LogKind.secretBuried: 'secretBuried',
+  LogKind.dirtFed: 'dirtFed',
+  LogKind.paidJournalist: 'paidJournalist',
+  LogKind.rivalDug: 'rivalDug',
+  LogKind.drafted: 'drafted',
+  LogKind.defiedWhip: 'defiedWhip',
+  LogKind.papersDrift: 'papersDrift',
+  LogKind.debateHeld: 'debateHeld',
 };
+
+_DebateTurn _$DebateTurnFromJson(Map<String, dynamic> json) => _DebateTurn(
+  questionId: json['questionId'] as String,
+  move: $enumDecode(_$DebateMoveEnumMap, json['move']),
+  outcomeKey: json['outcomeKey'] as String,
+  delta: (json['delta'] as num).toInt(),
+);
+
+Map<String, dynamic> _$DebateTurnToJson(_DebateTurn instance) =>
+    <String, dynamic>{
+      'questionId': instance.questionId,
+      'move': _$DebateMoveEnumMap[instance.move]!,
+      'outcomeKey': instance.outcomeKey,
+      'delta': instance.delta,
+    };
+
+const _$DebateMoveEnumMap = {
+  DebateMove.attack: 'attack',
+  DebateMove.defendRecord: 'defendRecord',
+  DebateMove.promise: 'promise',
+  DebateMove.evade: 'evade',
+  DebateMove.appeal: 'appeal',
+};
+
+_DebateState _$DebateStateFromJson(Map<String, dynamic> json) => _DebateState(
+  questionIds: (json['questionIds'] as List<dynamic>)
+      .map((e) => e as String)
+      .toList(),
+  index: (json['index'] as num?)?.toInt() ?? 0,
+  meter: (json['meter'] as num?)?.toInt() ?? 0,
+  turns:
+      (json['turns'] as List<dynamic>?)
+          ?.map((e) => DebateTurn.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$DebateStateToJson(_DebateState instance) =>
+    <String, dynamic>{
+      'questionIds': instance.questionIds,
+      'index': instance.index,
+      'meter': instance.meter,
+      'turns': instance.turns.map((e) => e.toJson()).toList(),
+    };
 
 _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
   schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
@@ -338,6 +419,28 @@ _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
           ?.map((e) => e as String)
           .toList() ??
       const [],
+  tierScores:
+      (json['tierScores'] as List<dynamic>?)
+          ?.map((e) => (e as num).toDouble())
+          .toList() ??
+      const [],
+  partyLoyalty: (json['partyLoyalty'] as num?)?.toInt() ?? 60,
+  playerPartyId: json['playerPartyId'] as String?,
+  partyEndorsed: json['partyEndorsed'] as bool? ?? false,
+  rivalDestroyed: json['rivalDestroyed'] as bool? ?? false,
+  retiredIds:
+      (json['retiredIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
+  leakedCharacterIds:
+      (json['leakedCharacterIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toSet() ??
+      const {},
+  debate: json['debate'] == null
+      ? null
+      : DebateState.fromJson(json['debate'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
@@ -381,6 +484,14 @@ Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
       'ending': _$EndingEnumMap[instance.ending],
       'finalScore': instance.finalScore,
       'codexUnlocked': instance.codexUnlocked,
+      'tierScores': instance.tierScores,
+      'partyLoyalty': instance.partyLoyalty,
+      'playerPartyId': instance.playerPartyId,
+      'partyEndorsed': instance.partyEndorsed,
+      'rivalDestroyed': instance.rivalDestroyed,
+      'retiredIds': instance.retiredIds,
+      'leakedCharacterIds': instance.leakedCharacterIds.toList(),
+      'debate': instance.debate?.toJson(),
     };
 
 const _$WeekPhaseEnumMap = {
@@ -390,6 +501,8 @@ const _$WeekPhaseEnumMap = {
   WeekPhase.vote: 'vote',
   WeekPhase.recap: 'recap',
   WeekPhase.election: 'election',
+  WeekPhase.promotion: 'promotion',
+  WeekPhase.debate: 'debate',
   WeekPhase.ended: 'ended',
 };
 
@@ -397,4 +510,5 @@ const _$EndingEnumMap = {
   Ending.promoted: 'promoted',
   Ending.votedOut: 'votedOut',
   Ending.disgraced: 'disgraced',
+  Ending.completed: 'completed',
 };

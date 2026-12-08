@@ -45,5 +45,135 @@
     "strings": true,
     "dirty": true,
     "demandTag": "nature"
+  },
+  {
+    "id": "hollow_moor_power",
+    "archetypeId": "donor_hollow_moor_power",
+    "tiers": [
+      2
+    ],
+    "amount": 20,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "jobs",
+    "factionId": "fossil_lobby"
+  },
+  {
+    "id": "valley_gas_network",
+    "archetypeId": "donor_valley_gas",
+    "tiers": [
+      2
+    ],
+    "amount": 8,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "business",
+    "factionId": "fossil_lobby"
+  },
+  {
+    "id": "power_workers_union",
+    "archetypeId": "donor_power_workers_union",
+    "tiers": [
+      2
+    ],
+    "amount": 6,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "jobs",
+    "factionId": "unions"
+  },
+  {
+    "id": "lambert_civil",
+    "archetypeId": "donor_lambert_civil",
+    "tiers": [
+      2
+    ],
+    "amount": 18,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "growth",
+    "factionId": "developers"
+  },
+  {
+    "id": "northgate_housing",
+    "archetypeId": "donor_northgate_housing",
+    "tiers": [
+      2
+    ],
+    "amount": 6,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "housing",
+    "factionId": "developers"
+  },
+  {
+    "id": "wild_valleys_foundation",
+    "archetypeId": "donor_wild_valleys",
+    "tiers": [
+      2
+    ],
+    "amount": 15,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "nature",
+    "factionId": "green_ngos"
+  },
+  {
+    "id": "brannock_energy",
+    "archetypeId": "donor_brannock_energy",
+    "tiers": [
+      3
+    ],
+    "amount": 25,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "business",
+    "factionId": "fossil_lobby"
+  },
+  {
+    "id": "energy_workers_fund",
+    "archetypeId": "donor_energy_workers",
+    "tiers": [
+      3
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "jobs",
+    "factionId": "unions"
+  },
+  {
+    "id": "castlegate_infrastructure",
+    "archetypeId": "donor_castlegate",
+    "tiers": [
+      3
+    ],
+    "amount": 20,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "growth",
+    "factionId": "developers"
+  },
+  {
+    "id": "tidewater_climate_fund",
+    "archetypeId": "donor_tidewater",
+    "tiers": [
+      3
+    ],
+    "amount": 18,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "emissions",
+    "factionId": "green_ngos"
+  },
+  {
+    "id": "party_dinner_club",
+    "archetypeId": "donor_party_dinner_club",
+    "tiers": [
+      3
+    ],
+    "amount": 8,
+    "strings": false,
+    "dirty": false
   }
 ]

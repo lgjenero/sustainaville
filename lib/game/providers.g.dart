@@ -46,7 +46,7 @@ final class ContentPackProvider
   }
 }
 
-String _$contentPackHash() => r'4d3c1188dd49623e703cbf97a997d3f8559feaa1';
+String _$contentPackHash() => r'5597087808218efb4ee2aa4c87a73b53a26c3767';
 
 @ProviderFor(saveRepository)
 final saveRepositoryProvider = SaveRepositoryProvider._();
@@ -111,7 +111,7 @@ final class ProfileNotifierProvider
   ProfileNotifier create() => ProfileNotifier();
 }
 
-String _$profileNotifierHash() => r'c822267650fb16eeba3f9560eaf507db2a34f190';
+String _$profileNotifierHash() => r'601d110b11f083d662ae83a33b2bb94f628e576f';
 
 abstract class _$ProfileNotifier extends $AsyncNotifier<Profile> {
   FutureOr<Profile> build();
@@ -155,7 +155,7 @@ final class CareerNotifierProvider
   CareerNotifier create() => CareerNotifier();
 }
 
-String _$careerNotifierHash() => r'd5f99c874e2b69794a181febec24db5f21ff23b1';
+String _$careerNotifierHash() => r'6244f5497c41f820782a8174e5d7681ac4da38c7';
 
 abstract class _$CareerNotifier extends $AsyncNotifier<CareerState?> {
   FutureOr<CareerState?> build();
@@ -206,7 +206,7 @@ final class DialogueNotifierProvider
   DialogueNotifier create() => DialogueNotifier();
 }
 
-String _$dialogueNotifierHash() => r'4474beb4181288c500d131a9d5d1b76f8e2c020c';
+String _$dialogueNotifierHash() => r'4374ebb6d1a35a6c48ed3ec6e8ba7e395ea8f81c';
 
 /// AI-written lines of the current career, saved beside it in
 /// `dialogue.json` and cleared with it.

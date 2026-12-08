@@ -6,7 +6,7 @@ import '../rng.dart';
 /// applies it. Does not choose the week's bill; see [resolveWeekBillTemplate].
 CareerState drawWeekEvent(CareerState s, ContentPack c) {
   final pool = [
-    for (final e in c.events)
+    for (final e in c.eventsFor(s.tier))
       if (!s.seenEventIds.contains(e.id)) e,
   ];
   if (pool.isEmpty) {
@@ -40,6 +40,7 @@ CareerState drawWeekEvent(CareerState s, ContentPack c) {
         LogEntry(
           kind: LogKind.crisis,
           week: s.week,
+          tier: s.tier,
           data: {'eventId': e.id, 'crisisTag': e.crisisTag},
         ),
     ],
@@ -62,7 +63,7 @@ CareerState drawWeekEvent(CareerState s, ContentPack c) {
   }
   final sponsor = slot == 'rival' ? 'rival' : 'player';
   final all = [
-    for (final b in c.bills)
+    for (final b in c.billsFor(s.tier))
       if (b.sponsor == sponsor) b,
   ];
   final used = {

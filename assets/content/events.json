@@ -202,5 +202,353 @@
     "weightIfAbove": {},
     "statEffects": {},
     "opinionDelta": 1
+  },
+  {
+    "id": "basin_flood",
+    "title": "The Wend basin floods",
+    "text": "The river is over the fields from Ashby Bridge to Kingsford, and the rain has not stopped.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "nature": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "nature": -2,
+      "jobs": -1
+    },
+    "opinionDelta": -3,
+    "crisisTag": "flood",
+    "spawnsBillTemplateId": "basin_flood_act"
+  },
+  {
+    "id": "reservoir_drought",
+    "title": "Coldwater Reservoir hits a record low",
+    "text": "A hosepipe ban for the whole region, and cracked mud where the sailing club used to launch.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 65
+    },
+    "statEffects": {
+      "costOfLiving": 1,
+      "nature": -1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "ash_lagoon_leak",
+    "title": "Grey water from the ash lagoons",
+    "text": "A lagoon wall at Hollow Moor has slumped, and the river below it has turned the colour of cement.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "airWater": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "airWater": -3,
+      "nature": -1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "ash"
+  },
+  {
+    "id": "hollow_moor_breakdown",
+    "title": "Hollow Moor trips offline",
+    "text": "Two units fail in the cold snap, and the region pays for power bought in from elsewhere.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 52
+    },
+    "statEffects": {
+      "costOfLiving": 2
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "contractor_layoffs",
+    "title": "Station contractor lays off two hundred",
+    "text": "The maintenance firm at Hollow Moor blames 'uncertainty about the future'. Nobody asks whose.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {
+      "jobs": 55
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": -3
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "rural_bus_cuts",
+    "title": "Fourteen rural bus routes axed",
+    "text": "The operator says the villages do not pay. The villages say they have been paying for years.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 50
+    },
+    "statEffects": {
+      "costOfLiving": 1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "salmon_return",
+    "title": "Salmon leap at Kingsford weir",
+    "text": "Anglers count forty fish in an afternoon. The local paper sends its best photographer.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "nature": 45
+    },
+    "statEffects": {
+      "nature": 1
+    },
+    "opinionDelta": 2
+  },
+  {
+    "id": "turbine_factory_bid",
+    "title": "Turbine maker eyes the old pit site",
+    "text": "A wind turbine firm wants a site with a port road, a skilled workforce and clean power.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "emissions": 65
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 2
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "bathing_ban",
+    "title": "Swimming banned at Kingsford lido",
+    "text": "Tests find sewage in the river pool for the third summer running.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.9,
+    "weightIfBelow": {
+      "airWater": 50
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -2
+  },
+  {
+    "id": "cup_run",
+    "title": "Kingsford reach the cup semi-final",
+    "text": "Every pub in the valley is full and every bus is late. Nobody minds.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "jobs": 55
+    },
+    "statEffects": {
+      "jobs": 1
+    },
+    "opinionDelta": 2
+  },
+  {
+    "id": "gas_price_shock",
+    "title": "Wholesale gas prices treble",
+    "text": "A cold winter abroad and a pipeline outage send gas prices to a record. The first bills land next month.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 52
+    },
+    "statEffects": {
+      "costOfLiving": 3
+    },
+    "opinionDelta": -3,
+    "crisisTag": "price_spike",
+    "spawnsBillTemplateId": "energy_emergency_act"
+  },
+  {
+    "id": "winter_blackout",
+    "title": "Rolling blackouts in the cold snap",
+    "text": "Three still, freezing evenings in a row, and the grid runs short. Whole towns go dark for an hour at a time.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 60
+    },
+    "statEffects": {
+      "jobs": -1,
+      "costOfLiving": 1
+    },
+    "opinionDelta": -3,
+    "crisisTag": "blackout"
+  },
+  {
+    "id": "moorland_wildfire",
+    "title": "The high moors burn for a week",
+    "text": "Fires on the dried-out peat send smoke over three cities. Firefighters say the bogs used to be too wet to burn.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "nature": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "nature": -3,
+      "airWater": -2
+    },
+    "opinionDelta": -2,
+    "crisisTag": "wildfire"
+  },
+  {
+    "id": "refinery_closure",
+    "title": "Thornmouth refinery to close",
+    "text": "The owners blame falling demand. Eight hundred jobs go, and the town loses its biggest employer.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {
+      "jobs": 58
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": -3
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "turbine_order",
+    "title": "A turbine order for the Carrow yards",
+    "text": "The old shipyards win a contract to build towers for an offshore wind farm.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "emissions": 62
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 2
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "fuel_protests",
+    "title": "Lorry drivers block the fuel depots",
+    "text": "Convoys crawl along the motorways in protest at the price of diesel. Petrol stations start to run dry.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 55
+    },
+    "statEffects": {
+      "costOfLiving": 1
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "river_report",
+    "title": "Half the nation's rivers fail their tests",
+    "text": "A national survey finds sewage and farm run-off in most of the rivers it sampled.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.9,
+    "weightIfBelow": {
+      "airWater": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -2
+  },
+  {
+    "id": "record_heat",
+    "title": "The hottest day on record",
+    "text": "Rails buckle, schools close early and the hospitals fill up.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 64
+    },
+    "statEffects": {
+      "airWater": -1,
+      "nature": -1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "steelworks_warning",
+    "title": "Carrow steelworks threatens to close",
+    "text": "The owners say energy costs make the blast furnaces unprofitable, and ask the government for help.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {
+      "jobs": 60
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": -2
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "climate_summit",
+    "title": "The capital hosts a climate summit",
+    "text": "Forty heads of government arrive for three days of talks. The country is praised for its targets and asked about its record.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "emissions": 60
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": 2
   }
 ]

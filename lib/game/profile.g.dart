@@ -23,6 +23,9 @@ _Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
   micOn: json['micOn'] as bool? ?? true,
   micDenied: json['micDenied'] as bool? ?? false,
   modelLoadInProgress: json['modelLoadInProgress'] as bool? ?? false,
+  seenIntros:
+      (json['seenIntros'] as List<dynamic>?)?.map((e) => e as String).toSet() ??
+      const {},
 );
 
 Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
@@ -34,4 +37,5 @@ Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
   'micOn': instance.micOn,
   'micDenied': instance.micDenied,
   'modelLoadInProgress': instance.modelLoadInProgress,
+  'seenIntros': instance.seenIntros.toList(),
 };

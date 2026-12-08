@@ -35,7 +35,7 @@ void main() {
   test("events don't repeat", () {
     var s = base();
     final seen = <String>{};
-    for (var i = 0; i < pack.events.length; i++) {
+    for (var i = 0; i < pack.eventsFor(1).length; i++) {
       s = drawWeekEvent(s, pack);
       expect(seen.add(s.currentEventId!), isTrue);
     }

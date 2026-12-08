@@ -47,6 +47,36 @@ Map<String, dynamic> _$GoPublicToJson(GoPublic instance) => <String, dynamic>{
   'type': instance.$type,
 };
 
+Dig _$DigFromJson(Map<String, dynamic> json) => Dig(
+  json['characterId'] as String,
+  (json['spend'] as num).toInt(),
+  $type: json['type'] as String?,
+);
+
+Map<String, dynamic> _$DigToJson(Dig instance) => <String, dynamic>{
+  'characterId': instance.characterId,
+  'spend': instance.spend,
+  'type': instance.$type,
+};
+
+Leak _$LeakFromJson(Map<String, dynamic> json) =>
+    Leak(json['characterId'] as String, $type: json['type'] as String?);
+
+Map<String, dynamic> _$LeakToJson(Leak instance) => <String, dynamic>{
+  'characterId': instance.characterId,
+  'type': instance.$type,
+};
+
+Draft _$DraftFromJson(Map<String, dynamic> json) => Draft(
+  (json['clauseIds'] as List<dynamic>).map((e) => e as String).toList(),
+  $type: json['type'] as String?,
+);
+
+Map<String, dynamic> _$DraftToJson(Draft instance) => <String, dynamic>{
+  'clauseIds': instance.clauseIds,
+  'type': instance.$type,
+};
+
 ToVote _$ToVoteFromJson(Map<String, dynamic> json) =>
     ToVote($type: json['type'] as String?);
 
@@ -74,3 +104,29 @@ HoldElection _$HoldElectionFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$HoldElectionToJson(HoldElection instance) =>
     <String, dynamic>{'type': instance.$type};
+
+Promote _$PromoteFromJson(Map<String, dynamic> json) =>
+    Promote($type: json['type'] as String?);
+
+Map<String, dynamic> _$PromoteToJson(Promote instance) => <String, dynamic>{
+  'type': instance.$type,
+};
+
+DebateAnswer _$DebateAnswerFromJson(Map<String, dynamic> json) => DebateAnswer(
+  $enumDecode(_$DebateMoveEnumMap, json['move']),
+  $type: json['type'] as String?,
+);
+
+Map<String, dynamic> _$DebateAnswerToJson(DebateAnswer instance) =>
+    <String, dynamic>{
+      'move': _$DebateMoveEnumMap[instance.move]!,
+      'type': instance.$type,
+    };
+
+const _$DebateMoveEnumMap = {
+  DebateMove.attack: 'attack',
+  DebateMove.defendRecord: 'defendRecord',
+  DebateMove.promise: 'promise',
+  DebateMove.evade: 'evade',
+  DebateMove.appeal: 'appeal',
+};

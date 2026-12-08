@@ -8,22 +8,8 @@ import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/voice/character_voice.dart';
 
-const _files = [
-  'archetypes',
-  'clauses',
-  'bills',
-  'events',
-  'donors',
-  'campaigns',
-  'codex',
-  'lines',
-  'tunables',
-  'world',
-  'voices',
-];
-
 ContentPack _shipped() => parseContent({
-  for (final f in _files)
+  for (final f in contentFileNames)
     '$f.json': File('assets/content/$f.json').readAsStringSync(),
 });
 

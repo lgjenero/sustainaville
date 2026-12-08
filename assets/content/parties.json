@@ -1,0 +1,22 @@
+[
+  {
+    "id": "party_harbour",
+    "title": "Harbour Party",
+    "agenda": {
+      "jobs": 2,
+      "growth": 1,
+      "air": 1,
+      "tax": -1
+    }
+  },
+  {
+    "id": "party_lantern",
+    "title": "Lantern Party",
+    "agenda": {
+      "housing": 2,
+      "health": 1,
+      "nature": 1,
+      "business": -1
+    }
+  }
+]

@@ -44,6 +44,11 @@ _Archetype _$ArchetypeFromJson(Map<String, dynamic> json) => _Archetype(
   id: json['id'] as String,
   title: json['title'] as String,
   role: json['role'] as String,
+  tiers:
+      (json['tiers'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList() ??
+      const [1],
   agenda:
       (json['agenda'] as Map<String, dynamic>?)?.map(
         (k, e) => MapEntry(k, (e as num).toInt()),
@@ -68,6 +73,8 @@ _Archetype _$ArchetypeFromJson(Map<String, dynamic> json) => _Archetype(
       (json['bioPool'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const [],
   voiceStyle: json['voiceStyle'] as String?,
+  secretChance: (json['secretChance'] as num?)?.toDouble() ?? 0.5,
+  partyId: json['partyId'] as String?,
 );
 
 Map<String, dynamic> _$ArchetypeToJson(_Archetype instance) =>
@@ -75,6 +82,7 @@ Map<String, dynamic> _$ArchetypeToJson(_Archetype instance) =>
       'id': instance.id,
       'title': instance.title,
       'role': instance.role,
+      'tiers': instance.tiers,
       'agenda': instance.agenda,
       'prices': instance.prices.map((e) => e.toJson()).toList(),
       'fears': instance.fears,
@@ -83,12 +91,19 @@ Map<String, dynamic> _$ArchetypeToJson(_Archetype instance) =>
       'namePool': instance.namePool.map((e) => e.toJson()).toList(),
       'bioPool': instance.bioPool,
       'voiceStyle': instance.voiceStyle,
+      'secretChance': instance.secretChance,
+      'partyId': instance.partyId,
     };
 
 _ClauseDef _$ClauseDefFromJson(Map<String, dynamic> json) => _ClauseDef(
   id: json['id'] as String,
   title: json['title'] as String,
   text: json['text'] as String,
+  tiers:
+      (json['tiers'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList() ??
+      const [1],
   effects:
       (json['effects'] as Map<String, dynamic>?)?.map(
         (k, e) =>
@@ -110,6 +125,7 @@ Map<String, dynamic> _$ClauseDefToJson(_ClauseDef instance) =>
       'id': instance.id,
       'title': instance.title,
       'text': instance.text,
+      'tiers': instance.tiers,
       'effects': instance.effects.map((k, e) => MapEntry(_$StatEnumMap[k]!, e)),
       'tags': instance.tags,
       'budgetCost': instance.budgetCost,
@@ -130,6 +146,11 @@ _BillTemplate _$BillTemplateFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       title: json['title'] as String,
       sponsor: json['sponsor'] as String,
+      tiers:
+          (json['tiers'] as List<dynamic>?)
+              ?.map((e) => (e as num).toInt())
+              .toList() ??
+          const [1],
       clausePool: (json['clausePool'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),
@@ -137,6 +158,7 @@ _BillTemplate _$BillTemplateFromJson(Map<String, dynamic> json) =>
       maxClauses: (json['maxClauses'] as num?)?.toInt() ?? 5,
       publicSupport: (json['publicSupport'] as num?)?.toInt() ?? 50,
       requiresEventTag: json['requiresEventTag'] as String?,
+      whip: json['whip'] as String?,
     );
 
 Map<String, dynamic> _$BillTemplateToJson(_BillTemplate instance) =>
@@ -144,17 +166,24 @@ Map<String, dynamic> _$BillTemplateToJson(_BillTemplate instance) =>
       'id': instance.id,
       'title': instance.title,
       'sponsor': instance.sponsor,
+      'tiers': instance.tiers,
       'clausePool': instance.clausePool,
       'minClauses': instance.minClauses,
       'maxClauses': instance.maxClauses,
       'publicSupport': instance.publicSupport,
       'requiresEventTag': instance.requiresEventTag,
+      'whip': instance.whip,
     };
 
 _EventDef _$EventDefFromJson(Map<String, dynamic> json) => _EventDef(
   id: json['id'] as String,
   title: json['title'] as String,
   text: json['text'] as String,
+  tiers:
+      (json['tiers'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList() ??
+      const [1],
   baseWeight: (json['baseWeight'] as num?)?.toDouble() ?? 1.0,
   weightIfBelow:
       (json['weightIfBelow'] as Map<String, dynamic>?)?.map(
@@ -183,6 +212,7 @@ Map<String, dynamic> _$EventDefToJson(_EventDef instance) => <String, dynamic>{
   'id': instance.id,
   'title': instance.title,
   'text': instance.text,
+  'tiers': instance.tiers,
   'baseWeight': instance.baseWeight,
   'weightIfBelow': instance.weightIfBelow.map(
     (k, e) => MapEntry(_$StatEnumMap[k]!, e),
@@ -201,27 +231,41 @@ Map<String, dynamic> _$EventDefToJson(_EventDef instance) => <String, dynamic>{
 _DonorDef _$DonorDefFromJson(Map<String, dynamic> json) => _DonorDef(
   id: json['id'] as String,
   archetypeId: json['archetypeId'] as String,
+  tiers:
+      (json['tiers'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList() ??
+      const [1],
   amount: (json['amount'] as num).toInt(),
   strings: json['strings'] as bool? ?? false,
   dirty: json['dirty'] as bool? ?? false,
   demandTag: json['demandTag'] as String?,
+  factionId: json['factionId'] as String?,
 );
 
 Map<String, dynamic> _$DonorDefToJson(_DonorDef instance) => <String, dynamic>{
   'id': instance.id,
   'archetypeId': instance.archetypeId,
+  'tiers': instance.tiers,
   'amount': instance.amount,
   'strings': instance.strings,
   'dirty': instance.dirty,
   'demandTag': instance.demandTag,
+  'factionId': instance.factionId,
 };
 
 _CampaignDef _$CampaignDefFromJson(Map<String, dynamic> json) => _CampaignDef(
   id: json['id'] as String,
   title: json['title'] as String,
   cost: (json['cost'] as num).toInt(),
+  tiers:
+      (json['tiers'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList() ??
+      const [1],
   opinionDelta: (json['opinionDelta'] as num?)?.toInt() ?? 0,
   billSupportDelta: (json['billSupportDelta'] as num?)?.toInt() ?? 0,
+  tv: json['tv'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$CampaignDefToJson(_CampaignDef instance) =>
@@ -229,8 +273,86 @@ Map<String, dynamic> _$CampaignDefToJson(_CampaignDef instance) =>
       'id': instance.id,
       'title': instance.title,
       'cost': instance.cost,
+      'tiers': instance.tiers,
       'opinionDelta': instance.opinionDelta,
       'billSupportDelta': instance.billSupportDelta,
+      'tv': instance.tv,
+    };
+
+_SecretDef _$SecretDefFromJson(Map<String, dynamic> json) => _SecretDef(
+  id: json['id'] as String,
+  text: json['text'] as String,
+  severity: (json['severity'] as num).toInt(),
+  tiers:
+      (json['tiers'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList() ??
+      const [1],
+);
+
+Map<String, dynamic> _$SecretDefToJson(_SecretDef instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'text': instance.text,
+      'severity': instance.severity,
+      'tiers': instance.tiers,
+    };
+
+_FactionDef _$FactionDefFromJson(Map<String, dynamic> json) => _FactionDef(
+  id: json['id'] as String,
+  title: json['title'] as String,
+  agenda:
+      (json['agenda'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toInt()),
+      ) ??
+      const {},
+  donorIds:
+      (json['donorIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$FactionDefToJson(_FactionDef instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'title': instance.title,
+      'agenda': instance.agenda,
+      'donorIds': instance.donorIds,
+    };
+
+_PartyDef _$PartyDefFromJson(Map<String, dynamic> json) => _PartyDef(
+  id: json['id'] as String,
+  title: json['title'] as String,
+  agenda:
+      (json['agenda'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toInt()),
+      ) ??
+      const {},
+);
+
+Map<String, dynamic> _$PartyDefToJson(_PartyDef instance) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'agenda': instance.agenda,
+};
+
+_DebateQuestion _$DebateQuestionFromJson(Map<String, dynamic> json) =>
+    _DebateQuestion(
+      id: json['id'] as String,
+      text: json['text'] as String,
+      topicTag: json['topicTag'] as String,
+      tiers:
+          (json['tiers'] as List<dynamic>?)
+              ?.map((e) => (e as num).toInt())
+              .toList() ??
+          const [1],
+    );
+
+Map<String, dynamic> _$DebateQuestionToJson(_DebateQuestion instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'text': instance.text,
+      'topicTag': instance.topicTag,
+      'tiers': instance.tiers,
     };
 
 _CodexEntry _$CodexEntryFromJson(Map<String, dynamic> json) => _CodexEntry(
@@ -239,6 +361,7 @@ _CodexEntry _$CodexEntryFromJson(Map<String, dynamic> json) => _CodexEntry(
   body: json['body'] as String,
   sources: (json['sources'] as List<dynamic>).map((e) => e as String).toList(),
   trigger: json['trigger'] as String,
+  triggerClauseId: json['triggerClauseId'] as String?,
   reviewed: json['reviewed'] as bool? ?? false,
 );
 
@@ -249,6 +372,7 @@ Map<String, dynamic> _$CodexEntryToJson(_CodexEntry instance) =>
       'body': instance.body,
       'sources': instance.sources,
       'trigger': instance.trigger,
+      'triggerClauseId': instance.triggerClauseId,
       'reviewed': instance.reviewed,
     };
 

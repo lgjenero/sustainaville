@@ -10,6 +10,7 @@ import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/meeting.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
+import 'package:sustainaville/sim/rules/seats.dart';
 
 import '../sim/fixture.dart';
 
@@ -29,22 +30,8 @@ class _ScriptedLlm implements LlmClient {
   }
 }
 
-const _files = [
-  'archetypes',
-  'clauses',
-  'bills',
-  'events',
-  'donors',
-  'campaigns',
-  'codex',
-  'lines',
-  'tunables',
-  'world',
-  'voices',
-];
-
 ContentPack _shipped() => parseContent({
-  for (final f in _files)
+  for (final f in contentFileNames)
     '$f.json': File('assets/content/$f.json').readAsStringSync(),
 });
 
@@ -219,6 +206,56 @@ void main() {
       }
     });
 
+    test('the player is called by the seat title of their tier', () {
+      for (final (tier, title) in [
+        (1, 'Councillor'),
+        (2, 'Assembly Member'),
+        (3, 'Committee Member'),
+      ]) {
+        expect(seatTitle(tier), title);
+        final s = _meeting(pack).copyWith(tier: tier);
+        final f = _facts(s, pack, const Move.rapport()).facts;
+        expect(f.playerTitle, title);
+        expect(f.outcome, startsWith('The $title made friendly small talk'));
+        expect(f.outcome, contains('You warm to the $title a little.'));
+        for (final w in title.toLowerCase().split(' ')) {
+          expect(f.allowedNames, contains(w), reason: '$tier $w');
+        }
+        final r = buildReplyRequest(f, [
+          Exchange(
+            move: const Move.appeal(),
+            outcomeKey: 'appeal_good',
+            line: 'Fair point.',
+          ),
+        ]);
+        expect(r.system, contains('Address the player only as "$title"'));
+        expect(r.prompt, contains('- The $title made the case for the bill.'));
+        expect(
+          r.prompt,
+          endsWith(
+            'Say your reply to the $title, in your own '
+            'words.',
+          ),
+        );
+        expect(r.system.contains('small English town'), tier == 1);
+        if (tier > 1) {
+          expect(f.outcome, isNot(contains('Councillor')));
+          expect(f.allowedNames, isNot(contains('councillor')));
+          expect(r.system, isNot(contains('Councillor')));
+          expect(r.system, isNot(contains('town councillor')));
+          expect(r.system, contains(seatName(tier)));
+        }
+      }
+      // An outcome with no sentence falls back, in the seat title too.
+      final s = _meeting(pack).copyWith(tier: 3);
+      final r = applyMove(s, pack, const Move.rapport());
+      final odd = r.exchanges.first.copyWith(outcomeKey: 'no_such_key');
+      expect(
+        buildReplyFacts(s, r.state, pack, odd).outcome,
+        startsWith('The Committee Member made a move, and you respond.'),
+      );
+    });
+
     test('probe clears the price in plain words with its number', () {
       final money = _meeting(
         pack,
@@ -314,6 +351,75 @@ void main() {
       final rapport = _facts(s, pack, const Move.rapport()).facts;
       expect(rapport.outcome, contains('warm to the Councillor'));
     });
+
+    test('allies taking note is worded without numbers', () {
+      final r = applyMove(s, pack, const Move.rapport());
+      final ex = r.exchanges.first.copyWith(
+        deltas: const {'allies': 7, 'lean': 3},
+      );
+      final f = buildReplyFacts(s, r.state, pack, ex);
+      expect(f.outcome, contains('Their allies take note.'));
+      expect(f.outcome, isNot(matches(RegExp(r'\d'))));
+    });
+
+    test('a buried secret puts them in the player\'s debt, in words', () {
+      final t2 = s.copyWith(
+        tier: 2,
+        characters: [
+          for (final c in s.characters)
+            c.id == ch.id ? c.copyWith(secretId: pack.secrets.first.id) : c,
+        ],
+        knowledge: {ch.id: const Knowledge(secretKnown: true)},
+      );
+      final f = _facts(t2, pack, const Move.offerToBury()).facts;
+      // At tier 2 the player is an Assembly Member.
+      expect(
+        f.outcome,
+        contains(
+          outcomeSentences['bury_accepted']!.replaceAll(
+            'Councillor',
+            'Assembly Member',
+          ),
+        ),
+      );
+      expect(f.outcome, contains('You now owe the Assembly Member a favour.'));
+      expect(f.outcome, isNot(matches(RegExp(r'\d'))));
+      expect(f.outcome, isNot(contains(pack.secrets.first.text)));
+    });
+
+    test('fed dirt clears the target\'s name, never the secret', () {
+      final secret = pack.secrets.first;
+      final j = s.copyWith(
+        tier: 2,
+        meeting: MeetingState(characterId: s.journalistId, patience: 3),
+        characters: [
+          for (final c in s.characters)
+            c.id == ch.id ? c.copyWith(secretId: secret.id) : c,
+        ],
+        knowledge: {ch.id: const Knowledge(secretKnown: true)},
+      );
+      final f = _facts(j, pack, Move.feedDirt(ch.id)).facts;
+      final cleared = f.cleared.join(' ');
+      expect(cleared, contains(ch.name));
+      expect(cleared, contains('something they would rather keep quiet'));
+      expect(f.allowedNames, containsAll(nameWords(ch.name)));
+      for (final text in [f.outcome, cleared, f.gist]) {
+        expect(text, isNot(contains(secret.text)));
+      }
+      expect(f.allowedNumbers, isEmpty);
+    });
+
+    test('paying the journalist clears the amount paid', () {
+      final j = s.copyWith(
+        tier: 2,
+        meeting: MeetingState(characterId: s.journalistId, patience: 3),
+        evidence: const [
+          Evidence(id: 'ev0', kind: 'moneyOffered', severity: 2, week: 1),
+        ],
+      );
+      final f = _facts(j, pack, const Move.payJournalist()).facts;
+      expect(f.allowedNumbers, {'${pack.tunables.payJournalistCost}'});
+    });
   });
 
   group('buildReplyRequest', () {
@@ -403,12 +509,13 @@ void main() {
       );
     });
 
-    test('every outcomeKey in content has an outcome sentence', () {
+    test('every outcome key has lines and a reply sentence', () {
       final tags = {
         for (final c in [...pack.clauses, ...loadFixturePack().clauses])
           ...c.tags.keys,
       };
       for (final k in outcomeKeys) {
+        expect(pack.lines.lines[k], isNotEmpty, reason: k);
         final sentence = outcomeSentences[k];
         expect(sentence, isNotNull, reason: k);
         expect(sentence, isNotEmpty, reason: k);

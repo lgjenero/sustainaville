@@ -3,6 +3,7 @@ import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rng.dart';
+import 'package:sustainaville/sim/rules/journalist.dart';
 import 'package:sustainaville/sim/rules/lean.dart';
 import 'package:sustainaville/sim/rules/lines.dart';
 import 'package:sustainaville/sim/rules/meeting.dart';
@@ -206,6 +207,28 @@ void main() {
       expect(r.exchanges.first.outcomeKey, 'appeal_good');
     },
   );
+
+  test("a line's {title} is the seat title of the player's tier", () {
+    final titled = pack.copyWith(
+      lines: pack.lines.copyWith(
+        lines: {
+          ...pack.lines.lines,
+          'rapport_good': ['Good to see you, {title}.'],
+        },
+        archetypeOverrides: const {},
+      ),
+    );
+    for (final (tier, title) in const [
+      (1, 'Councillor'),
+      (2, 'Assembly Member'),
+      (3, 'Committee Member'),
+    ]) {
+      final s = setup(trust: 50).copyWith(tier: tier);
+      final r = applyMove(s, titled, const Move.rapport());
+      expect(r.exchanges.first.outcomeKey, 'rapport_good');
+      expect(r.exchanges.first.line, 'Good to see you, $title.');
+    }
+  });
 
   test('ended meeting is kept in lastMeeting with full transcript', () {
     final left = applyMove(
@@ -516,6 +539,499 @@ void main() {
       applyMove(s, pack, const Move.appeal()).state,
       applyMove(s, pack, const Move.appeal()).state,
     );
+  });
+
+  group('tier-2 moves', () {
+    final t = pack.tunables;
+
+    /// [setup] at tier 2, with the meeting character's secret known.
+    CareerState secretMeeting({
+      bool known = true,
+      int trust = 0,
+      int money = 20,
+      bool incorruptible = false,
+    }) {
+      var s = setup(trust: trust, money: money, incorruptible: incorruptible);
+      final id = s.meeting!.characterId;
+      s = editChar(s, id, (x) => x.copyWith(secretId: 'secret_t2'));
+      return s.copyWith(
+        tier: 2,
+        knowledge: {id: Knowledge(secretKnown: known)},
+      );
+    }
+
+    /// A tier-2 meeting with the journalist.
+    CareerState journalistMeeting({
+      int money = 20,
+      bool incorruptible = false,
+      int trust = 0,
+    }) {
+      final s = setup(money: money).copyWith(tier: 2);
+      final j = editChar(
+        s,
+        s.journalistId,
+        (x) => x.copyWith(incorruptible: incorruptible, trust: trust),
+      );
+      return j.copyWith(
+        meeting: MeetingState(characterId: s.journalistId, patience: 3),
+      );
+    }
+
+    test('threaten needs a known secret', () {
+      final unknown = secretMeeting(known: false);
+      expect(legalMoves(unknown, pack), isNot(contains(const Move.threaten())));
+      expect(
+        legalMoves(unknown, pack),
+        isNot(contains(const Move.offerToBury())),
+      );
+      expect(
+        () => applyMove(unknown, pack, const Move.threaten()),
+        throwsArgumentError,
+      );
+      final known = secretMeeting();
+      expect(legalMoves(known, pack), contains(const Move.threaten()));
+      expect(legalMoves(known, pack), contains(const Move.offerToBury()));
+      // Never at tier 1, and not once the secret is out.
+      expect(
+        legalMoves(known.copyWith(tier: 1), pack),
+        isNot(contains(const Move.threaten())),
+      );
+      final leaked = known.copyWith(
+        leakedCharacterIds: {known.meeting!.characterId},
+      );
+      expect(legalMoves(leaked, pack), isNot(contains(const Move.threaten())));
+    });
+
+    test('threaten shifts hard and leaves evidence', () {
+      final s = secretMeeting(trust: 10);
+      // A seed where the threat holds.
+      final r = [
+        for (var seed = 0; seed < 40; seed++)
+          applyMove(s.copyWith(rngState: seed), pack, const Move.threaten()),
+      ].firstWhere((r) => r.exchanges.first.outcomeKey == 'threaten_works');
+      final id = who(s).id;
+      expect(r.state.currentBill!.leanShift[id], t.threatLean);
+      expect(who(r.state).trust, 10 + t.threatTrust);
+      expect(r.state.resources.heat, t.heatMoneyLarge);
+      final ev = r.state.evidence.single;
+      expect(ev.kind, 'threatened');
+      expect(ev.severity, t.threatSeverity);
+      expect(ev.characterId, id);
+      expect(ev.tier, 2);
+      expect(ev.leaked, isFalse);
+      expect(r.state.log.last.kind, LogKind.threatened);
+      expect(r.state.log.last.tier, 2);
+    });
+
+    test('a threat can leak back', () {
+      final s = secretMeeting();
+      final keys = <String>{};
+      for (var seed = 0; seed < 60; seed++) {
+        final r = applyMove(
+          s.copyWith(rngState: seed),
+          pack,
+          const Move.threaten(),
+        );
+        final key = r.exchanges.first.outcomeKey;
+        keys.add(key);
+        final ev = r.state.evidence.single;
+        if (key == 'threaten_backfires') {
+          expect(r.state.currentBill!.leanShift[who(s).id] ?? 0, 0);
+          expect(ev.leaked, isTrue);
+        } else {
+          expect(ev.leaked, isFalse);
+        }
+        expect(ev.kind, 'threatened');
+        expect(who(r.state).trust, t.threatTrust);
+        expect(r.state.resources.heat, t.heatMoneyLarge);
+      }
+      expect(keys, {'threaten_works', 'threaten_backfires'});
+    });
+
+    test('bury gives you an IOU', () {
+      final s = secretMeeting(trust: 5);
+      final r = applyMove(s, pack, const Move.offerToBury());
+      expect(r.exchanges.first.outcomeKey, 'bury_accepted');
+      final iou = r.state.ious.single;
+      expect(iou.creditorId, 'player');
+      expect(iou.debtorId, who(s).id);
+      expect(iou.calledIn, isFalse);
+      expect(who(r.state).trust, 5 + t.buryTrust);
+      expect(r.state.evidence, isEmpty);
+      expect(r.state.resources.heat, 0);
+      expect(r.state.log.last.kind, LogKind.secretBuried);
+      expect(r.state.log.last.tier, 2);
+      expect(r.exchanges.first.deltas['owed'], 1);
+      expect(r.exchanges.first.deltas.containsKey('iou'), isFalse);
+      // The IOU can be called in later.
+      final later = r.state.copyWith(
+        meeting: MeetingState(characterId: who(s).id, patience: 3),
+      );
+      expect(legalMoves(later, pack), contains(Move.callInFavour(iou.id)));
+    });
+
+    test('a secret is offered for burying only once', () {
+      final s = secretMeeting();
+      final r = applyMove(s, pack, const Move.offerToBury());
+      expect(r.state.knowledge[who(s).id]!.secretBuried, isTrue);
+      expect(
+        legalMoves(r.state, pack),
+        isNot(contains(const Move.offerToBury())),
+      );
+      // Nor in a second meeting with them.
+      final later = applyMove(r.state, pack, const Move.leave()).state.copyWith(
+        phase: WeekPhase.meeting,
+        meeting: MeetingState(characterId: who(s).id, patience: 3),
+      );
+      expect(
+        legalMoves(later, pack),
+        isNot(contains(const Move.offerToBury())),
+      );
+      expect(legalMoves(later, pack), contains(const Move.threaten()));
+    });
+
+    test('probing the journalist tells you whether money moves them', () {
+      for (final incorruptible in [true, false]) {
+        final s = journalistMeeting(incorruptible: incorruptible);
+        expect(legalMoves(s, pack), contains(const Move.probe()));
+        final r = applyMove(s, pack, const Move.probe());
+        expect(r.exchanges.first.outcomeKey, 'probe_price');
+        expect(r.state.knowledge[s.journalistId]!.priceKnown, isTrue);
+        // Learning costs nothing.
+        expect(r.state.evidence, isEmpty);
+        expect(r.state.resources.heat, s.resources.heat);
+      }
+    });
+
+    test("feeding dirt publishes the target's scandal", () {
+      final s0 = journalistMeeting(trust: 5);
+      final target = s0.characters
+          .firstWhere((x) => x.role == 'councillor' && x.id != s0.rivalId)
+          .id;
+      var s = editChar(s0, target, (x) => x.copyWith(secretId: 'secret_t2'));
+      expect(legalMoves(s, pack).whereType<MoveFeedDirt>(), isEmpty);
+      s = s.copyWith(knowledge: {target: const Knowledge(secretKnown: true)});
+      expect(legalMoves(s, pack).whereType<MoveFeedDirt>(), [
+        Move.feedDirt(target),
+      ]);
+      final targetTrust = s.characters.firstWhere((x) => x.id == target).trust;
+      final r = applyMove(s, pack, Move.feedDirt(target));
+      expect(r.exchanges.first.outcomeKey, 'dirt_taken');
+      expect(r.state.scandals.single.subjectId, target);
+      expect(r.state.scandals.single.tier, 2);
+      expect(r.state.playerScandals, isEmpty);
+      expect(r.state.leakedCharacterIds, {target});
+      expect(
+        r.state.characters.firstWhere((x) => x.id == target).trust,
+        targetTrust + t.leakTrust,
+      );
+      expect(who(r.state).trust, 5 + t.dirtJournalistTrust);
+      expect(r.state.actionsLeft, s.actionsLeft);
+      expect(r.state.resources.publicOpinion, s.resources.publicOpinion);
+      expect(
+        r.state.log.map((e) => e.kind),
+        containsAllInOrder([LogKind.secretLeaked, LogKind.dirtFed]),
+      );
+      expect(r.state.log.last.data['targetId'], target);
+      // Each secret is fed once.
+      expect(legalMoves(r.state, pack).whereType<MoveFeedDirt>(), isEmpty);
+    });
+
+    test('the journalist has no vote: an appeal shows no lean', () {
+      var s = journalistMeeting();
+      s = editChar(
+        s,
+        s.journalistId,
+        (x) => x.copyWith(agenda: const {'jobs': 2}),
+      );
+      final r = applyMove(s, pack, const Move.appeal());
+      expect(r.exchanges.first.outcomeKey, 'appeal_good');
+      expect(r.exchanges.first.deltas.containsKey('lean'), isFalse);
+      expect(r.exchanges.first.deltas.containsKey('allies'), isFalse);
+    });
+
+    test('feeding dirt you promised to bury betrays them, and shows it', () {
+      final s0 = journalistMeeting();
+      final target = s0.characters
+          .firstWhere((x) => x.role == 'councillor' && x.id != s0.rivalId)
+          .id;
+      final s =
+          editChar(
+            s0,
+            target,
+            (x) => x.copyWith(secretId: 'secret_t2', trust: 20),
+          ).copyWith(
+            knowledge: {
+              target: const Knowledge(secretKnown: true, secretBuried: true),
+            },
+            ious: [Iou(id: 'iou0', creditorId: 'player', debtorId: target)],
+          );
+      final r = applyMove(s, pack, Move.feedDirt(target));
+      expect(r.exchanges.first.outcomeKey, 'dirt_taken');
+      expect(
+        r.state.characters.firstWhere((x) => x.id == target).trust,
+        20 + t.leakTrust + t.betrayalTrust,
+      );
+      expect(r.state.ious.single.calledIn, isTrue);
+      expect(r.exchanges.first.deltas['betrayed'], 1);
+      // The journalist's own deltas are unchanged by it.
+      expect(r.exchanges.first.deltas['trust'], t.dirtJournalistTrust);
+      // Without the promise there is no betrayal delta.
+      final plain = applyMove(
+        s.copyWith(knowledge: {target: const Knowledge(secretKnown: true)}),
+        pack,
+        Move.feedDirt(target),
+      );
+      expect(plain.exchanges.first.deltas.containsKey('betrayed'), isFalse);
+      expect(plain.state.ious.single.calledIn, isFalse);
+    });
+
+    test('feeding dirt never targets the journalist or the player', () {
+      var s = journalistMeeting();
+      s = s.copyWith(
+        characters: [
+          for (final x in s.characters) x.copyWith(secretId: 'secret_t2'),
+        ],
+        knowledge: {
+          for (final x in s.characters)
+            x.id: const Knowledge(secretKnown: true),
+        },
+      );
+      final targets = legalMoves(
+        s,
+        pack,
+      ).whereType<MoveFeedDirt>().map((m) => m.targetId).toSet();
+      expect(targets, isNot(contains(s.journalistId)));
+      expect(targets, isNot(contains(s.playerId)));
+      expect(targets, contains(s.rivalId));
+    });
+
+    test(
+      'paying the journalist buries the worst story and leaves worse evidence',
+      () {
+        // Listed out of age order, so only tier then week can pick ev3.
+        final s = journalistMeeting(money: 100).copyWith(
+          evidence: const [
+            Evidence(id: 'ev0', kind: 'moneyOffered', severity: 2, week: 1),
+            Evidence(
+              id: 'ev1',
+              kind: 'riderAdded',
+              severity: 3,
+              week: 1,
+              tier: 2,
+            ),
+            Evidence(id: 'ev2', kind: 'moneyOffered', severity: 3, week: 3),
+            Evidence(id: 'ev3', kind: 'moneyOffered', severity: 3, week: 2),
+            Evidence(
+              id: 'ev4',
+              kind: 'moneyOffered',
+              severity: 3,
+              week: 1,
+              published: true,
+            ),
+          ],
+        );
+        expect(legalMoves(s, pack), contains(const Move.payJournalist()));
+        final r = applyMove(s, pack, const Move.payJournalist());
+        expect(r.exchanges.first.outcomeKey, 'journalist_paid');
+        Set<String> buried(CareerState x) => {
+          for (final e in x.evidence)
+            if (e.buried) e.id,
+        };
+        // The oldest of the worst unpublished stories: tier 1, week 2.
+        expect(buried(r.state), {'ev3'});
+        final paid = r.state.evidence.last;
+        expect(paid.kind, 'paidJournalist');
+        expect(paid.severity, t.payJournalistSeverity);
+        expect(paid.characterId, s.journalistId);
+        expect(paid.tier, 2);
+        expect(r.state.resources.money, 100 - t.payJournalistCost);
+        expect(r.state.resources.heat, t.heatMoneyLarge);
+        expect(r.state.log.last.kind, LogKind.paidJournalist);
+
+        // A second payment skips what is buried: the tier-1 story goes
+        // before the tier-2 one, though it is from a later week.
+        final again = applyMove(r.state, pack, const Move.payJournalist());
+        expect(buried(again.state), {'ev3', 'ev2'});
+      },
+    );
+
+    test(
+      'paying never buries a payment to, or a refusal by, the journalist',
+      () {
+        final s0 = journalistMeeting(money: 100);
+        final j = s0.journalistId;
+        final other = s0.rivalId;
+        Evidence ev(String id, String kind, String who, int severity) =>
+            Evidence(
+              id: id,
+              kind: kind,
+              characterId: who,
+              severity: severity,
+              week: 1,
+            );
+        // Only the journalist's own stories are live: nothing to pay for.
+        final own = s0.copyWith(
+          evidence: [
+            ev('ev0', 'paidJournalist', j, 3),
+            ev('ev1', 'moneyRefused', j, 3),
+          ],
+        );
+        expect(
+          legalMoves(own, pack),
+          isNot(contains(const Move.payJournalist())),
+        );
+        // Beside a lesser story, that story is the one buried.
+        final mixed = s0.copyWith(
+          evidence: [
+            ev('ev0', 'paidJournalist', j, 3),
+            ev('ev1', 'moneyRefused', j, 3),
+            ev('ev2', 'moneyRefused', other, 2),
+          ],
+        );
+        expect(legalMoves(mixed, pack), contains(const Move.payJournalist()));
+        final r = applyMove(mixed, pack, const Move.payJournalist());
+        expect(
+          [
+            for (final e in r.state.evidence)
+              if (e.buried) e.id,
+          ],
+          ['ev2'],
+        );
+        // Paying again finds only the payments: not offered.
+        final again = r.state.copyWith(
+          meeting: MeetingState(characterId: j, patience: 3),
+        );
+        expect(
+          legalMoves(again, pack),
+          isNot(contains(const Move.payJournalist())),
+        );
+      },
+    );
+
+    test('payJournalist needs the money', () {
+      const story = [
+        Evidence(id: 'ev0', kind: 'moneyOffered', severity: 2, week: 1),
+      ];
+      final poor = journalistMeeting(money: t.payJournalistCost - 1)
+          .copyWith(evidence: story);
+      expect(
+        legalMoves(poor, pack),
+        isNot(contains(const Move.payJournalist())),
+      );
+      final exact = journalistMeeting(money: t.payJournalistCost)
+          .copyWith(evidence: story);
+      expect(legalMoves(exact, pack), contains(const Move.payJournalist()));
+    });
+
+    test('payJournalist needs a live story to kill', () {
+      final none = journalistMeeting(money: 50);
+      expect(none.evidence, isEmpty);
+      expect(
+        legalMoves(none, pack),
+        isNot(contains(const Move.payJournalist())),
+      );
+      final dead = none.copyWith(
+        evidence: const [
+          Evidence(
+            id: 'ev0',
+            kind: 'moneyOffered',
+            severity: 3,
+            week: 1,
+            published: true,
+          ),
+          Evidence(
+            id: 'ev1',
+            kind: 'moneyOffered',
+            severity: 2,
+            week: 1,
+            buried: true,
+          ),
+        ],
+      );
+      expect(
+        legalMoves(dead, pack),
+        isNot(contains(const Move.payJournalist())),
+      );
+    });
+
+    test('an incorruptible journalist refuses payment', () {
+      final s = journalistMeeting(incorruptible: true, trust: 10).copyWith(
+        evidence: const [
+          Evidence(id: 'ev0', kind: 'moneyOffered', severity: 2, week: 1),
+        ],
+      );
+      final r = applyMove(s, pack, const Move.payJournalist());
+      expect(r.exchanges.first.outcomeKey, 'journalist_refuses');
+      expect(r.state.resources.money, s.resources.money);
+      expect(r.state.evidence.first.buried, isFalse);
+      expect(who(r.state).trust, 10 + t.incorruptibleRefusalTrust);
+      expect(r.state.resources.heat, t.heatIncorruptibleRefusal);
+      expect(r.state.log.last.kind, LogKind.moneyRefused);
+      expect(r.state.evidence.last.kind, 'moneyRefused');
+    });
+
+    test('journalist meetings offer only journalist moves', () {
+      var s = journalistMeeting(money: 50).copyWith(
+        evidence: const [
+          Evidence(id: 'ev0', kind: 'moneyOffered', severity: 2, week: 1),
+        ],
+      );
+      final target = s.rivalId;
+      s = editChar(s, target, (x) => x.copyWith(secretId: 'secret_t2'))
+          .copyWith(
+            knowledge: {
+              target: const Knowledge(secretKnown: true),
+              s.journalistId: const Knowledge(secretKnown: true),
+            },
+          );
+      s = editChar(s, s.journalistId, (x) => x.copyWith(secretId: 'secret_t2'));
+      expect(legalMoves(s, pack), [
+        const Move.appeal(),
+        const Move.rapport(),
+        // Learn whether money moves them before offering it.
+        const Move.probe(),
+        Move.feedDirt(target),
+        const Move.payJournalist(),
+        const Move.leave(),
+        const Move.outOfLine(),
+      ]);
+      // And journalist moves are never offered to anyone else.
+      final other = secretMeeting(money: 50);
+      expect(
+        legalMoves(
+          other,
+          pack,
+        ).where((m) => m is MoveFeedDirt || m is MovePayJournalist),
+        isEmpty,
+      );
+    });
+
+    test('buried evidence is never published', () {
+      final hit = pack.copyWith(
+        tunables: t.copyWith(
+          journalistBase: 1,
+          journalistMax: 1,
+          journalistHeatFloor: 0,
+        ),
+      );
+      final s = setup(heat: 50).copyWith(
+        phase: WeekPhase.actions,
+        meeting: null,
+        evidence: const [
+          Evidence(
+            id: 'ev0',
+            kind: 'moneyOffered',
+            severity: 3,
+            week: 1,
+            buried: true,
+          ),
+        ],
+      );
+      final n = journalistRoll(s, hit);
+      expect(n.scandals, isEmpty);
+      expect(n.evidence.single.published, isFalse);
+    });
   });
 
   group('renderLine', () {

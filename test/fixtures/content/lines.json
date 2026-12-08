@@ -111,6 +111,110 @@
     "event_news": [
       "event_news: {name} on {clause} ({amount}).",
       "event_news alt: {name}."
+    ],
+    "threaten_works": [
+      "threaten_works: {name} on {clause} ({amount}).",
+      "threaten_works alt: {name}."
+    ],
+    "threaten_backfires": [
+      "threaten_backfires: {name} on {clause} ({amount}).",
+      "threaten_backfires alt: {name}."
+    ],
+    "bury_accepted": [
+      "bury_accepted: {name} on {clause} ({amount}).",
+      "bury_accepted alt: {name}."
+    ],
+    "dirt_taken": [
+      "dirt_taken: {name} on {clause} ({amount}).",
+      "dirt_taken alt: {name}."
+    ],
+    "journalist_paid": [
+      "journalist_paid: {name} on {clause} ({amount}).",
+      "journalist_paid alt: {name}."
+    ],
+    "journalist_refuses": [
+      "journalist_refuses: {name} on {clause} ({amount}).",
+      "journalist_refuses alt: {name}."
+    ],
+    "debate_question": [
+      "Our next question comes from the hall. {question}",
+      "Let's move on. {question}"
+    ],
+    "debate_rival_attack": [
+      "All that time in that chair, and what changed? Ask the people in this room.",
+      "My opponent talks a great deal. I'd rather talk about what they actually did."
+    ],
+    "debate_rival_reply": [
+      "That's a cheap shot, and everyone here knows it.",
+      "{name} shakes their head. 'I won't sink to that. Let's talk about the real problems.'"
+    ],
+    "debate_attack_good": [
+      "Quiet, please. The hall seems to have liked that one.",
+      "{name} waits for the noise to die down. 'Strong words. The audience is with you on that.'"
+    ],
+    "debate_attack_bad": [
+      "Hm. The hall did not like that one.",
+      "{name} raises a hand. 'Let's keep this about the issues, please.'"
+    ],
+    "debate_defendRecord_good": [
+      "Your record speaks for itself, and the room seems to agree.",
+      "{name} nods. 'The numbers back you up there, I'll give you that.'"
+    ],
+    "debate_defendRecord_bad": [
+      "A record is only worth what it changed, and the room knows it.",
+      "{name} looks at the notes. 'Some would say there's not much to defend.'"
+    ],
+    "debate_promise_good": [
+      "That's what people came here to hear. Big applause.",
+      "{name} smiles. 'Bold. The hall seems to like the sound of it.'"
+    ],
+    "debate_promise_bad": [
+      "A promise, sure, but not on what people are worried about tonight.",
+      "{name} frowns. 'Nice words. I'm not sure that is what the room asked about.'"
+    ],
+    "debate_evade_good": [
+      "Smooth. Not an answer, but nobody seems to mind.",
+      "{name} lets it go. 'Fair enough. We'll come back to that.'"
+    ],
+    "debate_evade_bad": [
+      "People want answers tonight, and that was not one.",
+      "{name} leans forward. 'With a scandal hanging over you, that won't do.'"
+    ],
+    "debate_appeal_good": [
+      "You've fought for that before, and the room remembers.",
+      "{name} nods. 'Your votes on that are on the record. People noticed.'"
+    ],
+    "debate_appeal_bad": [
+      "Strong feelings, but nothing on the record to back them up.",
+      "{name} raises an eyebrow. 'You never passed anything on that, did you?'"
+    ],
+    "intro_dig": [
+      "You can dig on people now. The more you spend, the better your odds of finding what they'd rather hide.",
+      "Dig: look for what someone would rather keep quiet."
+    ],
+    "intro_journalist": [
+      "The press will see you now. Hand them a story, or pay to make one go away. They remember both.",
+      "The journalist takes meetings: trade a story, or pay one off."
+    ],
+    "intro_draft": [
+      "This term you can write your own bill. Pick the clauses and see where the votes land before you commit.",
+      "Draft: rewrite your own bill before the vote."
+    ],
+    "intro_factions": [
+      "Some members answer to a lobby. Win one over, or fall out with their backers, and the rest of the bloc hears about it.",
+      "Lobby blocs move together. Lean on one and the others notice."
+    ],
+    "intro_whip": [
+      "Your party whips the big votes here. Go against the whip and they remember it at the election.",
+      "Watch the whip. Defy it and the party cools on you."
+    ],
+    "intro_media": [
+      "Media owners run the papers at this level. Keep them friendly and the coverage follows. Cross them and it turns.",
+      "The media owners take meetings. Friendly papers open up the TV campaigns."
+    ],
+    "intro_debate": [
+      "Before the election you face your rival on stage. Every answer moves the audience, so choose your ground.",
+      "The debate comes before the vote. Each answer moves the room."
     ]
   },
   "archetypeOverrides": {

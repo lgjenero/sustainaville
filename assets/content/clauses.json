@@ -661,5 +661,1080 @@
     "budgetCost": 2,
     "isRider": true,
     "crisisTag": null
+  },
+  {
+    "id": "hollow_moor_closure",
+    "title": "Close Hollow Moor by 2032",
+    "text": "Shut the coal-fired power station on a fixed date, one unit at a time.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -10,
+      "airWater": 5,
+      "jobs": -7,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "air": 3,
+      "health": 2,
+      "jobs": -3,
+      "business": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "power_workers_fund",
+    "title": "Hollow Moor workers' fund",
+    "text": "Retraining and a wage guarantee for every station worker who loses a job.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 4,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "jobs": 3,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "carbon_capture_trial",
+    "title": "Carbon capture trial",
+    "text": "A pilot plant to catch the carbon from one Hollow Moor chimney and store it underground.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -3,
+      "jobs": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "jobs": 1,
+      "business": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "ash_lagoon_cleanup",
+    "title": "Drain the ash lagoons",
+    "text": "Empty and line the grey lagoons of coal ash beside the river.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 6,
+      "nature": 2,
+      "jobs": 1
+    },
+    "tags": {
+      "health": 2,
+      "nature": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "ash"
+  },
+  {
+    "id": "peat_rewetting",
+    "title": "Rewet the moorland peat",
+    "text": "Block the old drains on the moor tops so the peat holds water and carbon.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 6,
+      "emissions": -2,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 3,
+      "farming": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "basin_slurry_rules",
+    "title": "Basin-wide slurry rules",
+    "text": "Covered slurry stores and no spreading before rain, on every farm in the basin.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 6,
+      "nature": 3,
+      "jobs": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 2,
+      "farming": -3,
+      "health": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "sewage_fines",
+    "title": "Fines for sewage spills",
+    "text": "Daily fines for the water company every time raw sewage reaches the Wend.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 5,
+      "nature": 2,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "health": 2,
+      "nature": 1,
+      "business": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "coldwater_dam",
+    "title": "Raise the Coldwater dam",
+    "text": "Build the reservoir wall four metres higher to store water for the dry months.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 3,
+      "nature": -3,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "farming": 1,
+      "growth": 2,
+      "jobs": 1,
+      "nature": -2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "floodplain_farms",
+    "title": "Pay farms to hold winter floods",
+    "text": "Pay basin farmers to let low fields flood in winter, instead of the towns.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 4,
+      "emissions": -1,
+      "jobs": -1
+    },
+    "tags": {
+      "farming": 2,
+      "nature": 2,
+      "tax": 1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "valley_line",
+    "title": "Reopen the Valley Line",
+    "text": "Bring passenger trains back to the old line from Ashby Bridge to Kingsford.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -5,
+      "airWater": 2,
+      "jobs": 2
+    },
+    "tags": {
+      "transit": 3,
+      "jobs": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "bus_franchise",
+    "title": "Bring the buses under the Authority",
+    "text": "The Authority sets routes and fares, and private firms bid to run them.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -3,
+      "costOfLiving": -2
+    },
+    "tags": {
+      "transit": 2,
+      "business": -2,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "electric_buses",
+    "title": "Electric buses for the valley",
+    "text": "Replace the diesel fleet with electric buses, one depot at a time.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -4,
+      "airWater": 3,
+      "jobs": 1
+    },
+    "tags": {
+      "transit": 2,
+      "air": 2,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "kingsford_congestion_charge",
+    "title": "Kingsford congestion charge",
+    "text": "A weekday charge for cars driving into the centre of Kingsford.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -5,
+      "airWater": 4,
+      "costOfLiving": 3
+    },
+    "tags": {
+      "air": 2,
+      "transit": 1,
+      "business": -2,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "hollow_moor_extension",
+    "title": "Keep Hollow Moor burning to 2045",
+    "text": "Licence the coal station for another twenty years of running.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 5,
+      "emissions": 7,
+      "airWater": -4
+    },
+    "tags": {
+      "jobs": 3,
+      "business": 2,
+      "air": -3,
+      "health": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "kingsford_orbital",
+    "title": "The Kingsford orbital road",
+    "text": "A four-lane ring road around Kingsford, across the water meadows.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": 5,
+      "nature": -6,
+      "jobs": 4,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "growth": 3,
+      "business": 2,
+      "jobs": 1,
+      "nature": -3,
+      "transit": -1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "moorside_new_town",
+    "title": "A new town on the moor",
+    "text": "Six thousand homes on the drained moor above Ashby Bridge.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": -5,
+      "jobs": 2,
+      "emissions": 2,
+      "costOfLiving": -3
+    },
+    "tags": {
+      "housing": 3,
+      "growth": 2,
+      "nature": -3
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "basin_restoration_crews",
+    "title": "Basin restoration crews",
+    "text": "Hire station workers and farm hands to plant woodland and mend the riverbanks.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 3,
+      "jobs": 3,
+      "emissions": -1
+    },
+    "tags": {
+      "jobs": 2,
+      "nature": 2,
+      "farming": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "coal_yard_homes",
+    "title": "Homes on the Hollow Moor coal yard",
+    "text": "Two thousand homes on the old coal yard once the station closes.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -3,
+      "jobs": 1,
+      "nature": 1
+    },
+    "tags": {
+      "housing": 3,
+      "growth": 1,
+      "jobs": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "floodsafe_homes",
+    "title": "Flood-safe homes above the river",
+    "text": "New homes above the flood line for families in the wettest streets.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -2,
+      "nature": 2
+    },
+    "tags": {
+      "housing": 2,
+      "nature": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "village_bus_routes",
+    "title": "Buses for the basin villages",
+    "text": "Daily buses from the farm villages to the Kingsford markets.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "transit": 2,
+      "farming": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "valley_greenway",
+    "title": "The Valley Line greenway",
+    "text": "A path for walking and cycling beside the line, with hedges and wild verges.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -1,
+      "nature": 2,
+      "airWater": 1
+    },
+    "tags": {
+      "transit": 2,
+      "nature": 1,
+      "health": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_hollow_moor_overtime",
+    "title": "Rider: guaranteed overtime at Hollow Moor",
+    "text": "Paid overtime for the station crews, promised until the last shift.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 2,
+      "emissions": 1
+    },
+    "tags": {
+      "jobs": 2,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_drivers_pay_deal",
+    "title": "Rider: bus drivers' pay settlement",
+    "text": "A three-year pay deal for the Authority's drivers, signed before the strike ballot.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "jobs": 1,
+      "transit": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_kingsford_bridge_contract",
+    "title": "Rider: the Kingsford bridge contract",
+    "text": "Hand the new river bridge contract to Lambert Civil without a tender.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 2,
+      "nature": -1,
+      "emissions": 1
+    },
+    "tags": {
+      "growth": 2,
+      "business": 1,
+      "nature": -1
+    },
+    "budgetCost": 3,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_coldwater_dam_works",
+    "title": "Rider: Coldwater dam works",
+    "text": "A dam repair contract for a firm owned by two drainage board members.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1,
+      "nature": -1
+    },
+    "tags": {
+      "farming": 2,
+      "growth": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "carbon_levy",
+    "title": "A national carbon levy",
+    "text": "A charge on every tonne of carbon from power stations, refineries and heavy industry, rising each year.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -10,
+      "costOfLiving": 4,
+      "jobs": -1
+    },
+    "tags": {
+      "emissions": 3,
+      "tax": 3,
+      "business": -2,
+      "cost_of_living": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "carbon_dividend",
+    "title": "Carbon dividend for every household",
+    "text": "Pay the levy back as an equal cheque to every household, four times a year.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": -3
+    },
+    "tags": {
+      "cost_of_living": 3,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "price_spike"
+  },
+  {
+    "id": "border_carbon_charge",
+    "title": "Border carbon charge",
+    "text": "Imported steel, cement and fertiliser pay the same carbon price as goods made at home.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -3,
+      "jobs": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "jobs": 2,
+      "emissions": 1,
+      "tax": 1,
+      "business": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "farm_diesel_relief",
+    "title": "Levy relief for farm diesel",
+    "text": "Farm vehicles and fishing boats pay half the carbon levy for ten years.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": 1,
+      "jobs": 1
+    },
+    "tags": {
+      "farming": 3,
+      "cost_of_living": 1,
+      "emissions": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "home_insulation_drive",
+    "title": "Insulate a million homes",
+    "text": "Free loft and wall insulation for the coldest, draughtiest homes first.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -4,
+      "costOfLiving": -2,
+      "jobs": 2
+    },
+    "tags": {
+      "cost_of_living": 2,
+      "housing": 2,
+      "emissions": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "price_spike"
+  },
+  {
+    "id": "clean_air_standard",
+    "title": "A clean air standard for every city",
+    "text": "A legal limit on fine particles in the air, with fines for every city that misses it.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "airWater": 6,
+      "emissions": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "health": 3,
+      "air": 3,
+      "business": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "coal_power_ban",
+    "title": "End coal power by 2030",
+    "text": "Close the last coal-fired power stations on a fixed date.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -8,
+      "airWater": 5,
+      "jobs": -4
+    },
+    "tags": {
+      "emissions": 3,
+      "air": 2,
+      "jobs": -2,
+      "business": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "gas_licence_freeze",
+    "title": "No new gas field licences",
+    "text": "No new licences to drill for gas, though existing fields can run to the end of their lives.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -5,
+      "nature": 2,
+      "jobs": -3,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "emissions": 2,
+      "nature": 1,
+      "jobs": -2,
+      "business": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "coalfield_transition_fund",
+    "title": "Coalfield and gas-town transition fund",
+    "text": "Retraining, wage top-ups and new factories for the towns that lose their power stations.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 4,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "jobs": 3,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "peatland_restoration",
+    "title": "Restore the upland peat bogs",
+    "text": "Block the drains on the high moors so the peat holds water and carbon again.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 6,
+      "emissions": -2,
+      "jobs": 1
+    },
+    "tags": {
+      "nature": 3,
+      "emissions": 1,
+      "farming": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "wildfire"
+  },
+  {
+    "id": "low_methane_herds",
+    "title": "Lower-methane herds",
+    "text": "Pay livestock farmers to trial feed and breeding that cuts methane.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -2,
+      "nature": 1
+    },
+    "tags": {
+      "farming": 2,
+      "emissions": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "national_grid_upgrade",
+    "title": "Rewire the national grid",
+    "text": "New transmission lines and substations to carry power from where it is made to where it is used.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -4,
+      "jobs": 3,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "growth": 2,
+      "jobs": 2,
+      "emissions": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "offshore_wind_auction",
+    "title": "Double the offshore wind auctions",
+    "text": "Offer twice as much seabed for wind farms, with prices fixed for fifteen years.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -6,
+      "jobs": 2,
+      "nature": -1
+    },
+    "tags": {
+      "emissions": 2,
+      "business": 2,
+      "jobs": 1,
+      "nature": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "pylon_fast_track",
+    "title": "Fast-track the pylon routes",
+    "text": "Cut the planning inquiry for new power lines from seven years to two.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -2,
+      "nature": -4,
+      "jobs": 1
+    },
+    "tags": {
+      "growth": 2,
+      "business": 1,
+      "nature": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "undersea_cables",
+    "title": "Cables under the sea, not over the hills",
+    "text": "Run the new power lines along the seabed to spare the protected uplands, at three times the price.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 2,
+      "emissions": -1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 2,
+      "tax": 2,
+      "growth": -1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "community_energy",
+    "title": "Community-owned solar and wind",
+    "text": "Grants for villages and farms to own their own panels and turbines, and sell the power.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -3,
+      "costOfLiving": -1,
+      "jobs": 1
+    },
+    "tags": {
+      "farming": 2,
+      "cost_of_living": 1,
+      "emissions": 1,
+      "business": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "grid_storage",
+    "title": "Grid batteries and pumped storage",
+    "text": "Store spare wind and solar power for still, dark evenings.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -3,
+      "jobs": 2
+    },
+    "tags": {
+      "emissions": 1,
+      "jobs": 1,
+      "growth": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "blackout"
+  },
+  {
+    "id": "rail_electrification",
+    "title": "Electrify the main railway lines",
+    "text": "Overhead wires on the last diesel main lines, and cleaner air in every station.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -5,
+      "airWater": 2,
+      "jobs": 2
+    },
+    "tags": {
+      "transit": 3,
+      "health": 1,
+      "jobs": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "brannock_gas_field",
+    "title": "Licence the Brannock gas field",
+    "text": "Open a new offshore gas field for thirty years of drilling.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 4,
+      "emissions": 6,
+      "nature": -2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "jobs": 3,
+      "business": 2,
+      "cost_of_living": 1,
+      "emissions": -3,
+      "nature": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "fuel_duty_freeze",
+    "title": "Freeze fuel duty for five years",
+    "text": "No rise in the tax on petrol and diesel until the next parliament but one.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": -2,
+      "emissions": 3,
+      "airWater": -2
+    },
+    "tags": {
+      "cost_of_living": 3,
+      "tax": -2,
+      "emissions": -2,
+      "transit": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "price_spike"
+  },
+  {
+    "id": "levy_repeal",
+    "title": "Scrap the carbon levy",
+    "text": "Abolish the carbon levy and every charge that hangs off it.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": -3,
+      "emissions": 6,
+      "airWater": -1
+    },
+    "tags": {
+      "tax": -3,
+      "cost_of_living": 2,
+      "business": 2,
+      "emissions": -3
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "motorway_widening",
+    "title": "Widen the northern motorways",
+    "text": "Add a lane each way to four hundred miles of motorway.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": 4,
+      "nature": -5,
+      "jobs": 3,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "growth": 3,
+      "jobs": 1,
+      "nature": -2,
+      "transit": -1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_gas_terminal_guarantee",
+    "title": "Rider: a state guarantee for the Brannock terminal",
+    "text": "The taxpayer covers the gas terminal's losses if demand falls, for twenty years.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": 2,
+      "jobs": 1
+    },
+    "tags": {
+      "business": 2,
+      "jobs": 1,
+      "emissions": -1
+    },
+    "budgetCost": 3,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_wind_seabed_discount",
+    "title": "Rider: cut-price seabed for one wind developer",
+    "text": "Half-price seabed leases for the one wind firm already bidding, without an auction.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -1,
+      "nature": -1
+    },
+    "tags": {
+      "business": 2,
+      "emissions": 1,
+      "nature": -1
+    },
+    "budgetCost": 3,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_steelworks_rescue",
+    "title": "Rider: rescue money for the Carrow steelworks",
+    "text": "Four hundred million to keep the blast furnaces lit at Carrow for another five years.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 3,
+      "emissions": 2
+    },
+    "tags": {
+      "jobs": 3,
+      "growth": 1,
+      "tax": 1
+    },
+    "budgetCost": 3,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_press_relief",
+    "title": "Rider: tax relief for newspaper groups",
+    "text": "Business-rate relief worth millions a year for the national newspaper groups.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 1
+    },
+    "tags": {
+      "business": 2,
+      "tax": -1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
   }
 ]

@@ -5,6 +5,7 @@ library;
 
 import 'package:sustainaville/dialogue/blocklist.dart';
 import 'package:sustainaville/dialogue/reply_facts.dart';
+import 'package:sustainaville/sim/rules/seats.dart';
 
 /// Longest reply that may be said.
 const int maxReplyChars = 240;
@@ -43,11 +44,23 @@ const Set<String> _alwaysAllowed = {
   'december',
 };
 
+/// The player's seat titles, as a pattern: "Councillor", "Assembly\s+Member",
+/// "Committee\s+Member".
+final _seatTitles = [
+  for (var tier = 1; tier <= 3; tier++)
+    seatTitle(tier)
+        .trim()
+        .split(RegExp(r'\s+'))
+        .map(RegExp.escape)
+        .join(r'\s+'),
+].join('|');
+
 /// Stepping out of character, or addressing the player by a gender.
 final _outOfCharacter = RegExp(
   r"\b(?:as an ai|an ai\b|language model|artificial intelligence|chatbot"
   r"|i (?:cannot|can['’]t) assist|my instructions|my programming"
-  r"|(?:mr|mrs|ms|miss|mister|sir|madam)\.?\s*,?\s*councillor"
+  r'|(?:mr|mrs|ms|miss|mister|sir|madam)\.?\s*,?\s*(?:'
+  '$_seatTitles)'
   r"|sir|madam|ma['’]am)\b",
   caseSensitive: false,
 );

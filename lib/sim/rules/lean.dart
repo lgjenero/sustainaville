@@ -18,11 +18,17 @@ List<ClauseDef> _billClauses(CareerState s, ContentPack c) {
   ];
 }
 
-int _agendaTerm(SimCharacter ch, List<ClauseDef> clauses, Tunables t) {
+/// The lean term an [agenda] (tag -> -3..3) gives a bill of [clauses]:
+/// agenda weight x clause tag x `leanPerTagPoint`, summed.
+int agendaTerm(
+  Map<String, int> agenda,
+  Iterable<ClauseDef> clauses,
+  Tunables t,
+) {
   var sum = 0;
   for (final clause in clauses) {
     for (final e in clause.tags.entries) {
-      sum += (ch.agenda[e.key] ?? 0) * e.value * t.leanPerTagPoint;
+      sum += (agenda[e.key] ?? 0) * e.value * t.leanPerTagPoint;
     }
   }
   return sum;
@@ -38,13 +44,41 @@ bool priceMet(Bill bill, SimCharacter ch) {
       bill.publicSupport >= p.threshold!;
 }
 
+/// The party whip on [charId] for the current bill: +1 whipped yes, -1
+/// whipped no, 0 for a free vote, no whip, or no party. A bill whips its
+/// sponsor's party: the player's for a player bill, the rival's for a rival
+/// bill; a crisis bill whips both parties yes, whatever its template
+/// says: the validator rejects a crisis bill whipped 'no', so a crisis
+/// whip is only ever 'yes' or 'free'. [charId] may be the player.
+int whipFor(CareerState s, String charId) {
+  final bill = s.currentBill;
+  final direction = switch (bill?.whip) {
+    'yes' => 1,
+    'no' => -1,
+    _ => 0,
+  };
+  if (direction == 0) return 0;
+  final party = charId == s.playerId
+      ? s.playerPartyId
+      : _character(s, charId).partyId;
+  if (party == null) return 0;
+  return switch (bill!.sponsor) {
+    'player' => party == s.playerPartyId ? direction : 0,
+    'rival' => party == _character(s, s.rivalId).partyId ? direction : 0,
+    _ => () {
+      assert(direction > 0, 'a crisis bill may not whip no');
+      return 1;
+    }(),
+  };
+}
+
 /// Exact lean of [characterId] on the current bill, clamped to -100..100.
 int computeLean(CareerState s, ContentPack c, String characterId) {
   final t = c.tunables;
   final bill = s.currentBill;
   final clauses = _billClauses(s, c);
   final ch = _character(s, characterId);
-  var lean = _agendaTerm(ch, clauses, t);
+  var lean = agendaTerm(ch.agenda, clauses, t);
   lean += ch.trust ~/ t.trustToLeanDivisor;
   if (priceMet(bill!, ch)) lean += t.priceMetBonus;
   lean += bill.leanShift[characterId] ?? 0;
@@ -56,6 +90,11 @@ int computeLean(CareerState s, ContentPack c, String characterId) {
         .where((cl) => cl.crisisTag != null && cl.crisisTag == s.crisisTag)
         .length;
     lean += t.crisisClauseBonus * crisisClauses;
+  }
+  final whip = whipFor(s, characterId);
+  if (whip != 0) {
+    final pull = ch.fear == 'whip' ? t.whipLean : t.whipLean ~/ 2;
+    lean += pull * whip;
   }
   return lean.clamp(-100, 100);
 }
@@ -76,8 +115,8 @@ LeanStep? visibleStep(CareerState s, ContentPack c, String id) {
 
 /// Public-profile guess: only the agenda x clause term.
 LeanStep estimatedStep(CareerState s, ContentPack c, String id) {
-  final lean = _agendaTerm(
-    _character(s, id),
+  final lean = agendaTerm(
+    _character(s, id).agenda,
     _billClauses(s, c),
     c.tunables,
   ).clamp(-100, 100);

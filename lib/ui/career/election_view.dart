@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../sim/content/content.dart';
+import '../../sim/engine.dart' show closingWeekEntries;
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/election.dart';
+import 'debate_view.dart';
 import 'greybox.dart';
 
 /// Election night, before the count. Shows only what the player already
@@ -26,6 +28,10 @@ class ElectionView extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = state;
     final r = s.resources;
+    final termScandals = [
+      for (final x in s.playerScandals)
+        if (x.tier == s.tier) x,
+    ];
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -36,17 +42,47 @@ class ElectionView extends StatelessWidget {
               'Election night',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
+            Text(seatName(s.tier)),
             const SizedBox(height: 12),
-            const Text(
-              'The town votes on your term. Public opinion, campaign money, '
-              'endorsements and scandals all count.',
+            Text(
+              'The voters judge your term. Public opinion, campaign money, '
+              'endorsements and this term\'s scandals all count'
+              '${s.tier >= 3 ? ', and so do your party and the debate' : ''}.',
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),
             Text('Public opinion: ${r.publicOpinion}%'),
             Text('Campaign money: ${money(r.money)}'),
-            Text('Endorsements: ${s.endorsements.length}'),
-            Text('Scandals: ${s.scandals.length}'),
+            // The party's endorsement counts with the others (tier 3).
+            Text(
+              'Endorsements: '
+              '${s.endorsements.length + (s.partyEndorsed ? 1 : 0)}',
+            ),
+            // The vote weighs only the scandals that broke this term.
+            Text('Scandals this term: ${termScandals.length}'),
+            if (s.playerScandals.length != termScandals.length)
+              Text('Scandals over your career: ${s.playerScandals.length}'),
+            if (closingWeekEntries(s, s.week) case final closing
+                when closing.isNotEmpty)
+              Section(
+                title: 'Since the last recap',
+                children: [
+                  for (final e in closing)
+                    LogLine(entry: e, state: s, content: content),
+                ],
+              ),
+            if (s.tier >= 3) ...[
+              if (partyTitle(content, s.playerPartyId) case final party?)
+                Text(
+                  s.partyEndorsed
+                      ? 'Your party: $party, behind you'
+                      : 'Your party: $party, cool on you',
+                ),
+              if (s.debate case final d?) ...[
+                Text('The debate: audience ${signed(d.meter)}'),
+                DebateTranscript(state: s, content: content),
+              ],
+            ],
             const SizedBox(height: 24),
             for (final a in actions.whereType<HoldElection>())
               FilledButton(
@@ -90,19 +126,26 @@ class _ElectionResultViewState extends State<ElectionResultView> {
   @override
   void initState() {
     super.initState();
-    if (widget.ended.ending == null) {
+    if (widget.ended.ending == null &&
+        widget.ended.phase != WeekPhase.promotion) {
       throw StateError('Election result shown before the election');
     }
     _result = electionResult(widget.before, widget.content);
   }
 
-  static String _term(String key) => switch (key) {
+  /// The label of a breakdown term; money shows when the tier's cap held it.
+  String _term(String key, double value) => switch (key) {
     'base' => 'Starting point',
     'opinion' => 'Public opinion',
-    'money' => 'Campaign money',
+    'money' =>
+      value == widget.content.tunables.electionMoneyCaps[widget.before.tier - 1]
+          ? 'Campaign money (capped)'
+          : 'Campaign money',
     'endorsements' => 'Endorsements',
     'scandals' => 'Scandals',
     'populist' => 'Populist challenger',
+    'party' => 'Your party',
+    'debate' => 'The debate',
     'noise' => 'Luck on the night',
     _ => key,
   };
@@ -110,7 +153,10 @@ class _ElectionResultViewState extends State<ElectionResultView> {
   @override
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
-    final won = widget.ended.ending == Ending.promoted;
+    final won =
+        widget.ended.phase == WeekPhase.promotion ||
+        widget.ended.ending == Ending.completed ||
+        widget.ended.ending == Ending.promoted;
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -132,7 +178,7 @@ class _ElectionResultViewState extends State<ElectionResultView> {
             for (final e in _result.breakdown.entries)
               if (e.value != 0 || e.key == 'base')
                 Text(
-                  '${_term(e.key)}: '
+                  '${_term(e.key, e.value)}: '
                   '${e.key == 'base' ? e.value.toStringAsFixed(0) : signed(double.parse(e.value.toStringAsFixed(1)))}',
                 ),
             if (_counted) ...[

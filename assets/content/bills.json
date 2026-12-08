@@ -185,5 +185,238 @@
     "maxClauses": 3,
     "publicSupport": 62,
     "requiresEventTag": "dumpfire"
+  },
+  {
+    "id": "hollow_moor_transition",
+    "title": "Hollow Moor Transition Plan",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "hollow_moor_closure",
+      "power_workers_fund",
+      "carbon_capture_trial",
+      "ash_lagoon_cleanup",
+      "electric_buses",
+      "basin_restoration_crews",
+      "coal_yard_homes"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 46
+  },
+  {
+    "id": "wend_basin_plan",
+    "title": "Wend Basin Recovery Plan",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "peat_rewetting",
+      "basin_slurry_rules",
+      "sewage_fines",
+      "floodplain_farms",
+      "ash_lagoon_cleanup",
+      "basin_restoration_crews",
+      "floodsafe_homes",
+      "village_bus_routes"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 50
+  },
+  {
+    "id": "valley_connect",
+    "title": "Valley Connect",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "valley_line",
+      "bus_franchise",
+      "electric_buses",
+      "kingsford_congestion_charge",
+      "power_workers_fund",
+      "coal_yard_homes",
+      "village_bus_routes",
+      "valley_greenway"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 52
+  },
+  {
+    "id": "security_of_supply",
+    "title": "Hollow Moor Security of Supply Act",
+    "sponsor": "rival",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "hollow_moor_extension",
+      "carbon_capture_trial",
+      "power_workers_fund",
+      "coldwater_dam"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 55
+  },
+  {
+    "id": "kingsford_growth_corridor",
+    "title": "Kingsford Growth Corridor",
+    "sponsor": "rival",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "kingsford_orbital",
+      "moorside_new_town",
+      "coldwater_dam",
+      "electric_buses"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 56
+  },
+  {
+    "id": "basin_flood_act",
+    "title": "Basin Flood Emergency Act",
+    "sponsor": "crisis",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "floodplain_farms",
+      "peat_rewetting",
+      "coldwater_dam",
+      "sewage_fines"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 63,
+    "requiresEventTag": "flood"
+  },
+  {
+    "id": "carbon_levy_act",
+    "title": "National Carbon Levy Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "carbon_levy",
+      "carbon_dividend",
+      "border_carbon_charge",
+      "farm_diesel_relief",
+      "home_insulation_drive",
+      "clean_air_standard",
+      "peatland_restoration"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 46,
+    "whip": "yes"
+  },
+  {
+    "id": "fossil_phase_out_act",
+    "title": "Fossil Fuel Phase-Out Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "coal_power_ban",
+      "gas_licence_freeze",
+      "coalfield_transition_fund",
+      "peatland_restoration",
+      "low_methane_herds",
+      "clean_air_standard",
+      "rail_electrification"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 48,
+    "whip": "free"
+  },
+  {
+    "id": "national_grid_act",
+    "title": "National Grid Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "national_grid_upgrade",
+      "offshore_wind_auction",
+      "pylon_fast_track",
+      "undersea_cables",
+      "community_energy",
+      "grid_storage",
+      "rail_electrification"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 52,
+    "whip": "yes"
+  },
+  {
+    "id": "energy_security_act",
+    "title": "Energy Security Act",
+    "sponsor": "rival",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "brannock_gas_field",
+      "fuel_duty_freeze",
+      "coalfield_transition_fund",
+      "grid_storage",
+      "pylon_fast_track"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 56,
+    "whip": "yes"
+  },
+  {
+    "id": "cost_of_living_act",
+    "title": "Cost of Living Relief Act",
+    "sponsor": "rival",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "levy_repeal",
+      "fuel_duty_freeze",
+      "motorway_widening",
+      "carbon_dividend"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 58,
+    "whip": "free"
+  },
+  {
+    "id": "energy_emergency_act",
+    "title": "Energy Price Emergency Act",
+    "sponsor": "crisis",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "carbon_dividend",
+      "home_insulation_drive",
+      "fuel_duty_freeze",
+      "grid_storage"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 62,
+    "whip": "yes",
+    "requiresEventTag": "price_spike"
   }
 ]

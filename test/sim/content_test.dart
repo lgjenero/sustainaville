@@ -4,24 +4,11 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
+import 'package:sustainaville/sim/content/tunables.dart';
 import 'package:sustainaville/sim/content/validate.dart';
 
-const _files = [
-  'archetypes',
-  'clauses',
-  'bills',
-  'events',
-  'donors',
-  'campaigns',
-  'codex',
-  'lines',
-  'tunables',
-  'world',
-  'voices',
-];
-
 Map<String, String> _load() => {
-  for (final f in _files)
+  for (final f in contentFileNames)
     '$f.json': File('test/fixtures/content/$f.json').readAsStringSync(),
 };
 
@@ -30,19 +17,24 @@ ContentPack _pack() => parseContent(_load());
 void main() {
   test('parses the fixture pack', () {
     final p = _pack();
-    expect(p.archetypes.length, 8);
-    expect(p.clauses.length, 10);
-    expect(p.bills.length, 4);
-    expect(p.events.length, 4);
-    expect(p.donors.length, 3);
-    expect(p.campaigns.length, 2);
+    // Tier-1 content, then the tier-2 and tier-3 copies.
+    expect(p.archetypes.length, 8 + 10);
+    expect(p.clauses.length, 10 + 8);
+    expect(p.bills.length, 4 + 4);
+    expect(p.events.length, 4 + 2);
+    expect(p.donors.length, 3 + 2);
+    expect(p.campaigns.length, 2 + 2);
     expect(p.codex.length, 3);
+    expect(p.secrets.length, 2);
+    expect(p.factions.single.donorIds, hasLength(2));
+    expect(p.parties.length, 2);
+    expect(p.debate.length, 4);
     expect(p.tunables.actionsPerWeek, 3);
     expect(p.tunables.appealBad, -4);
     expect(p.tunables.journalistPerHeat, 0.006);
     expect(p.clause(p.clauses.first.id).id, p.clauses.first.id);
     expect(p.archetype(p.archetypes.first.id).id, p.archetypes.first.id);
-    expect(p.tier1Target.jobs, greaterThan(0));
+    expect(p.worldTarget(1).jobs, greaterThan(0));
     for (final k in outcomeKeys) {
       expect(p.lines.lines[k], isNotEmpty, reason: k);
     }
@@ -50,6 +42,23 @@ void main() {
 
   test('validator passes the fixture pack', () {
     expect(validateContent(_pack()), isEmpty);
+  });
+
+  test('a journalist may have no prices; no one else may', () {
+    final p = _pack();
+    List<Archetype> emptied(bool Function(Archetype) which) => [
+      for (final a in p.archetypes) which(a) ? a.copyWith(prices: const []) : a,
+    ];
+    final journalists = p.copyWith(
+      archetypes: emptied((a) => a.role == 'journalist'),
+    );
+    expect(validateContent(journalists), isEmpty);
+    final councillor = p.archetypes.firstWhere((a) => a.role == 'councillor');
+    final bad = p.copyWith(archetypes: emptied((a) => a.id == councillor.id));
+    expect(
+      validateContent(bad),
+      contains('Archetype "${councillor.id}" has no prices'),
+    );
   });
 
   test('validator reports dangling references', () {
@@ -76,6 +85,25 @@ void main() {
     expect(problems, contains('nope'));
     expect(problems, contains('ghost_bill'));
     expect(problems, contains('leave'));
+  });
+
+  test('validator requires exactly a card and a reminder per intro', () {
+    final p = _pack();
+    LineBank withIntro(List<String> lines) =>
+        p.lines.copyWith(lines: {...p.lines.lines, 'intro_dig': lines});
+    for (final lines in [
+      const <String>[],
+      const ['Card only.'],
+      const ['Card.', 'Reminder.', 'One too many.'],
+    ]) {
+      final problems = validateContent(p.copyWith(lines: withIntro(lines)))
+          .join('\n');
+      expect(problems, contains('intro_dig'), reason: '$lines');
+    }
+    expect(
+      validateContent(p.copyWith(lines: withIntro(const ['Card.', 'Line.']))),
+      isEmpty,
+    );
   });
 
   test('validator requires 4 councillors, a chief and a journalist', () {
@@ -345,5 +373,619 @@ void main() {
     for (final a in _pack().archetypes) {
       expect(a.voiceStyle, isNotNull, reason: a.id);
     }
+  });
+
+  test('tierless content reads as tier 1', () {
+    final a = Archetype.fromJson({
+      'id': 'x',
+      'title': 'X',
+      'role': 'councillor',
+    });
+    expect(a.tiers, [1]);
+    expect(a.secretChance, 0.5);
+    expect(a.partyId, isNull);
+    expect(ClauseDef.fromJson({'id': 'c', 'title': 'C', 'text': 't'}).tiers, [
+      1,
+    ]);
+    expect(
+      BillTemplate.fromJson({
+        'id': 'b',
+        'title': 'B',
+        'sponsor': 'player',
+        'clausePool': <String>[],
+      }).tiers,
+      [1],
+    );
+    expect(EventDef.fromJson({'id': 'e', 'title': 'E', 'text': 't'}).tiers, [
+      1,
+    ]);
+    final d = DonorDef.fromJson({'id': 'd', 'archetypeId': 'a', 'amount': 5});
+    expect(d.tiers, [1]);
+    expect(d.factionId, isNull);
+    expect(CampaignDef.fromJson({'id': 'k', 'title': 'K', 'cost': 1}).tiers, [
+      1,
+    ]);
+    expect(SecretDef.fromJson({'id': 's', 'text': 't', 'severity': 1}).tiers, [
+      1,
+    ]);
+    expect(
+      DebateQuestion.fromJson({'id': 'q', 'text': 't', 'topicTag': 'jobs'})
+          .tiers,
+      [1],
+    );
+    // The fixture's original tier-1 content carries no tiers field.
+    final p = _pack();
+    expect(p.archetype('green_councillor').tiers, [1]);
+    expect(p.archetypesFor(1).map((a) => a.id), contains('green_councillor'));
+  });
+
+  test('world has start and target per tier', () {
+    final p = _pack();
+    expect(p.worlds.keys, unorderedEquals([1, 2, 3]));
+    expect(p.worldStart(1).emissions, 70);
+    expect(p.worldTarget(1).emissions, 55);
+    expect(p.worldStart(2).emissions, 75);
+    expect(p.worldTarget(2).emissions, 50);
+    expect(p.worldStart(3).emissions, 80);
+    expect(p.worldTarget(3).emissions, 45);
+  });
+
+  test('each tier draws only its own pool', () {
+    final p = _pack();
+    for (var tier = 1; tier <= 3; tier++) {
+      final pools = <String, List<List<int>>>{
+        'archetypes': [for (final x in p.archetypesFor(tier)) x.tiers],
+        'clauses': [for (final x in p.clausesFor(tier)) x.tiers],
+        'bills': [for (final x in p.billsFor(tier)) x.tiers],
+        'events': [for (final x in p.eventsFor(tier)) x.tiers],
+        'donors': [for (final x in p.donorsFor(tier)) x.tiers],
+        'campaigns': [for (final x in p.campaignsFor(tier)) x.tiers],
+        'secrets': [for (final x in p.secretsFor(tier)) x.tiers],
+        'debate': [for (final x in p.debateFor(tier)) x.tiers],
+      };
+      for (final MapEntry(key: kind, value: tiersList) in pools.entries) {
+        // Secrets and debates start at tier 2.
+        if (tier > 1 || (kind != 'secrets' && kind != 'debate')) {
+          expect(tiersList, isNotEmpty, reason: 'tier $tier $kind');
+        }
+        for (final tiers in tiersList) {
+          expect(tiers, contains(tier), reason: 'tier $tier $kind');
+        }
+      }
+    }
+    expect(
+      p.archetypesFor(1).map((a) => a.id),
+      isNot(contains('green_councillor_t2')),
+    );
+    expect(
+      p.archetypesFor(2).map((a) => a.id),
+      isNot(contains('green_councillor')),
+    );
+  });
+
+  test('validator rejects a tier with too few councillors', () {
+    final p = _pack();
+    final bad = p.copyWith(
+      archetypes: [
+        for (final a in p.archetypes)
+          if (a.id != 'green_councillor_t2') a,
+      ],
+    );
+    expect(
+      validateContent(bad).join('\n'),
+      contains('Tier 2 needs at least 4 councillor'),
+    );
+  });
+
+  test('validator rejects an unresolved factionId', () {
+    final p = _pack();
+    final d = p.donorsFor(2).first;
+    final bad = p.copyWith(
+      donors: [
+        for (final x in p.donors)
+          x.id == d.id ? x.copyWith(factionId: 'ghost_faction') : x,
+      ],
+    );
+    expect(validateContent(bad).join('\n'), contains('ghost_faction'));
+  });
+
+  test('validator rejects tier-3 bills without whip', () {
+    final p = _pack();
+    final b = p.billsFor(3).first;
+    final bad = p.copyWith(
+      bills: [
+        for (final x in p.bills) x.id == b.id ? x.copyWith(whip: null) : x,
+      ],
+    );
+    expect(
+      validateContent(bad).join('\n'),
+      contains('Tier 3 bill "${b.id}" needs a whip'),
+    );
+  });
+
+  test('validator rejects a crisis bill whipped no', () {
+    // whipFor reads every crisis whip as yes for both parties, so a 'no'
+    // whip there would silently flip: content may not say it.
+    final p = _pack();
+    final crisis = p.bills.firstWhere((b) => b.sponsor == 'crisis');
+    ContentPack whipped(String? whip) => p.copyWith(
+      bills: [
+        for (final x in p.bills) x.id == crisis.id ? x.copyWith(whip: whip) : x,
+      ],
+    );
+    expect(
+      validateContent(whipped('no')).join('\n'),
+      contains('Crisis bill "${crisis.id}" may not whip no'),
+    );
+    for (final ok in ['yes', 'free', null]) {
+      expect(
+        validateContent(whipped(ok)).join('\n'),
+        isNot(contains('may not whip no')),
+        reason: '$ok',
+      );
+    }
+  });
+
+  test('validator rejects other broken tier content', () {
+    final p = _pack();
+    String check(ContentPack bad) => validateContent(bad).join('\n');
+
+    expect(
+      check(p.copyWith(parties: p.parties.take(1).toList())),
+      contains('exactly 2 parties'),
+    );
+    expect(
+      check(
+        p.copyWith(
+          archetypes: [
+            for (final a in p.archetypes)
+              a.copyWith(partyId: a.partyId == null ? null : 'ghost_party'),
+          ],
+        ),
+      ),
+      contains('ghost_party'),
+    );
+    expect(
+      check(
+        p.copyWith(
+          factions: [
+            p.factions.first.copyWith(donorIds: ['ghost_donor']),
+            ...p.factions.skip(1),
+          ],
+        ),
+      ),
+      contains('ghost_donor'),
+    );
+    expect(
+      check(
+        p.copyWith(
+          events: [
+            p.events.first.copyWith(tiers: [4]),
+            ...p.events.skip(1),
+          ],
+        ),
+      ),
+      contains('within 1..3'),
+    );
+    expect(
+      check(p.copyWith(debate: p.debate.take(2).toList())),
+      contains('debate questions'),
+    );
+    expect(
+      check(p.copyWith(secrets: [])),
+      contains('Tier 2 needs at least 1 secret'),
+    );
+    expect(
+      check(
+        p.copyWith(
+          archetypes: [
+            for (final a in p.archetypes)
+              if (a.role != 'media') a,
+          ],
+        ),
+      ),
+      contains('Tier 3 needs at least 1 media'),
+    );
+    expect(
+      check(
+        p.copyWith(
+          archetypes: [
+            p.archetypes.first.copyWith(role: 'retired'),
+            ...p.archetypes.skip(1),
+          ],
+        ),
+      ),
+      contains('retired'),
+    );
+    expect(
+      check(p.copyWith(worlds: {...p.worlds}..remove(3))),
+      contains('world.json has no entry for tier 3'),
+    );
+  });
+
+  test('loader reports a missing journalistTierBase tunable', () {
+    final files = _load();
+    final t = jsonDecode(files['tunables.json']!) as Map<String, dynamic>;
+    expect(t['journalistTierBase'], [0.0, 0.05, 0.1]);
+    expect(parseContent(files).tunables.journalistTierBase, [0.0, 0.05, 0.1]);
+    t.remove('journalistTierBase');
+    files['tunables.json'] = jsonEncode(t);
+    expect(
+      validateContent(parseContent(files)).join('\n'),
+      contains('journalistTierBase'),
+    );
+  });
+
+  test('electionMoneyCaps needs one cap per tier', () {
+    final p = parseContent(_load());
+    expect(validateContent(p).join('\n'), isNot(contains('electionMoneyCaps')));
+    final short = p.copyWith(
+      tunables: p.tunables.copyWith(electionMoneyCaps: const [6, 15]),
+    );
+    expect(
+      validateContent(short).join('\n'),
+      contains('"electionMoneyCaps" needs 3 values'),
+    );
+  });
+
+  test('journalistTierBase must not fall as the tiers rise', () {
+    final p = parseContent(_load());
+    String check(List<double> bases) => validateContent(
+      p.copyWith(tunables: p.tunables.copyWith(journalistTierBase: bases)),
+    ).join('\n');
+    expect(check(const [0.0, 0.02, 0.08]), isNot(contains('must not fall')));
+    expect(check(const [0.05, 0.05, 0.05]), isNot(contains('must not fall')));
+    expect(
+      check(const [0.3, 0.02, 0.08]),
+      contains('"journalistTierBase" must not fall from tier 1 to tier 2'),
+    );
+    expect(
+      check(const [0.0, 0.1, 0.05]),
+      contains('"journalistTierBase" must not fall from tier 2 to tier 3'),
+    );
+  });
+
+  test('disgrace step and election money caps must not be negative', () {
+    final p = parseContent(_load());
+    String check(Tunables t) =>
+        validateContent(p.copyWith(tunables: t)).join('\n');
+    expect(
+      check(p.tunables.copyWith(disgraceSeverityPerTier: -1)),
+      contains('"disgraceSeverityPerTier" is -1; must be >= 0'),
+    );
+    expect(
+      check(p.tunables.copyWith(electionMoneyCaps: const [6, -1, 10])),
+      contains('"electionMoneyCaps[1]" is -1; must be >= 0'),
+    );
+    expect(check(p.tunables), isNot(contains('must be >= 0')));
+  });
+
+  test('shipped content validates', () {
+    final shipped = parseContent({
+      for (final f in contentFileNames)
+        '$f.json': File('assets/content/$f.json').readAsStringSync(),
+    });
+    expect(validateContent(shipped), isEmpty);
+  });
+
+  test('weeksFor reads the per-tier weeks', () {
+    final t = _pack().tunables;
+    expect([t.weeksFor(1), t.weeksFor(2), t.weeksFor(3)], [4, 5, 6]);
+  });
+
+  test('validator requires faction and donor links to agree', () {
+    final p = _pack();
+    final f = p.factions.first;
+    final d = p.donor(f.donorIds.first);
+    final unlisted = p.copyWith(
+      factions: [
+        f.copyWith(donorIds: f.donorIds.skip(1).toList()),
+        ...p.factions.skip(1),
+      ],
+    );
+    expect(
+      validateContent(unlisted).join('\n'),
+      contains('Donor "${d.id}" is in faction "${f.id}" but not in its'),
+    );
+    final unclaimed = p.copyWith(
+      donors: [
+        for (final x in p.donors)
+          x.id == d.id ? x.copyWith(factionId: null) : x,
+      ],
+    );
+    expect(
+      validateContent(unclaimed).join('\n'),
+      contains('Faction "${f.id}" lists donor "${d.id}"'),
+    );
+  });
+
+  test('validator rejects a tier with no faction donor', () {
+    final p = _pack();
+    final t3 = {for (final d in p.donorsFor(3)) d.id};
+    final bad = p.copyWith(
+      donors: [
+        for (final d in p.donors)
+          if (!t3.contains(d.id)) d,
+      ],
+      factions: [
+        for (final f in p.factions)
+          f.copyWith(
+            donorIds: [
+              for (final id in f.donorIds)
+                if (!t3.contains(id)) id,
+            ],
+          ),
+      ],
+    );
+    final problems = validateContent(bad).join('\n');
+    expect(problems, contains('Tier 3 needs at least 1 faction'));
+    expect(problems, isNot(contains('Tier 2 needs at least 1 faction')));
+  });
+
+  test('validator rejects references across tiers', () {
+    final p = _pack();
+    String check(ContentPack bad) => validateContent(bad).join('\n');
+    final tier1Clause = p.clausesFor(1).firstWhere((c) => !c.isRider);
+    final b2 = p.billsFor(2).first;
+    expect(
+      check(
+        p.copyWith(
+          bills: [
+            for (final b in p.bills)
+              b.id == b2.id
+                  ? b.copyWith(clausePool: [...b.clausePool, tier1Clause.id])
+                  : b,
+          ],
+        ),
+      ),
+      contains(
+        'Bill "${b2.id}" uses clause "${tier1Clause.id}", which is not in '
+        'tier 2',
+      ),
+    );
+
+    final d2 = p.donorsFor(2).first;
+    final councillor1 = p.archetypesFor(1).first;
+    expect(
+      check(
+        p.copyWith(
+          donors: [
+            for (final d in p.donors)
+              d.id == d2.id ? d.copyWith(archetypeId: councillor1.id) : d,
+          ],
+        ),
+      ),
+      contains(
+        'Donor "${d2.id}" uses archetype "${councillor1.id}", which is not '
+        'in tier 2',
+      ),
+    );
+
+    final e1 = p.eventsFor(1).first;
+    expect(
+      check(
+        p.copyWith(
+          events: [
+            for (final e in p.events)
+              e.id == e1.id ? e.copyWith(spawnsBillTemplateId: b2.id) : e,
+          ],
+        ),
+      ),
+      contains(
+        'Event "${e1.id}" spawns bill "${b2.id}", which is not in tier 1',
+      ),
+    );
+
+    // Factions are in play at tiers 2 and 3, so each needs a donor in both.
+    final f = p.factions.first;
+    final t3 = {for (final d in p.donorsFor(3)) d.id};
+    final onlyTier2 = p.copyWith(
+      factions: [
+        f.copyWith(
+          donorIds: [
+            for (final id in f.donorIds)
+              if (!t3.contains(id)) id,
+          ],
+        ),
+        ...p.factions.skip(1),
+      ],
+      donors: [
+        for (final d in p.donors)
+          t3.contains(d.id) && d.factionId == f.id
+              ? d.copyWith(factionId: null)
+              : d,
+      ],
+    );
+    expect(check(onlyTier2), contains('Faction "${f.id}" has no tier-3 donor'));
+    expect(check(onlyTier2), isNot(contains('has no tier-2 donor')));
+  });
+
+  test('validator rejects a codex trigger clause that does not exist', () {
+    final p = _pack();
+    final entry = p.codex.first;
+    String check(String clauseId) => validateContent(
+      p.copyWith(
+        codex: [
+          entry.copyWith(trigger: 'clauseCut', triggerClauseId: clauseId),
+          ...p.codex.skip(1),
+        ],
+      ),
+    ).join('\n');
+    expect(
+      check('no_such_clause'),
+      contains(
+        'Codex entry "${entry.id}" triggers on unknown clause '
+        '"no_such_clause"',
+      ),
+    );
+    expect(check(p.clauses.first.id), isNot(contains('triggers on unknown')));
+  });
+
+  test('validator rejects a rider price from another tier', () {
+    final p = _pack();
+    final a3 = p
+        .archetypesFor(3)
+        .firstWhere((a) => a.prices.any((x) => x.kind == 'rider'));
+    final tier1Rider = p.clauses.firstWhere(
+      (c) => c.isRider && !c.tiers.contains(3),
+    );
+    final bad = p.copyWith(
+      archetypes: [
+        for (final a in p.archetypes)
+          a.id == a3.id
+              ? a.copyWith(
+                  prices: [
+                    PriceDef(kind: 'rider', riderClauseId: tier1Rider.id),
+                  ],
+                )
+              : a,
+      ],
+    );
+    expect(
+      validateContent(bad).join('\n'),
+      contains(
+        'Archetype "${a3.id}" price uses rider "${tier1Rider.id}", which is '
+        'not in tier 3',
+      ),
+    );
+    expect(validateContent(p), isEmpty);
+  });
+
+  test('unknownTags reports tags outside the vocabulary', () {
+    final p = _pack();
+    // The fixture pack speaks its own small vocabulary.
+    const fixtureTags = {
+      'green',
+      'jobs',
+      'growth',
+      'fairness',
+      'cost',
+      'nature',
+    };
+    expect(unknownTags(p, known: fixtureTags), isEmpty);
+    expect(unknownTags(p).join('\n'), contains('"green"'));
+
+    final a = p.archetypes.first;
+    final bad = p.copyWith(
+      archetypes: [
+        a.copyWith(
+          prices: [const PriceDef(kind: 'cutClauseTag', tag: 'bogus_price')],
+        ),
+        ...p.archetypes.skip(1),
+      ],
+      clauses: [
+        p.clauses.first.copyWith(tags: {'bogus_clause': 1}),
+        ...p.clauses.skip(1),
+      ],
+      donors: [
+        p.donors.first.copyWith(demandTag: 'bogus_demand'),
+        ...p.donors.skip(1),
+      ],
+      factions: [
+        p.factions.first.copyWith(agenda: {'bogus_faction': 1}),
+        ...p.factions.skip(1),
+      ],
+      parties: [
+        p.parties.first.copyWith(agenda: {'bogus_party': 1}),
+        ...p.parties.skip(1),
+      ],
+      debate: [
+        p.debate.first.copyWith(topicTag: 'bogus_topic'),
+        ...p.debate.skip(1),
+      ],
+    );
+    final problems = unknownTags(bad, known: fixtureTags).join('\n');
+    for (final tag in [
+      'bogus_price',
+      'bogus_clause',
+      'bogus_demand',
+      'bogus_faction',
+      'bogus_party',
+      'bogus_topic',
+    ]) {
+      expect(problems, contains('"$tag"'), reason: tag);
+    }
+  });
+
+  test('the tag vocabulary names the debate tags', () {
+    expect(agendaTags, containsAll(['emissions', 'cost_of_living']));
+  });
+
+  test('validator requires player and rival bills per tier', () {
+    final p = _pack();
+    ContentPack without(int tier, String sponsor) => p.copyWith(
+      bills: [
+        for (final b in p.bills)
+          if (!(b.tiers.contains(tier) && b.sponsor == sponsor)) b,
+      ],
+    );
+    expect(
+      validateContent(without(2, 'player')).join('\n'),
+      contains('Tier 2 needs at least 1 player bill'),
+    );
+    expect(
+      validateContent(without(3, 'rival')).join('\n'),
+      contains('Tier 3 needs at least 1 rival bill'),
+    );
+    expect(
+      validateContent(without(3, 'rival')).join('\n'),
+      isNot(contains('Tier 1 needs')),
+    );
+  });
+
+  test('validator requires an event per tier', () {
+    final p = _pack();
+    final bad = p.copyWith(
+      events: [
+        for (final e in p.events)
+          if (!e.tiers.contains(2)) e,
+      ],
+    );
+    final problems = validateContent(bad).join('\n');
+    expect(problems, contains('Tier 2 needs at least 1 event'));
+    expect(problems, isNot(contains('Tier 3 needs at least 1 event')));
+  });
+
+  test('validator requires a tier-3 moderator', () {
+    final p = _pack();
+    final bad = p.copyWith(
+      archetypes: [
+        for (final a in p.archetypes)
+          if (a.role != 'moderator') a,
+      ],
+    );
+    expect(
+      validateContent(bad).join('\n'),
+      contains('Tier 3 needs at least 1 moderator'),
+    );
+  });
+
+  test('loader rejects an old-shape or out-of-range world.json', () {
+    Matcher namesWorld = throwsA(
+      isA<FormatException>().having(
+        (e) => e.message,
+        'message',
+        contains('world.json'),
+      ),
+    );
+    final files = _load();
+    final world = jsonDecode(files['world.json']!) as Map<String, dynamic>;
+    final tiers = world['tiers'] as Map<String, dynamic>;
+
+    files['world.json'] = jsonEncode({
+      'tier1Start': tiers['1']['start'],
+      'tier1Target': tiers['1']['target'],
+    });
+    expect(() => parseContent(files), namesWorld);
+
+    files['world.json'] = jsonEncode({
+      'tiers': {...tiers, '4': tiers['1']},
+    });
+    expect(() => parseContent(files), namesWorld);
+
+    files['world.json'] = jsonEncode({
+      'tiers': {...tiers, 'x': tiers['1']},
+    });
+    expect(() => parseContent(files), namesWorld);
   });
 }

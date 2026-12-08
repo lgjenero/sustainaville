@@ -1,0 +1,34 @@
+[
+  {
+    "id": "q_t2",
+    "text": "Why the region?",
+    "topicTag": "jobs",
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "q1",
+    "text": "What about jobs?",
+    "topicTag": "jobs",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "q2",
+    "text": "What about rent?",
+    "topicTag": "fairness",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "q3",
+    "text": "What about the river?",
+    "topicTag": "green",
+    "tiers": [
+      3
+    ]
+  }
+]

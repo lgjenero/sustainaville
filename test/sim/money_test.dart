@@ -14,19 +14,7 @@ void main() {
 
   test('shipped donor and money lines render the amount as \$15k', () {
     final pack = parseContent({
-      for (final f in const [
-        'archetypes',
-        'clauses',
-        'bills',
-        'events',
-        'donors',
-        'campaigns',
-        'codex',
-        'lines',
-        'tunables',
-        'world',
-        'voices',
-      ])
+      for (final f in contentFileNames)
         '$f.json': File('assets/content/$f.json').readAsStringSync(),
     });
     final bank = pack.lines;

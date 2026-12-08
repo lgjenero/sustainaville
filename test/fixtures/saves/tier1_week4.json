@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "seed": 11,
+  "rngState": 6503384058600512050,
+  "tier": 1,
+  "week": 4,
+  "phase": "briefing",
+  "actionsLeft": 0,
+  "backgroundId": "activist",
+  "characters": [
+    {
+      "id": "player",
+      "archetypeId": "player",
+      "name": "You",
+      "bio": "",
+      "role": "player",
+      "agenda": {},
+      "price": {
+        "kind": "none",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": null
+    },
+    {
+      "id": "c0",
+      "archetypeId": "incorruptible_councillor",
+      "name": "Sam Okoye",
+      "bio": "Newly elected, still learning the corridors.",
+      "role": "councillor",
+      "agenda": {
+        "fairness": 3
+      },
+      "price": {
+        "kind": "rider",
+        "tag": null,
+        "riderClauseId": "rider_park",
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": true,
+      "trust": 10,
+      "patienceMax": 4,
+      "donorId": null,
+      "voice": "f"
+    },
+    {
+      "id": "c1",
+      "archetypeId": "green_councillor",
+      "name": "Sam Okoye",
+      "bio": "Newly elected, still learning the corridors.",
+      "role": "councillor",
+      "agenda": {
+        "green": 3,
+        "growth": -1
+      },
+      "price": {
+        "kind": "cutClauseTag",
+        "tag": "growth",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "f"
+    },
+    {
+      "id": "c2",
+      "archetypeId": "trades_councillor",
+      "name": "Alex Marlow",
+      "bio": "Newly elected, still learning the corridors.",
+      "role": "councillor",
+      "agenda": {
+        "jobs": 3,
+        "green": -1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "jobs",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": -30,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "m"
+    },
+    {
+      "id": "c3",
+      "archetypeId": "rural_councillor",
+      "name": "Tomas Reyes",
+      "bio": "Runs a family business in the old quarter.",
+      "role": "councillor",
+      "agenda": {
+        "nature": 2,
+        "cost": 1
+      },
+      "price": {
+        "kind": "money",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": 15,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "m"
+    },
+    {
+      "id": "c4",
+      "archetypeId": "council_chief",
+      "name": "Jo Lindqvist",
+      "bio": "Runs a family business in the old quarter.",
+      "role": "chief",
+      "agenda": {
+        "fairness": 1
+      },
+      "price": {
+        "kind": "publicSupport",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": 55
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "f"
+    },
+    {
+      "id": "c5",
+      "archetypeId": "reporter",
+      "name": "Sam Okoye",
+      "bio": "Long-serving member of the district.",
+      "role": "journalist",
+      "agenda": {
+        "fairness": 2
+      },
+      "price": {
+        "kind": "publicSupport",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": 50
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "f"
+    },
+    {
+      "id": "c6",
+      "archetypeId": "developer_donor",
+      "name": "Sam Okoye",
+      "bio": "Newly elected, still learning the corridors.",
+      "role": "donor",
+      "agenda": {
+        "growth": 3,
+        "green": -2
+      },
+      "price": {
+        "kind": "cutClauseTag",
+        "tag": "green",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "developer_clean",
+      "voice": "f"
+    },
+    {
+      "id": "c7",
+      "archetypeId": "developer_donor",
+      "name": "Alex Marlow",
+      "bio": "Newly elected, still learning the corridors.",
+      "role": "donor",
+      "agenda": {
+        "growth": 3,
+        "green": -2
+      },
+      "price": {
+        "kind": "money",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": 15,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "developer_strings",
+      "voice": "m"
+    },
+    {
+      "id": "c8",
+      "archetypeId": "developer_donor",
+      "name": "Alex Marlow",
+      "bio": "Newly elected, still learning the corridors.",
+      "role": "donor",
+      "agenda": {
+        "growth": 3,
+        "green": -2
+      },
+      "price": {
+        "kind": "cutClauseTag",
+        "tag": "green",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "developer_dirty",
+      "voice": "m"
+    }
+  ],
+  "playerId": "player",
+  "rivalId": "c0",
+  "chiefId": "c4",
+  "journalistId": "c5",
+  "billSchedule": [
+    "player",
+    "rival",
+    "crisisOrPlayer",
+    "player"
+  ],
+  "currentBill": null,
+  "passedBills": [
+    {
+      "id": "bill_w1",
+      "templateId": "clean_energy",
+      "title": "Clean Energy Act",
+      "sponsor": "player",
+      "clauseIds": [
+        "factory_retrofit",
+        "solar_grid"
+      ],
+      "riderClauseIds": [],
+      "publicSupport": 55,
+      "leanShift": {
+        "c2": 8
+      },
+      "priceMetFor": []
+    },
+    {
+      "id": "bill_w3",
+      "templateId": "transit",
+      "title": "Transit Act",
+      "sponsor": "player",
+      "clauseIds": [
+        "bus_lanes",
+        "smoke_filters"
+      ],
+      "riderClauseIds": [
+        "rider_park"
+      ],
+      "publicSupport": 50,
+      "leanShift": {
+        "c2": 35
+      },
+      "priceMetFor": [
+        "c0"
+      ]
+    }
+  ],
+  "failedBills": [
+    {
+      "id": "bill_w2",
+      "templateId": "growth_plan",
+      "title": "Growth Plan",
+      "sponsor": "rival",
+      "clauseIds": [
+        "rent_cap",
+        "wetland_restore"
+      ],
+      "riderClauseIds": [],
+      "publicSupport": 45,
+      "leanShift": {},
+      "priceMetFor": []
+    }
+  ],
+  "worldStart": {
+    "emissions": 70.0,
+    "airWater": 40.0,
+    "nature": 45.0,
+    "jobs": 50.0,
+    "costOfLiving": 60.0
+  },
+  "world": {
+    "emissions": 59.0,
+    "airWater": 43.0,
+    "nature": 46.0,
+    "jobs": 54.0,
+    "costOfLiving": 63.0
+  },
+  "worldTarget": {
+    "emissions": 55.0,
+    "airWater": 55.0,
+    "nature": 50.0,
+    "jobs": 50.0,
+    "costOfLiving": 55.0
+  },
+  "resources": {
+    "money": 15,
+    "publicOpinion": 61,
+    "heat": 20
+  },
+  "ious": [
+    {
+      "id": "iou0",
+      "creditorId": "c8",
+      "debtorId": "player",
+      "demandTag": "green",
+      "calledIn": true
+    },
+    {
+      "id": "iou1",
+      "creditorId": "c7",
+      "debtorId": "player",
+      "demandTag": "growth",
+      "calledIn": true
+    },
+    {
+      "id": "iou2",
+      "creditorId": "c2",
+      "debtorId": "player",
+      "demandTag": "jobs",
+      "calledIn": true
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev0",
+      "kind": "dirtyDonation",
+      "characterId": "c8",
+      "severity": 2,
+      "week": 1,
+      "published": false
+    },
+    {
+      "id": "ev1",
+      "kind": "riderAdded",
+      "characterId": "c0",
+      "severity": 1,
+      "week": 3,
+      "published": false
+    },
+    {
+      "id": "ev2",
+      "kind": "moneyOffered",
+      "characterId": "c2",
+      "severity": 3,
+      "week": 3,
+      "published": false
+    }
+  ],
+  "scandals": [],
+  "endorsements": [],
+  "knowledge": {
+    "player": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1
+    },
+    "c0": {
+      "priceKnown": true,
+      "fearKnown": false,
+      "leanKnownWeek": 3
+    },
+    "c1": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1
+    },
+    "c2": {
+      "priceKnown": true,
+      "fearKnown": false,
+      "leanKnownWeek": 3
+    },
+    "c3": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1
+    },
+    "c4": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1
+    },
+    "c5": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1
+    },
+    "c6": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1
+    },
+    "c7": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1
+    },
+    "c8": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1
+    }
+  },
+  "meeting": null,
+  "meetingsStarted": 4,
+  "lastMeeting": {
+    "characterId": "c2",
+    "ordinal": 3,
+    "exchanges": 4,
+    "patience": 3,
+    "transcript": [
+      {
+        "move": {
+          "type": "promiseFavour"
+        },
+        "outcomeKey": "favour_promised",
+        "line": "favour_promised: Alex Marlow on  ().",
+        "deltas": {
+          "lean": 25,
+          "iou": 1
+        }
+      },
+      {
+        "move": {
+          "size": "large",
+          "type": "offerMoney"
+        },
+        "outcomeKey": "money_accepted",
+        "line": "money_accepted alt: Alex Marlow.",
+        "deltas": {
+          "lean": 10,
+          "heat": 20,
+          "money": -15
+        }
+      },
+      {
+        "move": {
+          "type": "rapport"
+        },
+        "outcomeKey": "rapport_good",
+        "line": "rapport_good: Alex Marlow on  ().",
+        "deltas": {
+          "lean": 1,
+          "trust": 5
+        }
+      },
+      {
+        "move": {
+          "type": "leave"
+        },
+        "outcomeKey": "leave",
+        "line": "leave alt: Alex Marlow.",
+        "deltas": {}
+      }
+    ],
+    "probedOnce": false,
+    "movesUsed": [
+      "promiseFavour",
+      "offerMoney",
+      "rapport",
+      "leave"
+    ]
+  },
+  "currentEventId": null,
+  "crisisTag": null,
+  "seenEventIds": [
+    "price_spike",
+    "factory_opens",
+    "smog_week"
+  ],
+  "playerVote": {
+    "player": true,
+    "c0": true,
+    "c1": true,
+    "c2": false,
+    "c3": false
+  },
+  "donorsTapped": [
+    "developer_dirty",
+    "developer_strings",
+    "developer_clean"
+  ],
+  "campaignUses": {
+    "town_hall": 2
+  },
+  "log": [
+    {
+      "kind": "donorStrings",
+      "week": 1,
+      "characterId": "c8",
+      "billId": null,
+      "data": {
+        "donorId": "developer_dirty"
+      }
+    },
+    {
+      "kind": "dirtyDonation",
+      "week": 1,
+      "characterId": "c8",
+      "billId": null,
+      "data": {
+        "donorId": "developer_dirty"
+      }
+    },
+    {
+      "kind": "wentPublic",
+      "week": 1,
+      "characterId": null,
+      "billId": "bill_w1",
+      "data": {
+        "campaignId": "town_hall",
+        "opinionDelta": 3
+      }
+    },
+    {
+      "kind": "billPassed",
+      "week": 1,
+      "characterId": null,
+      "billId": "bill_w1",
+      "data": {
+        "opinionDelta": 4
+      }
+    },
+    {
+      "kind": "clauseCut",
+      "week": 2,
+      "characterId": "c0",
+      "billId": "bill_w2",
+      "data": {
+        "clauseId": "housing_build"
+      }
+    },
+    {
+      "kind": "donorStrings",
+      "week": 2,
+      "characterId": "c7",
+      "billId": null,
+      "data": {
+        "donorId": "developer_strings"
+      }
+    },
+    {
+      "kind": "billFailed",
+      "week": 2,
+      "characterId": null,
+      "billId": "bill_w2",
+      "data": {}
+    },
+    {
+      "kind": "riderAdded",
+      "week": 3,
+      "characterId": "c0",
+      "billId": "bill_w3",
+      "data": {
+        "clauseId": "rider_park"
+      }
+    },
+    {
+      "kind": "favourPromised",
+      "week": 3,
+      "characterId": "c2",
+      "billId": "bill_w3",
+      "data": {}
+    },
+    {
+      "kind": "moneyOffered",
+      "week": 3,
+      "characterId": "c2",
+      "billId": "bill_w3",
+      "data": {
+        "amount": 15
+      }
+    },
+    {
+      "kind": "wentPublic",
+      "week": 3,
+      "characterId": null,
+      "billId": "bill_w3",
+      "data": {
+        "campaignId": "town_hall",
+        "opinionDelta": 2
+      }
+    },
+    {
+      "kind": "favourBroken",
+      "week": 3,
+      "characterId": "c2",
+      "billId": "bill_w3",
+      "data": {
+        "iouId": "iou2"
+      }
+    },
+    {
+      "kind": "billPassed",
+      "week": 3,
+      "characterId": null,
+      "billId": "bill_w3",
+      "data": {
+        "opinionDelta": 4
+      }
+    }
+  ],
+  "ending": null,
+  "finalScore": null,
+  "codexUnlocked": []
+}

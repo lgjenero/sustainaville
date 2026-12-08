@@ -17,6 +17,7 @@ import '../ai/llm_provider.dart';
 import '../dialogue/flavour.dart';
 import '../dialogue/narration.dart';
 import '../sim/content/content.dart';
+import '../sim/engine.dart' show meetable;
 import '../sim/model/career.dart';
 import 'ai_status.dart';
 import 'dialogue_store.dart';
@@ -100,9 +101,9 @@ class FlavourRunner {
   Completer<void>? _yield;
 
   /// Brings the queue in step with the career: stops on a new, abandoned or
-  /// ended career; while the model is ready, queues the bios of councillors
-  /// with none stored and, at the recap, the week's news, to run once no
-  /// meeting is open (an open meeting gives up the call in flight). Call
+  /// ended career; while the model is ready, queues the bios of the people
+  /// the player can meet (`meetable`) with none stored and, at the recap,
+  /// the week's news, to run once no meeting is open (an open meeting gives up the call in flight). Call
   /// on every career or model change.
   Future<void> sync() async {
     final generation = career.generation;
@@ -122,20 +123,24 @@ class FlavourRunner {
     }
     if (!live || aiStatus() != AiStatus.ready) return;
 
-    // Councillors' bios are the ones shown (the meeting header).
-    for (final ch in s.characters) {
-      if (ch.role != 'councillor') continue;
+    // Only the people the player can meet: their bio heads the meeting.
+    // Anyone else's (a donor's, say) is never shown, so never paid for.
+    for (final ch in meetable(s)) {
       final key = bioKey(ch.id);
       if (store[key] != null) continue;
       final archetype = content.archetype(ch.archetypeId);
-      _add(key, generation, (llm) async {
+      Future<String?> write(LlmClient llm) async {
         final bio = await revoiceBio(llm, ch, archetype);
         return bio == ch.bio ? null : bio;
-      });
+      }
+
+      // A promotion that gives them a new role drops their bio: tried again
+      // in the new role.
+      _add(key, generation, write, tried: '$key:${ch.role}:${ch.archetypeId}');
     }
     final eventId = s.currentEventId;
     if (s.phase == WeekPhase.recap && eventId != null) {
-      final key = newsKey(s.week, eventId);
+      final key = newsKey(s.week, eventId, tier: s.tier);
       final text = content.event(eventId).text;
       if (store[key] == null) {
         _add(key, generation, (llm) async {
@@ -151,12 +156,17 @@ class FlavourRunner {
     unawaited(_pump());
   }
 
+  /// Queues [write] for [key] unless [tried] (default [key]) was queued
+  /// before for this career.
   void _add(
     String key,
     int generation,
-    Future<String?> Function(LlmClient) write,
-  ) {
-    if (_tried.add(key)) _queue.add(_Job(key, generation, _epoch, write));
+    Future<String?> Function(LlmClient) write, {
+    String? tried,
+  }) {
+    if (_tried.add(tried ?? key)) {
+      _queue.add(_Job(key, generation, _epoch, write));
+    }
   }
 
   /// Drops the queue and gives up the call in flight; nothing more is

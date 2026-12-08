@@ -1,16 +1,21 @@
 import 'dart:math' show max;
 
 import 'content/content.dart';
+import 'content/tunables.dart';
 import 'model/action.dart';
 import 'model/career.dart';
 import 'model/world.dart';
 import 'rng.dart';
 import 'rules/actions.dart' as actions;
 import 'rules/codex.dart';
+import 'rules/debate.dart';
+import 'rules/dig.dart';
+import 'rules/draft.dart';
 import 'rules/election.dart';
 import 'rules/events.dart';
 import 'rules/journalist.dart';
 import 'rules/meeting.dart';
+import 'rules/promotion.dart';
 import 'rules/score.dart';
 import 'rules/vote.dart';
 
@@ -25,9 +30,22 @@ class IllegalAction implements Exception {
   String toString() => 'IllegalAction: $action in phase ${phase.name}';
 }
 
-/// Council members the player can meet: the councillors (the rival is one).
-Iterable<SimCharacter> _councillors(CareerState s) =>
-    s.characters.where((c) => c.role == 'councillor');
+/// Who the player can meet: the councillors (the rival is one), the
+/// journalist from tier 2 and the media barons at tier 3. Retired characters
+/// never.
+Iterable<SimCharacter> meetable(CareerState s) => s.characters.where(
+  (c) =>
+      c.role != 'retired' &&
+      (c.role == 'councillor' ||
+          (s.tier >= 2 && c.id == s.journalistId) ||
+          (s.tier >= 3 && c.role == 'media')),
+);
+
+/// Who the player may dig on or leak: anyone still around but the player
+/// and the moderator.
+Iterable<SimCharacter> _digTargets(CareerState s) => s.characters.where(
+  (c) => c.role != 'retired' && c.role != 'moderator' && c.id != s.playerId,
+);
 
 /// Every action the player may take now. Empty iff the career has ended.
 List<PlayerAction> legalActions(CareerState s, ContentPack c) {
@@ -37,11 +55,22 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
     case WeekPhase.actions:
       return [
         if (s.actionsLeft > 0) ...[
-          for (final ch in _councillors(s)) PlayerAction.meet(ch.id),
-          for (final d in c.donors)
+          for (final ch in meetable(s)) PlayerAction.meet(ch.id),
+          for (final d in c.donorsFor(s.tier))
             if (!s.donorsTapped.contains(d.id)) PlayerAction.fundraise(d.id),
-          for (final camp in c.campaigns)
-            if (s.resources.money >= camp.cost) PlayerAction.goPublic(camp.id),
+          for (final camp in c.campaignsFor(s.tier))
+            if (s.resources.money >= camp.cost &&
+                (!camp.tv || actions.hasFriendlyBaron(s, c)))
+              PlayerAction.goPublic(camp.id),
+          if (canDraft(s, c)) const PlayerAction.draft([]),
+          if (s.tier >= 2)
+            for (final ch in _digTargets(s)) ...[
+              if (!(s.knowledge[ch.id]?.secretKnown ?? false))
+                for (final spend in c.tunables.digSpends)
+                  if (s.resources.money >= spend)
+                    PlayerAction.dig(ch.id, spend),
+              if (canLeak(s, ch)) PlayerAction.leak(ch.id),
+            ],
         ],
         const PlayerAction.toVote(),
       ];
@@ -53,6 +82,10 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
       return const [PlayerAction.nextWeek()];
     case WeekPhase.election:
       return const [PlayerAction.holdElection()];
+    case WeekPhase.promotion:
+      return const [PlayerAction.promote()];
+    case WeekPhase.debate:
+      return [for (final m in DebateMove.values) PlayerAction.debate(m)];
     case WeekPhase.ended:
       return const [];
   }
@@ -61,7 +94,14 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
 /// Applies [a] to [s]. Throws [IllegalAction] unless [a] is in
 /// [legalActions] (by equality).
 CareerState reduce(CareerState s, ContentPack c, PlayerAction a) {
-  if (!legalActions(s, c).contains(a)) throw IllegalAction(a, s.phase);
+  // Drafts are not enumerated: the sentinel says one is possible, and any
+  // non-empty list is checked on its own.
+  final legal = a is Draft
+      ? a.clauseIds.isNotEmpty &&
+            canDraft(s, c) &&
+            validDraft(s, c, a.clauseIds)
+      : legalActions(s, c).contains(a);
+  if (!legal) throw IllegalAction(a, s.phase);
   return switch (a) {
     StartWeek() => _startWeek(s, c),
     Meet(:final characterId) => _meet(s, characterId),
@@ -76,6 +116,16 @@ CareerState reduce(CareerState s, ContentPack c, PlayerAction a) {
     CastVote(:final yes) => _castVote(s, c, yes),
     NextWeek() => _nextWeek(s, c),
     HoldElection() => _holdElection(s, c),
+    Dig(:final characterId, :final spend) => dig(
+      _spendAction(s),
+      c,
+      characterId,
+      spend,
+    ),
+    Leak(:final characterId) => leak(_spendAction(s), c, characterId),
+    Draft(:final clauseIds) => draft(s, c, clauseIds),
+    Promote() => promoteCareer(s, c),
+    DebateAnswer(:final move) => answerDebate(s, c, move),
   };
 }
 
@@ -98,12 +148,14 @@ CareerState _startWeek(CareerState s, ContentPack c) {
   out = out.copyWith(
     rngState: rng.state,
     currentBill: Bill(
-      id: 'bill_w${s.week}',
+      // Tier 1 keeps its M1 ids; later tiers say which tier they are from.
+      id: s.tier == 1 ? 'bill_w${s.week}' : 'bill_t${s.tier}_w${s.week}',
       templateId: template.id,
       title: template.title,
       sponsor: template.sponsor,
       clauseIds: clauseIds,
       publicSupport: template.publicSupport,
+      whip: s.tier >= 3 ? template.whip : null,
     ),
     phase: WeekPhase.actions,
     actionsLeft: c.tunables.actionsPerWeek,
@@ -168,6 +220,7 @@ CareerState _castVote(CareerState s, ContentPack c, bool yes) {
       LogEntry(
         kind: tally.passed ? LogKind.billPassed : LogKind.billFailed,
         week: out.week,
+        tier: out.tier,
         billId: bill.id,
         data: {'opinionDelta': ?opinionDelta},
       ),
@@ -178,8 +231,13 @@ CareerState _castVote(CareerState s, ContentPack c, bool yes) {
 }
 
 CareerState _nextWeek(CareerState s, ContentPack c) {
-  if (s.week >= c.tunables.weeksTier1) {
-    return s.copyWith(phase: WeekPhase.election);
+  s = rivalDigRoll(s, c);
+  s = _papersDrift(s, c);
+  if (s.week >= c.tunables.weeksFor(s.tier)) {
+    // Tier 3 debates the rival before the election.
+    return s.tier == 3
+        ? startDebate(s, c)
+        : s.copyWith(phase: WeekPhase.election);
   }
   return s.copyWith(
     week: s.week + 1,
@@ -190,20 +248,65 @@ CareerState _nextWeek(CareerState s, ContentPack c) {
   );
 }
 
+/// What happened as [week] of the current tier closed, after its recap:
+/// the papers' drift and the rival's digging (logged by `nextWeek`), in log
+/// order. After the last week they come before the election (or the
+/// debate), so no recap shows them.
+List<LogEntry> closingWeekEntries(CareerState s, int week) => [
+  for (final e in s.log)
+    if (e.tier == s.tier &&
+        e.week == week &&
+        (e.kind == LogKind.papersDrift || e.kind == LogKind.rivalDug))
+      e,
+];
+
+/// Each hostile media baron drags opinion once a week.
+CareerState _papersDrift(CareerState s, ContentPack c) {
+  final amount =
+      actions.hostileBaronCount(s, c) * c.tunables.mediaHostileOpinion;
+  final opinion = s.resources.publicOpinion;
+  final after = (opinion + amount).clamp(0, 100);
+  if (after == opinion) return s;
+  return s.copyWith(
+    resources: s.resources.copyWith(publicOpinion: after),
+    log: [
+      ...s.log,
+      LogEntry(
+        kind: LogKind.papersDrift,
+        week: s.week,
+        tier: s.tier,
+        data: {'amount': after - opinion},
+      ),
+    ],
+  );
+}
+
+/// A win below tier 3 records the tier's score and goes to promotion; a win
+/// at tier 3 completes the career; a loss ends it. Campaign money is spent
+/// either way.
 CareerState _holdElection(CareerState s, ContentPack c) {
   final won = electionResult(s, c).share >= 50;
+  final out = s.copyWith(
+    resources: s.resources.copyWith(money: 0),
+    log: [
+      ...s.log,
+      LogEntry(
+        kind: won ? LogKind.electionWon : LogKind.electionLost,
+        week: s.week,
+        tier: s.tier,
+      ),
+    ],
+  );
+  if (won && s.tier < 3) {
+    return out.copyWith(
+      phase: WeekPhase.promotion,
+      tierScores: [...s.tierScores, tierScore(s)],
+    );
+  }
   return _endCareer(
-    s.copyWith(
+    out.copyWith(
       phase: WeekPhase.ended,
-      ending: won ? Ending.promoted : Ending.votedOut,
-      resources: s.resources.copyWith(money: 0),
-      log: [
-        ...s.log,
-        LogEntry(
-          kind: won ? LogKind.electionWon : LogKind.electionLost,
-          week: s.week,
-        ),
-      ],
+      ending: won ? Ending.completed : Ending.votedOut,
     ),
     c,
   );
@@ -211,10 +314,6 @@ CareerState _holdElection(CareerState s, ContentPack c) {
 
 /// Final score and Codex unlocks, for every ending.
 CareerState _endCareer(CareerState s, ContentPack c) => s.copyWith(
-  finalScore: worldFixed(
-    start: s.worldStart,
-    now: s.world,
-    target: s.worldTarget,
-  ),
+  finalScore: tierScore(s),
   codexUnlocked: {...s.codexUnlocked, ...unlockCodex(s, c)}.toList(),
 );

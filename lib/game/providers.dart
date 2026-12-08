@@ -18,24 +18,10 @@ import 'save_repository.dart';
 
 part 'providers.g.dart';
 
-const _contentFiles = [
-  'archetypes',
-  'clauses',
-  'bills',
-  'events',
-  'donors',
-  'campaigns',
-  'codex',
-  'lines',
-  'tunables',
-  'world',
-  'voices',
-];
-
 @Riverpod(keepAlive: true)
 Future<ContentPack> contentPack(Ref ref) async {
   final files = {
-    for (final f in _contentFiles)
+    for (final f in contentFileNames)
       '$f.json': await rootBundle.loadString('assets/content/$f.json'),
   };
   final pack = parseContent(files);
@@ -83,6 +69,12 @@ class ProfileNotifier extends _$ProfileNotifier {
   /// Remembers that the player refused the microphone.
   Future<void> setMicDenied(bool denied) async =>
       save((await future).copyWith(micDenied: denied));
+
+  /// Remembers that the intro cards of [systems] have been shown.
+  Future<void> markIntrosSeen(Iterable<String> systems) async {
+    final p = await future;
+    await save(p.copyWith(seenIntros: {...p.seenIntros, ...systems}));
+  }
 
   /// Saves whether the model's install and load are under way (the
   /// crash-loop guard; see aiBootstrap).
@@ -149,6 +141,13 @@ class CareerNotifier extends _$CareerNotifier {
     final content = await ref.read(contentPackProvider.future);
     final repo = await ref.read(saveRepositoryProvider.future);
     final next = reduce(current, content, a);
+    if (next.tier != current.tier) {
+      // A promotion: bios re-voiced for an old role no longer fit. Dropped
+      // before the new state is seen, so flavour re-voices them.
+      await ref
+          .read(dialogueProvider.notifier)
+          ._forget(rerolledBioKeys(current, next));
+    }
     state = AsyncData(next);
     final ending = next.ending;
     if (ending == null) {
@@ -193,6 +192,16 @@ class DialogueNotifier extends _$DialogueNotifier {
 
   /// The store, once loaded.
   Future<DialogueStore> get loaded => future;
+
+  /// Drops [keys] and saves. Called from inside the career's queue.
+  Future<void> _forget(Iterable<String> keys) async {
+    final store = await future;
+    final next = store.without(keys);
+    if (next.lines.length == store.lines.length) return;
+    final repo = await ref.read(saveRepositoryProvider.future);
+    await repo.saveDialogue(next);
+    state = AsyncData(next);
+  }
 
   /// Adds [entries] for the career of [generation]
   /// ([CareerNotifier.generation]) and saves them. Runs on the career's

@@ -1,3 +1,4 @@
+import '../model/career.dart';
 import '../model/world.dart';
 
 /// World-fixed score, 0..100: mean progress of the sustainability stats
@@ -15,3 +16,8 @@ double worldFixed({
   }
   return 100 * sum / sustainabilityStats.length;
 }
+
+/// World-fixed score of the tier [s] is playing, from its start to its
+/// target.
+double tierScore(CareerState s) =>
+    worldFixed(start: s.worldStart, now: s.world, target: s.worldTarget);

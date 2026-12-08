@@ -6,19 +6,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../game/ai_bootstrap.dart';
 import '../../game/ai_status.dart';
 import '../../game/dialogue_store.dart';
+import '../../game/profile.dart';
 import '../../game/providers.dart';
 import '../../listen/listen_provider.dart';
 import '../../sim/content/content.dart';
+import '../../sim/content/tunables.dart';
 import '../../sim/engine.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../voice/voice_provider.dart';
 import 'briefing_view.dart';
+import 'debate_view.dart';
 import 'election_view.dart';
 import 'ending_view.dart';
 import 'greybox.dart';
 import 'hub_view.dart';
+import 'intro_card.dart';
 import 'meeting_view.dart';
+import 'promotion_view.dart';
 import 'recap_view.dart';
 import 'vote_view.dart';
 
@@ -43,6 +48,9 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
   bool _electionSeen = false;
 
   bool _busy = false;
+
+  /// Intro cards shown this session: no reminder repeats them at once.
+  final Set<String> _introsShown = {};
 
   /// The recogniser, freed on leaving (meetings load it; see MeetingView).
   late final Listen _listen;
@@ -77,9 +85,7 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
     final reason =
         ref.read(aiFailureReasonProvider) ??
         'Talking is unavailable on this device; chips still work.';
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(reason)));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(reason)));
   }
 
   Future<void> _dispatch(PlayerAction a) async {
@@ -113,7 +119,7 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
     } else if (s == null || c == null) {
       body = const Center(child: CircularProgressIndicator());
     } else {
-      title = 'Week ${s.week} of ${c.tunables.weeksTier1}';
+      title = weekLabel(s.tier, s.week, weeks: c.tunables.weeksFor(s.tier));
       body = _body(s, c);
     }
     return Greybox(
@@ -126,12 +132,55 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
     );
   }
 
+  /// The way up: the next tier counts its weeks and its election afresh.
+  void _promote(PlayerAction a) {
+    setState(() {
+      _beforeElection = null;
+      _electionSeen = false;
+      _rollCallWeek = null;
+    });
+    _dispatch(a);
+  }
+
+  /// The briefing, after the chief of staff's cards for any system new to
+  /// the player (shown once ever, then a one-line reminder at the first
+  /// briefing of the tier that brings it).
+  Widget _briefing(CareerState s, ContentPack c) {
+    final profile = ref.watch(profileProvider).value;
+    final due = profile == null ? const <String>[] : introsDue(s, profile);
+    if (due.isNotEmpty) {
+      return IntroCard(
+        content: c,
+        chiefName: character(s, s.chiefId).name,
+        systems: due,
+        onDone: () {
+          setState(() => _introsShown.addAll(due));
+          ref.read(profileProvider.notifier).markIntrosSeen(due);
+        },
+      );
+    }
+    final reminders = [
+      if (s.week == 1 && profile != null)
+        for (final x in introsUnlocked(s.tier))
+          if (introUnlockTier[x] == s.tier &&
+              profile.seenIntros.contains(x) &&
+              !_introsShown.contains(x))
+            introReminderText(c, x),
+    ];
+    return BriefingView(
+      state: s,
+      content: c,
+      onAction: _dispatch,
+      reminders: reminders,
+    );
+  }
+
   Widget _body(CareerState s, ContentPack c) {
     final actions = legalActions(s, c);
     final dialogue = ref.watch(dialogueProvider).value ?? const DialogueStore();
     switch (s.phase) {
       case WeekPhase.briefing:
-        return BriefingView(state: s, content: c, onAction: _dispatch);
+        return _briefing(s, c);
       case WeekPhase.actions:
         final last = s.lastMeeting;
         if (last != null && last != _leftMeeting) {
@@ -192,6 +241,28 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
             _beforeElection = s;
             _dispatch(a);
           },
+        );
+      case WeekPhase.promotion:
+        final before = _beforeElection;
+        if (before != null && !_electionSeen) {
+          return ElectionResultView(
+            before: before,
+            ended: s,
+            content: c,
+            onContinue: () => setState(() => _electionSeen = true),
+          );
+        }
+        return PromotionView(
+          state: s,
+          content: c,
+          onPromote: () => _promote(actions.whereType<Promote>().first),
+        );
+      case WeekPhase.debate:
+        return DebateView(
+          state: s,
+          content: c,
+          actions: actions,
+          onAction: _dispatch,
         );
       case WeekPhase.ended:
         final before = _beforeElection;

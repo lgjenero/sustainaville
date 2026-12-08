@@ -34,6 +34,17 @@ void main() {
     expect(l(const Move.askSupport()), 'Will you endorse me?');
     expect(l(const Move.leave()), 'Leave');
     expect(l(const Move.outOfLine()), 'Say something out of line');
+    expect(l(const Move.threaten()), 'Use what I know about them');
+    expect(l(const Move.offerToBury()), 'I can keep this quiet');
+    final target = s.characters.firstWhere((x) => x.id == s.rivalId);
+    expect(
+      l(Move.feedDirt(target.id)),
+      "I've got a story for you: ${target.name}",
+    );
+    expect(
+      l(const Move.payJournalist()),
+      'Make the story go away (\$${t.payJournalistCost}k)',
+    );
   });
 
   test('several favours owed by one character get distinct labels', () {

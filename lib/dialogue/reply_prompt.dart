@@ -10,6 +10,7 @@ import 'package:sustainaville/dialogue/reply_facts.dart';
 import 'package:sustainaville/dialogue/spoken_part.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
+import 'package:sustainaville/sim/rules/seats.dart';
 
 /// Earlier exchanges the prompt shows.
 const int replyHistory = 4;
@@ -17,15 +18,18 @@ const int replyHistory = 4;
 /// Most sentences a reply may have.
 const int maxReplySentences = 2;
 
-const _system =
-    'You voice one character in a game set in a small English town. The '
-    'player is a town councillor in a private meeting with your character, '
-    'trying to win their vote on a bill. What happened is already decided; '
-    'you only say your character\'s reply aloud.\n'
+/// The system text for a player who sits on [seat] and is addressed as
+/// [title]. A town councillor keeps the words the prompt was tuned with.
+String _system(String title, String seat) =>
+    'You voice one character in a game ${title == seatTitle(1) ? 'set in a small English town' : 'of English politics'}. The '
+    'player ${title == seatTitle(1) ? 'is a town councillor' : 'sits on the $seat'} '
+    'in a private meeting with your character, trying to win their vote on '
+    'a bill. What happened is already decided; you only say your '
+    'character\'s reply aloud.\n'
     'Rules:\n'
     '- One or two short sentences of British English, in character, in the '
     'speaking style given.\n'
-    '- Address the player only as "Councillor", never sir, madam or any other '
+    '- Address the player only as "$title", never sir, madam or any other '
     'title.\n'
     '- Use no numbers and no names except those in the facts given.\n'
     '- Ask only for what the facts say you want. If no fact says what you '
@@ -49,6 +53,10 @@ String _moveWords(Move m) => switch (m) {
   MoveAskSupport() => 'asked for your endorsement',
   MoveLeave() => 'said goodbye',
   MoveOutOfLine() => 'said something out of line',
+  MoveThreaten() => 'threatened to tell what they know about you',
+  MoveOfferToBury() => 'offered to keep your secret quiet',
+  MoveFeedDirt() => 'gave you a story about someone else',
+  MovePayJournalist() => 'offered you money to drop a story',
 };
 
 /// [line] as speech for the prompt: a narrated line ("Dennis Pyle lowers
@@ -72,7 +80,7 @@ LlmRequest buildReplyRequest(ReplyFacts f, List<Exchange> recent) {
     prompt.writeln('Earlier in this meeting:');
     for (final ex in shown) {
       prompt
-        ..writeln('- The Councillor ${_moveWords(ex.move)}.')
+        ..writeln('- The ${f.playerTitle} ${_moveWords(ex.move)}.')
         ..writeln('  You said: "${_spoken(ex.line, p.name)}"');
     }
     prompt.writeln();
@@ -86,9 +94,9 @@ LlmRequest buildReplyRequest(ReplyFacts f, List<Exchange> recent) {
   prompt
     ..writeln('The gist of what you say: ${_spoken(f.gist, p.name)}')
     ..writeln()
-    ..write('Say your reply to the Councillor, in your own words.');
+    ..write('Say your reply to the ${f.playerTitle}, in your own words.');
   return LlmRequest(
-    system: _system,
+    system: _system(f.playerTitle, f.playerSeat),
     prompt: prompt.toString(),
     jsonSchema: objectSchema({
       'reply': stringSchema(

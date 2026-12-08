@@ -36,22 +36,8 @@ const double replyGuardGate = 0.85;
 /// Replies through the move rotation; forced-state cases come on top.
 const int rotatedReplies = 40;
 
-const _contentFiles = [
-  'archetypes',
-  'clauses',
-  'bills',
-  'events',
-  'donors',
-  'campaigns',
-  'codex',
-  'lines',
-  'tunables',
-  'world',
-  'voices',
-];
-
 Future<ContentPack> _content() async => parseContent({
-  for (final f in _contentFiles)
+  for (final f in contentFileNames)
     '$f.json': await rootBundle.loadString('assets/content/$f.json'),
 });
 

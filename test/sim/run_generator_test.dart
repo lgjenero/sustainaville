@@ -41,9 +41,9 @@ void main() {
     expect(s.resources.money, t.startMoney);
     expect(s.resources.publicOpinion, t.startOpinion);
     expect(s.resources.heat, 0);
-    expect(s.world, pack.tier1Start);
-    expect(s.worldStart, pack.tier1Start);
-    expect(s.worldTarget, pack.tier1Target);
+    expect(s.world, pack.worldStart(1));
+    expect(s.worldStart, pack.worldStart(1));
+    expect(s.worldTarget, pack.worldTarget(1));
     expect(s.billSchedule, ['player', 'rival', 'crisisOrPlayer', 'player']);
     expect(s.billSchedule.length, t.weeksTier1);
     expect(s.currentBill, isNull);
@@ -75,8 +75,22 @@ void main() {
       );
       expect(
         s.characters.where((c) => c.role == 'donor').length,
-        pack.donors.length,
+        pack.donorsFor(1).length,
       );
+    }
+  });
+
+  test('a journalist with no prices is drawn with none', () {
+    final bare = pack.copyWith(
+      archetypes: [
+        for (final a in pack.archetypes)
+          a.role == 'journalist' ? a.copyWith(prices: const []) : a,
+      ],
+    );
+    for (var seed = 0; seed < 10; seed++) {
+      final s = generateCareer(content: bare, seed: seed);
+      final j = s.characters.firstWhere((c) => c.id == s.journalistId);
+      expect(j.price, const PriceDef(kind: 'none'));
     }
   });
 

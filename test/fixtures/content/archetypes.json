@@ -129,6 +129,11 @@
     "id": "developer_donor",
     "title": "Developer",
     "role": "donor",
+    "tiers": [
+      1,
+      2,
+      3
+    ],
     "agenda": {
       "growth": 3,
       "green": -2
@@ -326,5 +331,444 @@
       "Chaired the housing committee twice."
     ],
     "voiceStyle": "brisk, pragmatic, guarded"
+  },
+  {
+    "id": "green_councillor_t2",
+    "title": "Green Councillor",
+    "role": "councillor",
+    "agenda": {
+      "green": 3,
+      "growth": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "growth"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ],
+    "voiceStyle": "earnest, idealistic, speaks softly",
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "trades_councillor_t2",
+    "title": "Trades Councillor",
+    "role": "councillor",
+    "agenda": {
+      "jobs": 3,
+      "green": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ],
+    "voiceStyle": "blunt, warm, plain words",
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "incorruptible_councillor_t2",
+    "title": "Incorruptible Councillor",
+    "role": "councillor",
+    "agenda": {
+      "fairness": 3
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_park"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": true,
+    "patience": 4,
+    "namePool": [
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ],
+    "voiceStyle": "precise, dry, formal",
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "rural_councillor_t2",
+    "title": "Rural Councillor",
+    "role": "councillor",
+    "agenda": {
+      "nature": 2,
+      "cost": 1
+    },
+    "prices": [
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Jo Lindqvist",
+        "voice": "f"
+      },
+      {
+        "name": "Mara Quinn",
+        "voice": "f"
+      },
+      {
+        "name": "Tomas Reyes",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs a family business in the old quarter.",
+      "Chaired the housing committee twice."
+    ],
+    "voiceStyle": "slow, wry, practical",
+    "tiers": [
+      2
+    ]
+  },
+  {
+    "id": "green_councillor_t3",
+    "title": "Green Councillor",
+    "role": "councillor",
+    "agenda": {
+      "green": 3,
+      "growth": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "growth"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ],
+    "voiceStyle": "earnest, idealistic, speaks softly",
+    "tiers": [
+      3
+    ],
+    "partyId": "party_a"
+  },
+  {
+    "id": "trades_councillor_t3",
+    "title": "Trades Councillor",
+    "role": "councillor",
+    "agenda": {
+      "jobs": 3,
+      "green": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ],
+    "voiceStyle": "blunt, warm, plain words",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "incorruptible_councillor_t3",
+    "title": "Incorruptible Councillor",
+    "role": "councillor",
+    "agenda": {
+      "fairness": 3
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_park"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": true,
+    "patience": 4,
+    "namePool": [
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ],
+    "voiceStyle": "precise, dry, formal",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "rural_councillor_t3",
+    "title": "Rural Councillor",
+    "role": "councillor",
+    "agenda": {
+      "nature": 2,
+      "cost": 1
+    },
+    "prices": [
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Jo Lindqvist",
+        "voice": "f"
+      },
+      {
+        "name": "Mara Quinn",
+        "voice": "f"
+      },
+      {
+        "name": "Tomas Reyes",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs a family business in the old quarter.",
+      "Chaired the housing committee twice."
+    ],
+    "voiceStyle": "slow, wry, practical",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "reporter_t3",
+    "title": "Reporter",
+    "role": "media",
+    "agenda": {
+      "fairness": 2
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 50
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Alex Marlow",
+        "voice": "m"
+      },
+      {
+        "name": "Sam Okoye",
+        "voice": "f"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Long-serving member of the district.",
+      "Newly elected, still learning the corridors."
+    ],
+    "voiceStyle": "neutral, curious, brief",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "council_chief_t3",
+    "title": "Council Chief",
+    "role": "moderator",
+    "agenda": {
+      "fairness": 1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 55
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Jo Lindqvist",
+        "voice": "f"
+      },
+      {
+        "name": "Mara Quinn",
+        "voice": "f"
+      },
+      {
+        "name": "Tomas Reyes",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs a family business in the old quarter.",
+      "Chaired the housing committee twice."
+    ],
+    "voiceStyle": "brisk, pragmatic, guarded",
+    "tiers": [
+      3
+    ]
   }
 ]

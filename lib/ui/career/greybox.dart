@@ -3,9 +3,14 @@ import 'package:flutter/material.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
 import '../../sim/model/world.dart';
+import '../../sim/rules/ending.dart';
+import '../../sim/rules/heat.dart';
 import '../../sim/rules/journalist.dart';
 import '../../sim/rules/lean.dart';
 import '../../sim/rules/money.dart';
+import '../../sim/rules/seats.dart';
+
+export '../../sim/rules/seats.dart' show seatName, seatTitle;
 
 /// Shared greybox helpers: a readable text scale for the existing pixel font,
 /// and the plain-language labels every career screen uses. No final styling.
@@ -131,13 +136,8 @@ String tagsText(Map<String, int> tags) => tags.isEmpty
     ? ''
     : tags.entries.map((e) => '${e.key} ${signed(e.value)}').join(', ');
 
-/// UI thresholds for the fuzzy heat band.
-String heatBand(int heat) {
-  if (heat < 25) return 'cool';
-  if (heat < 50) return 'warm';
-  if (heat < 75) return 'hot';
-  return 'burning';
-}
+/// The fuzzy heat band's name.
+String heatBand(int heat) => heatBandOf(heat).name;
 
 String leanSymbol(LeanStep step) => switch (step) {
   LeanStep.strongNo => '✘✘',
@@ -218,8 +218,18 @@ String deltaText(Map<String, int> deltas, {int? heatAfter}) {
   final iou = deltas['iou'] ?? 0;
   if (iou > 0) parts.add('They hold an IOU');
   if (iou < 0) parts.add('IOU called in');
+  if ((deltas['owed'] ?? 0) > 0) parts.add('They owe you');
+  if ((deltas['allies'] ?? 0) != 0) parts.add('Allies');
+  if ((deltas['betrayed'] ?? 0) > 0) {
+    parts.add('You broke your word to bury it');
+  }
   return parts.isEmpty ? 'No change' : parts.join(' · ');
 }
+
+/// What a probe learns about the journalist: whether money moves them.
+String journalistPriceText(SimCharacter ch) => ch.incorruptible
+    ? "Won't take money to drop a story"
+    : 'Would take money to drop a story';
 
 /// What a character's price is, once probed.
 String priceText(PriceDef p, ContentPack c) => switch (p.kind) {
@@ -238,6 +248,7 @@ String fearText(String fear) => switch (fear) {
   'voters' => 'Fears the voters',
   'donor' => 'Fears their donor',
   'secret' => 'Has a secret to keep',
+  'whip' => 'Fears the party whip',
   _ => 'Fears: $fear',
 };
 
@@ -248,10 +259,53 @@ String sponsorText(String sponsor) => switch (sponsor) {
   _ => sponsor,
 };
 
-String endingTitle(Ending e) => switch (e) {
-  Ending.promoted => 'Promoted: the region awaits',
-  Ending.votedOut => 'Voted out',
-  Ending.disgraced => 'Disgraced',
+/// How the career is remembered (`careerEndingTitle`).
+String endingTitle(EndingTitle t) => switch (t) {
+  EndingTitle.cleanWin => 'A clean win',
+  EndingTitle.fixer => 'The fixer',
+  EndingTitle.saint => 'The saint',
+  EndingTitle.survivor => 'The survivor',
+  EndingTitle.votedOut => 'Voted out',
+  EndingTitle.disgraced => 'Disgraced',
+};
+
+/// What the map shows at [tier]: it zooms out as the career climbs.
+String mapLabel(int tier) => switch (tier) {
+  1 => 'Map: the town of Sustainaville',
+  2 => 'Map: the region',
+  _ => 'Map: the nation',
+};
+
+/// "Regional Assembly, week 3", with " of 5" when [weeks] is given.
+String weekLabel(int tier, int week, {int? weeks}) =>
+    '${seatName(tier)}, week $week${weeks == null ? '' : ' of $weeks'}';
+
+/// Dig odds from here up read as "decent", below as a "long shot".
+/// Presentation only, not balance: the odds themselves are `digChance`.
+const digDecentFrom = 0.34;
+
+/// Dig odds from here up read as "good".
+const digGoodFrom = 0.6;
+
+/// The odds of a dig in words, never as a number.
+String digChanceWords(double chance) => chance < digDecentFrom
+    ? 'long shot'
+    : chance < digGoodFrom
+    ? 'decent'
+    : 'good';
+
+/// A dig spend as the player picks it: "Nothing", "$5k", "$10k".
+String spendLabel(int spend) => spend == 0 ? 'Nothing' : money(spend);
+
+/// The title of party [id], or null.
+String? partyTitle(ContentPack c, String? id) =>
+    id == null ? null : c.parties.where((p) => p.id == id).firstOrNull?.title;
+
+/// "Whipped yes" / "Whipped no" for a whip of +1 / -1; null for none.
+String? whipText(int whip) => switch (whip) {
+  > 0 => 'Whipped yes',
+  < 0 => 'Whipped no',
+  _ => null,
 };
 
 SimCharacter character(CareerState s, String id) =>
@@ -378,5 +432,49 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
     LogKind.electionWon => 'You won the election.',
     LogKind.electionLost => 'You lost the election.',
     LogKind.disgraced => 'The scandals forced you out.',
+    LogKind.dug => 'You dug up dirt on ${who()}.',
+    LogKind.digFailed => 'Your digging on ${who()} turned up nothing.',
+    LogKind.secretLeaked =>
+      e.data['betrayed'] == true
+          ? "You leaked ${who()}'s secret to the press, though you had "
+                'promised to bury it.'
+          : "You leaked ${who()}'s secret to the press.",
+    LogKind.rivalDug => '${who()} has been digging into your past.',
+    LogKind.debateHeld => 'You faced ${who()} in the televised debate.',
+    LogKind.papersDrift =>
+      'The papers ran against you (${e.data['amount']} opinion).',
+    LogKind.drafted => 'You redrafted ${bill()}.',
+    LogKind.defiedWhip => () {
+      final id = e.data['partyId'];
+      final party = id is String
+          ? c.parties.where((p) => p.id == id).firstOrNull?.title
+          : null;
+      return 'You defied the ${party ?? 'party'} whip.';
+    }(),
+    LogKind.rivalDestroyed => '${who()} was finished by the leak.',
+    LogKind.threatened => 'You threatened ${who()} with what you know.',
+    LogKind.secretBuried =>
+      'You offered to keep ${who()}\'s secret quiet; they owe you.',
+    LogKind.dirtFed => () {
+      final id = e.data['targetId'];
+      final target = id is String
+          ? s.characters.where((x) => x.id == id).firstOrNull?.name
+          : null;
+      return 'You gave ${who()} a story about ${target ?? 'someone'}.';
+    }(),
+    LogKind.paidJournalist =>
+      'You paid ${who()} ${amount is int ? money(amount) : 'money'} to drop a story.',
   };
+}
+
+/// A dig's result from its log entry: the secret found, or "Nothing turned
+/// up".
+String digResultText(CareerState s, ContentPack c, LogEntry e) {
+  final ch = s.characters.where((x) => x.id == e.characterId).firstOrNull;
+  final name = ch?.name ?? 'them';
+  final secretId = ch?.secretId;
+  if (e.kind != LogKind.dug || secretId == null) {
+    return 'Nothing turned up on $name.';
+  }
+  return 'On $name: ${c.secret(secretId).text}';
 }

@@ -1,5 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../sim/content/content.dart';
+import '../sim/model/career.dart';
+
 part 'profile.freezed.dart';
 part 'profile.g.dart';
 
@@ -28,8 +31,18 @@ abstract class Profile with _$Profile {
     /// that session plays without the model (and clears it, so the next
     /// launch tries once more).
     @Default(false) bool modelLoadInProgress,
+
+    /// Systems (`introSystems`) whose chief-of-staff intro card the player
+    /// has seen: each card shows once, ever; a reminder line after that.
+    @Default({}) Set<String> seenIntros,
   }) = _Profile;
 
   factory Profile.fromJson(Map<String, dynamic> json) =>
       _$ProfileFromJson(json);
 }
+
+/// The systems of [s]'s tier whose intro card [p] has not seen yet.
+List<String> introsDue(CareerState s, Profile p) => [
+  for (final x in introsUnlocked(s.tier))
+    if (!p.seenIntros.contains(x)) x,
+];

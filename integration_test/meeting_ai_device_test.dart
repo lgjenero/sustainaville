@@ -18,9 +18,18 @@ import 'package:sustainaville/game/ai_status.dart';
 import 'package:sustainaville/game/dialogue_store.dart';
 import 'package:sustainaville/game/meeting_turn.dart';
 import 'package:sustainaville/game/providers.dart';
+import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/main.dart' as app;
+import 'package:sustainaville/sim/engine.dart';
+import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
+import 'package:sustainaville/sim/rules/meeting.dart';
 import 'package:sustainaville/sim/rules/move_labels.dart';
+import 'package:sustainaville/sim/rules/run_generator.dart';
+import 'package:sustainaville/ui/career/greybox.dart';
+
+import '../test/game/tiers.dart';
 
 const _utterances = [
   'What would it take to get your vote?',
@@ -62,7 +71,14 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('typed conversation with the on-device model', (tester) async {
-    await app.main();
+    // In-memory saves: the developer's real career.json is never touched.
+    await app.runGame(
+      overrides: [
+        saveRepositoryProvider.overrideWith(
+          (ref) async => SaveRepository(MemorySaveStore()),
+        ),
+      ],
+    );
     await waitUntil(
       tester,
       () => has('New career'),
@@ -222,6 +238,134 @@ void main() {
 
     final finalState = c.read(careerProvider).requireValue!;
     expect(finalState.phase, isNot(WeekPhase.briefing));
+
+    // Tier-2 and tier-3 states are built with the sim and saved in place of
+    // the career; the screen reloads from the save.
+    final repo = await c.read(saveRepositoryProvider.future);
+    Future<void> loadCareer(CareerState s) async {
+      await repo.clearDialogue();
+      c.invalidate(dialogueProvider);
+      await repo.saveCareer(s);
+      c.invalidate(careerProvider);
+      await waitUntil(
+        tester,
+        () => c.read(careerProvider).value == s,
+        timeout: const Duration(seconds: 20),
+        what: 'the built career to load',
+      );
+      await pumpFor(tester, const Duration(seconds: 1));
+    }
+
+    // A threat typed in a tier-2 meeting, with a secret the player knows.
+    // Not every seed gives a councillor a secret: take the first that does.
+    CareerState tier2 = generateCareer(content: content, seed: 1);
+    SimCharacter? target;
+    for (var seed = 1; seed < 80 && target == null; seed++) {
+      tier2 = reduce(
+        climb(generateCareer(content: content, seed: seed), content),
+        content,
+        const PlayerAction.startWeek(),
+      );
+      target = council(tier2)
+          .skip(1)
+          .where((x) => x.secretId != null)
+          .firstOrNull;
+    }
+    expect(target, isNotNull, reason: 'a tier-2 councillor with a secret');
+    final meeting2 = reduce(
+      tier2.copyWith(
+        knowledge: {
+          ...tier2.knowledge,
+          target!.id: const Knowledge(secretKnown: true),
+        },
+      ),
+      content,
+      PlayerAction.meet(target.id),
+    );
+    await loadCareer(meeting2);
+    await waitUntil(
+      tester,
+      () => field.evaluate().isNotEmpty,
+      timeout: const Duration(seconds: 20),
+      what: 'the tier-2 meeting',
+    );
+    expect(
+      legalMoves(meeting2, content),
+      contains(const Move.threaten()),
+      reason: 'the built meeting offers a threat',
+    );
+    final threatWords = 'Vote with me or I will tell everyone your secret';
+    final tc = c.read(careerProvider).requireValue!;
+    final tIndex = tc.meeting!.transcript.length;
+    tester.widget<TextField>(field).controller!.text = threatWords;
+    await tester.pump();
+    final tSent = Stopwatch()..start();
+    await tester.tap(find.byKey(const ValueKey('meeting-send')));
+    await tester.pump();
+    await waitUntil(
+      tester,
+      () =>
+          field.evaluate().isEmpty ||
+          tester.widget<TextField>(field).enabled != false,
+      timeout: const Duration(minutes: 3),
+      what: 'the reply to the threat',
+    );
+    await pumpFor(tester, const Duration(seconds: 1));
+    final afterThreat = c.read(careerProvider).requireValue!;
+    final tm = afterThreat.meeting ?? afterThreat.lastMeeting!;
+    final moved =
+        tm.ordinal == tc.meeting!.ordinal && tm.transcript.length > tIndex;
+    final suggestions = find.byKey(const ValueKey('suggestion-0'));
+    if (moved) {
+      final ex = tm.transcript[tIndex];
+      print(
+        'AI_THREAT "$threatWords"\n'
+        '  move: ${ex.move} -> ${ex.outcomeKey} '
+        '(${ex.move is MoveThreaten ? 'RESOLVED TO THREATEN' : 'classified as another move'}); '
+        '${tSent.elapsedMilliseconds} ms',
+      );
+    } else {
+      print(
+        'AI_THREAT "$threatWords"\n'
+        '  nothing dispatched; suggestions shown: '
+        '${suggestions.evaluate().isNotEmpty}; ${tSent.elapsedMilliseconds} ms',
+      );
+    }
+    expect(moved || suggestions.evaluate().isNotEmpty, isTrue);
+
+    // A debate answer typed at tier 3.
+    final debateState = inDebate(content);
+    await loadCareer(debateState);
+    final debateField = find.byKey(const ValueKey('debate-text'));
+    await waitUntil(
+      tester,
+      () => debateField.evaluate().isNotEmpty,
+      timeout: const Duration(seconds: 20),
+      what: 'the debate text field',
+    );
+    final answer = 'I will cap bills and put solar panels on every roof';
+    tester.widget<TextField>(debateField).controller!.text = answer;
+    await tester.pump();
+    final dSent = Stopwatch()..start();
+    await tester.tap(find.byKey(const ValueKey('debate-send')));
+    await tester.pump();
+    await waitUntil(
+      tester,
+      () => tester.widget<TextField>(debateField).enabled != false,
+      timeout: const Duration(minutes: 3),
+      what: 'the debate answer to be heard',
+    );
+    await pumpFor(tester, const Duration(seconds: 1));
+    final afterDebate = c.read(careerProvider).requireValue!;
+    final applied = afterDebate.debate!.turns.isNotEmpty;
+    final notice = has("Didn't catch that. Try again, or pick an answer.");
+    print(
+      'AI_DEBATE "$answer"\n'
+      '  move applied: $applied'
+      '${applied ? ' (${afterDebate.debate!.turns.last.move.name})' : ''}; '
+      '"didn\'t catch that" notice: $notice; ${dSent.elapsedMilliseconds} ms',
+    );
+    expect(applied || notice, isTrue);
     // Background music keeps a frame ticker alive; stop it before teardown.
     await FlameAudio.bgm.stop();
     FlameAudio.bgm.dispose();

@@ -20,6 +20,7 @@ import 'package:sustainaville/sim/rules/journalist.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 
 import '../sim/fixture.dart';
+import 'tiers.dart';
 
 /// Streams each answer whole once [release] lets it through (open by
 /// default); records every request and whether its stream was dropped.
@@ -479,5 +480,66 @@ void main() {
     for (final ch in _councillors(s)) {
       expect(store[bioKey(ch.id)], 'Reworded. ${ch.bio}');
     }
+  });
+
+  test('only characters the player can meet are re-voiced; the re-roled '
+      'lose their old bio', () async {
+    final store = MemorySaveStore();
+    final before = atElection(generateCareer(content: pack, seed: 3), pack);
+    await SaveRepository(store).saveCareer(before);
+    final c = _container(store, pack);
+    addTearDown(c.dispose);
+    await c.read(careerProvider.future);
+    await c.read(dialogueProvider.future);
+    c.read(aiStatusProvider.notifier).set(AiStatus.ready);
+    final llm = _FlavourLlm();
+    final runner = _runner(c, llm, pack, TurnGate());
+    addTearDown(runner.stop);
+
+    // Tier 1: the council's bios.
+    await runner.sync();
+    await _settle();
+    expect(llm.requests, hasLength(_councillors(before).length));
+    llm.requests.clear();
+
+    final n = c.read(careerProvider.notifier);
+    await n.dispatch(const PlayerAction.holdElection());
+    await n.dispatch(const PlayerAction.promote());
+    await runner.sync();
+    await _settle();
+
+    final after = c.read(careerProvider).requireValue!;
+    expect(after.tier, 2);
+    final dialogue = c.read(dialogueProvider).requireValue;
+    SimCharacter? was(String id) =>
+        before.characters.where((x) => x.id == id).firstOrNull;
+    final rerolled = [
+      for (final ch in after.characters)
+        if (ch.role == 'donor' && was(ch.id)?.role == 'councillor') ch,
+    ];
+    expect(rerolled, isNotEmpty);
+    // Asked for: only those the player can meet, new to the council or met
+    // from tier 2 (the journalist). The rival's tier-1 bio stands. Donors,
+    // old colleagues among them, are never met, so their bios are never
+    // shown or paid for; the re-roled lose their stale tier-1 bio.
+    final voiced = [
+      for (final ch in after.characters)
+        if ((was(ch.id) == null && ch.role == 'councillor') ||
+            ch.id == after.journalistId)
+          ch,
+    ];
+    expect(llm.requests, hasLength(voiced.length));
+    for (final ch in [
+      ...voiced,
+      after.characters.firstWhere((x) => x.id == after.rivalId),
+    ]) {
+      expect(dialogue[bioKey(ch.id)], 'Reworded. ${ch.bio}', reason: ch.id);
+    }
+    for (final ch in after.characters) {
+      if (ch.role == 'retired' || ch.role == 'chief' || ch.role == 'donor') {
+        expect(dialogue[bioKey(ch.id)], isNull, reason: ch.id);
+      }
+    }
+    expect(after.characters.where((x) => x.role == 'retired'), isNotEmpty);
   });
 }

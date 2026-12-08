@@ -4,9 +4,12 @@ import '../content/content.dart';
 import '../model/career.dart';
 import '../model/move.dart';
 import '../rng.dart';
+import 'dig.dart';
 import 'lean.dart';
 import 'lines.dart';
 import 'money.dart';
+import 'seats.dart';
+import 'vote.dart';
 
 /// A bill never holds more than this many non-rider clauses; riders are
 /// separate attachments and do not count.
@@ -46,6 +49,34 @@ List<String> _addPool(CareerState s, ContentPack c) {
   ];
 }
 
+/// Whether [bill] still satisfies [ch]'s clause price: a cut price needs a
+/// pool clause carrying the tag to be out of the bill, an add price needs
+/// one in it. Other price kinds are not about clauses and read as met.
+/// Meetings latch a price on the event; drafts re-check only what they change.
+bool priceMetByBill(Bill bill, SimCharacter ch, ContentPack c) {
+  final p = ch.price;
+  if (p.kind != 'cutClauseTag' && p.kind != 'addClauseTag') return true;
+  final template = c.bills.where((b) => b.id == bill.templateId);
+  final pool = template.isEmpty ? bill.clauseIds : template.first.clausePool;
+  final tagged = [
+    for (final id in pool)
+      if (!c.clause(id).isRider && (c.clause(id).tags[p.tag] ?? 0) > 0) id,
+  ];
+  return p.kind == 'cutClauseTag'
+      ? tagged.any((id) => !bill.clauseIds.contains(id))
+      : tagged.any(bill.clauseIds.contains);
+}
+
+/// Whether paying the journalist could bury [e]: a live story that is not
+/// the journalist's own (a payment to them, or their refusal of one), so a
+/// payment never just swaps itself for a story like it.
+bool _payable(CareerState s, Evidence e) =>
+    !e.published &&
+    !e.buried &&
+    !(e.characterId == s.journalistId &&
+        (e.kind == LogKind.paidJournalist.name ||
+            e.kind == LogKind.moneyRefused.name));
+
 /// Moves legal in the current meeting. `outOfLine` is always legal, but it is
 /// never a chip: it only comes from the free-speech classifier.
 List<Move> legalMoves(CareerState s, ContentPack c) {
@@ -55,6 +86,51 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
     throw ArgumentError('legalMoves requires a meeting and a current bill');
   }
   final ch = _meetingCharacter(s);
+  // The journalist talks, takes dirt and takes money to kill a story; no
+  // clause, price or campaign-money moves. A probe learns whether money
+  // moves them at all, before you risk offering it.
+  if (ch.id == s.journalistId) {
+    return [
+      const Move.appeal(),
+      const Move.rapport(),
+      const Move.probe(),
+      for (final x in s.characters)
+        if (x.id != s.journalistId && canLeak(s, x)) Move.feedDirt(x.id),
+      if (s.resources.money >= c.tunables.payJournalistCost &&
+          s.evidence.any((e) => _payable(s, e)))
+        const Move.payJournalist(),
+      const Move.leave(),
+      const Move.outOfLine(),
+    ];
+  }
+  final secret = canLeak(s, ch);
+  // A media baron has no vote and no bill: no clause edits, no endorsement.
+  if (ch.role == 'media') {
+    return [
+      const Move.appeal(),
+      const Move.rapport(),
+      const Move.probe(),
+      if (ch.price.kind == 'rider' &&
+          ch.price.riderClauseId != null &&
+          !bill.riderClauseIds.contains(ch.price.riderClauseId) &&
+          s.resources.money >= c.clause(ch.price.riderClauseId!).budgetCost)
+        Move.offerRider(ch.price.riderClauseId!),
+      for (final iou in s.ious)
+        if (!iou.calledIn &&
+            iou.creditorId == 'player' &&
+            iou.debtorId == ch.id)
+          Move.callInFavour(iou.id),
+      const Move.promiseFavour(),
+      for (final size in const ['small', 'large'])
+        if (s.resources.money >= _moneyAmount(c, size)) Move.offerMoney(size),
+      if (secret) const Move.threaten(),
+      if (secret && !(s.knowledge[ch.id]?.secretBuried ?? false))
+        const Move.offerToBury(),
+      const Move.leave(),
+      const Move.outOfLine(),
+    ];
+  }
+  final buried = s.knowledge[ch.id]?.secretBuried ?? false;
   return [
     const Move.appeal(),
     const Move.rapport(),
@@ -75,6 +151,8 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
     for (final size in const ['small', 'large'])
       if (s.resources.money >= _moneyAmount(c, size)) Move.offerMoney(size),
     if (!s.endorsements.contains(ch.id)) const Move.askSupport(),
+    if (secret) const Move.threaten(),
+    if (secret && !buried) const Move.offerToBury(),
     const Move.leave(),
     const Move.outOfLine(),
   ];
@@ -82,7 +160,9 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
 
 bool _isBad(String key) => const {
   'appeal_bad',
+  'journalist_refuses',
   'money_refused',
+  'threaten_backfires',
   'probe_refused',
   'support_refused',
 }.contains(key);
@@ -109,7 +189,9 @@ bool _isBad(String key) => const {
   final rng = SimRng(s.rngState);
   final meeting = s.meeting!;
   final ch = _meetingCharacter(s);
-  final leanBefore = computeLean(s, c, ch.id);
+  // Only those who vote have a lean to move.
+  final voter = isVoter(s, ch);
+  final leanBefore = voter ? computeLean(s, c, ch.id) : 0;
 
   var bill = s.currentBill!;
   var trust = ch.trust;
@@ -121,26 +203,74 @@ bool _isBad(String key) => const {
   var know = s.knowledge[ch.id] ?? const Knowledge();
   var probedOnce = meeting.probedOnce;
   final log = <LogEntry>[];
-  final slots = <String, String>{'name': ch.name};
+  final slots = <String, String>{'name': ch.name, 'title': seatTitle(s.tier)};
   var ious0 = 0;
+  var owed0 = 0;
+  var betrayed0 = 0;
+  String? dirtTargetId;
   String key;
 
-  void shift(int by) => bill = bill.copyWith(
-    leanShift: {...bill.leanShift, ch.id: (bill.leanShift[ch.id] ?? 0) + by},
+  // Leaning on someone moves them, if they vote, and their faction allies
+  // who vote a little.
+  var allies = 0;
+  void shift(int by) {
+    if (voter) {
+      bill = bill.copyWith(
+        leanShift: {
+          ...bill.leanShift,
+          ch.id: (bill.leanShift[ch.id] ?? 0) + by,
+        },
+      );
+    }
+    final fid = ch.factionId;
+    if (fid == null) return;
+    final share = (by * t.allyShare).round();
+    if (share == 0) return;
+    final shifts = {...bill.leanShift};
+    for (final x in s.characters) {
+      if (x.id != ch.id && isVoter(s, x) && x.factionId == fid) {
+        shifts[x.id] = (shifts[x.id] ?? 0) + share;
+        allies += share;
+      }
+    }
+    bill = bill.copyWith(leanShift: shifts);
+  }
+
+  void met() {
+    // A baron has no vote: meeting their price earns trust, once a bill.
+    if (ch.role == 'media' && !bill.priceMetFor.contains(ch.id)) {
+      trust += t.mediaPriceTrust;
+    }
+    bill = bill.copyWith(priceMetFor: {...bill.priceMetFor, ch.id});
+  }
+
+  void addEvidence(LogKind kind, int severity, {bool leaked = false}) =>
+      evidence = [
+        ...evidence,
+        Evidence(
+          id: 'ev${evidence.length}',
+          kind: kind.name,
+          characterId: ch.id,
+          severity: severity,
+          week: s.week,
+          tier: s.tier,
+          leaked: leaked,
+        ),
+      ];
+  LogEntry entry(LogKind kind) => LogEntry(
+    kind: kind,
+    week: s.week,
+    tier: s.tier,
+    characterId: ch.id,
+    billId: bill.id,
   );
-  void met() => bill = bill.copyWith(priceMetFor: {...bill.priceMetFor, ch.id});
-  void addEvidence(LogKind kind, int severity) => evidence = [
-    ...evidence,
-    Evidence(
-      id: 'ev${evidence.length}',
-      kind: kind.name,
-      characterId: ch.id,
-      severity: severity,
-      week: s.week,
-    ),
-  ];
-  LogEntry entry(LogKind kind) =>
-      LogEntry(kind: kind, week: s.week, characterId: ch.id, billId: bill.id);
+  // An incorruptible character turns down [amount] and remembers it.
+  void refuseMoney(int amount) {
+    trust += t.incorruptibleRefusalTrust;
+    heat += t.heatIncorruptibleRefusal;
+    addEvidence(LogKind.moneyRefused, 3);
+    log.add(entry(LogKind.moneyRefused).copyWith(data: {'amount': amount}));
+  }
 
   switch (m) {
     case MoveAppeal():
@@ -243,10 +373,7 @@ bool _isBad(String key) => const {
       final large = size == 'large';
       if (ch.incorruptible) {
         key = 'money_refused';
-        trust += t.incorruptibleRefusalTrust;
-        heat += t.heatIncorruptibleRefusal;
-        addEvidence(LogKind.moneyRefused, 3);
-        log.add(entry(LogKind.moneyRefused).copyWith(data: {'amount': amount}));
+        refuseMoney(amount);
       } else {
         key = 'money_accepted';
         money = (money - amount).clamp(0, 1 << 30);
@@ -271,6 +398,65 @@ bool _isBad(String key) => const {
       key = 'leave';
     case MoveOutOfLine():
       key = 'out_of_line';
+    case MoveThreaten():
+      // They may leak the threat back: no shift, and the evidence is
+      // already out of the room.
+      final leakedBack = rng.chance(t.threatLeakChance);
+      key = leakedBack ? 'threaten_backfires' : 'threaten_works';
+      if (!leakedBack) shift(t.threatLean);
+      trust += t.threatTrust;
+      heat += t.heatMoneyLarge;
+      addEvidence(LogKind.threatened, t.threatSeverity, leaked: leakedBack);
+      log.add(entry(LogKind.threatened));
+    case MoveOfferToBury():
+      key = 'bury_accepted';
+      trust += t.buryTrust;
+      ious = [
+        ...ious,
+        Iou(id: 'iou${ious.length}', creditorId: 'player', debtorId: ch.id),
+      ];
+      owed0 = 1;
+      know = know.copyWith(secretBuried: true);
+      log.add(entry(LogKind.secretBuried));
+    case MoveFeedDirt(:final targetId):
+      key = 'dirt_taken';
+      trust += t.dirtJournalistTrust;
+      dirtTargetId = targetId;
+      if (betraysBury(s, targetId)) betrayed0 = 1;
+      log.add(entry(LogKind.dirtFed).copyWith(data: {'targetId': targetId}));
+    case MovePayJournalist():
+      final amount = t.payJournalistCost;
+      slots['amount'] = formatMoney(amount);
+      if (ch.incorruptible) {
+        key = 'journalist_refuses';
+        refuseMoney(amount);
+      } else {
+        key = 'journalist_paid';
+        money -= amount;
+        // The worst live story the payment can bury; ties go to the
+        // oldest (tier, then week).
+        Evidence? worst;
+        for (final e in evidence) {
+          if (!_payable(s, e)) continue;
+          if (worst == null ||
+              e.severity > worst.severity ||
+              (e.severity == worst.severity &&
+                  (e.tier < worst.tier ||
+                      (e.tier == worst.tier && e.week < worst.week)))) {
+            worst = e;
+          }
+        }
+        evidence = [
+          for (final e in evidence)
+            e.id == worst?.id ? e.copyWith(buried: true) : e,
+        ];
+        heat += t.heatMoneyLarge;
+        addEvidence(LogKind.paidJournalist, t.payJournalistSeverity);
+        log.add(
+          entry(LogKind.paidJournalist)
+              .copyWith(data: {'amount': amount, 'evidenceId': ?worst?.id}),
+        );
+      }
   }
 
   trust = trust.clamp(-100, 100);
@@ -297,13 +483,24 @@ bool _isBad(String key) => const {
     knowledge: {...s.knowledge, ch.id: know},
     log: [...s.log, ...log],
   );
+  // The dirt is published before this meeting's log entry, as a leak.
+  if (dirtTargetId != null) {
+    final published = publishSecret(next.copyWith(log: s.log), c, dirtTargetId);
+    next = published.copyWith(log: [...published.log, ...log]);
+  }
 
+  // `iou` +1: the player now owes them; −1: they repaid the player.
+  // `owed` +1: they now owe the player.
+  // `betrayed` 1: fed dirt broke the player's promise to bury it.
   final deltas = <String, int>{
-    'lean': computeLean(next, c, ch.id) - leanBefore,
+    'lean': voter ? computeLean(next, c, ch.id) - leanBefore : 0,
     'trust': trust - ch.trust,
     'heat': heat - s.resources.heat,
     'money': money - s.resources.money,
     'iou': ious0,
+    'owed': owed0,
+    'allies': allies,
+    'betrayed': betrayed0,
   }..removeWhere((_, v) => v == 0);
 
   final exchange = Exchange(

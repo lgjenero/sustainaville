@@ -6,6 +6,7 @@ import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/actions.dart';
+import '../../sim/rules/lean.dart' show whipFor;
 import 'bill_sheet.dart';
 import 'greybox.dart';
 import 'hub_view.dart';
@@ -42,8 +43,21 @@ class VoteView extends StatelessWidget {
           Text(sponsorText(bill.sponsor)),
           if (demand != null)
             _DemandWarning(state: s, content: content, iou: demand),
+          if (whipFor(s, s.playerId) case final whip when whip != 0)
+            Card(
+              margin: const EdgeInsets.symmetric(vertical: 8),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  'Your party (${partyTitle(content, s.playerPartyId)}) '
+                  'whips ${whip > 0 ? 'yes' : 'no'}. Voting '
+                  '${whip > 0 ? 'no' : 'yes'} defies the whip: the party '
+                  'cools on you and may withdraw its endorsement.',
+                ),
+              ),
+            ),
           Section(
-            title: 'Where the council stands',
+            title: 'Where the chamber stands',
             children: [VoteBoard(state: s, content: content)],
           ),
           Wrap(

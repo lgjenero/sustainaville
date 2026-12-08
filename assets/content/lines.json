@@ -157,14 +157,156 @@
     "scandal_headline": [
       "COURIER EXCLUSIVE: {name} AND THE ENVELOPE",
       "WHO PAID FOR {name}'S VOTE?",
-      "TOWN HALL CASH ROW: {name} 'CANNOT RECALL' {amount} PAYMENT",
+      "CASH ROW: {name} 'CANNOT RECALL' {amount} PAYMENT",
       "{name} FACES CALLS TO QUIT OVER BACKROOM DEAL"
     ],
     "event_news": [
       "WEND VALLEY COURIER: Breaking news from across the valley.",
-      "FRONT PAGE: The town wakes up to the news.",
-      "THIS WEEK IN SUSTAINAVILLE: All eyes on the town hall.",
-      "LOCAL NEWS: Council under pressure as the story spreads."
+      "FRONT PAGE: The chamber wakes up to the news.",
+      "THIS WEEK IN SUSTAINAVILLE: All eyes on the chamber.",
+      "LOCAL NEWS: Members under pressure as the story spreads."
+    ],
+    "threaten_works": [
+      "You wouldn't dare. No, I can see that you would. Fine, you have my vote.",
+      "That's low, {title}. Very low. All right, I'll back the bill.",
+      "I'll remember this long after the vote. But you win, this time.",
+      "{name} goes pale. 'Keep your voice down. I'll vote your way.'"
+    ],
+    "threaten_backfires": [
+      "Go on, then. And I'll make sure the papers hear how you asked.",
+      "Is that a threat? I'll be sure to tell people you made it.",
+      "You think you're the only one who can talk? We'll see who talks first.",
+      "{name} stands up. 'Say that again, louder, so the whole hall can hear.'"
+    ],
+    "bury_accepted": [
+      "You'd keep that quiet? Then I owe you one. I won't forget it.",
+      "That's decent of you. Not many would. Consider me in your debt.",
+      "Let's never speak of it again. And yes, I know what that's worth.",
+      "{name} lets out a long breath. 'Thank you. I'll pay you back.'"
+    ],
+    "dirt_taken": [
+      "Now that is a story. I'll have it on the front page by Friday.",
+      "Where did you get this? Never mind. Don't tell me. I'll run it.",
+      "My editor is going to love you. Well, love this, anyway.",
+      "{name} is already writing. 'Off the record, you never gave me this.'"
+    ],
+    "journalist_paid": [
+      "What story? I can't think what you mean.",
+      "{amount} buys a lot of silence. For now, anyway.",
+      "Some stories just don't make the paper. This is one of them.",
+      "{name} folds the envelope away. 'We never had this talk.'"
+    ],
+    "journalist_refuses": [
+      "You're trying to buy the press? Now that's a story.",
+      "{amount} to bury it? I'll put that in the piece as well.",
+      "Put your money away. I don't sell the front page.",
+      "{name} reaches for a notebook. 'Say that again, slowly.'"
+    ],
+    "debate_question": [
+      "Our next question comes from the hall. {question}",
+      "Let's move on. {question}",
+      "This one came in from a voter. {question}",
+      "{name} looks down at the cards. '{question}'"
+    ],
+    "debate_rival_attack": [
+      "All that time in that chair, and what changed? Ask the people in this room.",
+      "My opponent talks a great deal. I'd rather talk about what they actually did.",
+      "{name} turns to face you. 'You made promises last time too. How did those go?'",
+      "Let's be honest about my opponent's record. Judge it on what changed, not on what was promised."
+    ],
+    "debate_rival_reply": [
+      "That's a cheap shot, and everyone here knows it.",
+      "{name} shakes their head. 'I won't sink to that. Let's talk about the real problems.'",
+      "If that's the best you have, I think we're done here.",
+      "Funny you should bring that up, given your own record."
+    ],
+    "debate_attack_good": [
+      "Quiet, please. The hall seems to have liked that one.",
+      "{name} waits for the noise to die down. 'Strong words. The audience is with you on that.'",
+      "That landed. Let's give your opponent a moment to answer.",
+      "Order, please. I think the room heard that loud and clear."
+    ],
+    "debate_attack_bad": [
+      "Hm. The hall did not like that one.",
+      "{name} raises a hand. 'Let's keep this about the issues, please.'",
+      "A few boos there. I'd move on if I were you.",
+      "That fell flat, I'm afraid. Let's move on."
+    ],
+    "debate_defendRecord_good": [
+      "Your record speaks for itself, and the room seems to agree.",
+      "{name} nods. 'The numbers back you up there, I'll give you that.'",
+      "Steady applause. People remember what you got done.",
+      "That's a strong answer. Your opponent will find it hard to argue with."
+    ],
+    "debate_defendRecord_bad": [
+      "Not much reaction to that one. The room seems unconvinced.",
+      "{name} checks the clock. 'A quiet response from the hall. Let's move on.'",
+      "Quiet in the hall. That record did not win many hearts.",
+      "The audience doesn't seem sold on that record, I'm afraid."
+    ],
+    "debate_promise_good": [
+      "That's what people came here to hear. Big applause.",
+      "{name} smiles. 'Bold. The hall seems to like the sound of it.'",
+      "A promise on the thing people care about most. The room is with you.",
+      "Loud cheers there. Now you just have to keep it."
+    ],
+    "debate_promise_bad": [
+      "A promise, sure, but not on what people are worried about tonight.",
+      "{name} frowns. 'Nice words. I'm not sure that is what the room asked about.'",
+      "Polite clapping, at best. People wanted something else.",
+      "The hall shrugs. Promises are cheap at election time."
+    ],
+    "debate_evade_good": [
+      "Smooth. Not an answer, but nobody seems to mind.",
+      "{name} lets it go. 'Fair enough. We'll come back to that.'",
+      "A safe answer. The room moves on.",
+      "Careful words there. Nothing gained, nothing lost."
+    ],
+    "debate_evade_bad": [
+      "People want answers tonight, and that was not one.",
+      "{name} leans forward. 'With a scandal hanging over you, that won't do.'",
+      "Groans in the hall. Dodging the question won't help you now.",
+      "That sounded like someone with something to hide."
+    ],
+    "debate_appeal_good": [
+      "You've fought for that before, and the room remembers.",
+      "{name} nods. 'Your votes on that are on the record. People noticed.'",
+      "Warm applause. That sounded like someone who means it.",
+      "The hall is with you. You've backed that with real laws."
+    ],
+    "debate_appeal_bad": [
+      "Strong feelings, but nothing on the record to back them up.",
+      "{name} raises an eyebrow. 'You never passed anything on that, did you?'",
+      "Nice speech. The room seems to know it's only a speech.",
+      "Not much clapping. People want to see it in the laws first."
+    ],
+    "intro_dig": [
+      "You can dig on people now. The more you spend, the better your odds of finding what they'd rather hide.",
+      "Dig: look for what someone would rather keep quiet."
+    ],
+    "intro_journalist": [
+      "The press will see you now. Hand them a story, or pay to make one go away. They remember both.",
+      "The journalist takes meetings: trade a story, or pay one off."
+    ],
+    "intro_draft": [
+      "This term you can write your own bill. Pick the clauses and see where the votes land before you commit.",
+      "Draft: rewrite your own bill before the vote."
+    ],
+    "intro_factions": [
+      "Some members answer to a lobby. Win one over, or fall out with their backers, and the rest of the bloc hears about it.",
+      "Lobby blocs move together. Lean on one and the others notice."
+    ],
+    "intro_whip": [
+      "Your party whips the big votes here. Go against the whip and they remember it at the election.",
+      "Watch the whip. Defy it and the party cools on you."
+    ],
+    "intro_media": [
+      "Media owners run the papers at this level. Keep them friendly and the coverage follows. Cross them and it turns.",
+      "The media owners take meetings. Friendly papers open up the TV campaigns."
+    ],
+    "intro_debate": [
+      "Before the election you face your rival on stage. Every answer moves the audience, so choose your ground.",
+      "The debate comes before the vote. Each answer moves the room."
     ]
   },
   "archetypeOverrides": {
@@ -210,7 +352,7 @@
         "That would survive cross-examination. Proceed."
       ],
       "appeal_bad": [
-        "Assertion is not evidence, councillor.",
+        "Assertion is not evidence, {title}.",
         "I've heard better arguments from defendants who'd already confessed."
       ],
       "money_refused": [
@@ -298,6 +440,24 @@
       "money_refused": [
         "Did you just try to pay off the press? That's tomorrow's front page sorted.",
         "{amount}? I'll quote you on that."
+      ],
+      "probe_price": [
+        "What would it take? The truth, on the record. Nothing else is for sale.",
+        "I don't do deals. Give me facts and I'll print them. That's the lot."
+      ]
+    },
+    "town_columnist": {
+      "probe_price": [
+        "What would it take? The column pays badly, put it that way.",
+        "Everyone has a price, and the Courier doesn't pay me enough to forget mine."
+      ],
+      "rapport_good": [
+        "Go on then, I'll have the cake. Anything you say may end up in Town Talk.",
+        "You're better company than the planning committee. Low bar, mind."
+      ],
+      "journalist_paid": [
+        "Lovely. Consider it spiked. I was short this month anyway.",
+        "{amount}? For that, I've forgotten it already."
       ]
     },
     "climate_youth": {
@@ -316,6 +476,132 @@
       "support_refused": [
         "Endorse you? My audience would eat me alive.",
         "I can't be seen with you until you've done something worth posting."
+      ]
+    },
+    "union_convenor": {
+      "appeal_good": [
+        "Now that's a pitch I can take to the branch meeting.",
+        "Jobs written in from the start. Keep going."
+      ],
+      "appeal_bad": [
+        "My members have heard 'transition' before. It meant the dole queue.",
+        "Say that to a fitter with twenty years in and a mortgage."
+      ],
+      "rider_accepted": [
+        "{clause}. That's the kind of paper my members can read.",
+        "Put {clause} on it and the branch will back you."
+      ],
+      "money_accepted": [
+        "{amount} for the political fund. It'll be minuted, quietly.",
+        "The members thank you for the {amount}. So do I."
+      ]
+    },
+    "transit_chair": {
+      "appeal_good": [
+        "Yes! I can see the ribbon on that one already.",
+        "That's a network, not a timetable. I love it."
+      ],
+      "add_pleased": [
+        "{clause}. Now we're building something they'll name a station after.",
+        "Add {clause} and I'll have the drawings by Friday."
+      ],
+      "rider_accepted": [
+        "{clause}. The drivers will be grateful, and so will my timetable.",
+        "No strike this winter, then. {clause} is cheap at the price."
+      ],
+      "probe_price": [
+        "More routes, more trains, more budget. I'm not subtle.",
+        "Keep my drivers happy and I'll keep your bill moving."
+      ]
+    },
+    "ngo_independent": {
+      "appeal_good": [
+        "That's exactly what the peat report recommends. Go on.",
+        "Finally, someone who's read the science."
+      ],
+      "appeal_bad": [
+        "The Foundation won't back anyone who votes for that.",
+        "That's greenwash, and you know it."
+      ],
+      "money_accepted": [
+        "{amount}? For the campaign, of course. The moors need champions.",
+        "I'll declare the {amount}. Eventually."
+      ],
+      "probe_fear": [
+        "The Foundation pays for my office. I'd rather they didn't stop.",
+        "Let's just say I answer to a board, not only to voters."
+      ]
+    },
+    "whip_loyalist": {
+      "appeal_good": [
+        "If the leadership agrees, then so do I. I think they will.",
+        "That's very close to the party line. I can work with that."
+      ],
+      "probe_fear": [
+        "I don't cross the whips. Nobody who wants a career does.",
+        "Ask the whips' office how I'm voting. I'll do what they say."
+      ],
+      "rider_accepted": [
+        "{clause}? The leadership will be pleased, and so am I.",
+        "Carrow keeps its furnaces, and I keep my seat. Done."
+      ],
+      "leave": [
+        "I'll let the whips' office know we spoke.",
+        "Good chat. I'll see which way the party goes."
+      ]
+    },
+    "carbon_tax_hawk": {
+      "appeal_good": [
+        "Finally, someone who understands a price signal.",
+        "That's what the models say too. Good."
+      ],
+      "add_pleased": [
+        "{clause}. Now the numbers start to add up.",
+        "Put {clause} in and I'll vote for it with both hands."
+      ],
+      "cut_neutral": [
+        "Cut what you like, but don't cut the carbon price.",
+        "That one I can live without. Keep the levy."
+      ],
+      "probe_price": [
+        "Show me a carbon price that bites, and you have my vote.",
+        "Make it cost more to pollute. That's all I ask."
+      ]
+    },
+    "celebrity_mp": {
+      "appeal_good": [
+        "Oh, that would play beautifully. People would love it.",
+        "That's a great story. I can see the clip already."
+      ],
+      "appeal_bad": [
+        "Nobody's going to share that, are they?",
+        "My followers would hate it. Sorry."
+      ],
+      "support_given": [
+        "Fine, I'll post about you. Smile for the photo.",
+        "You've got my endorsement. And my followers, for what they're worth."
+      ],
+      "money_accepted": [
+        "{amount}? My agent will be thrilled.",
+        "Call it an appearance fee. Everybody else does."
+      ]
+    },
+    "press_baron": {
+      "appeal_good": [
+        "My readers might even like that. I'll have a word with the editor.",
+        "Interesting. It could make a front page, if you're lucky."
+      ],
+      "probe_price": [
+        "Newspapers are expensive to run. Help me with the bills and I'll help you with the headlines.",
+        "Everyone wants a good front page. Few people ask what it costs."
+      ],
+      "rider_accepted": [
+        "{clause}. My editors will remember who looked after them.",
+        "Very kind. You'll find the coverage warmer from Monday."
+      ],
+      "money_accepted": [
+        "{amount}? For the advertising budget, naturally.",
+        "Most generous. I never interfere with my editors, of course."
       ]
     }
   }

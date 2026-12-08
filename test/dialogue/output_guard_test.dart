@@ -175,8 +175,21 @@ void main() {
       'Madam Councillor, no.',
       'Sir, I disagree.',
       'Thank you, Mr. Councillor.',
+      'Thank you, Mr Assembly Member.',
+      'Mrs. Committee Member',
+      'Well, Ms  Committee   Member, no.',
     ]) {
       expect(_ok(text), isFalse, reason: text);
+    }
+  });
+
+  test('lines naming the Assembly or Committee are still allowed', () {
+    for (final text in [
+      'The assembly will not like it.',
+      'Take it to the committee, assembly member.',
+      'The committee member for the coast agrees.',
+    ]) {
+      expect(_ok(text), isTrue, reason: text);
     }
   });
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
+import '../../sim/rules/ending.dart';
 import 'greybox.dart';
 
 /// Log kinds that count as deals: the trades and risks the player took.
@@ -15,6 +16,12 @@ const _deals = {
   LogKind.moneyRefused,
   LogKind.donorStrings,
   LogKind.dirtyDonation,
+  LogKind.secretLeaked,
+  LogKind.threatened,
+  LogKind.secretBuried,
+  LogKind.dirtFed,
+  LogKind.paidJournalist,
+  LogKind.defiedWhip,
 };
 
 /// Career recap: the ending, the score, the deals that mattered and the
@@ -39,6 +46,14 @@ class EndingView extends StatelessWidget {
       for (final e in s.log)
         if (e.kind == LogKind.scandalPublished) e,
     ];
+    final title = careerEndingTitle(s, c);
+    // Each tier's score: those won and left, then the one the career ended
+    // at.
+    final scores = [
+      for (final (i, x) in s.tierScores.indexed) (tier: i + 1, score: x),
+      if (s.finalScore case final last? when s.tierScores.length < s.tier)
+        (tier: s.tier, score: last),
+    ];
     final codex = [
       for (final id in s.codexUnlocked)
         if (c.codex.any((x) => x.id == id)) c.codexEntry(id),
@@ -49,17 +64,26 @@ class EndingView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            ending == null ? 'Career over' : endingTitle(ending),
+            title == null ? 'Career over' : endingTitle(title),
             style: tt.headlineMedium,
           ),
           Text(switch (ending) {
-            Ending.promoted =>
-              'The town re-elected you. The region is next (coming later).',
-            Ending.votedOut => 'The town chose someone else this time.',
+            Ending.promoted => 'The town re-elected you.',
+            Ending.votedOut =>
+              'The voters chose someone else at the ${seatName(s.tier)}.',
             Ending.disgraced =>
-              'The stories added up and you had to step down.',
+              'The stories added up and you had to step down from the '
+                  '${seatName(s.tier)}.',
+            Ending.completed => 'The country re-elected you. Career complete.',
             null => '',
           }),
+          Section(
+            title: 'World fixed: ${(s.finalScore ?? 0).round()}%',
+            children: [
+              for (final x in scores)
+                Text('${seatName(x.tier)}: ${x.score.round()}% fixed'),
+            ],
+          ),
           if (stories.isNotEmpty)
             Section(
               title: ending == Ending.disgraced
@@ -71,12 +95,12 @@ class EndingView extends StatelessWidget {
                     entry: e,
                     state: s,
                     content: c,
-                    prefix: 'Week ${e.week}: ',
+                    prefix: '${weekLabel(e.tier, e.week)}: ',
                   ),
               ],
             ),
           Section(
-            title: 'World fixed: ${(s.finalScore ?? 0).round()}%',
+            title: 'Bills',
             children: [
               Text(
                 '${s.passedBills.length} bill(s) passed, '
@@ -90,7 +114,7 @@ class EndingView extends StatelessWidget {
             children: [
               if (deals.isEmpty) const Text('You played it straight.'),
               for (final e in deals)
-                Text('Week ${e.week}: ${logText(e, s, c)}'),
+                Text('${weekLabel(e.tier, e.week)}: ${logText(e, s, c)}'),
             ],
           ),
           Section(

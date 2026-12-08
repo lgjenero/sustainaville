@@ -2,9 +2,14 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/content/content.dart';
+import 'package:sustainaville/sim/content/tunables.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
+import 'package:sustainaville/sim/engine.dart';
+import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/journalist.dart';
+import 'package:sustainaville/sim/rules/seats.dart';
 
 import 'fixture.dart';
 import 'lean_helpers.dart';
@@ -88,6 +93,23 @@ void main() {
     expect(early.ending, isNull);
   });
 
+  test('the disgrace threshold rises by disgraceSeverityPerTier a tier', () {
+    final t = always.tunables;
+    final pack = always.copyWith(
+      tunables: t.copyWith(disgraceSeverity: 4, disgraceSeverityPerTier: 2),
+    );
+    expect(pack.tunables.disgraceAt(1), 4);
+    expect(pack.tunables.disgraceAt(2), 6);
+    expect(pack.tunables.disgraceAt(3), 8);
+    // Two sev-2 stories (4 in all): the end at tier 1, survivable at tier 2.
+    for (final (tier, ended) in [(1, true), (2, false)]) {
+      final s = state(evidence: [ev('a', 2), ev('b', 2)]).copyWith(tier: tier);
+      final n = journalistRoll(journalistRoll(s, pack), pack);
+      expect(n.playerScandals, hasLength(2), reason: 'tier $tier');
+      expect(n.ending == Ending.disgraced, ended, reason: 'tier $tier');
+    }
+  });
+
   test('resources stay in range under stacked scandals', () {
     var s = state(
       heat: 100,
@@ -99,6 +121,161 @@ void main() {
       expect(s.resources.heat, inInclusiveRange(0, 100));
     }
     expect(s.scandals, hasLength(5));
+  });
+
+  group('full journalist', () {
+    // p = journalistBase exactly (no heat term), so trust and tier terms show.
+    final flat = base.copyWith(
+      tunables: base.tunables.copyWith(
+        journalistBase: 0.3,
+        journalistPerHeat: 0,
+        journalistMax: 1,
+        journalistHeatFloor: 0,
+        journalistTierBase: const [0.0, 0.0, 0.0],
+      ),
+    );
+
+    int hits(CareerState s, ContentPack pack, {int n = 300}) {
+      var count = 0;
+      for (var i = 0; i < n; i++) {
+        final r = journalistRoll(s.copyWith(rngState: i * 7919 + 1), pack);
+        if (r.scandals.isNotEmpty) count++;
+      }
+      return count;
+    }
+
+    CareerState withTrust(CareerState s, int trust) =>
+        editChar(s, s.journalistId, (c) => c.copyWith(trust: trust));
+
+    test('tier-1 chance is exactly the M1 formula', () {
+      // M1: p = clamp(journalistBase + heat x journalistPerHeat, 0, max),
+      // heat after the week's decay, nothing below the heat floor; no tier
+      // base, no trust term, no leaked bonus or floor bypass.
+      final t = base.tunables;
+      expect(t.journalistTierBase[0], 0.0);
+      expect(t.journalistBase + 60 * t.journalistPerHeat, lessThan(1));
+      for (final heat in [10, 30, 45, 70, 100]) {
+        final after = (heat - t.heatDecayPerWeek).clamp(0, 100);
+        final p = after < t.journalistHeatFloor
+            ? 0.0
+            : (t.journalistBase + after * t.journalistPerHeat).clamp(
+                0.0,
+                t.journalistMax,
+              );
+        for (final trust in [-100, 0, 100]) {
+          for (final leaked in [false, true]) {
+            final s = withTrust(
+              state(
+                heat: heat,
+                evidence: [
+                  ev('a', 1).copyWith(leaked: leaked),
+                  ev('b', 3),
+                ],
+              ),
+              trust,
+            );
+            expect(s.tier, 1);
+            for (var seed = 0; seed < 200; seed++) {
+              final x = s.copyWith(rngState: seed * 7919 + 1);
+              final expected = p > 0 && SimRng(x.rngState).nextDouble() < p;
+              final n = journalistRoll(x, base);
+              final why = 'heat $heat trust $trust leaked $leaked seed $seed';
+              expect(n.scandals.isNotEmpty, expected, reason: why);
+              if (expected) {
+                // The most severe story, leaked or not.
+                expect(n.scandals.single.evidenceId, 'b', reason: why);
+              }
+            }
+          }
+        }
+      }
+    });
+
+    test('tier 1 ignores the journalist trust term', () {
+      final s = state(evidence: [ev('a', 2)]);
+      expect(s.tier, 1);
+      for (final trust in [100, -100]) {
+        expect(hits(withTrust(s, trust), flat), hits(withTrust(s, 0), flat));
+      }
+      expect(hits(withTrust(s, 100), flat), greaterThan(0));
+    });
+
+    test('trust with the journalist lowers the chance', () {
+      final s = state(evidence: [ev('a', 2)]).copyWith(tier: 2);
+      final none = hits(withTrust(s, 0), flat);
+      final trusting = hits(withTrust(s, 100), flat);
+      final hostile = hits(withTrust(s, -100), flat);
+      expect(trusting, 0); // 0.3 - 0.4 clamps to 0
+      expect(none, greaterThan(0));
+      expect(hostile, greaterThan(none));
+    });
+
+    test('leaked evidence ignores the heat floor and adds a bonus', () {
+      final floor = sure.copyWith(
+        tunables: sure.tunables.copyWith(journalistHeatFloor: 20),
+      );
+      final quiet = state(heat: 10).copyWith(tier: 2);
+      final plain = journalistRoll(
+        quiet.copyWith(evidence: [ev('a', 2)]),
+        floor,
+      );
+      expect(plain.scandals, isEmpty);
+      final leaked = journalistRoll(
+        quiet.copyWith(
+          evidence: [ev('a', 3), ev('b', 1).copyWith(leaked: true)],
+        ),
+        floor,
+      );
+      expect(leaked.scandals.single.evidenceId, 'b');
+      // The bonus lifts a 0.3 chance.
+      final bonus = flat.copyWith(
+        tunables: flat.tunables.copyWith(leakedChanceBonus: 0.4),
+      );
+      final s = state(evidence: [ev('a', 2).copyWith(leaked: true)])
+          .copyWith(tier: 2);
+      expect(hits(s, bonus), greaterThan(hits(s, flat)));
+    });
+
+    test('old-tier evidence can surface at tier 3', () {
+      final s = state(evidence: [ev('old', 2).copyWith(tier: 1)])
+          .copyWith(tier: 3);
+      final n = journalistRoll(s, sure);
+      expect(n.scandals.single.evidenceId, 'old');
+      expect(n.scandals.single.tier, 3);
+    });
+
+    group('rival digging', () {
+      final dig = base.copyWith(
+        tunables: base.tunables.copyWith(rivalDigChance: 1),
+      );
+      CareerState at(int tier, {bool destroyed = false}) =>
+          state(evidence: [ev('a', 1), ev('b', 2).copyWith(buried: true)])
+              .copyWith(tier: tier, rivalDestroyed: destroyed);
+
+      test('the rival digs only from tier 2 and not once destroyed', () {
+        expect(rivalDigRoll(at(1), dig).evidence.any((e) => e.leaked), isFalse);
+        expect(
+          rivalDigRoll(
+            at(2, destroyed: true),
+            dig,
+          ).evidence.any((e) => e.leaked),
+          isFalse,
+        );
+        final n = rivalDigRoll(at(2), dig);
+        expect(n.evidence.where((e) => e.leaked).map((e) => e.id), ['a']);
+        expect(n.log.last.kind, LogKind.rivalDug);
+        expect(n.log.last.characterId, n.rivalId);
+        expect(n.resources.publicOpinion, at(2).resources.publicOpinion);
+        // Nothing left to find the second time.
+        expect(rivalDigRoll(n, dig).log.length, n.log.length);
+      });
+
+      test('the dig runs from the week end', () {
+        var s = at(2).copyWith(phase: WeekPhase.recap);
+        s = reduce(s, dig, const PlayerAction.nextWeek());
+        expect(s.evidence.firstWhere((e) => e.id == 'a').leaked, isTrue);
+      });
+    });
   });
 
   group('scandal headline', () {
@@ -151,21 +328,15 @@ void main() {
       );
     });
 
+    test('fills {title} with the seat title of the tier', () {
+      final pack = withHeadlines(['{title} {name} IN ROW']);
+      final (s, e, _) = published(pack);
+      expect(scandalHeadline(s, pack, e), startsWith('${seatTitle(s.tier)} '));
+    });
+
     test('every shipped headline renders with no empty slot', () {
       final shipped = parseContent({
-        for (final f in const [
-          'archetypes',
-          'clauses',
-          'bills',
-          'events',
-          'donors',
-          'campaigns',
-          'codex',
-          'lines',
-          'tunables',
-          'world',
-          'voices',
-        ])
+        for (final f in contentFileNames)
           '$f.json': File('assets/content/$f.json').readAsStringSync(),
       }).lines.lines['scandal_headline']!;
       expect(shipped, isNotEmpty);

@@ -1,15 +1,20 @@
 import 'dart:math' as math;
 
 import 'content/content.dart';
+import 'content/tunables.dart';
 import 'engine.dart';
 import 'model/action.dart';
 import 'model/career.dart';
 import 'model/move.dart';
 import 'model/world.dart';
 import 'rng.dart';
+import 'rules/actions.dart' show hasFriendlyBaron;
+import 'rules/debate.dart';
+import 'rules/dig.dart';
+import 'rules/draft.dart';
+import 'rules/heat.dart';
 import 'rules/lean.dart';
 import 'rules/meeting.dart';
-import 'rules/run_generator.dart';
 
 /// A scripted player for balance sweeps. [choose] returns one of
 /// `legalActions(s, c)`; every random choice goes through [rng].
@@ -20,12 +25,27 @@ abstract class Bot {
 /// Picks uniformly among the legal actions.
 class RandomBot implements Bot {
   @override
-  PlayerAction choose(CareerState s, ContentPack c, SimRng rng) =>
-      rng.pick(legalActions(s, c));
+  PlayerAction choose(CareerState s, ContentPack c, SimRng rng) {
+    final action = rng.pick(legalActions(s, c));
+    if (action is! Draft || action.clauseIds.isNotEmpty) return action;
+    // The empty draft is only a sentinel: build a real one.
+    final pool = draftable(s, c);
+    final bill = s.currentBill!;
+    final t = c.bill(bill.templateId);
+    for (var i = 0; i < 20; i++) {
+      final n = t.minClauses + rng.nextInt(t.maxClauses - t.minClauses + 1);
+      final ids = rng.sample(pool, n < pool.length ? n : pool.length);
+      if (validDraft(s, c, ids)) return PlayerAction.draft(ids);
+    }
+    return const PlayerAction.toVote();
+  }
 }
 
-/// Never pays, rides or promises: probes, appeals, edits clauses to meet
-/// prices, goes public and takes only clean donations.
+/// Never bribes, rides, promises, threatens or pays the journalist: probes,
+/// appeals, edits and drafts clauses to meet prices, goes public and takes
+/// only clean donations. Digs only on the rival, whose real scandal it
+/// leaks. Votes its conscience against the whip and debates on its record,
+/// its appeal and its promises.
 class CleanBot extends _SkilledBot {
   /// [goPublic]: false never runs a campaign (to check that talking alone
   /// can still win).
@@ -36,21 +56,50 @@ class CleanBot extends _SkilledBot {
 
   @override
   bool dirtyNow(CareerState s, ContentPack c) => false;
+
+  @override
+  bool get cleanDebate => true;
 }
 
 /// Buys the cheapest undecided voters with money, riders and favours, and
-/// takes dirty donations.
+/// takes dirty donations. From tier 2 it digs every week, threatens, pays
+/// the journalist to kill a leaked story and follows the whip; it takes
+/// dirty money only while its heat band is cool.
 class DirtyBot extends _SkilledBot {
   @override
   bool dirtyNow(CareerState s, ContentPack c) => true;
+
+  @override
+  bool get hardball => true;
+
+  @override
+  bool followsWhip(CareerState s, ContentPack c) => true;
 }
 
 /// Plays clean, except when the player's bill is exactly one vote short.
+/// Follows the whip only when defying it would cost the party's
+/// endorsement.
 class OpportunistBot extends _SkilledBot {
   @override
   bool dirtyNow(CareerState s, ContentPack c) =>
       _wantsPass(s) && _secureYes(s, c).length == _yesNeeded - 1;
+
+  @override
+  bool followsWhip(CareerState s, ContentPack c) =>
+      s.partyEndorsed &&
+      s.partyLoyalty + c.tunables.defyWhipLoyalty <
+          c.tunables.partyEndorseLoyaltyMin;
 }
+
+/// Whether more heat is affordable: always at tier 1; from tier 2, only
+/// while the heat band the player sees is cool.
+///
+/// The tier-1 exemption is live, not dead: it keeps the tier-1 bots the M1
+/// bots, whose balance bands (spec §6, M1) were tuned with a dirty bot that
+/// never watches its heat. Without it the tier-1 sweep moves (2,000 careers:
+/// dirty disgraced 15.3% -> 14.3%, promoted 75.0% -> 75.4%).
+bool _coolEnough(CareerState s) =>
+    s.tier == 1 || heatBandOf(s.resources.heat) == HeatBand.cool;
 
 /// Councillor yes votes a bill needs on top of the player's own.
 const _yesNeeded = 2;
@@ -150,8 +199,42 @@ int _belief(
         .length;
     lean += t.crisisClauseBonus * n;
   }
+  // The whip is public; how hard it pulls is known once the fear is.
+  final whip = whipFor(s, ch.id);
+  if (whip != 0) {
+    final feared = _know(s, ch.id).fearKnown && ch.fear == 'whip';
+    lean += (feared ? t.whipLean : t.whipLean ~/ 2) * whip;
+  }
   return lean;
 }
+
+/// Whether the player knows [ch]'s secret and it is still unpublished.
+bool _hasDirtOn(CareerState s, SimCharacter ch) => canLeak(s, ch);
+
+/// Uncalled favours [ch] owes the player.
+bool _owesPlayer(CareerState s, SimCharacter ch) => s.ious.any(
+  (i) => !i.calledIn && i.creditorId == 'player' && i.debtorId == ch.id,
+);
+
+/// Whether the player has dug this week.
+bool _dugThisWeek(CareerState s) => s.log.any(
+  (e) =>
+      (e.kind == LogKind.dug || e.kind == LogKind.digFailed) &&
+      e.tier == s.tier &&
+      e.week == s.week,
+);
+
+SimCharacter _character(CareerState s, String id) =>
+    s.characters.firstWhere((x) => x.id == id);
+
+/// The player's live story the rival has leaked to the press: the
+/// journalist's first pick.
+bool _leakedStory(CareerState s) =>
+    s.evidence.any((e) => e.leaked && !e.published && !e.buried);
+
+/// Sustainability value of a whole bill.
+double _billGreen(ContentPack c, Bill b) =>
+    _allClauses(b).fold<double>(0, (a, id) => a + _green(c, id));
 
 /// Councillors the player can count on to vote yes.
 List<SimCharacter> _secureYes(CareerState s, ContentPack c) => [
@@ -199,6 +282,17 @@ abstract class _SkilledBot implements Bot {
   /// Whether spare actions may go to campaigns.
   bool get goPublic => true;
 
+  /// Debates only on its record, its appeal and its promises.
+  bool get cleanDebate => false;
+
+  /// Tier 2+: digs every week, pays the journalist to kill a leaked story,
+  /// trades the rival's dirt to the journalist and buries secrets for
+  /// favours.
+  bool get hardball => false;
+
+  /// Votes with the party whip when it disagrees with the bot's own call.
+  bool followsWhip(CareerState s, ContentPack c) => false;
+
   @override
   PlayerAction choose(CareerState s, ContentPack c, SimRng rng) {
     final legal = legalActions(s, c);
@@ -208,13 +302,43 @@ abstract class _SkilledBot implements Bot {
       case WeekPhase.meeting:
         return PlayerAction.move(_move(s, c, legalMoves(s, c)));
       case WeekPhase.vote:
-        return PlayerAction.castVote(_wantsPass(s));
+        return PlayerAction.castVote(_vote(s, c));
+      case WeekPhase.debate:
+        return PlayerAction.debate(_debateMove(s, c));
       case WeekPhase.briefing:
       case WeekPhase.recap:
       case WeekPhase.election:
+      case WeekPhase.promotion:
       case WeekPhase.ended:
         return legal.first;
     }
+  }
+
+  bool _vote(CareerState s, ContentPack c) {
+    final want = _wantsPass(s);
+    final whip = whipFor(s, s.playerId);
+    if (whip != 0 && (whip > 0) != want && followsWhip(s, c)) return whip > 0;
+    return want;
+  }
+
+  /// The answer that moves the audience most, as the player can work out
+  /// from the public record.
+  DebateMove _debateMove(CareerState s, ContentPack c) {
+    final d = s.debate!;
+    final q = c.debate.firstWhere((x) => x.id == d.questionIds[d.index]);
+    final moves = cleanDebate
+        ? const [DebateMove.defendRecord, DebateMove.appeal, DebateMove.promise]
+        : DebateMove.values;
+    var best = moves.first;
+    var bestDelta = debateDelta(s, c, q, best);
+    for (final m in moves.skip(1)) {
+      final delta = debateDelta(s, c, q, m);
+      if (delta > bestDelta) {
+        best = m;
+        bestDelta = delta;
+      }
+    }
+    return best;
   }
 
   // ---- actions phase ----
@@ -223,14 +347,118 @@ abstract class _SkilledBot implements Bot {
     if (s.actionsLeft == 0) return const PlayerAction.toVote();
     final dirty = dirtyNow(s, c);
     if (dirty) {
-      final donation = _donation(s, c, legal, dirtyOk: true);
+      final donation = _donation(s, c, legal, dirtyOk: _coolEnough(s));
       if (donation != null && s.resources.money < c.tunables.moneyLarge) {
         return donation;
       }
     }
+    if (s.tier >= 2) {
+      final early = _tierTwoAction(s, c, legal);
+      if (early != null) return early;
+    }
     final target = _wantsPass(s) ? _passTarget(s, c, dirty) : _killTarget(s, c);
     if (target != null) return PlayerAction.meet(target.id);
     return _campaign(s, c, legal, dirty) ?? const PlayerAction.toVote();
+  }
+
+  /// Tier 2+ moves that come before courting votes: kill a leaked story,
+  /// expose the rival, redraft the bill, dig.
+  PlayerAction? _tierTwoAction(
+    CareerState s,
+    ContentPack c,
+    List<PlayerAction> legal,
+  ) {
+    final t = c.tunables;
+    PlayerAction? ifLegal(PlayerAction a) => legal.contains(a) ? a : null;
+    final journalist = _character(s, s.journalistId);
+    final meetJournalist = _metThisWeek(s, journalist.id)
+        ? null
+        : ifLegal(PlayerAction.meet(journalist.id));
+    if (hardball &&
+        _leakedStory(s) &&
+        s.resources.money >= t.payJournalistCost &&
+        !_refusedMoney(s).contains(journalist.id) &&
+        meetJournalist != null) {
+      return meetJournalist;
+    }
+    final rival = _character(s, s.rivalId);
+    if (!s.rivalDestroyed && _hasDirtOn(s, rival)) {
+      // The hardliner trades it for the journalist's goodwill.
+      if (hardball && meetJournalist != null) return meetJournalist;
+      final leakIt = ifLegal(PlayerAction.leak(rival.id));
+      if (leakIt != null) return leakIt;
+    }
+    final redraft = _draft(s, c);
+    if (redraft != null) return redraft;
+    if (hardball && !_dugThisWeek(s)) {
+      final target = _digTarget(s, c, swingVoters: true);
+      if (target != null) {
+        final spend = [
+          for (final x in t.digSpends)
+            if (x <= s.resources.money ~/ 4) x,
+        ].fold<int>(0, math.max);
+        final a = ifLegal(PlayerAction.dig(target.id, spend));
+        if (a != null) return a;
+      }
+    }
+    return null;
+  }
+
+  /// Who to dig on, from what the player can see: the rival first, then
+  /// (with [swingVoters]) the councillors not yet counted as yes, closest
+  /// to yes first. Gives up on anyone after two empty digs.
+  SimCharacter? _digTarget(
+    CareerState s,
+    ContentPack c, {
+    required bool swingVoters,
+  }) {
+    int misses(String id) => s.log
+        .where((e) => e.kind == LogKind.digFailed && e.characterId == id)
+        .length;
+    bool open(SimCharacter ch) =>
+        ch.role != 'retired' &&
+        !_know(s, ch.id).secretKnown &&
+        !s.leakedCharacterIds.contains(ch.id) &&
+        misses(ch.id) < 2;
+    final rival = _character(s, s.rivalId);
+    if (!s.rivalDestroyed && open(rival)) return rival;
+    if (!swingVoters) return null;
+    final swing = [
+      for (final v in _voters(s))
+        if (v.id != s.rivalId &&
+            open(v) &&
+            _belief(s, c, v) < c.tunables.leanStep)
+          v,
+    ]..sort((a, b) => _belief(s, c, b).compareTo(_belief(s, c, a)));
+    return swing.firstOrNull;
+  }
+
+  /// A redraft of the player's own bill, as the week's first action, when
+  /// it is predicted to win more votes, or as many and greener.
+  PlayerAction? _draft(CareerState s, ContentPack c) {
+    if (!canDraft(s, c) || s.actionsLeft < c.tunables.actionsPerWeek) {
+      return null;
+    }
+    final bill = s.currentBill!;
+    final template = c.bill(bill.templateId);
+    final pool = draftable(s, c);
+    var bestYes = _predictedYes(s, c, bill);
+    var bestGreen = _billGreen(c, bill);
+    List<String>? best;
+    for (var n = template.minClauses; n <= template.maxClauses; n++) {
+      for (final ids in _combinations(pool, n)) {
+        if (!validDraft(s, c, ids)) continue;
+        final hypo = bill.copyWith(clauseIds: ids);
+        final yes = _predictedYes(s, c, hypo);
+        final green = _billGreen(c, hypo);
+        if (yes > bestYes || (yes == bestYes && green > bestGreen + 1e-9)) {
+          best = ids;
+          bestYes = yes;
+          bestGreen = green;
+        }
+      }
+    }
+    return best == null ? null : PlayerAction.draft(best);
   }
 
   /// The best voter to meet to get the bill over the line, or null if it is
@@ -253,6 +481,8 @@ abstract class _SkilledBot implements Bot {
       }
       if (_appealNet(s, c, v) > 0) potential += t.appealGood;
       if (dirty) potential += t.favourPromisedLean;
+      if (_owesPlayer(s, v)) potential += t.favourCalledLean;
+      if (dirty && _hasDirtOn(s, v)) potential += t.threatLean;
       final score = belief + potential;
       if (potential > 0 && score > bestScore) {
         best = v;
@@ -358,7 +588,22 @@ abstract class _SkilledBot implements Bot {
     final ready = _cultivate(s, c, maxMeetings: 1);
     if (ready != null) return PlayerAction.meet(ready.id);
     if (best != null && gain(best) >= 2) return PlayerAction.goPublic(best.id);
-    final donation = _donation(s, c, legal, dirtyOk: dirty);
+    if (s.tier >= 2 && !_dugThisWeek(s)) {
+      final rival = _digTarget(s, c, swingVoters: false);
+      final dig = rival == null ? null : PlayerAction.dig(rival.id, 0);
+      if (dig != null && legal.contains(dig)) return dig;
+    }
+    // Tier 3: win a media baron over, for the campaign boost and TV.
+    if (goPublic && !hasFriendlyBaron(s, c)) {
+      SimCharacter? baron;
+      for (final x in s.characters) {
+        if (x.role != 'media' || _metThisWeek(s, x.id)) continue;
+        if (baron == null || x.trust > baron.trust) baron = x;
+      }
+      final meet = baron == null ? null : PlayerAction.meet(baron.id);
+      if (meet != null && legal.contains(meet)) return meet;
+    }
+    final donation = _donation(s, c, legal, dirtyOk: dirty && _coolEnough(s));
     if (donation != null) return donation;
     final friend = _cultivate(s, c, maxMeetings: _actionsLeftInTerm(s, c));
     if (friend != null) return PlayerAction.meet(friend.id);
@@ -370,7 +615,7 @@ abstract class _SkilledBot implements Bot {
 
   int _actionsLeftInTerm(CareerState s, ContentPack c) =>
       s.actionsLeft +
-      (c.tunables.weeksTier1 - s.week) * c.tunables.actionsPerWeek;
+      (c.tunables.weeksFor(s.tier) - s.week) * c.tunables.actionsPerWeek;
 
   /// The unendorsed voter with the most trust who can be brought to an
   /// endorsement within [maxMeetings] rapport meetings, or null.
@@ -398,6 +643,8 @@ abstract class _SkilledBot implements Bot {
     final m = s.meeting!;
     final ch = s.characters.firstWhere((x) => x.id == m.characterId);
     Move? pick(Move mv) => legal.contains(mv) ? mv : null;
+    if (ch.id == s.journalistId) return _journalistMove(s, c, m, legal);
+    if (ch.role == 'media') return _baronMove(s, c, m, ch, legal);
     if (!_wantsPass(s)) {
       return _gutMove(s, c, legal) ?? _befriend(m, ch, c, legal);
     }
@@ -433,6 +680,8 @@ abstract class _SkilledBot implements Bot {
         return mv;
       }
       if (dirty) {
+        final threat = pick(const Move.threaten());
+        if (threat != null && !m.movesUsed.contains('threaten')) return threat;
         if (!m.movesUsed.contains('promiseFavour')) {
           return const Move.promiseFavour();
         }
@@ -443,7 +692,63 @@ abstract class _SkilledBot implements Bot {
         }
       }
     }
+    // Already a yes: keep their secret quiet for a favour later.
+    if (hardball) {
+      final bury = pick(const Move.offerToBury());
+      if (bury != null) return bury;
+    }
     return _befriend(m, ch, c, legal);
+  }
+
+  /// The journalist: kill the leaked story (the hardliner), hand over the
+  /// rival's dirt, then rapport.
+  Move _journalistMove(
+    CareerState s,
+    ContentPack c,
+    MeetingState m,
+    List<Move> legal,
+  ) {
+    if (hardball &&
+        _leakedStory(s) &&
+        !m.movesUsed.contains('payJournalist') &&
+        legal.contains(const Move.payJournalist())) {
+      return const Move.payJournalist();
+    }
+    final dirt = Move.feedDirt(s.rivalId);
+    if (legal.contains(dirt)) return dirt;
+    if (!m.movesUsed.contains('rapport')) return const Move.rapport();
+    return const Move.leave();
+  }
+
+  /// A media baron: learn their price, meet it if dirty and affordable,
+  /// then rapport.
+  Move _baronMove(
+    CareerState s,
+    ContentPack c,
+    MeetingState m,
+    SimCharacter ch,
+    List<Move> legal,
+  ) {
+    if (!_know(s, ch.id).priceKnown && !m.probedOnce) return const Move.probe();
+    final p = _knownPrice(s, ch);
+    if (p != null &&
+        dirtyNow(s, c) &&
+        !s.currentBill!.priceMetFor.contains(ch.id)) {
+      if (p.kind == 'rider' && p.riderClauseId != null) {
+        final r = Move.offerRider(p.riderClauseId!);
+        if (legal.contains(r)) return r;
+      }
+      if (p.kind == 'money' && !_refusedMoney(s).contains(ch.id)) {
+        for (final size in const ['small', 'large']) {
+          final r = Move.offerMoney(size);
+          if (legal.contains(r) && (p.amount ?? 1 << 30) <= _amount(c, size)) {
+            return r;
+          }
+        }
+      }
+    }
+    if (!m.movesUsed.contains('rapport')) return const Move.rapport();
+    return const Move.leave();
   }
 
   /// Rapport, then ask for an endorsement once trust allows, then leave.
@@ -534,78 +839,15 @@ abstract class _SkilledBot implements Bot {
   }
 }
 
-/// Outcome of [runSweep] for one bot.
-class SweepReport {
-  SweepReport(this.endings, this.scores, this.actions);
-
-  final Map<Ending, int> endings;
-  final List<double> scores;
-
-  /// Action-spending choices made (meet, fundraise, goPublic) by kind.
-  final Map<String, int> actions;
-
-  /// Share of the action-spending choices that were goPublic.
-  double get goPublicShare {
-    final total = actions.values.fold<int>(0, (a, b) => a + b);
-    return total == 0 ? 0 : (actions['goPublic'] ?? 0) / total;
+/// Every [n]-element subset of [pool], in pool order.
+Iterable<List<String>> _combinations(List<String> pool, int n) sync* {
+  if (n == 0) {
+    yield const [];
+    return;
   }
-
-  int get careers => scores.length;
-  double rate(Ending e) => careers == 0 ? 0 : (endings[e] ?? 0) / careers;
-  double get promotionRate => rate(Ending.promoted);
-  double get disgraceRate => rate(Ending.disgraced);
-  double get meanScore =>
-      careers == 0 ? 0 : scores.reduce((a, b) => a + b) / careers;
-  double get medianScore {
-    if (careers == 0) return 0;
-    final sorted = [...scores]..sort();
-    final mid = careers ~/ 2;
-    return careers.isOdd ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-  }
-
-  String toTable(String name) {
-    String pct(double x) => '${(x * 100).toStringAsFixed(1)}%';
-    return [
-      '$name ($careers careers)',
-      '  promoted  ${pct(promotionRate)}',
-      '  votedOut  ${pct(rate(Ending.votedOut))}',
-      '  disgraced ${pct(disgraceRate)}',
-      '  finalScore mean ${meanScore.toStringAsFixed(1)}'
-          ' median ${medianScore.toStringAsFixed(1)}',
-      '  goPublic  ${pct(goPublicShare)} of actions',
-    ].join('\n');
-  }
-}
-
-/// Plays [careers] tier-1 careers (seeds `seedBase` onward) with a fresh bot
-/// from [bot] each, and tallies endings and final scores.
-SweepReport runSweep(
-  ContentPack c,
-  Bot Function() bot,
-  int careers,
-  int seedBase,
-) {
-  final endings = <Ending, int>{};
-  final scores = <double>[];
-  final actions = <String, int>{};
-  for (var i = 0; i < careers; i++) {
-    final seed = seedBase + i;
-    var s = generateCareer(content: c, seed: seed);
-    final b = bot();
-    final rng = SimRng(seed ^ 0x5DEECE66D);
-    while (s.phase != WeekPhase.ended) {
-      final a = b.choose(s, c, rng);
-      final kind = switch (a) {
-        Meet() => 'meet',
-        Fundraise() => 'fundraise',
-        GoPublic() => 'goPublic',
-        _ => null,
-      };
-      if (kind != null) actions[kind] = (actions[kind] ?? 0) + 1;
-      s = reduce(s, c, a);
+  for (var i = 0; i + n <= pool.length; i++) {
+    for (final rest in _combinations(pool.sublist(i + 1), n - 1)) {
+      yield [pool[i], ...rest];
     }
-    endings[s.ending!] = (endings[s.ending!] ?? 0) + 1;
-    scores.add(s.finalScore ?? 0);
   }
-  return SweepReport(endings, scores, actions);
 }

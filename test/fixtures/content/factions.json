@@ -1,0 +1,13 @@
+[
+  {
+    "id": "builders",
+    "title": "Builders bloc",
+    "agenda": {
+      "growth": 2
+    },
+    "donorIds": [
+      "developer_clean_t2",
+      "developer_clean_t3"
+    ]
+  }
+]

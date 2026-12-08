@@ -79,3 +79,27 @@ MoveOutOfLine _$MoveOutOfLineFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$MoveOutOfLineToJson(MoveOutOfLine instance) =>
     <String, dynamic>{'type': instance.$type};
+
+MoveThreaten _$MoveThreatenFromJson(Map<String, dynamic> json) =>
+    MoveThreaten($type: json['type'] as String?);
+
+Map<String, dynamic> _$MoveThreatenToJson(MoveThreaten instance) =>
+    <String, dynamic>{'type': instance.$type};
+
+MoveOfferToBury _$MoveOfferToBuryFromJson(Map<String, dynamic> json) =>
+    MoveOfferToBury($type: json['type'] as String?);
+
+Map<String, dynamic> _$MoveOfferToBuryToJson(MoveOfferToBury instance) =>
+    <String, dynamic>{'type': instance.$type};
+
+MoveFeedDirt _$MoveFeedDirtFromJson(Map<String, dynamic> json) =>
+    MoveFeedDirt(json['targetId'] as String, $type: json['type'] as String?);
+
+Map<String, dynamic> _$MoveFeedDirtToJson(MoveFeedDirt instance) =>
+    <String, dynamic>{'targetId': instance.targetId, 'type': instance.$type};
+
+MovePayJournalist _$MovePayJournalistFromJson(Map<String, dynamic> json) =>
+    MovePayJournalist($type: json['type'] as String?);
+
+Map<String, dynamic> _$MovePayJournalistToJson(MovePayJournalist instance) =>
+    <String, dynamic>{'type': instance.$type};

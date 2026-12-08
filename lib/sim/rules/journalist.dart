@@ -1,28 +1,49 @@
 import '../content/content.dart';
+import '../content/tunables.dart';
 import '../model/career.dart';
 import '../rng.dart';
 import 'lines.dart';
 import 'money.dart';
+import 'seats.dart';
 
 /// Week-end heat decay and the journalist's chance to publish evidence.
 CareerState journalistRoll(CareerState s, ContentPack c) {
   final t = c.tunables;
   final heat = (s.resources.heat - t.heatDecayPerWeek).clamp(0, 100);
   var out = s.copyWith(resources: s.resources.copyWith(heat: heat));
-  if (heat < t.journalistHeatFloor) return out;
+  // Tier 1 keeps the exact M1 path: the journalist cannot be met there, so
+  // their trust and leaked evidence play no part.
+  final full = out.tier >= 2;
+  final belowFloor = heat < t.journalistHeatFloor;
 
+  // Leaked evidence is the journalist's first pick and ignores the heat
+  // floor; otherwise the most severe unpublished, unburied evidence of any
+  // tier.
   Evidence? target;
   for (final e in out.evidence) {
-    if (!e.published && (target == null || e.severity > target.severity)) {
+    if (e.published || e.buried || (belowFloor && !(full && e.leaked))) {
+      continue;
+    }
+    if (target == null ||
+        (full && e.leaked && !target.leaked) ||
+        ((!full || e.leaked == target.leaked) &&
+            e.severity > target.severity)) {
       target = e;
     }
   }
   if (target == null) return out;
 
-  final p = (t.journalistBase + heat * t.journalistPerHeat).clamp(
-    0.0,
-    t.journalistMax,
-  );
+  final journalist = out.characters
+      .where((x) => x.id == out.journalistId)
+      .firstOrNull;
+  final trust = full ? journalist?.trust ?? 0 : 0;
+  final p =
+      (t.journalistBase +
+              t.journalistTierBase[out.tier - 1] +
+              heat * t.journalistPerHeat -
+              trust * t.journalistTrustFactor +
+              (full && target.leaked ? t.leakedChanceBonus : 0.0))
+          .clamp(0.0, t.journalistMax);
   final rng = SimRng(out.rngState);
   final hit = rng.chance(p);
   out = out.copyWith(rngState: rng.state);
@@ -30,10 +51,17 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
 
   final scandals = [
     ...out.scandals,
-    Scandal(evidenceId: target.id, severity: target.severity, week: out.week),
+    Scandal(
+      evidenceId: target.id,
+      severity: target.severity,
+      week: out.week,
+      tier: out.tier,
+    ),
   ];
-  final total = scandals.fold<int>(0, (a, x) => a + x.severity);
-  final disgraced = total >= t.disgraceSeverity;
+  final total = scandals
+      .where((x) => x.subjectId == null)
+      .fold<int>(0, (a, x) => a + x.severity);
+  final disgraced = total >= t.disgraceAt(out.tier);
   return out.copyWith(
     evidence: [
       for (final e in out.evidence)
@@ -65,10 +93,12 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
       LogEntry(
         kind: LogKind.scandalPublished,
         week: out.week,
+        tier: out.tier,
         characterId: target.characterId,
         data: {'evidenceId': target.id, 'severity': target.severity},
       ),
-      if (disgraced) LogEntry(kind: LogKind.disgraced, week: out.week),
+      if (disgraced)
+        LogEntry(kind: LogKind.disgraced, week: out.week, tier: out.tier),
     ],
   );
 }
@@ -79,12 +109,13 @@ Evidence? scandalEvidence(CareerState s, LogEntry e) {
   return s.evidence.where((x) => x.id == id).firstOrNull;
 }
 
-/// The log entry of the deal that left evidence [ev]: same kind, week and
-/// character.
+/// The log entry of the deal that left evidence [ev]: same kind, tier, week
+/// and character.
 LogEntry? scandalDealEntry(CareerState s, Evidence ev) => s.log
     .where(
       (x) =>
           x.kind.name == ev.kind &&
+          x.tier == ev.tier &&
           x.week == ev.week &&
           x.characterId == ev.characterId,
     )
@@ -132,9 +163,45 @@ String scandalHeadline(CareerState s, ContentPack c, LogEntry e) {
     'scandal_headline',
     {
       'name': player.name.toUpperCase(),
+      'title': seatTitle(s.tier),
       'amount': amount == null ? 'A' : formatMoney(amount),
       if (clause != null) 'clause': clause.title.toUpperCase(),
     },
     SimRng(s.seed ^ (0x5CA4D1 + index)),
+  );
+}
+
+/// The rival digs into your past: from tier 2, while the rival stands, with
+/// chance `rivalDigChance` per unpublished, unburied, unleaked evidence item
+/// (at most 3 count), one of them is marked leaked. Its opinion cost lands
+/// only when the journalist publishes it.
+CareerState rivalDigRoll(CareerState s, ContentPack c) {
+  if (s.tier < 2 || s.rivalDestroyed || s.phase == WeekPhase.ended) return s;
+  final t = c.tunables;
+  final pool = [
+    for (final e in s.evidence)
+      if (!e.published && !e.buried && !e.leaked) e,
+  ];
+  if (pool.isEmpty) return s;
+  final rng = SimRng(s.rngState);
+  final hit = rng.chance(t.rivalDigChance * pool.length.clamp(0, 3));
+  final found = hit ? pool[rng.nextInt(pool.length)] : null;
+  final out = s.copyWith(rngState: rng.state);
+  if (found == null) return out;
+  return out.copyWith(
+    evidence: [
+      for (final e in out.evidence)
+        e.id == found.id ? e.copyWith(leaked: true) : e,
+    ],
+    log: [
+      ...out.log,
+      LogEntry(
+        kind: LogKind.rivalDug,
+        week: out.week,
+        tier: out.tier,
+        characterId: out.rivalId,
+        data: {'evidenceId': found.id},
+      ),
+    ],
   );
 }

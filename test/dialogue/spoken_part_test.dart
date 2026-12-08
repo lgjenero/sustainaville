@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/dialogue/spoken_part.dart';
+import 'package:sustainaville/sim/content/content.dart';
 
 void main() {
   const name = 'Dennis Pyle';
@@ -66,6 +67,22 @@ void main() {
         );
       } else {
         expect(spoken, isNotNull, reason: raw);
+      }
+    }
+  });
+
+  test('every debate line says something aloud', () {
+    final bank =
+        jsonDecode(File('assets/content/lines.json').readAsStringSync()) as Map;
+    final lines = bank['lines'] as Map;
+    for (final k in debateKeys) {
+      for (final raw in (lines[k] as List).cast<String>()) {
+        final line = raw
+            .replaceAll('{name}', name)
+            .replaceAll('{question}', 'What about the river?');
+        final spoken = spokenPart(line, name);
+        expect(spoken, isNotNull, reason: '$k: $raw');
+        expect(spoken, isNot(startsWith(name)), reason: '$k: $raw');
       }
     }
   });

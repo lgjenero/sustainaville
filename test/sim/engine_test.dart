@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/sim/content/content_loader.dart';
+import 'package:sustainaville/sim/content/tunables.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
@@ -131,6 +134,76 @@ void main() {
     });
   });
 
+  test(
+    'every tier draws events, bills, donors and campaigns from its pool',
+    () {
+      final shipped = parseContent({
+        for (final f in contentFileNames)
+          '$f.json': File('assets/content/$f.json').readAsStringSync(),
+      });
+      for (final (name, c) in [('fixture', pack), ('shipped', shipped)]) {
+        final drawnTiers = <int>{};
+        for (var seed = 1; seed <= 40; seed++) {
+          var s = generateCareer(content: c, seed: seed);
+          final why = '$name seed $seed';
+          while (true) {
+            final tier = s.tier;
+            final events = {for (final e in c.eventsFor(tier)) e.id};
+            final bills = {for (final b in c.billsFor(tier)) b.id};
+            final donors = {for (final d in c.donorsFor(tier)) d.id};
+            final campaigns = {for (final x in c.campaignsFor(tier)) x.id};
+            for (var week = 1; week <= c.tunables.weeksFor(tier); week++) {
+              s = reduce(
+                s.copyWith(resources: s.resources.copyWith(money: 1000)),
+                c,
+                const PlayerAction.startWeek(),
+              );
+              final at = '$why tier $tier week $week';
+              if (s.currentEventId != null) {
+                expect(events, contains(s.currentEventId), reason: at);
+              }
+              expect(bills, contains(s.currentBill!.templateId), reason: at);
+              final legal = legalActions(s, c);
+              for (final a in legal.whereType<Fundraise>()) {
+                expect(donors, contains(a.donorId), reason: at);
+              }
+              for (final a in legal.whereType<GoPublic>()) {
+                expect(campaigns, contains(a.campaignId), reason: at);
+              }
+              expect(legal.whereType<GoPublic>(), isNotEmpty, reason: at);
+              // Take the first donor's money, so the serving donor is real.
+              final fund = legal.whereType<Fundraise>().firstOrNull;
+              if (fund != null) s = reduce(s, c, fund);
+              s = reduce(s, c, const PlayerAction.toVote());
+              s = reduce(s, c, const PlayerAction.castVote(true));
+              if (s.phase == WeekPhase.ended) break;
+              if (week == c.tunables.weeksFor(tier)) break;
+              s = reduce(s, c, const PlayerAction.nextWeek());
+            }
+            drawnTiers.add(tier);
+            expect(
+              s.seenEventIds.toSet(),
+              hasLength(s.seenEventIds.length),
+              reason: '$why: an event repeated',
+            );
+            if (tier == 3 || s.phase == WeekPhase.ended) break;
+            // Win the election and climb.
+            s = reduce(
+              s.copyWith(
+                phase: WeekPhase.election,
+                resources: s.resources.copyWith(publicOpinion: 100),
+              ),
+              c,
+              const PlayerAction.holdElection(),
+            );
+            s = reduce(s, c, const PlayerAction.promote());
+          }
+        }
+        expect(drawnTiers, {1, 2, 3}, reason: name);
+      }
+    },
+  );
+
   test('illegal action throws', () {
     final s = career(1);
     expect(
@@ -234,7 +307,11 @@ void main() {
         return actions;
       }
       expect(legal, isNotEmpty, reason: 'seed $seed step $i ${s.phase}');
-      final a = rng.pick(legal);
+      // The empty draft only says drafting is possible; it is never played.
+      final a = rng.pick([
+        for (final x in legal)
+          if (!(x is Draft && x.clauseIds.isEmpty)) x,
+      ]);
       actions.add(a);
       s = reduce(s, pack, a);
     }
@@ -308,12 +385,14 @@ void main() {
       week: pack.tunables.weeksTier1,
       log: const [LogEntry(kind: LogKind.billPassed, week: 1)],
     );
-    for (final (opinion, ending) in [
-      (100, Ending.promoted),
-      (0, Ending.votedOut),
+    for (final (tier, opinion, ending) in [
+      (3, 100, Ending.completed),
+      (1, 0, Ending.votedOut),
     ]) {
       final s = reduce(
         election.copyWith(
+          tier: tier,
+          week: pack.tunables.weeksFor(tier),
           resources: election.resources.copyWith(publicOpinion: opinion),
         ),
         pack,
@@ -324,9 +403,21 @@ void main() {
       expect(s.codexUnlocked, ['cap_and_trade']);
       expect(
         s.log.last.kind,
-        ending == Ending.promoted ? LogKind.electionWon : LogKind.electionLost,
+        ending == Ending.completed ? LogKind.electionWon : LogKind.electionLost,
       );
     }
+
+    // A tier-1 win is not an ending: no Codex yet.
+    final won = reduce(
+      election.copyWith(
+        resources: election.resources.copyWith(publicOpinion: 100),
+      ),
+      pack,
+      const PlayerAction.holdElection(),
+    );
+    expect(won.ending, isNull);
+    expect(won.phase, WeekPhase.promotion);
+    expect(won.codexUnlocked, isEmpty);
 
     // Disgrace: the journalist always publishes, and one story is enough.
     final sure = pack.copyWith(
