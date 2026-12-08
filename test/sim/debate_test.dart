@@ -279,6 +279,47 @@ void main() {
     expect(out.debate!.meter, 100);
   });
 
+  test('the meter is clamped below too', () {
+    final s = inDebate();
+    final low = s.copyWith(debate: s.debate!.copyWith(meter: -95));
+    // No dirt, more scandals than the rival: the attack backfires.
+    final out = reduce(
+      low.copyWith(
+        scandals: const [Scandal(evidenceId: 'e', severity: 1, week: 1)],
+      ),
+      pack,
+      const PlayerAction.debate(DebateMove.attack),
+    );
+    expect(out.debate!.turns.single.delta, t.debateAttackBackfire);
+    expect(t.debateAttackBackfire, lessThan(-5));
+    expect(out.debate!.meter, -100);
+  });
+
+  test('a zero delta reads as the weak line and costs nothing', () {
+    final s = inDebate();
+    // defendRecord with no bills and no score: 0 x ... - debateDefendBase,
+    // so a base of 0 gives exactly 0.
+    final zero = pack.copyWith(tunables: t.copyWith(debateDefendBase: 0));
+    final out = reduce(
+      s.copyWith(tierScores: const [], passedBills: const []),
+      zero,
+      const PlayerAction.debate(DebateMove.defendRecord),
+    );
+    final turn = out.debate!.turns.single;
+    expect(turn.delta, 0);
+    expect(turn.outcomeKey, 'debate_defendRecord_bad');
+    expect(out.debate!.meter, s.debate!.meter);
+  });
+
+  test('the debate term counts at tier 3 only', () {
+    final s = inDebate();
+    final metered = s.copyWith(debate: s.debate!.copyWith(meter: 50));
+    expect(debateTerm(metered, pack), closeTo(50 * t.debateFactor, 1e-9));
+    for (final tier in [1, 2]) {
+      expect(debateTerm(metered.copyWith(tier: tier), pack), 0);
+    }
+  });
+
   test('the meter feeds the election', () {
     final s = inDebate();
     final done = s.copyWith(

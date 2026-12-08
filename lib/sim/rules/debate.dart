@@ -40,6 +40,9 @@ CareerState answerDebate(CareerState s, ContentPack c, DebateMove move) {
   final d = s.debate!;
   final question = c.debate.firstWhere((q) => q.id == d.questionIds[d.index]);
   final delta = debateDelta(s, c, question, move);
+  // A delta of 0 leaves the meter alone, so it is no penalty; it earns no
+  // `_good` line either, and reads as the `_bad` one, which content keeps
+  // mild ("the room seems unconvinced") for that reason.
   final turn = DebateTurn(
     questionId: question.id,
     move: move,

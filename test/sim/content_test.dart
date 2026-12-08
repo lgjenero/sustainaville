@@ -486,6 +486,29 @@ void main() {
     );
   });
 
+  test('validator rejects a crisis bill whipped no', () {
+    // whipFor reads every crisis whip as yes for both parties, so a 'no'
+    // whip there would silently flip: content may not say it.
+    final p = _pack();
+    final crisis = p.bills.firstWhere((b) => b.sponsor == 'crisis');
+    ContentPack whipped(String? whip) => p.copyWith(
+      bills: [
+        for (final x in p.bills) x.id == crisis.id ? x.copyWith(whip: whip) : x,
+      ],
+    );
+    expect(
+      validateContent(whipped('no')).join('\n'),
+      contains('Crisis bill "${crisis.id}" may not whip no'),
+    );
+    for (final ok in ['yes', 'free', null]) {
+      expect(
+        validateContent(whipped(ok)).join('\n'),
+        isNot(contains('may not whip no')),
+        reason: '$ok',
+      );
+    }
+  });
+
   test('validator rejects other broken tier content', () {
     final p = _pack();
     String check(ContentPack bad) => validateContent(bad).join('\n');

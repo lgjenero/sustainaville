@@ -47,7 +47,9 @@ bool priceMet(Bill bill, SimCharacter ch) {
 /// The party whip on [charId] for the current bill: +1 whipped yes, -1
 /// whipped no, 0 for a free vote, no whip, or no party. A bill whips its
 /// sponsor's party: the player's for a player bill, the rival's for a rival
-/// bill; a crisis bill whips both parties yes. [charId] may be the player.
+/// bill; a crisis bill whips both parties yes, whatever its template
+/// says: the validator rejects a crisis bill whipped 'no', so a crisis
+/// whip is only ever 'yes' or 'free'. [charId] may be the player.
 int whipFor(CareerState s, String charId) {
   final bill = s.currentBill;
   final direction = switch (bill?.whip) {
@@ -63,7 +65,10 @@ int whipFor(CareerState s, String charId) {
   return switch (bill!.sponsor) {
     'player' => party == s.playerPartyId ? direction : 0,
     'rival' => party == _character(s, s.rivalId).partyId ? direction : 0,
-    _ => 1,
+    _ => () {
+      assert(direction > 0, 'a crisis bill may not whip no');
+      return 1;
+    }(),
   };
 }
 

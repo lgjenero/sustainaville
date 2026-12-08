@@ -427,6 +427,10 @@ void _validateTiers(ContentPack p, List<String> problems) {
     if (whip == null && b.tiers.contains(3)) {
       problems.add('Tier 3 bill "${b.id}" needs a whip');
     }
+    // whipFor reads a crisis whip as yes for both parties.
+    if (b.sponsor == 'crisis' && whip == 'no') {
+      problems.add('Crisis bill "${b.id}" may not whip no');
+    }
   }
 
   // References stay inside a tier: what a tier draws must be drawable there.

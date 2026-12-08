@@ -20,8 +20,9 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   // tier.
   Evidence? target;
   for (final e in out.evidence) {
-    if (e.published || e.buried || (belowFloor && !(full && e.leaked)))
+    if (e.published || e.buried || (belowFloor && !(full && e.leaked))) {
       continue;
+    }
     if (target == null ||
         (full && e.leaked && !target.leaked) ||
         ((!full || e.leaked == target.leaked) &&
