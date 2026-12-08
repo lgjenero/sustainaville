@@ -715,6 +715,19 @@ void main() {
       expect(legalMoves(r.state, pack).whereType<MoveFeedDirt>(), isEmpty);
     });
 
+    test('the journalist has no vote: an appeal shows no lean', () {
+      var s = journalistMeeting();
+      s = editChar(
+        s,
+        s.journalistId,
+        (x) => x.copyWith(agenda: const {'jobs': 2}),
+      );
+      final r = applyMove(s, pack, const Move.appeal());
+      expect(r.exchanges.first.outcomeKey, 'appeal_good');
+      expect(r.exchanges.first.deltas.containsKey('lean'), isFalse);
+      expect(r.exchanges.first.deltas.containsKey('allies'), isFalse);
+    });
+
     test('feeding dirt you promised to bury betrays them, and shows it', () {
       final s0 = journalistMeeting();
       final target = s0.characters

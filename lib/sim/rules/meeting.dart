@@ -8,6 +8,7 @@ import 'dig.dart';
 import 'lean.dart';
 import 'lines.dart';
 import 'money.dart';
+import 'vote.dart';
 
 /// A bill never holds more than this many non-rider clauses; riders are
 /// separate attachments and do not count.
@@ -187,7 +188,9 @@ bool _isBad(String key) => const {
   final rng = SimRng(s.rngState);
   final meeting = s.meeting!;
   final ch = _meetingCharacter(s);
-  final leanBefore = computeLean(s, c, ch.id);
+  // Only those who vote have a lean to move.
+  final voter = isVoter(s, ch);
+  final leanBefore = voter ? computeLean(s, c, ch.id) : 0;
 
   var bill = s.currentBill!;
   var trust = ch.trust;
@@ -206,19 +209,25 @@ bool _isBad(String key) => const {
   String? dirtTargetId;
   String key;
 
-  // Leaning on one councillor moves their faction allies a little.
+  // Leaning on someone moves them, if they vote, and their faction allies
+  // who vote a little.
   var allies = 0;
   void shift(int by) {
-    bill = bill.copyWith(
-      leanShift: {...bill.leanShift, ch.id: (bill.leanShift[ch.id] ?? 0) + by},
-    );
+    if (voter) {
+      bill = bill.copyWith(
+        leanShift: {
+          ...bill.leanShift,
+          ch.id: (bill.leanShift[ch.id] ?? 0) + by,
+        },
+      );
+    }
     final fid = ch.factionId;
     if (fid == null) return;
     final share = (by * t.allyShare).round();
     if (share == 0) return;
     final shifts = {...bill.leanShift};
     for (final x in s.characters) {
-      if (x.id != ch.id && x.role == 'councillor' && x.factionId == fid) {
+      if (x.id != ch.id && isVoter(s, x) && x.factionId == fid) {
         shifts[x.id] = (shifts[x.id] ?? 0) + share;
         allies += share;
       }
@@ -483,7 +492,7 @@ bool _isBad(String key) => const {
   // `owed` +1: they now owe the player.
   // `betrayed` 1: fed dirt broke the player's promise to bury it.
   final deltas = <String, int>{
-    'lean': computeLean(next, c, ch.id) - leanBefore,
+    'lean': voter ? computeLean(next, c, ch.id) - leanBefore : 0,
     'trust': trust - ch.trust,
     'heat': heat - s.resources.heat,
     'money': money - s.resources.money,

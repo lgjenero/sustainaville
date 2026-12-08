@@ -7,6 +7,7 @@ import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/actions.dart';
+import 'package:sustainaville/sim/rules/meeting.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 
 import 'fixture.dart';
@@ -153,6 +154,47 @@ void main() {
     expect(moves, contains(const Move.rapport()));
     expect(moves, contains(const Move.promiseFavour()));
     expect(moves, contains(const Move.leave()));
+  });
+
+  test('a baron has no vote: no lean delta, allies only if they vote', () {
+    var s = atTier3();
+    final baron = s.characters.firstWhere((c) => c.role == 'media');
+    s = reduce(s, pack, PlayerAction.meet(baron.id));
+    final r = applyMove(s, pack, const Move.promiseFavour());
+    final deltas = r.exchanges.first.deltas;
+    expect(deltas['iou'], 1);
+    expect(deltas.containsKey('lean'), isFalse);
+    expect(deltas.containsKey('allies'), isFalse);
+    // A baron tied to a faction moves its voting members, and says so.
+    final councillor = s.characters.firstWhere((c) => c.role == 'councillor');
+    final tied = s.copyWith(
+      characters: [
+        for (final c in s.characters)
+          c.copyWith(
+            factionId: c.id == baron.id || c.id == councillor.id
+                ? 'builders'
+                : null,
+          ),
+      ],
+    );
+    final share = (t.favourPromisedLean * t.allyShare).round();
+    final rt = applyMove(tied, pack, const Move.promiseFavour());
+    expect(rt.exchanges.first.deltas.containsKey('lean'), isFalse);
+    expect(rt.exchanges.first.deltas['allies'], share);
+    expect(rt.state.currentBill!.leanShift[councillor.id], share);
+    // Allies who do not vote (another baron, a donor) do not count.
+    final noVoters = s.copyWith(
+      characters: [
+        for (final c in s.characters)
+          c.copyWith(
+            factionId: c.id == baron.id || c.role == 'donor'
+                ? 'builders'
+                : null,
+          ),
+      ],
+    );
+    final rn = applyMove(noVoters, pack, const Move.promiseFavour());
+    expect(rn.exchanges.first.deltas.containsKey('allies'), isFalse);
   });
 
   test('meeting a baron price earns trust, once', () {
