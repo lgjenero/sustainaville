@@ -1,13 +1,56 @@
 [
   {
-    "id": "riverside_residents",
-    "title": "Riverside Residents",
+    "id": "fossil_lobby",
+    "title": "Hollow Moor energy lobby",
     "agenda": {
-      "housing": 2
+      "jobs": 2,
+      "business": 2,
+      "air": -2
     },
     "donorIds": [
-      "residents_fund_t2",
-      "residents_fund_t3"
+      "hollow_moor_power",
+      "valley_gas_network",
+      "fossil_lobby_t3"
+    ]
+  },
+  {
+    "id": "unions",
+    "title": "Valley trades unions",
+    "agenda": {
+      "jobs": 3,
+      "health": 1,
+      "business": -1
+    },
+    "donorIds": [
+      "power_workers_union",
+      "unions_t3"
+    ]
+  },
+  {
+    "id": "developers",
+    "title": "Kingsford builders' federation",
+    "agenda": {
+      "growth": 3,
+      "housing": 2,
+      "nature": -2
+    },
+    "donorIds": [
+      "lambert_civil",
+      "northgate_housing",
+      "developers_t3"
+    ]
+  },
+  {
+    "id": "green_ngos",
+    "title": "Wild Valleys coalition",
+    "agenda": {
+      "nature": 3,
+      "air": 1,
+      "farming": -1
+    },
+    "donorIds": [
+      "wild_valleys_foundation",
+      "green_ngos_t3"
     ]
   }
 ]

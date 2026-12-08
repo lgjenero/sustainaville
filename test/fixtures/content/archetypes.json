@@ -129,6 +129,11 @@
     "id": "developer_donor",
     "title": "Developer",
     "role": "donor",
+    "tiers": [
+      1,
+      2,
+      3
+    ],
     "agenda": {
       "growth": 3,
       "green": -2

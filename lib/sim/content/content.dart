@@ -97,6 +97,24 @@ const logKindNames = [
   'papersDrift',
 ];
 
+/// The one tag vocabulary shared by agendas, clause tags, price tags, donor
+/// demands and debate topics. `emissions` and `cost_of_living` are debate
+/// topics (see `rules/debate.dart`).
+const agendaTags = {
+  'nature',
+  'air',
+  'transit',
+  'jobs',
+  'tax',
+  'business',
+  'housing',
+  'farming',
+  'growth',
+  'health',
+  'emissions',
+  'cost_of_living',
+};
+
 @freezed
 abstract class PriceDef with _$PriceDef {
   /// [kind]: cutClauseTag | addClauseTag | rider | money | publicSupport.

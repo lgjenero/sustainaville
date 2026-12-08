@@ -663,95 +663,6 @@
     "crisisTag": null
   },
   {
-    "id": "bus_lanes_t2",
-    "title": "Bus lanes on Mill Road",
-    "text": "Red-painted bus lanes from the station to the plant gates.",
-    "effects": {
-      "emissions": -4,
-      "airWater": 3,
-      "costOfLiving": -1
-    },
-    "tags": {
-      "transit": 2,
-      "air": 1,
-      "business": -1,
-      "tax": 1
-    },
-    "budgetCost": 2,
-    "isRider": false,
-    "crisisTag": null,
-    "tiers": [
-      2
-    ]
-  },
-  {
-    "id": "clean_air_zone_t2",
-    "title": "Clean air charge",
-    "text": "A daily charge for the dirtiest vehicles entering the town centre.",
-    "effects": {
-      "emissions": -6,
-      "airWater": 5,
-      "costOfLiving": 4
-    },
-    "tags": {
-      "air": 3,
-      "tax": 2,
-      "business": -2,
-      "transit": 1
-    },
-    "budgetCost": 1,
-    "isRider": false,
-    "crisisTag": "smog",
-    "tiers": [
-      2
-    ]
-  },
-  {
-    "id": "northern_bypass_t2",
-    "title": "Northern bypass",
-    "text": "A dual carriageway skirting the town through the Sutton Meadows.",
-    "effects": {
-      "emissions": 6,
-      "nature": -6,
-      "jobs": 4,
-      "costOfLiving": -1
-    },
-    "tags": {
-      "growth": 3,
-      "business": 2,
-      "jobs": 2,
-      "nature": -3,
-      "transit": -1
-    },
-    "budgetCost": 3,
-    "isRider": false,
-    "crisisTag": null,
-    "tiers": [
-      2
-    ]
-  },
-  {
-    "id": "free_parking_t2",
-    "title": "Free town-centre parking",
-    "text": "Scrap all parking charges in the town centre.",
-    "effects": {
-      "emissions": 3,
-      "airWater": -2,
-      "costOfLiving": -1
-    },
-    "tags": {
-      "business": 2,
-      "transit": -2,
-      "tax": -1
-    },
-    "budgetCost": 2,
-    "isRider": false,
-    "crisisTag": null,
-    "tiers": [
-      2
-    ]
-  },
-  {
     "id": "bus_lanes_t3",
     "title": "Bus lanes on Mill Road",
     "text": "Red-painted bus lanes from the station to the plant gates.",
@@ -839,5 +750,426 @@
     "tiers": [
       3
     ]
+  },
+  {
+    "id": "hollow_moor_closure",
+    "title": "Close Hollow Moor by 2032",
+    "text": "Shut the coal-fired power station on a fixed date, one unit at a time.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -10,
+      "airWater": 5,
+      "jobs": -7,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "air": 3,
+      "health": 2,
+      "jobs": -3,
+      "business": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "power_workers_fund",
+    "title": "Hollow Moor workers' fund",
+    "text": "Retraining and a wage guarantee for every station worker who loses a job.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 4,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "jobs": 3,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "carbon_capture_trial",
+    "title": "Carbon capture trial",
+    "text": "A pilot plant to catch the carbon from one Hollow Moor chimney and store it underground.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -3,
+      "jobs": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "jobs": 1,
+      "business": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "ash_lagoon_cleanup",
+    "title": "Drain the ash lagoons",
+    "text": "Empty and line the grey lagoons of coal ash beside the river.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 6,
+      "nature": 2,
+      "jobs": 1
+    },
+    "tags": {
+      "health": 2,
+      "nature": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "ash"
+  },
+  {
+    "id": "peat_rewetting",
+    "title": "Rewet the moorland peat",
+    "text": "Block the old drains on the moor tops so the peat holds water and carbon.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 6,
+      "emissions": -2,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 3,
+      "farming": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "basin_slurry_rules",
+    "title": "Basin-wide slurry rules",
+    "text": "Covered slurry stores and no spreading before rain, on every farm in the basin.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 6,
+      "nature": 3,
+      "jobs": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 2,
+      "farming": -3,
+      "health": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "sewage_fines",
+    "title": "Fines for sewage spills",
+    "text": "Daily fines for the water company every time raw sewage reaches the Wend.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 5,
+      "nature": 2,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "health": 2,
+      "nature": 1,
+      "business": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "coldwater_dam",
+    "title": "Raise the Coldwater dam",
+    "text": "Build the reservoir wall four metres higher to store water for the dry months.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 3,
+      "nature": -3,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "farming": 1,
+      "growth": 2,
+      "jobs": 1,
+      "nature": -2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "floodplain_farms",
+    "title": "Pay farms to hold winter floods",
+    "text": "Pay basin farmers to let low fields flood in winter, instead of the towns.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 4,
+      "emissions": -1,
+      "jobs": -1
+    },
+    "tags": {
+      "farming": 2,
+      "nature": 2,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "valley_line",
+    "title": "Reopen the Valley Line",
+    "text": "Bring passenger trains back to the old line from Ashby Bridge to Kingsford.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -5,
+      "airWater": 2,
+      "jobs": 2
+    },
+    "tags": {
+      "transit": 3,
+      "jobs": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "bus_franchise",
+    "title": "Bring the buses under the Authority",
+    "text": "The Authority sets routes and fares, and private firms bid to run them.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -3,
+      "costOfLiving": -2
+    },
+    "tags": {
+      "transit": 2,
+      "business": -2,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "electric_buses",
+    "title": "Electric buses for the valley",
+    "text": "Replace the diesel fleet with electric buses, one depot at a time.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -4,
+      "airWater": 3,
+      "jobs": 1
+    },
+    "tags": {
+      "transit": 2,
+      "air": 2,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "kingsford_congestion_charge",
+    "title": "Kingsford congestion charge",
+    "text": "A weekday charge for cars driving into the centre of Kingsford.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -5,
+      "airWater": 4,
+      "costOfLiving": 3
+    },
+    "tags": {
+      "air": 2,
+      "transit": 1,
+      "business": -2,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "hollow_moor_extension",
+    "title": "Keep Hollow Moor burning to 2045",
+    "text": "Licence the coal station for another twenty years of running.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 5,
+      "emissions": 7,
+      "airWater": -4
+    },
+    "tags": {
+      "jobs": 3,
+      "business": 2,
+      "air": -3,
+      "health": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "kingsford_orbital",
+    "title": "The Kingsford orbital road",
+    "text": "A four-lane ring road around Kingsford, across the water meadows.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": 5,
+      "nature": -6,
+      "jobs": 4,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "growth": 3,
+      "business": 2,
+      "jobs": 1,
+      "nature": -3,
+      "transit": -1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "moorside_new_town",
+    "title": "A new town on the moor",
+    "text": "Six thousand homes on the drained moor above Ashby Bridge.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": -5,
+      "jobs": 2,
+      "emissions": 2,
+      "costOfLiving": -3
+    },
+    "tags": {
+      "housing": 3,
+      "growth": 2,
+      "nature": -3
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_hollow_moor_overtime",
+    "title": "Rider: guaranteed overtime at Hollow Moor",
+    "text": "Paid overtime for the station crews, promised until the last shift.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 2,
+      "emissions": 1
+    },
+    "tags": {
+      "jobs": 2,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_drivers_pay_deal",
+    "title": "Rider: bus drivers' pay settlement",
+    "text": "A three-year pay deal for the Authority's drivers, signed before the strike ballot.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "jobs": 1,
+      "transit": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_kingsford_bridge_contract",
+    "title": "Rider: the Kingsford bridge contract",
+    "text": "Hand the new river bridge contract to Lambert Civil without a tender.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 2,
+      "nature": -1,
+      "emissions": 1
+    },
+    "tags": {
+      "growth": 2,
+      "business": 1,
+      "nature": -1
+    },
+    "budgetCost": 3,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_coldwater_dam_works",
+    "title": "Rider: Coldwater dam works",
+    "text": "A dam repair contract for a firm owned by two drainage board members.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1,
+      "nature": -1
+    },
+    "tags": {
+      "farming": 2,
+      "growth": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
   }
 ]

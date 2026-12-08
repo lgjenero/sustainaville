@@ -431,6 +431,60 @@
         "Endorse you? My audience would eat me alive.",
         "I can't be seen with you until you've done something worth posting."
       ]
+    },
+    "union_convenor": {
+      "appeal_good": [
+        "Now that's a pitch I can take to the branch meeting.",
+        "Jobs written in from the start. Keep going."
+      ],
+      "appeal_bad": [
+        "My members have heard 'transition' before. It meant the dole queue.",
+        "Say that to a fitter with twenty years in and a mortgage."
+      ],
+      "rider_accepted": [
+        "{clause}. That's the kind of paper my members can read.",
+        "Put {clause} on it and the branch will back you."
+      ],
+      "money_accepted": [
+        "{amount} for the political fund. It'll be minuted, quietly.",
+        "The members thank you for the {amount}. So do I."
+      ]
+    },
+    "transit_chair": {
+      "appeal_good": [
+        "Yes! I can see the ribbon on that one already.",
+        "That's a network, not a timetable. I love it."
+      ],
+      "add_pleased": [
+        "{clause}. Now we're building something they'll name a station after.",
+        "Add {clause} and I'll have the drawings by Friday."
+      ],
+      "rider_accepted": [
+        "{clause}. The drivers will be grateful, and so will my timetable.",
+        "No strike this winter, then. {clause} is cheap at the price."
+      ],
+      "probe_price": [
+        "More routes, more trains, more budget. I'm not subtle.",
+        "Keep my drivers happy and I'll keep your bill moving."
+      ]
+    },
+    "ngo_independent": {
+      "appeal_good": [
+        "That's exactly what the peat report recommends. Go on.",
+        "Finally, someone who's read the science."
+      ],
+      "appeal_bad": [
+        "The Foundation won't back anyone who votes for that.",
+        "That's greenwash, and you know it."
+      ],
+      "money_accepted": [
+        "{amount}? For the campaign, of course. The moors need champions.",
+        "I'll declare the {amount}. Eventually."
+      ],
+      "probe_fear": [
+        "The Foundation pays for my office. I'd rather they didn't stop.",
+        "Let's just say I answer to a board, not only to voters."
+      ]
     }
   }
 }

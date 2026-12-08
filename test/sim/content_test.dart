@@ -619,6 +619,144 @@ void main() {
     expect(problems, isNot(contains('Tier 2 needs at least 1 faction')));
   });
 
+  test('validator rejects references across tiers', () {
+    final p = _pack();
+    String check(ContentPack bad) => validateContent(bad).join('\n');
+    final tier1Clause = p.clausesFor(1).firstWhere((c) => !c.isRider);
+    final b2 = p.billsFor(2).first;
+    expect(
+      check(
+        p.copyWith(
+          bills: [
+            for (final b in p.bills)
+              b.id == b2.id
+                  ? b.copyWith(clausePool: [...b.clausePool, tier1Clause.id])
+                  : b,
+          ],
+        ),
+      ),
+      contains(
+        'Bill "${b2.id}" uses clause "${tier1Clause.id}", which is not in '
+        'tier 2',
+      ),
+    );
+
+    final d2 = p.donorsFor(2).first;
+    final councillor1 = p.archetypesFor(1).first;
+    expect(
+      check(
+        p.copyWith(
+          donors: [
+            for (final d in p.donors)
+              d.id == d2.id ? d.copyWith(archetypeId: councillor1.id) : d,
+          ],
+        ),
+      ),
+      contains(
+        'Donor "${d2.id}" uses archetype "${councillor1.id}", which is not '
+        'in tier 2',
+      ),
+    );
+
+    final e1 = p.eventsFor(1).first;
+    expect(
+      check(
+        p.copyWith(
+          events: [
+            for (final e in p.events)
+              e.id == e1.id ? e.copyWith(spawnsBillTemplateId: b2.id) : e,
+          ],
+        ),
+      ),
+      contains(
+        'Event "${e1.id}" spawns bill "${b2.id}", which is not in tier 1',
+      ),
+    );
+
+    // Factions are in play at tiers 2 and 3, so each needs a donor in both.
+    final f = p.factions.first;
+    final t3 = {for (final d in p.donorsFor(3)) d.id};
+    final onlyTier2 = p.copyWith(
+      factions: [
+        f.copyWith(
+          donorIds: [
+            for (final id in f.donorIds)
+              if (!t3.contains(id)) id,
+          ],
+        ),
+        ...p.factions.skip(1),
+      ],
+      donors: [
+        for (final d in p.donors)
+          t3.contains(d.id) && d.factionId == f.id
+              ? d.copyWith(factionId: null)
+              : d,
+      ],
+    );
+    expect(check(onlyTier2), contains('Faction "${f.id}" has no tier-3 donor'));
+    expect(check(onlyTier2), isNot(contains('has no tier-2 donor')));
+  });
+
+  test('unknownTags reports tags outside the vocabulary', () {
+    final p = _pack();
+    // The fixture pack speaks its own small vocabulary.
+    const fixtureTags = {
+      'green',
+      'jobs',
+      'growth',
+      'fairness',
+      'cost',
+      'nature',
+    };
+    expect(unknownTags(p, known: fixtureTags), isEmpty);
+    expect(unknownTags(p).join('\n'), contains('"green"'));
+
+    final a = p.archetypes.first;
+    final bad = p.copyWith(
+      archetypes: [
+        a.copyWith(
+          prices: [const PriceDef(kind: 'cutClauseTag', tag: 'bogus_price')],
+        ),
+        ...p.archetypes.skip(1),
+      ],
+      clauses: [
+        p.clauses.first.copyWith(tags: {'bogus_clause': 1}),
+        ...p.clauses.skip(1),
+      ],
+      donors: [
+        p.donors.first.copyWith(demandTag: 'bogus_demand'),
+        ...p.donors.skip(1),
+      ],
+      factions: [
+        p.factions.first.copyWith(agenda: {'bogus_faction': 1}),
+        ...p.factions.skip(1),
+      ],
+      parties: [
+        p.parties.first.copyWith(agenda: {'bogus_party': 1}),
+        ...p.parties.skip(1),
+      ],
+      debate: [
+        p.debate.first.copyWith(topicTag: 'bogus_topic'),
+        ...p.debate.skip(1),
+      ],
+    );
+    final problems = unknownTags(bad, known: fixtureTags).join('\n');
+    for (final tag in [
+      'bogus_price',
+      'bogus_clause',
+      'bogus_demand',
+      'bogus_faction',
+      'bogus_party',
+      'bogus_topic',
+    ]) {
+      expect(problems, contains('"$tag"'), reason: tag);
+    }
+  });
+
+  test('the tag vocabulary names the debate tags', () {
+    expect(agendaTags, containsAll(['emissions', 'cost_of_living']));
+  });
+
   test('validator requires player and rival bills per tier', () {
     final p = _pack();
     ContentPack without(int tier, String sponsor) => p.copyWith(

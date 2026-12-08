@@ -187,36 +187,6 @@
     "requiresEventTag": "dumpfire"
   },
   {
-    "id": "clean_air_act_t2",
-    "title": "Clean Air for Sustainaville",
-    "sponsor": "player",
-    "clausePool": [
-      "bus_lanes_t2",
-      "clean_air_zone_t2"
-    ],
-    "minClauses": 1,
-    "maxClauses": 2,
-    "publicSupport": 52,
-    "tiers": [
-      2
-    ]
-  },
-  {
-    "id": "northern_bypass_act_t2",
-    "title": "Northern Bypass Act",
-    "sponsor": "rival",
-    "clausePool": [
-      "northern_bypass_t2",
-      "free_parking_t2"
-    ],
-    "minClauses": 1,
-    "maxClauses": 2,
-    "publicSupport": 56,
-    "tiers": [
-      2
-    ]
-  },
-  {
     "id": "clean_air_act_t3",
     "title": "Clean Air for Sustainaville",
     "sponsor": "player",
@@ -247,5 +217,111 @@
       3
     ],
     "whip": "free"
+  },
+  {
+    "id": "hollow_moor_transition",
+    "title": "Hollow Moor Transition Plan",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "hollow_moor_closure",
+      "power_workers_fund",
+      "carbon_capture_trial",
+      "ash_lagoon_cleanup",
+      "electric_buses"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 46
+  },
+  {
+    "id": "wend_basin_plan",
+    "title": "Wend Basin Recovery Plan",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "peat_rewetting",
+      "basin_slurry_rules",
+      "sewage_fines",
+      "floodplain_farms",
+      "ash_lagoon_cleanup"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 50
+  },
+  {
+    "id": "valley_connect",
+    "title": "Valley Connect",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "valley_line",
+      "bus_franchise",
+      "electric_buses",
+      "kingsford_congestion_charge",
+      "power_workers_fund"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 52
+  },
+  {
+    "id": "security_of_supply",
+    "title": "Hollow Moor Security of Supply Act",
+    "sponsor": "rival",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "hollow_moor_extension",
+      "carbon_capture_trial",
+      "power_workers_fund",
+      "coldwater_dam"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 55
+  },
+  {
+    "id": "kingsford_growth_corridor",
+    "title": "Kingsford Growth Corridor",
+    "sponsor": "rival",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "kingsford_orbital",
+      "moorside_new_town",
+      "coldwater_dam",
+      "electric_buses"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 56
+  },
+  {
+    "id": "basin_flood_act",
+    "title": "Basin Flood Emergency Act",
+    "sponsor": "crisis",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "floodplain_farms",
+      "peat_rewetting",
+      "coldwater_dam",
+      "sewage_fines"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 63,
+    "requiresEventTag": "flood"
   }
 ]

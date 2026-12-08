@@ -1070,239 +1070,6 @@
     "voiceStyle": "gracious and high-minded, steers away from where the money came from"
   },
   {
-    "id": "green_purist_t2",
-    "title": "Green Purist",
-    "role": "councillor",
-    "agenda": {
-      "nature": 3,
-      "air": 1,
-      "growth": -2,
-      "housing": -1
-    },
-    "prices": [
-      {
-        "kind": "cutClauseTag",
-        "tag": "growth"
-      },
-      {
-        "kind": "addClauseTag",
-        "tag": "nature"
-      },
-      {
-        "kind": "publicSupport",
-        "threshold": 60
-      }
-    ],
-    "fears": [
-      "voters",
-      "secret"
-    ],
-    "incorruptible": false,
-    "patience": 3,
-    "namePool": [
-      {
-        "name": "Rowan Achterberg",
-        "voice": "m"
-      },
-      {
-        "name": "Imogen Hale",
-        "voice": "f"
-      },
-      {
-        "name": "Tariq Bello",
-        "voice": "m"
-      },
-      {
-        "name": "Saoirse Lund",
-        "voice": "f"
-      },
-      {
-        "name": "Wren Okafor",
-        "voice": "f"
-      }
-    ],
-    "bioPool": [
-      "Spent a night chained to the Fenwick willows in 2009, and has the photo framed in the office.",
-      "Refuses to drive, refuses to compromise, and drafts every motion in pencil on recycled paper.",
-      "Ran on a one-word leaflet: 'River.' Won by eleven votes."
-    ],
-    "voiceStyle": "earnest and clipped, won't budge an inch, talks of the river",
-    "tiers": [
-      2
-    ]
-  },
-  {
-    "id": "union_steward_t2",
-    "title": "Union Steward",
-    "role": "councillor",
-    "agenda": {
-      "jobs": 3,
-      "health": 1,
-      "business": -1,
-      "air": -1
-    },
-    "prices": [
-      {
-        "kind": "addClauseTag",
-        "tag": "jobs"
-      },
-      {
-        "kind": "rider",
-        "riderClauseId": "rider_depot_jobs"
-      },
-      {
-        "kind": "money",
-        "amount": 5
-      }
-    ],
-    "fears": [
-      "voters",
-      "donor"
-    ],
-    "incorruptible": false,
-    "patience": 3,
-    "namePool": [
-      {
-        "name": "Dennis Pyle",
-        "voice": "m"
-      },
-      {
-        "name": "Grace Adeyemi",
-        "voice": "f"
-      },
-      {
-        "name": "Kieran Walsh",
-        "voice": "m"
-      },
-      {
-        "name": "Marisol Ortega",
-        "voice": "f"
-      },
-      {
-        "name": "Bogdan Nowak",
-        "voice": "m"
-      }
-    ],
-    "bioPool": [
-      "Thirty years on the Rivermill shop floor. Knows every shift pattern by heart.",
-      "Negotiated the last plant pay deal at four in the morning and still talks about it.",
-      "Will back anything green that comes with a payslip attached."
-    ],
-    "voiceStyle": "blunt, warm, Northern turns of phrase, distrusts posh words",
-    "tiers": [
-      2
-    ]
-  },
-  {
-    "id": "shopkeeper_t2",
-    "title": "High Street Shopkeeper",
-    "role": "councillor",
-    "agenda": {
-      "business": 3,
-      "tax": -2,
-      "transit": -1
-    },
-    "prices": [
-      {
-        "kind": "cutClauseTag",
-        "tag": "tax"
-      },
-      {
-        "kind": "rider",
-        "riderClauseId": "rider_parking_amnesty"
-      },
-      {
-        "kind": "money",
-        "amount": 5
-      }
-    ],
-    "fears": [
-      "voters"
-    ],
-    "incorruptible": false,
-    "patience": 3,
-    "namePool": [
-      {
-        "name": "Fatima Haddad",
-        "voice": "f"
-      },
-      {
-        "name": "Colin Brierley",
-        "voice": "m"
-      },
-      {
-        "name": "Mei Lin Chau",
-        "voice": "f"
-      },
-      {
-        "name": "Arturo Benedetti",
-        "voice": "m"
-      }
-    ],
-    "bioPool": [
-      "Runs the hardware shop on Market Row that has outlived three supermarkets.",
-      "Counts parking spaces like other people count blessings.",
-      "Wants the high street back, and is not fussy about how."
-    ],
-    "voiceStyle": "chatty and practical, thinks in tills and parking spaces",
-    "tiers": [
-      2
-    ]
-  },
-  {
-    "id": "retired_judge_t2",
-    "title": "Retired Judge",
-    "role": "councillor",
-    "agenda": {
-      "tax": -2,
-      "health": 1,
-      "nature": 1,
-      "business": 1
-    },
-    "prices": [
-      {
-        "kind": "publicSupport",
-        "threshold": 60
-      },
-      {
-        "kind": "cutClauseTag",
-        "tag": "tax"
-      }
-    ],
-    "fears": [
-      "voters"
-    ],
-    "incorruptible": true,
-    "patience": 4,
-    "namePool": [
-      {
-        "name": "Margaret Oyelaran",
-        "voice": "f"
-      },
-      {
-        "name": "Henry Castellane",
-        "voice": "m"
-      },
-      {
-        "name": "Ruth Abernethy",
-        "voice": "f"
-      },
-      {
-        "name": "Samuel Achebe",
-        "voice": "m"
-      }
-    ],
-    "bioPool": [
-      "Forty years on the bench. Reads every clause twice and the footnotes three times.",
-      "Took the seat because 'somebody honest ought to be bored in that chamber.'",
-      "Has never accepted so much as a biscuit at a site visit."
-    ],
-    "voiceStyle": "precise and dry, measured sentences, faintly amused, never hurried",
-    "tiers": [
-      2
-    ]
-  },
-  {
     "id": "green_purist_t3",
     "title": "Green Purist",
     "role": "councillor",
@@ -1629,5 +1396,778 @@
     "tiers": [
       3
     ]
+  },
+  {
+    "id": "coal_town_member",
+    "title": "Coal-Town Member",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "jobs": 3,
+      "business": 1,
+      "tax": -1,
+      "air": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_hollow_moor_overtime"
+      },
+      {
+        "kind": "money",
+        "amount": 10
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Gordon Ashcroft",
+        "voice": "m"
+      },
+      {
+        "name": "Shirley Bramwell",
+        "voice": "f"
+      },
+      {
+        "name": "Neil Hargreaves",
+        "voice": "m"
+      },
+      {
+        "name": "Paula Kenyon",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Grew up in Ashby Bridge with a view of the Hollow Moor cooling towers, and still calls them 'the old girls'.",
+      "Three generations of the family worked the pit, then the power station. Nobody has a plan for the fourth.",
+      "Wins every election in Ashby Bridge by a landslide, and loses every argument about what comes after coal."
+    ],
+    "voiceStyle": "gruff and loyal, says 'our lads', hears green plans as closures",
+    "secretChance": 0.5
+  },
+  {
+    "id": "basin_farmer",
+    "title": "River Basin Farmer",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "farming": 3,
+      "nature": 1,
+      "tax": -2,
+      "growth": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "farming"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_coldwater_dam_works"
+      },
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Bryn Pritchett",
+        "voice": "m"
+      },
+      {
+        "name": "Hester Lowther",
+        "voice": "f"
+      },
+      {
+        "name": "Rhodri Evans",
+        "voice": "m"
+      },
+      {
+        "name": "Maggie Thwaite",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Farms four hundred acres of the Wend basin floodplain, and has pulled sheep out of the river twice this decade.",
+      "Wants the river clean and the subsidies kept, and sees no reason to choose.",
+      "Chairs the drainage board, and knows exactly which ditch drains into whose field."
+    ],
+    "voiceStyle": "dry and stubborn, talks weather, suspicious of anyone from Kingsford",
+    "secretChance": 0.5
+  },
+  {
+    "id": "transit_chair",
+    "title": "Transit Authority Chair",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "transit": 3,
+      "air": 1,
+      "tax": 1,
+      "business": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "transit"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_drivers_pay_deal"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 55
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Anjali Rao",
+        "voice": "f"
+      },
+      {
+        "name": "Stephen Mallory",
+        "voice": "m"
+      },
+      {
+        "name": "Vanessa Okeke",
+        "voice": "f"
+      },
+      {
+        "name": "Graham Whitby",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs the Valley Transit Authority from a corner office with a model railway in it.",
+      "Has never met a timetable they could not improve, or a budget they could not overspend.",
+      "Got the Kingsford trams built two years late and forty per cent over, and calls it a triumph."
+    ],
+    "voiceStyle": "grand and visionary, talks ribbons and timetables, hates audits",
+    "secretChance": 0.5
+  },
+  {
+    "id": "union_convenor",
+    "title": "Union Convenor",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "jobs": 3,
+      "health": 1,
+      "business": -2,
+      "air": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_hollow_moor_overtime"
+      },
+      {
+        "kind": "money",
+        "amount": 10
+      }
+    ],
+    "fears": [
+      "donor",
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Frank Dolan",
+        "voice": "m"
+      },
+      {
+        "name": "Bernadette Quinn",
+        "voice": "f"
+      },
+      {
+        "name": "Tony Mbatha",
+        "voice": "m"
+      },
+      {
+        "name": "Carol Ellison",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Convenor for the Hollow Moor power workers, and for every supplier's shop floor within twenty miles.",
+      "Can bring three thousand members out on a wet Tuesday, and has the photos to prove it.",
+      "Backed the wind farm when it promised union jobs, and has not forgotten that the jobs went to contractors."
+    ],
+    "voiceStyle": "hard and patient, counts in members, never takes the first offer",
+    "secretChance": 0.5
+  },
+  {
+    "id": "regional_developer_ally",
+    "title": "Regional Developer's Ally",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "growth": 3,
+      "housing": 2,
+      "nature": -2,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_kingsford_bridge_contract"
+      },
+      {
+        "kind": "money",
+        "amount": 20
+      },
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      }
+    ],
+    "fears": [
+      "donor",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Julian Ferris",
+        "voice": "m"
+      },
+      {
+        "name": "Natasha Greig",
+        "voice": "f"
+      },
+      {
+        "name": "Oliver Penrose",
+        "voice": "m"
+      },
+      {
+        "name": "Camilla Strand",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Sits on four planning committees and three company boards, and has never seen a conflict between them.",
+      "Calls Hollow Moor a 'brownfield opportunity' and the river basin 'underused'.",
+      "Throws the best Christmas party in Kingsford. Half the guest list builds things for the Assembly."
+    ],
+    "voiceStyle": "silky and expansive, talks investment, treats nature as delay",
+    "secretChance": 0.7
+  },
+  {
+    "id": "ngo_independent",
+    "title": "NGO-backed Independent",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "nature": 3,
+      "air": 2,
+      "growth": -2,
+      "farming": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 60
+      }
+    ],
+    "fears": [
+      "donor",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Freya Calloway",
+        "voice": "f"
+      },
+      {
+        "name": "Marcus Adebayo",
+        "voice": "m"
+      },
+      {
+        "name": "Ines Varela",
+        "voice": "f"
+      },
+      {
+        "name": "Patrick Lindqvist",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Won the seat as an independent with money from the Wild Valleys Foundation, and votes the way its newsletter does.",
+      "Speaks at climate conferences on three continents, and has the air miles to show for it.",
+      "Sincere about the peat bogs, and quiet about who pays the office rent."
+    ],
+    "voiceStyle": "passionate and polished, quotes reports, goes vague about funding",
+    "secretChance": 0.6
+  },
+  {
+    "id": "former_mayor",
+    "title": "Former Mayor",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "housing": 2,
+      "transit": 1,
+      "jobs": 1,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "housing"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 55
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": true,
+    "patience": 4,
+    "namePool": [
+      {
+        "name": "Rosalind Hughes",
+        "voice": "f"
+      },
+      {
+        "name": "Kenneth Oduya",
+        "voice": "m"
+      },
+      {
+        "name": "Lorna Fairweather",
+        "voice": "f"
+      },
+      {
+        "name": "Ibrahim Saleh",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Twelve years as mayor of Kingsford, and still stops in the street to hear about bins.",
+      "Left the town hall with a balanced budget and a list of enemies, and keeps both carefully.",
+      "Refuses lunch with anyone who has a planning application pending."
+    ],
+    "voiceStyle": "warm and shrewd, remembers every name, won't be hurried or bought",
+    "secretChance": 0.2
+  },
+  {
+    "id": "party_fixer",
+    "title": "Party Fixer",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "growth": 1,
+      "jobs": 1,
+      "housing": 1,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "money",
+        "amount": 10
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_kingsford_bridge_contract"
+      }
+    ],
+    "fears": [
+      "donor",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Clive Ormerod",
+        "voice": "m"
+      },
+      {
+        "name": "Denise Holloway",
+        "voice": "f"
+      },
+      {
+        "name": "Raj Bhattacharya",
+        "voice": "m"
+      },
+      {
+        "name": "Tamsin Rook",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Has never stood for leader, and has chosen the last three.",
+      "Keeps a notebook of favours owed, in a code nobody else can read.",
+      "Can find a vote in an empty room, and a reason for it afterwards."
+    ],
+    "voiceStyle": "soft and genial, speaks in hints, always knows someone who can",
+    "secretChance": 0.8
+  },
+  {
+    "id": "donor_hollow_moor_power",
+    "title": "Hollow Moor Power",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "jobs": 3,
+      "business": 2,
+      "air": -3
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "air"
+      },
+      {
+        "kind": "money",
+        "amount": 20
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Douglas Pemberton",
+        "voice": "m"
+      },
+      {
+        "name": "Fiona Garside",
+        "voice": "f"
+      },
+      {
+        "name": "Alistair Crane",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs the coal station and keeps the region's lights on, and never lets anyone forget the second part."
+    ],
+    "voiceStyle": "calm and corporate, talks megawatts, hints the lights could go out",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_valley_gas",
+    "title": "Valley Gas Network",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "business": 3,
+      "jobs": 1,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Moira Ashdown",
+        "voice": "f"
+      },
+      {
+        "name": "Peter Varley",
+        "voice": "m"
+      },
+      {
+        "name": "Helen Marsh",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Owns the pipes under every street in the valley, and would like to keep filling them."
+    ],
+    "voiceStyle": "patient and technical, sells gas as the bridge to anywhere",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_power_workers_union",
+    "title": "Power Workers' Union Fund",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "jobs": 3,
+      "health": 1,
+      "business": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Ray Gallagher",
+        "voice": "m"
+      },
+      {
+        "name": "Janet Coyle",
+        "voice": "f"
+      },
+      {
+        "name": "Sanjay Patel",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Dues from four thousand members, and a political fund that expects a return in jobs."
+    ],
+    "voiceStyle": "steady and plain, speaks for the members, keeps careful accounts",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_lambert_civil",
+    "title": "Lambert Civil Engineering",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "growth": 3,
+      "business": 2,
+      "nature": -2
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 20
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Howard Lambert",
+        "voice": "m"
+      },
+      {
+        "name": "Celia Lambert",
+        "voice": "f"
+      },
+      {
+        "name": "Nigel Foss",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Builds the region's roads and bridges, usually on time, always on somebody's recommendation."
+    ],
+    "voiceStyle": "jovial and hard-nosed, talks concrete and contracts, hates tenders",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_northgate_housing",
+    "title": "Northgate Housing Association",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "housing": 3,
+      "transit": 1,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "housing"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Abigail Chen",
+        "voice": "f"
+      },
+      {
+        "name": "Martin Rees",
+        "voice": "m"
+      },
+      {
+        "name": "Yolanda Price",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Builds homes for rent at prices people can pay, on land the Assembly keeps protecting."
+    ],
+    "voiceStyle": "earnest and practical, talks waiting lists, impatient with meadows",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_wild_valleys",
+    "title": "Wild Valleys Foundation",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "nature": 3,
+      "air": 1,
+      "farming": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Cordelia Vane",
+        "voice": "f"
+      },
+      {
+        "name": "Edmund Sallis",
+        "voice": "m"
+      },
+      {
+        "name": "Priya Nair",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "A green charity with a large gift from an offshore wind developer that would like more seabed."
+    ],
+    "voiceStyle": "gracious and urgent, talks of legacy, avoids the word 'developer'",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_lobby_t3",
+    "title": "Lobby Fund",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "jobs": 1
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 50
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Doreen Fairley",
+        "voice": "f"
+      },
+      {
+        "name": "Ahmed Siddiqui",
+        "voice": "m"
+      },
+      {
+        "name": "Lucy Tran",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "A lobby fund with a long thank-you list."
+    ],
+    "voiceStyle": "warm and homely, a little nervous, grateful for any attention"
   }
 ]

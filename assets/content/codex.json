@@ -118,5 +118,41 @@
     ],
     "trigger": "wentPublic",
     "reviewed": false
+  },
+  {
+    "id": "kinnock_tape",
+    "title": "Opposition research: the Kinnock tape",
+    "body": "Opposition research means digging into a rival's record for something that can hurt them. Running for the 1988 US presidential nomination, Senator Joe Biden closed a debate at the Iowa State Fair on 23 August 1987 with lines taken, without credit, from a speech by the British Labour leader Neil Kinnock. A video setting the two speeches side by side reached reporters, and on 12 September The New York Times and The Des Moines Register ran the story. More questions about his record followed, and Biden withdrew on 23 September. Then the source came out: a rival campaign, Michael Dukakis's, had made the tape. Its manager, John Sasso, and another senior aide left before the month was out.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Joe_Biden_1988_presidential_campaign",
+      "https://www.csmonitor.com/1987/1001/amike-f.html",
+      "https://en.wikipedia.org/wiki/John_Sasso"
+    ],
+    "trigger": "dug",
+    "reviewed": false
+  },
+  {
+    "id": "darroch_cables",
+    "title": "Leaked: the ambassador's cables",
+    "body": "Diplomats write frank reports because they expect them to stay private. On 7 July 2019 the Mail on Sunday published confidential messages from Sir Kim Darroch, the British ambassador in Washington, in which he called the Trump administration \"inept\". President Trump replied that the United States would no longer deal with him. On 10 July Darroch resigned, saying the leak had made it impossible to do the job as he would like. He had been due to leave at the end of the year. The government and the police opened inquiries into who had leaked the messages. A private judgement, once published, cost its writer the job it was written for.",
+    "sources": [
+      "https://www.pbs.org/newshour/world/britains-ambassador-to-u-s-quits-days-after-cables-leaked-criticizing-trump",
+      "https://www.npr.org/2019/07/10/740480857/britains-ambassador-to-the-u-s-resigns-under-pressure-from-president-trump",
+      "https://en.wikipedia.org/wiki/Kim_Darroch"
+    ],
+    "trigger": "secretLeaked",
+    "reviewed": false
+  },
+  {
+    "id": "hunt_threat",
+    "title": "Pay me or I talk: Watergate's hush money",
+    "body": "Leverage over someone works both ways. After the 1972 break-in at the Watergate building, the burglars and their organisers, including E. Howard Hunt, were secretly paid to stay quiet. By March 1973 Hunt wanted more. On 21 March the White House chief of staff, H. R. Haldeman, wrote in his diary that Hunt was asking for money and threatening to reveal damaging stories about White House aides if he was not paid. That morning the White House counsel, John Dean, warned President Nixon of a cancer growing close to the presidency. Their taped conversation was later played as evidence at the Watergate cover-up trial. Nixon resigned in August 1974.",
+    "sources": [
+      "https://www.nixonlibrary.gov/research/almanac/march-21-1973",
+      "https://www.nixonlibrary.gov/watergate-trial-tapes",
+      "https://en.wikipedia.org/wiki/Watergate_scandal"
+    ],
+    "trigger": "threatened",
+    "reviewed": false
   }
 ]

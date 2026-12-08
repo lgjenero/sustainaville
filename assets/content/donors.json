@@ -47,25 +47,119 @@
     "demandTag": "nature"
   },
   {
-    "id": "residents_fund_t2",
-    "archetypeId": "donor_residents",
-    "amount": 3,
-    "strings": false,
-    "dirty": false,
+    "id": "hollow_moor_power",
+    "archetypeId": "donor_hollow_moor_power",
     "tiers": [
       2
     ],
-    "factionId": "riverside_residents"
+    "amount": 20,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "jobs",
+    "factionId": "fossil_lobby"
   },
   {
-    "id": "residents_fund_t3",
-    "archetypeId": "donor_residents",
-    "amount": 3,
-    "strings": false,
+    "id": "valley_gas_network",
+    "archetypeId": "donor_valley_gas",
+    "tiers": [
+      2
+    ],
+    "amount": 8,
+    "strings": true,
     "dirty": false,
+    "demandTag": "business",
+    "factionId": "fossil_lobby"
+  },
+  {
+    "id": "power_workers_union",
+    "archetypeId": "donor_power_workers_union",
+    "tiers": [
+      2
+    ],
+    "amount": 6,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "jobs",
+    "factionId": "unions"
+  },
+  {
+    "id": "lambert_civil",
+    "archetypeId": "donor_lambert_civil",
+    "tiers": [
+      2
+    ],
+    "amount": 18,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "growth",
+    "factionId": "developers"
+  },
+  {
+    "id": "northgate_housing",
+    "archetypeId": "donor_northgate_housing",
+    "tiers": [
+      2
+    ],
+    "amount": 6,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "housing",
+    "factionId": "developers"
+  },
+  {
+    "id": "wild_valleys_foundation",
+    "archetypeId": "donor_wild_valleys",
+    "tiers": [
+      2
+    ],
+    "amount": 15,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "nature",
+    "factionId": "green_ngos"
+  },
+  {
+    "id": "fossil_lobby_t3",
+    "archetypeId": "donor_lobby_t3",
     "tiers": [
       3
     ],
-    "factionId": "riverside_residents"
+    "amount": 3,
+    "strings": false,
+    "dirty": false,
+    "factionId": "fossil_lobby"
+  },
+  {
+    "id": "unions_t3",
+    "archetypeId": "donor_lobby_t3",
+    "tiers": [
+      3
+    ],
+    "amount": 3,
+    "strings": false,
+    "dirty": false,
+    "factionId": "unions"
+  },
+  {
+    "id": "developers_t3",
+    "archetypeId": "donor_lobby_t3",
+    "tiers": [
+      3
+    ],
+    "amount": 3,
+    "strings": false,
+    "dirty": false,
+    "factionId": "developers"
+  },
+  {
+    "id": "green_ngos_t3",
+    "archetypeId": "donor_lobby_t3",
+    "tiers": [
+      3
+    ],
+    "amount": 3,
+    "strings": false,
+    "dirty": false,
+    "factionId": "green_ngos"
   }
 ]

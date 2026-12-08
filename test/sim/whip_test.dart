@@ -146,7 +146,7 @@ void main() {
   });
 
   test('the whip fear is for tier-3 archetypes only', () {
-    final a = pack.archetypes.firstWhere((x) => x.tiers.contains(3));
+    final a = pack.archetypes.firstWhere((x) => x.tiers.every((t) => t == 3));
     final low = pack.archetypes.firstWhere((x) => !x.tiers.contains(3));
     final p = pack.copyWith(
       archetypes: [

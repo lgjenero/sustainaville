@@ -212,6 +212,7 @@ const Map<String, String> _tagWords = {
   'health': 'health',
   'green': 'green causes',
   'emissions': 'emissions',
+  'cost_of_living': 'the cost of living',
 };
 
 /// The price [p] in plain words, naming clauses rather than tags.

@@ -389,6 +389,56 @@ void _validateTiers(ContentPack p, List<String> problems) {
     }
   }
 
+  // References stay inside a tier: what a tier draws must be drawable there.
+  String notIn(List<int> need, List<int> have) => [
+    for (final t in need)
+      if (!have.contains(t)) t,
+  ].join(', ');
+  final clauseById = {for (final c in p.clauses) c.id: c};
+  final archetypeById = {for (final a in p.archetypes) a.id: a};
+  final billById = {for (final b in p.bills) b.id: b};
+  for (final b in p.bills) {
+    for (final id in b.clausePool) {
+      final missing = notIn(b.tiers, clauseById[id]?.tiers ?? b.tiers);
+      if (missing.isNotEmpty) {
+        problems.add(
+          'Bill "${b.id}" uses clause "$id", which is not in tier $missing',
+        );
+      }
+    }
+  }
+  for (final d in p.donors) {
+    final a = archetypeById[d.archetypeId];
+    final missing = notIn(d.tiers, a?.tiers ?? d.tiers);
+    if (missing.isNotEmpty) {
+      problems.add(
+        'Donor "${d.id}" uses archetype "${d.archetypeId}", which is not in '
+        'tier $missing',
+      );
+    }
+  }
+  for (final e in p.events) {
+    final id = e.spawnsBillTemplateId;
+    if (id == null) continue;
+    final missing = notIn(e.tiers, billById[id]?.tiers ?? e.tiers);
+    if (missing.isNotEmpty) {
+      problems.add(
+        'Event "${e.id}" spawns bill "$id", which is not in tier $missing',
+      );
+    }
+  }
+  // Councillors at tiers 2 and 3 are tied to any faction, so every faction
+  // needs a donor at both.
+  for (final f in p.factions) {
+    for (var tier = 2; tier <= 3; tier++) {
+      if (!f.donorIds.any(
+        (id) => donorById[id]?.tiers.contains(tier) ?? false,
+      )) {
+        problems.add('Faction "${f.id}" has no tier-$tier donor');
+      }
+    }
+  }
+
   final factionById = {for (final f in p.factions) f.id: f};
   final partyIds = p.parties.map((x) => x.id).toSet();
   for (final d in p.donors) {
@@ -422,4 +472,39 @@ void _validateTiers(ContentPack p, List<String> problems) {
       problems.add('Archetype "${a.id}" references unknown party "$id"');
     }
   }
+}
+
+/// Tags in [p] outside [known]: archetype, faction and party agendas, clause
+/// tags, price tags, donor demands and debate topics. The shipped content
+/// must use [agendaTags]; test packs may bring their own vocabulary.
+List<String> unknownTags(ContentPack p, {Set<String> known = agendaTags}) {
+  final problems = <String>[];
+  void check(String where, Iterable<String?> tags) {
+    for (final tag in tags) {
+      if (tag != null && !known.contains(tag)) {
+        problems.add('$where uses unknown tag "$tag"');
+      }
+    }
+  }
+
+  for (final a in p.archetypes) {
+    check('Archetype "${a.id}" agenda', a.agenda.keys);
+    check('Archetype "${a.id}" price', a.prices.map((x) => x.tag));
+  }
+  for (final c in p.clauses) {
+    check('Clause "${c.id}"', c.tags.keys);
+  }
+  for (final d in p.donors) {
+    check('Donor "${d.id}" demand', [d.demandTag]);
+  }
+  for (final f in p.factions) {
+    check('Faction "${f.id}" agenda', f.agenda.keys);
+  }
+  for (final x in p.parties) {
+    check('Party "${x.id}" agenda', x.agenda.keys);
+  }
+  for (final q in p.debate) {
+    check('Debate question "${q.id}" topic', [q.topicTag]);
+  }
+  return problems;
 }

@@ -204,21 +204,6 @@
     "opinionDelta": 1
   },
   {
-    "id": "county_fair_t2",
-    "title": "County fair breaks records",
-    "text": "Sun, cider and a prize marrow. For one weekend, nobody is angry about anything.",
-    "baseWeight": 0.8,
-    "weightIfBelow": {},
-    "weightIfAbove": {},
-    "statEffects": {
-      "jobs": 1
-    },
-    "opinionDelta": 2,
-    "tiers": [
-      2
-    ]
-  },
-  {
     "id": "county_fair_t3",
     "title": "County fair breaks records",
     "text": "Sun, cider and a prize marrow. For one weekend, nobody is angry about anything.",
@@ -232,5 +217,178 @@
     "tiers": [
       3
     ]
+  },
+  {
+    "id": "basin_flood",
+    "title": "The Wend basin floods",
+    "text": "The river is over the fields from Ashby Bridge to Kingsford, and the rain has not stopped.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "nature": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "nature": -2,
+      "jobs": -1
+    },
+    "opinionDelta": -3,
+    "crisisTag": "flood",
+    "spawnsBillTemplateId": "basin_flood_act"
+  },
+  {
+    "id": "reservoir_drought",
+    "title": "Coldwater Reservoir hits a record low",
+    "text": "A hosepipe ban for the whole region, and cracked mud where the sailing club used to launch.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 65
+    },
+    "statEffects": {
+      "costOfLiving": 1,
+      "nature": -1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "ash_lagoon_leak",
+    "title": "Grey water from the ash lagoons",
+    "text": "A lagoon wall at Hollow Moor has slumped, and the river below it has turned the colour of cement.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "airWater": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "airWater": -3,
+      "nature": -1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "ash"
+  },
+  {
+    "id": "hollow_moor_breakdown",
+    "title": "Hollow Moor trips offline",
+    "text": "Two units fail in the cold snap, and the region pays for power bought in from elsewhere.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 52
+    },
+    "statEffects": {
+      "costOfLiving": 2
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "contractor_layoffs",
+    "title": "Station contractor lays off two hundred",
+    "text": "The maintenance firm at Hollow Moor blames 'uncertainty about the future'. Nobody asks whose.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {
+      "jobs": 55
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": -3
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "rural_bus_cuts",
+    "title": "Fourteen rural bus routes axed",
+    "text": "The operator says the villages do not pay. The villages say they have been paying for years.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 1.0,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 50
+    },
+    "statEffects": {
+      "costOfLiving": 1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "salmon_return",
+    "title": "Salmon leap at Kingsford weir",
+    "text": "Anglers count forty fish in an afternoon. The local paper sends its best photographer.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "nature": 45
+    },
+    "statEffects": {
+      "nature": 1
+    },
+    "opinionDelta": 2
+  },
+  {
+    "id": "turbine_factory_bid",
+    "title": "Turbine maker eyes the old pit site",
+    "text": "A wind turbine firm wants a site with a port road, a skilled workforce and clean power.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "emissions": 65
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 2
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "bathing_ban",
+    "title": "Swimming banned at Kingsford lido",
+    "text": "Tests find sewage in the river pool for the third summer running.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.9,
+    "weightIfBelow": {
+      "airWater": 50
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -2
+  },
+  {
+    "id": "cup_run",
+    "title": "Kingsford reach the cup semi-final",
+    "text": "Every pub in the valley is full and every bus is late. Nobody minds.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 1
+    },
+    "opinionDelta": 2
   }
 ]

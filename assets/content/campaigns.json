@@ -4,14 +4,22 @@
     "title": "Town hall meeting",
     "cost": 2,
     "opinionDelta": 3,
-    "billSupportDelta": 5
+    "billSupportDelta": 5,
+    "tiers": [
+      1,
+      2
+    ]
   },
   {
     "id": "flyers",
     "title": "Door-to-door flyers",
     "cost": 3,
     "opinionDelta": 1,
-    "billSupportDelta": 10
+    "billSupportDelta": 10,
+    "tiers": [
+      1,
+      2
+    ]
   },
   {
     "id": "op_ed",
@@ -19,16 +27,6 @@
     "cost": 1,
     "opinionDelta": 2,
     "billSupportDelta": 4
-  },
-  {
-    "id": "town_hall_t2",
-    "title": "Town hall meeting",
-    "cost": 2,
-    "opinionDelta": 3,
-    "billSupportDelta": 5,
-    "tiers": [
-      2
-    ]
   },
   {
     "id": "town_hall_t3",
@@ -39,5 +37,15 @@
     "tiers": [
       3
     ]
+  },
+  {
+    "id": "regional_radio",
+    "title": "Regional radio phone-in",
+    "cost": 2,
+    "tiers": [
+      2
+    ],
+    "opinionDelta": 2,
+    "billSupportDelta": 6
   }
 ]
