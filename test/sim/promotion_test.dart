@@ -10,6 +10,7 @@ import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/world.dart';
 import 'package:sustainaville/sim/rules/actions.dart';
+import 'package:sustainaville/sim/rules/debate.dart';
 import 'package:sustainaville/sim/rules/election.dart';
 import 'package:sustainaville/sim/rules/journalist.dart';
 import 'package:sustainaville/sim/rules/promotion.dart';
@@ -191,6 +192,33 @@ void main() {
     );
   });
 
+  test('a rival destroyed at tier 2 leaves a fresh, standing rival', () {
+    final two = climb(tier1(4)).copyWith(rivalDestroyed: true);
+    final three = climb(two);
+    expect(three.tier, 3);
+    expect(three.rivalId, isNot(two.rivalId));
+    expect(three.rivalDestroyed, isFalse);
+
+    // The new rival digs on you.
+    final dig = pack.copyWith(tunables: t.copyWith(rivalDigChance: 1));
+    final withStory = three.copyWith(
+      evidence: const [
+        Evidence(id: 'ev0', kind: 'moneyOffered', severity: 2, week: 1),
+      ],
+    );
+    final dug = rivalDigRoll(withStory, dig);
+    expect(dug.evidence.single.leaked, isTrue);
+    expect(dug.log.last.kind, LogKind.rivalDug);
+    expect(dug.log.last.characterId, three.rivalId);
+
+    // With no dirt on the new rival, an attack in the debate is weak.
+    final clean = three.copyWith(scandals: const []);
+    expect(
+      debateDelta(clean, pack, pack.debateFor(3).first, DebateMove.attack),
+      t.debateAttackWeak,
+    );
+  });
+
   test('up to two old councillors return as donors with their memory', () {
     // Three tier-2 donors: exactly two seats go to old councillors.
     final more = pack.copyWith(
@@ -254,6 +282,38 @@ void main() {
         withRole(one, 'donor').where((x) => oldIds.contains(x.id)).length,
         1,
       );
+    }
+  });
+
+  test('a returning donor remembers their secret was buried (bury once)', () {
+    for (var seed = 0; seed < 10; seed++) {
+      final base = tier1(seed);
+      final oldIds = [
+        for (final ch in base.characters)
+          if (ch.role == 'councillor' && ch.id != base.rivalId) ch.id,
+      ];
+      final old = base.copyWith(
+        characters: [
+          for (final ch in base.characters)
+            oldIds.contains(ch.id) ? ch.copyWith(secretId: 'secret_t2') : ch,
+        ],
+        knowledge: {
+          ...base.knowledge,
+          for (final id in oldIds)
+            id: const Knowledge(secretKnown: true, secretBuried: true),
+        },
+      );
+      final s = climb(old);
+      final back = [
+        for (final ch in withRole(s, 'donor'))
+          if (oldIds.contains(ch.id)) ch,
+      ];
+      expect(back, isNotEmpty, reason: 'seed $seed');
+      for (final ch in back) {
+        expect(s.knowledge[ch.id]!.secretKnown, isTrue);
+        expect(s.knowledge[ch.id]!.secretBuried, isTrue, reason: 'seed $seed');
+        expect(s.knowledge[ch.id]!.priceKnown, isFalse);
+      }
     }
   });
 
@@ -467,7 +527,7 @@ void main() {
     s = reduce(s, pack, PlayerAction.meet(s.journalistId));
     expect(
       legalActions(s, pack).map((a) => (a as MakeMove).move.toJson()['type']),
-      unorderedEquals(['appeal', 'rapport', 'leave', 'outOfLine']),
+      unorderedEquals(['appeal', 'rapport', 'probe', 'leave', 'outOfLine']),
     );
   });
 

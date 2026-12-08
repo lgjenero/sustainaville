@@ -668,6 +668,19 @@ void main() {
       expect(legalMoves(later, pack), contains(const Move.threaten()));
     });
 
+    test('probing the journalist tells you whether money moves them', () {
+      for (final incorruptible in [true, false]) {
+        final s = journalistMeeting(incorruptible: incorruptible);
+        expect(legalMoves(s, pack), contains(const Move.probe()));
+        final r = applyMove(s, pack, const Move.probe());
+        expect(r.exchanges.first.outcomeKey, 'probe_price');
+        expect(r.state.knowledge[s.journalistId]!.priceKnown, isTrue);
+        // Learning costs nothing.
+        expect(r.state.evidence, isEmpty);
+        expect(r.state.resources.heat, s.resources.heat);
+      }
+    });
+
     test("feeding dirt publishes the target's scandal", () {
       final s0 = journalistMeeting(trust: 5);
       final target = s0.characters
@@ -852,6 +865,8 @@ void main() {
       expect(legalMoves(s, pack), [
         const Move.appeal(),
         const Move.rapport(),
+        // Learn whether money moves them before offering it.
+        const Move.probe(),
         Move.feedDirt(target),
         const Move.payJournalist(),
         const Move.leave(),

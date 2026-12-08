@@ -56,9 +56,9 @@ void main() {
   // (`maxTier: 1`). Only the bots the targets name are swept; the sim_sweep
   // tool reports clean-quiet and the opportunist.
   //
-  // Margins at the M3 tuning (task 13): clean won 5.9% (band 2-8), dirty
-  // completed 34.4% (30-50) and disgraced 33.1% (>= 25), random completed
-  // 1.1% (< 2). Tier 1: clean promoted 57.0% (30-60), clean score 33.1 <
+  // Margins after the final-review fixes (fresh rival, payable journalist):
+  // clean won 6.0% (band 2-8), dirty completed 32.1% (30-50) and disgraced
+  // 32.6% (>= 25), random completed 0.8% (< 2). Tier 1: clean promoted 57.0% (30-60), clean score 33.1 <
   // dirty 40.4, dirty disgraced 15.3% (>= 10), random promoted 23.2% (< 25).
   test('shipped balance meets the M3 targets', () {
     const n = 2000;

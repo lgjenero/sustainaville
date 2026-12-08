@@ -28,6 +28,10 @@ class ElectionView extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = state;
     final r = s.resources;
+    final termScandals = [
+      for (final x in s.playerScandals)
+        if (x.tier == s.tier) x,
+    ];
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -42,7 +46,7 @@ class ElectionView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               'The voters judge your term. Public opinion, campaign money, '
-              'endorsements and scandals all count'
+              'endorsements and this term\'s scandals all count'
               '${s.tier >= 3 ? ', and so do your party and the debate' : ''}.',
               textAlign: TextAlign.center,
             ),
@@ -54,7 +58,10 @@ class ElectionView extends StatelessWidget {
               'Endorsements: '
               '${s.endorsements.length + (s.partyEndorsed ? 1 : 0)}',
             ),
-            Text('Scandals: ${s.playerScandals.length}'),
+            // The vote weighs only the scandals that broke this term.
+            Text('Scandals this term: ${termScandals.length}'),
+            if (s.playerScandals.length != termScandals.length)
+              Text('Scandals over your career: ${s.playerScandals.length}'),
             if (closingWeekEntries(s, s.week) case final closing
                 when closing.isNotEmpty)
               Section(

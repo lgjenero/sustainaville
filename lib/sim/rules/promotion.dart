@@ -205,6 +205,8 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
     actionsLeft: t.actionsPerWeek,
     characters: cast,
     rivalId: rivalId,
+    // A fresh rival stands until destroyed in turn.
+    rivalDestroyed: keepRival ? s.rivalDestroyed : false,
     billSchedule: billScheduleFor(t.weeksFor(tier)),
     currentBill: null,
     worldStart: start,
@@ -219,9 +221,13 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
       // What was learnt stays learnt, but last tier's leans are stale.
       for (final e in s.knowledge.entries)
         e.key: e.value.copyWith(leanKnownWeek: -1),
-      // Someone in a new role has a new price and fear to learn.
+      // Someone in a new role has a new price and fear to learn; their
+      // secret, and whether you offered to bury it, stay as they were.
       for (final id in returningIds)
-        id: Knowledge(secretKnown: s.knowledge[id]?.secretKnown ?? false),
+        id: Knowledge(
+          secretKnown: s.knowledge[id]?.secretKnown ?? false,
+          secretBuried: s.knowledge[id]?.secretBuried ?? false,
+        ),
       for (final ch in newcomers) ch.id: const Knowledge(),
     },
     meeting: null,

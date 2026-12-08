@@ -440,6 +440,24 @@
       "money_refused": [
         "Did you just try to pay off the press? That's tomorrow's front page sorted.",
         "{amount}? I'll quote you on that."
+      ],
+      "probe_price": [
+        "What would it take? The truth, on the record. Nothing else is for sale.",
+        "I don't do deals. Give me facts and I'll print them. That's the lot."
+      ]
+    },
+    "town_columnist": {
+      "probe_price": [
+        "What would it take? The column pays badly, put it that way.",
+        "Everyone has a price, and the Courier doesn't pay me enough to forget mine."
+      ],
+      "rapport_good": [
+        "Go on then, I'll have the cake. Anything you say may end up in Town Talk.",
+        "You're better company than the planning committee. Low bar, mind."
+      ],
+      "journalist_paid": [
+        "Lovely. Consider it spiked. I was short this month anyway.",
+        "{amount}? For that, I've forgotten it already."
       ]
     },
     "climate_youth": {

@@ -729,6 +729,50 @@
     "voiceStyle": "neutral and curious, short questions, gives nothing away"
   },
   {
+    "id": "town_columnist",
+    "title": "Columnist, Wend Valley Courier",
+    "role": "journalist",
+    "agenda": {
+      "business": 1,
+      "housing": 1
+    },
+    "prices": [
+      {
+        "kind": "money",
+        "amount": 10
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Nadia Fletcher",
+        "voice": "f"
+      },
+      {
+        "name": "Owen Pritchard",
+        "voice": "m"
+      },
+      {
+        "name": "Lorna Banks",
+        "voice": "f"
+      },
+      {
+        "name": "Marcus Doyle",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Writes the Courier's Town Talk column. Behind on the rent, and on the deadline.",
+      "Knows every rumour in the valley, and has sold a few of them twice.",
+      "A good nose for a story, and an overdraft to match."
+    ],
+    "voiceStyle": "warm and chatty, quick asides, always fishing for a favour"
+  },
+  {
     "id": "ambitious_rival",
     "title": "Ambitious Rival",
     "role": "rival",

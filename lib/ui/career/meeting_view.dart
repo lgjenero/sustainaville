@@ -494,7 +494,12 @@ class _Header extends StatelessWidget {
               ),
             ],
           ),
-          if (know.priceKnown) Text('Price: ${priceText(ch.price, content)}'),
+          if (know.priceKnown)
+            Text(
+              ch.id == s.journalistId
+                  ? journalistPriceText(ch)
+                  : 'Price: ${priceText(ch.price, content)}',
+            ),
           if (know.fearKnown) Text(fearText(ch.fear)),
         ],
       ),

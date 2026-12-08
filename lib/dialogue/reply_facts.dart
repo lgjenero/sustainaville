@@ -331,7 +331,14 @@ ReplyFacts buildReplyFacts(
   }
   final know = after.knowledge[ch.id];
   if (know?.priceKnown ?? false) {
-    cleared.add(_priceFact(c, before.currentBill ?? bill, ch.price));
+    // The journalist's only price is whether money moves them.
+    cleared.add(
+      ch.id == before.journalistId
+          ? ch.incorruptible
+                ? 'What you want: the story. No money will buy it off you.'
+                : 'What you want: the story, unless the money is good enough.'
+          : _priceFact(c, before.currentBill ?? bill, ch.price),
+    );
   }
   if (know?.fearKnown ?? false) cleared.add(_fearFact(ch.fear));
 

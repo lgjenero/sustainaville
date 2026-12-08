@@ -389,6 +389,74 @@ void main() {
     );
   }
 
+  for (final (incorruptible, shown) in [
+    (true, "Won't take money to drop a story"),
+    (false, 'Would take money to drop a story'),
+  ]) {
+    testWidgets('probing the journalist shows: $shown', (tester) async {
+      final hub = _inHub(_atTier(2));
+      final s = hub.copyWith(
+        characters: [
+          for (final ch in hub.characters)
+            ch.id == hub.journalistId
+                ? ch.copyWith(incorruptible: incorruptible)
+                : ch,
+        ],
+      );
+      await tester.pumpWidget(harness(await _saved(s), const CareerScreen()));
+      await settle(tester);
+
+      await tapVisible(tester, find.byKey(ValueKey('meet-${s.journalistId}')));
+      expect(find.text(shown), findsNothing);
+      await tapVisible(tester, find.text('What would it take?'));
+      expect(find.text(shown), findsOneWidget);
+      expect(find.textContaining('Price:'), findsNothing);
+    });
+  }
+
+  testWidgets('election night counts the scandals the vote counts', (
+    tester,
+  ) async {
+    final s = _atTier(2).copyWith(
+      phase: WeekPhase.election,
+      week: pack.tunables.weeksFor(2),
+      scandals: const [
+        Scandal(evidenceId: 'ev0', severity: 2, week: 2, tier: 1),
+        Scandal(evidenceId: 'ev1', severity: 2, week: 3, tier: 1),
+        Scandal(evidenceId: 'ev2', severity: 3, week: 2, tier: 2),
+        // Someone else's scandal is not yours.
+        Scandal(
+          evidenceId: 'ev3',
+          severity: 3,
+          week: 2,
+          tier: 2,
+          subjectId: 'c1',
+        ),
+      ],
+    );
+    await tester.pumpWidget(harness(await _saved(s), const CareerScreen()));
+    await settle(tester);
+
+    expect(find.text('Election night'), findsOneWidget);
+    expect(find.text('Scandals this term: 1'), findsOneWidget);
+    expect(find.text('Scandals over your career: 3'), findsOneWidget);
+    expect(find.text('Scandals: 3'), findsNothing);
+
+    // At the first seat the two counts are the same: one line will do.
+    await tester.pumpWidget(const SizedBox());
+    final first = _atTier(1).copyWith(
+      phase: WeekPhase.election,
+      week: pack.tunables.weeksFor(1),
+      scandals: const [
+        Scandal(evidenceId: 'ev0', severity: 2, week: 2, tier: 1),
+      ],
+    );
+    await tester.pumpWidget(harness(await _saved(first), const CareerScreen()));
+    await settle(tester);
+    expect(find.text('Scandals this term: 1'), findsOneWidget);
+    expect(find.textContaining('over your career'), findsNothing);
+  });
+
   testWidgets('ending shows the title', (tester) async {
     // A completing career with one deal made in its first meeting.
     var s = _inHub(generateCareer(content: pack, seed: completingSeed()));

@@ -75,11 +75,13 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
   }
   final ch = _meetingCharacter(s);
   // The journalist talks, takes dirt and takes money to kill a story; no
-  // clause, price or campaign-money moves.
+  // clause, price or campaign-money moves. A probe learns whether money
+  // moves them at all, before you risk offering it.
   if (ch.id == s.journalistId) {
     return [
       const Move.appeal(),
       const Move.rapport(),
+      const Move.probe(),
       for (final x in s.characters)
         if (x.id != s.journalistId && canLeak(s, x)) Move.feedDirt(x.id),
       if (s.resources.money >= c.tunables.payJournalistCost &&

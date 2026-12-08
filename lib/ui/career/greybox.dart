@@ -220,6 +220,11 @@ String deltaText(Map<String, int> deltas, {int? heatAfter}) {
   return parts.isEmpty ? 'No change' : parts.join(' · ');
 }
 
+/// What a probe learns about the journalist: whether money moves them.
+String journalistPriceText(SimCharacter ch) => ch.incorruptible
+    ? "Won't take money to drop a story"
+    : 'Would take money to drop a story';
+
 /// What a character's price is, once probed.
 String priceText(PriceDef p, ContentPack c) => switch (p.kind) {
   'cutClauseTag' => 'Wants a ${p.tag} clause dropped',

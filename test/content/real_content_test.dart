@@ -8,6 +8,7 @@ import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/world.dart';
 import 'package:sustainaville/sim/rules/lean.dart';
 import 'package:sustainaville/sim/rules/meeting.dart';
+import 'package:sustainaville/sim/rules/run_generator.dart';
 
 ContentPack _shipped() => parseContent({
   for (final f in contentFileNames)
@@ -674,6 +675,33 @@ void main() {
       }
     },
   );
+
+  test('the journalist may be honest or for sale, and says so when probed', () {
+    final p = _shipped();
+    final journalists = [
+      for (final a in p.archetypes)
+        if (a.role == 'journalist') a,
+    ];
+    // Spec §3: a journalist can be paid; not every one, though.
+    expect(journalists.where((a) => a.incorruptible), isNotEmpty);
+    expect(journalists.where((a) => !a.incorruptible), isNotEmpty);
+    for (final a in journalists) {
+      expect(
+        p.lines.archetypeOverrides[a.id]?['probe_price'],
+        isNotEmpty,
+        reason: '${a.id}: a probe should hint whether money talks',
+      );
+    }
+    // Tier-1 generation draws both.
+    final drawn = {
+      for (var seed = 0; seed < 40; seed++)
+        () {
+          final s = generateCareer(content: p, seed: seed);
+          return s.characters.firstWhere((x) => x.id == s.journalistId);
+        }().incorruptible,
+    };
+    expect(drawn, {true, false});
+  });
 
   test('probe price lines promise no money they cannot back', () {
     final lines = _shipped().lines.lines['probe_price']!;
