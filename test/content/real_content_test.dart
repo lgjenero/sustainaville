@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -194,6 +195,26 @@ void main() {
     expect(p.worldTarget(1).emissions, 30);
     expect(p.worldTarget(1).airWater, 80);
     expect(p.worldTarget(1).nature, 75);
+  });
+
+  test('no two archetypes share a character name', () {
+    final raw = jsonDecode(
+      File('assets/content/archetypes.json').readAsStringSync(),
+    ) as List;
+    // Titles aside, so "Dr Callum Reid" and "Callum Reid" collide.
+    final names = [
+      for (final a in raw)
+        for (final n in (a as Map)['namePool'] as List)
+          ((n as Map)['name'] as String).replaceFirst(
+            RegExp(r'^(Dr|Lord|Lady|Sir|Dame) '),
+            '',
+          ),
+    ];
+    final dup = {
+      for (final n in names)
+        if (names.where((x) => x == n).length > 1) n,
+    };
+    expect(dup, isEmpty);
   });
 
   test('tier 2 meets its minimums', () {
