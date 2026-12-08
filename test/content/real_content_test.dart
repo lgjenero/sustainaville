@@ -109,6 +109,12 @@ void main() {
       expect(p.lines.lines[k]!.length, greaterThanOrEqualTo(4), reason: k);
     }
     expect(p.lines.archetypeOverrides.length, greaterThanOrEqualTo(4));
+    for (final k in debateKeys) {
+      expect(p.lines.lines[k]!.length, greaterThanOrEqualTo(4), reason: k);
+    }
+    for (final line in p.lines.lines['debate_question']!) {
+      expect(line, contains('{question}'));
+    }
 
     for (final a in p.archetypes) {
       expect(_tagVocabulary, containsAll(a.agenda.keys), reason: a.id);

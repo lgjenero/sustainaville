@@ -104,5 +104,17 @@
   "mediaCampaignBoost": 1.5,
   "mediaHostileOpinion": -1,
   "debateQuestions": 3,
-  "debateFactor": 0.2
+  "debateFactor": 0.2,
+  "debateAttackStrong": 20,
+  "debateAttackWeak": -3,
+  "debateAttackBackfire": -15,
+  "debateDefendPerBill": 5,
+  "debateDefendPerScore": 0.15,
+  "debateDefendBase": 8,
+  "debatePromiseGood": 15,
+  "debatePromiseWeak": -3,
+  "debateEvade": 3,
+  "debateEvadeScandal": -8,
+  "debateAppealGood": 15,
+  "debateAppealWeak": -3
 }

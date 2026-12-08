@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'career.dart';
 import 'move.dart';
 
 part 'action.freezed.dart';
@@ -50,6 +51,9 @@ sealed class PlayerAction with _$PlayerAction {
 
   /// promotion -> briefing of the next tier.
   const factory PlayerAction.promote() = Promote;
+
+  /// Answers the current debate question; after the last one, the election.
+  const factory PlayerAction.debate(DebateMove move) = DebateAnswer;
 
   factory PlayerAction.fromJson(Map<String, dynamic> json) =>
       _$PlayerActionFromJson(json);

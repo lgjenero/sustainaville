@@ -133,6 +133,26 @@ abstract class Tunables with _$Tunables {
     // Debate.
     @Default(3) int debateQuestions,
     @Default(0.2) double debateFactor,
+
+    /// Attack: with dirt on the rival, without, and when your own scandals
+    /// outnumber theirs.
+    @Default(20) int debateAttackStrong,
+    @Default(-3) int debateAttackWeak,
+    @Default(-15) int debateAttackBackfire,
+
+    /// Defend record: per player bill passed this tier, per point of the
+    /// last tier score, less a base.
+    @Default(5) int debateDefendPerBill,
+    @Default(0.15) double debateDefendPerScore,
+    @Default(8) int debateDefendBase,
+    @Default(15) int debatePromiseGood,
+    @Default(-3) int debatePromiseWeak,
+
+    /// Evade: safe, unless a scandal of yours broke this tier.
+    @Default(3) int debateEvade,
+    @Default(-8) int debateEvadeScandal,
+    @Default(15) int debateAppealGood,
+    @Default(-3) int debateAppealWeak,
   }) = _Tunables;
 
   factory Tunables.fromJson(Map<String, dynamic> json) =>

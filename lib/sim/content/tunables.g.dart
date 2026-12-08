@@ -125,6 +125,19 @@ _Tunables _$TunablesFromJson(Map<String, dynamic> json) => _Tunables(
   mediaHostileOpinion: (json['mediaHostileOpinion'] as num?)?.toInt() ?? -1,
   debateQuestions: (json['debateQuestions'] as num?)?.toInt() ?? 3,
   debateFactor: (json['debateFactor'] as num?)?.toDouble() ?? 0.2,
+  debateAttackStrong: (json['debateAttackStrong'] as num?)?.toInt() ?? 20,
+  debateAttackWeak: (json['debateAttackWeak'] as num?)?.toInt() ?? -3,
+  debateAttackBackfire: (json['debateAttackBackfire'] as num?)?.toInt() ?? -15,
+  debateDefendPerBill: (json['debateDefendPerBill'] as num?)?.toInt() ?? 5,
+  debateDefendPerScore:
+      (json['debateDefendPerScore'] as num?)?.toDouble() ?? 0.15,
+  debateDefendBase: (json['debateDefendBase'] as num?)?.toInt() ?? 8,
+  debatePromiseGood: (json['debatePromiseGood'] as num?)?.toInt() ?? 15,
+  debatePromiseWeak: (json['debatePromiseWeak'] as num?)?.toInt() ?? -3,
+  debateEvade: (json['debateEvade'] as num?)?.toInt() ?? 3,
+  debateEvadeScandal: (json['debateEvadeScandal'] as num?)?.toInt() ?? -8,
+  debateAppealGood: (json['debateAppealGood'] as num?)?.toInt() ?? 15,
+  debateAppealWeak: (json['debateAppealWeak'] as num?)?.toInt() ?? -3,
 );
 
 Map<String, dynamic> _$TunablesToJson(_Tunables instance) => <String, dynamic>{
@@ -226,4 +239,16 @@ Map<String, dynamic> _$TunablesToJson(_Tunables instance) => <String, dynamic>{
   'mediaHostileOpinion': instance.mediaHostileOpinion,
   'debateQuestions': instance.debateQuestions,
   'debateFactor': instance.debateFactor,
+  'debateAttackStrong': instance.debateAttackStrong,
+  'debateAttackWeak': instance.debateAttackWeak,
+  'debateAttackBackfire': instance.debateAttackBackfire,
+  'debateDefendPerBill': instance.debateDefendPerBill,
+  'debateDefendPerScore': instance.debateDefendPerScore,
+  'debateDefendBase': instance.debateDefendBase,
+  'debatePromiseGood': instance.debatePromiseGood,
+  'debatePromiseWeak': instance.debatePromiseWeak,
+  'debateEvade': instance.debateEvade,
+  'debateEvadeScandal': instance.debateEvadeScandal,
+  'debateAppealGood': instance.debateAppealGood,
+  'debateAppealWeak': instance.debateAppealWeak,
 };

@@ -135,6 +135,58 @@
     "journalist_refuses": [
       "journalist_refuses: {name} on {clause} ({amount}).",
       "journalist_refuses alt: {name}."
+    ],
+    "debate_question": [
+      "Our next question comes from the hall. {question}",
+      "Let's move on. {question}"
+    ],
+    "debate_rival_attack": [
+      "All that time in that chair, and what changed? Ask the people in this room.",
+      "My opponent talks a great deal. I'd rather talk about what they actually did."
+    ],
+    "debate_rival_reply": [
+      "That's a cheap shot, and everyone here knows it.",
+      "{name} shakes their head. 'I won't sink to that. Let's talk about the real problems.'"
+    ],
+    "debate_attack_good": [
+      "Quiet, please. The hall seems to have liked that one.",
+      "{name} waits for the noise to die down. 'Strong words. The audience is with you on that.'"
+    ],
+    "debate_attack_bad": [
+      "Hm. The hall did not like that one.",
+      "{name} raises a hand. 'Let's keep this about the issues, please.'"
+    ],
+    "debate_defendRecord_good": [
+      "Your record speaks for itself, and the room seems to agree.",
+      "{name} nods. 'The numbers back you up there, I'll give you that.'"
+    ],
+    "debate_defendRecord_bad": [
+      "A record is only worth what it changed, and the room knows it.",
+      "{name} looks at the notes. 'Some would say there's not much to defend.'"
+    ],
+    "debate_promise_good": [
+      "That's what people came here to hear. Big applause.",
+      "{name} smiles. 'Bold. The hall seems to like the sound of it.'"
+    ],
+    "debate_promise_bad": [
+      "A promise, sure, but not on what people are worried about tonight.",
+      "{name} frowns. 'Nice words. I'm not sure that is what the room asked about.'"
+    ],
+    "debate_evade_good": [
+      "Smooth. Not an answer, but nobody seems to mind.",
+      "{name} lets it go. 'Fair enough. We'll come back to that.'"
+    ],
+    "debate_evade_bad": [
+      "People want answers tonight, and that was not one.",
+      "{name} leans forward. 'With a scandal hanging over you, that won't do.'"
+    ],
+    "debate_appeal_good": [
+      "You've fought for that before, and the room remembers.",
+      "{name} nods. 'Your votes on that are on the record. People noticed.'"
+    ],
+    "debate_appeal_bad": [
+      "Strong feelings, but nothing on the record to back them up.",
+      "{name} raises an eyebrow. 'You never passed anything on that, did you?'"
     ]
   },
   "archetypeOverrides": {

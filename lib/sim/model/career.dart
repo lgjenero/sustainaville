@@ -8,7 +8,7 @@ part 'career.freezed.dart';
 part 'career.g.dart';
 
 /// `promotion` follows an election won at tier 1 or 2; `debate` comes
-/// before the tier-3 election (Task 10).
+/// between the last week of tier 3 and its election.
 enum WeekPhase {
   briefing,
   actions,
@@ -259,6 +259,39 @@ abstract class LogEntry with _$LogEntry {
       _$LogEntryFromJson(json);
 }
 
+/// How the player answers a debate question.
+enum DebateMove { attack, defendRecord, promise, evade, appeal }
+
+/// One answered debate question: [outcomeKey] names its lines
+/// (`debate_<move>_good` or `_bad`), [delta] is what it did to the meter.
+@freezed
+abstract class DebateTurn with _$DebateTurn {
+  const factory DebateTurn({
+    required String questionId,
+    required DebateMove move,
+    required String outcomeKey,
+    required int delta,
+  }) = _DebateTurn;
+
+  factory DebateTurn.fromJson(Map<String, dynamic> json) =>
+      _$DebateTurnFromJson(json);
+}
+
+/// The tier-3 debate: [questionIds] in the order asked, [index] the next
+/// one, and the audience [meter] (-100..100) that feeds the election.
+@freezed
+abstract class DebateState with _$DebateState {
+  const factory DebateState({
+    required List<String> questionIds,
+    @Default(0) int index,
+    @Default(0) int meter,
+    @Default([]) List<DebateTurn> turns,
+  }) = _DebateState;
+
+  factory DebateState.fromJson(Map<String, dynamic> json) =>
+      _$DebateStateFromJson(json);
+}
+
 extension PlayerScandals on CareerState {
   /// The scandals that are the player's own (not leaked dirt on others).
   List<Scandal> get playerScandals => [
@@ -344,6 +377,9 @@ abstract class CareerState with _$CareerState {
 
     /// Characters whose secret is already published, so each leaks once.
     @Default({}) Set<String> leakedCharacterIds,
+
+    /// The tier-3 debate, drawn after the last week of tier 3.
+    DebateState? debate,
   }) = _CareerState;
 
   factory CareerState.fromJson(Map<String, dynamic> json) =>

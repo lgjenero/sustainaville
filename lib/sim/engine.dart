@@ -8,6 +8,7 @@ import 'model/world.dart';
 import 'rng.dart';
 import 'rules/actions.dart' as actions;
 import 'rules/codex.dart';
+import 'rules/debate.dart';
 import 'rules/dig.dart';
 import 'rules/draft.dart';
 import 'rules/election.dart';
@@ -84,8 +85,7 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
     case WeekPhase.promotion:
       return const [PlayerAction.promote()];
     case WeekPhase.debate:
-      // Not reached until the tier-3 debate exists (Task 10).
-      return const [];
+      return [for (final m in DebateMove.values) PlayerAction.debate(m)];
     case WeekPhase.ended:
       return const [];
   }
@@ -125,6 +125,7 @@ CareerState reduce(CareerState s, ContentPack c, PlayerAction a) {
     Leak(:final characterId) => leak(_spendAction(s), c, characterId),
     Draft(:final clauseIds) => draft(s, c, clauseIds),
     Promote() => promoteCareer(s, c),
+    DebateAnswer(:final move) => answerDebate(s, c, move),
   };
 }
 
@@ -233,7 +234,10 @@ CareerState _nextWeek(CareerState s, ContentPack c) {
   s = rivalDigRoll(s, c);
   s = _papersDrift(s, c);
   if (s.week >= c.tunables.weeksFor(s.tier)) {
-    return s.copyWith(phase: WeekPhase.election);
+    // Tier 3 debates the rival before the election.
+    return s.tier == 3
+        ? startDebate(s, c)
+        : s.copyWith(phase: WeekPhase.election);
   }
   return s.copyWith(
     week: s.week + 1,

@@ -201,6 +201,84 @@
       "{amount} to bury it? I'll put that in the piece as well.",
       "Put your money away. I don't sell the front page.",
       "{name} reaches for a notebook. 'Say that again, slowly.'"
+    ],
+    "debate_question": [
+      "Our next question comes from the hall. {question}",
+      "Let's move on. {question}",
+      "This one came in from a voter. {question}",
+      "{name} looks down at the cards. '{question}'"
+    ],
+    "debate_rival_attack": [
+      "All that time in that chair, and what changed? Ask the people in this room.",
+      "My opponent talks a great deal. I'd rather talk about what they actually did.",
+      "{name} turns to face you. 'You made promises last time too. How did those go?'",
+      "Let's be honest. My opponent made deals behind closed doors and hoped you would not notice."
+    ],
+    "debate_rival_reply": [
+      "That's a cheap shot, and everyone here knows it.",
+      "{name} shakes their head. 'I won't sink to that. Let's talk about the real problems.'",
+      "If that's the best you have, I think we're done here.",
+      "Funny you should bring that up, given your own record."
+    ],
+    "debate_attack_good": [
+      "Quiet, please. The hall seems to have liked that one.",
+      "{name} waits for the noise to die down. 'Strong words. The audience is with you on that.'",
+      "That landed. Let's give your opponent a moment to answer.",
+      "Order, please. I think the room heard that loud and clear."
+    ],
+    "debate_attack_bad": [
+      "Hm. The hall did not like that one.",
+      "{name} raises a hand. 'Let's keep this about the issues, please.'",
+      "A few boos there. I'd move on if I were you.",
+      "That fell flat, I'm afraid. Let's move on."
+    ],
+    "debate_defendRecord_good": [
+      "Your record speaks for itself, and the room seems to agree.",
+      "{name} nods. 'The numbers back you up there, I'll give you that.'",
+      "Steady applause. People remember what you got done.",
+      "That's a strong answer. Your opponent will find it hard to argue with."
+    ],
+    "debate_defendRecord_bad": [
+      "A record is only worth what it changed, and the room knows it.",
+      "{name} looks at the notes. 'Some would say there's not much to defend.'",
+      "Quiet in the hall. That record did not win many hearts.",
+      "The audience doesn't seem sold on that record, I'm afraid."
+    ],
+    "debate_promise_good": [
+      "That's what people came here to hear. Big applause.",
+      "{name} smiles. 'Bold. The hall seems to like the sound of it.'",
+      "A promise on the thing people care about most. The room is with you.",
+      "Loud cheers there. Now you just have to keep it."
+    ],
+    "debate_promise_bad": [
+      "A promise, sure, but not on what people are worried about tonight.",
+      "{name} frowns. 'Nice words. I'm not sure that is what the room asked about.'",
+      "Polite clapping, at best. People wanted something else.",
+      "The hall shrugs. Promises are cheap at election time."
+    ],
+    "debate_evade_good": [
+      "Smooth. Not an answer, but nobody seems to mind.",
+      "{name} lets it go. 'Fair enough. We'll come back to that.'",
+      "A safe answer. The room moves on.",
+      "Careful words there. Nothing gained, nothing lost."
+    ],
+    "debate_evade_bad": [
+      "People want answers tonight, and that was not one.",
+      "{name} leans forward. 'With a scandal hanging over you, that won't do.'",
+      "Groans in the hall. Dodging the question won't help you now.",
+      "That sounded like someone with something to hide."
+    ],
+    "debate_appeal_good": [
+      "You've fought for that before, and the room remembers.",
+      "{name} nods. 'Your votes on that are on the record. People noticed.'",
+      "Warm applause. That sounded like someone who means it.",
+      "The hall is with you. You've backed that with real laws."
+    ],
+    "debate_appeal_bad": [
+      "Strong feelings, but nothing on the record to back them up.",
+      "{name} raises an eyebrow. 'You never passed anything on that, did you?'",
+      "Nice speech. The room seems to know it's only a speech.",
+      "Not much clapping. People want to see it in the laws first."
     ]
   },
   "archetypeOverrides": {

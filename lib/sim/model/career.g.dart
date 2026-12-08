@@ -274,6 +274,50 @@ const _$LogKindEnumMap = {
   LogKind.papersDrift: 'papersDrift',
 };
 
+_DebateTurn _$DebateTurnFromJson(Map<String, dynamic> json) => _DebateTurn(
+  questionId: json['questionId'] as String,
+  move: $enumDecode(_$DebateMoveEnumMap, json['move']),
+  outcomeKey: json['outcomeKey'] as String,
+  delta: (json['delta'] as num).toInt(),
+);
+
+Map<String, dynamic> _$DebateTurnToJson(_DebateTurn instance) =>
+    <String, dynamic>{
+      'questionId': instance.questionId,
+      'move': _$DebateMoveEnumMap[instance.move]!,
+      'outcomeKey': instance.outcomeKey,
+      'delta': instance.delta,
+    };
+
+const _$DebateMoveEnumMap = {
+  DebateMove.attack: 'attack',
+  DebateMove.defendRecord: 'defendRecord',
+  DebateMove.promise: 'promise',
+  DebateMove.evade: 'evade',
+  DebateMove.appeal: 'appeal',
+};
+
+_DebateState _$DebateStateFromJson(Map<String, dynamic> json) => _DebateState(
+  questionIds: (json['questionIds'] as List<dynamic>)
+      .map((e) => e as String)
+      .toList(),
+  index: (json['index'] as num?)?.toInt() ?? 0,
+  meter: (json['meter'] as num?)?.toInt() ?? 0,
+  turns:
+      (json['turns'] as List<dynamic>?)
+          ?.map((e) => DebateTurn.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$DebateStateToJson(_DebateState instance) =>
+    <String, dynamic>{
+      'questionIds': instance.questionIds,
+      'index': instance.index,
+      'meter': instance.meter,
+      'turns': instance.turns.map((e) => e.toJson()).toList(),
+    };
+
 _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
   schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
   seed: (json['seed'] as num).toInt(),
@@ -393,6 +437,9 @@ _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
           ?.map((e) => e as String)
           .toSet() ??
       const {},
+  debate: json['debate'] == null
+      ? null
+      : DebateState.fromJson(json['debate'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
@@ -443,6 +490,7 @@ Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
       'rivalDestroyed': instance.rivalDestroyed,
       'retiredIds': instance.retiredIds,
       'leakedCharacterIds': instance.leakedCharacterIds.toList(),
+      'debate': instance.debate?.toJson(),
     };
 
 const _$WeekPhaseEnumMap = {

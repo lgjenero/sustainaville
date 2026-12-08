@@ -47,6 +47,7 @@ double partyTerm(CareerState s, ContentPack c) => s.tier < 3
     ? 0
     : (s.partyLoyalty - 50) * c.tunables.partyLoyaltyElectionFactor;
 
-/// Tier 3: the debate's audience meter x `debateFactor`. Always 0 until the
-/// debate exists (Task 10 reads `s.debate?.meter` here); 0 below tier 3.
-double debateTerm(CareerState s, ContentPack c) => 0;
+/// Tier 3: the debate's audience meter x `debateFactor`. 0 with no debate,
+/// as below tier 3.
+double debateTerm(CareerState s, ContentPack c) =>
+    (s.debate?.meter ?? 0) * c.tunables.debateFactor;

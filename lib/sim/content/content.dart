@@ -44,6 +44,26 @@ const outcomeKeys = [
   'journalist_refuses',
 ];
 
+/// The tier-3 debate's line-bank keys: `debate_question` (the moderator,
+/// with a `{question}` slot), the rival's `debate_rival_attack` and
+/// `debate_rival_reply`, and the moderator's verdict on each answer,
+/// `debate_<DebateMove name>_good` or `_bad`. All are speech.
+const debateKeys = [
+  'debate_question',
+  'debate_rival_attack',
+  'debate_rival_reply',
+  'debate_attack_good',
+  'debate_attack_bad',
+  'debate_defendRecord_good',
+  'debate_defendRecord_bad',
+  'debate_promise_good',
+  'debate_promise_bad',
+  'debate_evade_good',
+  'debate_evade_bad',
+  'debate_appeal_good',
+  'debate_appeal_bad',
+];
+
 /// Names of the `LogKind` enum values (Task 4); codex triggers must be one.
 const logKindNames = [
   'billPassed',

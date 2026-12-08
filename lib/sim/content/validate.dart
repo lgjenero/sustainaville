@@ -208,7 +208,7 @@ List<String> validateContent(ContentPack p) {
     }
   }
 
-  for (final k in outcomeKeys) {
+  for (final k in [...outcomeKeys, ...debateKeys]) {
     if ((p.lines.lines[k] ?? const []).isEmpty) {
       problems.add('Outcome key "$k" has no lines');
     }

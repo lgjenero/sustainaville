@@ -111,3 +111,22 @@ Promote _$PromoteFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$PromoteToJson(Promote instance) => <String, dynamic>{
   'type': instance.$type,
 };
+
+DebateAnswer _$DebateAnswerFromJson(Map<String, dynamic> json) => DebateAnswer(
+  $enumDecode(_$DebateMoveEnumMap, json['move']),
+  $type: json['type'] as String?,
+);
+
+Map<String, dynamic> _$DebateAnswerToJson(DebateAnswer instance) =>
+    <String, dynamic>{
+      'move': _$DebateMoveEnumMap[instance.move]!,
+      'type': instance.$type,
+    };
+
+const _$DebateMoveEnumMap = {
+  DebateMove.attack: 'attack',
+  DebateMove.defendRecord: 'defendRecord',
+  DebateMove.promise: 'promise',
+  DebateMove.evade: 'evade',
+  DebateMove.appeal: 'appeal',
+};
