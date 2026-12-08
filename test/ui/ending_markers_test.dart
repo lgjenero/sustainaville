@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/game/profile.dart';
+import 'package:sustainaville/sim/content/content.dart';
+import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rules/ending.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
@@ -53,5 +55,31 @@ void main() {
     expect(find.textContaining('New:'), findsNothing);
     expect(find.textContaining('Unlocked:'), findsNothing);
     expect(ended.phase, WeekPhase.ended);
+  });
+
+  testWidgets('the Codex entries this ending unlocked are listed', (
+    tester,
+  ) async {
+    final entry = CodexEntry(
+      id: 'by_title',
+      title: 'Unlocked by the title',
+      body: 'Body.',
+      sources: const ['https://a.example', 'https://b.example'],
+      trigger: 'ending:${title.name}',
+    );
+    final withEnding = pack.copyWith(codex: [...pack.codex, entry]);
+    var s = generateCareer(content: withEnding, seed: 3);
+    while (s.phase != WeekPhase.ended) {
+      s = reduce(s, withEnding, scriptedAction(s));
+    }
+    expect(s.codexUnlocked, contains('by_title'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: EndingView(state: s, content: withEnding),
+        ),
+      ),
+    );
+    expect(find.text(entry.title), findsOneWidget);
   });
 }

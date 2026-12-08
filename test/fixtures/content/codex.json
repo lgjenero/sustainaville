@@ -4,8 +4,8 @@
     "title": "Cap and trade",
     "body": "A market limit on emissions.",
     "sources": [
-      "IPCC AR6 WGIII",
-      "OECD Environment Outlook"
+      "https://www.ipcc.ch/report/ar6/wg3/",
+      "https://www.oecd.org/environment/"
     ],
     "trigger": "billPassed",
     "reviewed": false
@@ -15,8 +15,8 @@
     "title": "Lobbying",
     "body": "How interests shape bills.",
     "sources": [
-      "OECD Lobbying Principles",
-      "Transparency International"
+      "https://www.oecd.org/corruption/ethics/lobbying/",
+      "https://www.transparency.org/"
     ],
     "trigger": "donorStrings",
     "reviewed": false
@@ -26,8 +26,8 @@
     "title": "Wetlands",
     "body": "Flood buffers and habitat.",
     "sources": [
-      "Ramsar Convention",
-      "UNEP Wetlands Report"
+      "https://www.ramsar.org/",
+      "https://www.unep.org/"
     ],
     "trigger": "crisis",
     "reviewed": false

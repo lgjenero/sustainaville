@@ -97,7 +97,8 @@ List<String> introsUnlocked(int tier) => [
     if (introUnlockTier[x]! <= tier) x,
 ];
 
-/// Names of the `LogKind` enum values (Task 4); codex triggers must be one.
+/// Names of the `LogKind` enum values; a Codex trigger is one of these or
+/// [codexEndingTrigger] followed by one of [endingTitleNames].
 const logKindNames = [
   'billPassed',
   'billFailed',
@@ -130,6 +131,46 @@ const logKindNames = [
   'papersDrift',
   'debateHeld',
 ];
+
+/// What to do in play to set off each [logKindNames] trigger, as the Codex
+/// shows it on a locked entry: "Cut a clause" becomes "Cut a clause to
+/// unlock." Plain words, no tier numbers; a `triggerTier` adds the seat.
+const codexTriggerHints = <String, String>{
+  'billPassed': 'Pass a bill',
+  'billFailed': 'See a bill voted down',
+  'riderAdded': 'Attach a rider to a bill',
+  'clauseCut': 'Cut a clause',
+  'favourPromised': 'Promise someone a favour',
+  'favourCalledIn': 'Call in a favour someone owes you',
+  'favourBroken': 'Break a promised favour',
+  'moneyOffered': 'Offer someone campaign help',
+  'moneyRefused': 'Have someone turn down your money',
+  'donorStrings': 'Take a donation with strings attached',
+  'dirtyDonation': 'Take dirty money',
+  'wentPublic': 'Go public with a campaign',
+  'scandalPublished': 'Have a story about you published',
+  'crisis': 'Live through a crisis',
+  'electionWon': 'Win an election',
+  'electionLost': 'Lose an election',
+  'disgraced': 'Be forced to step down',
+  'dug': 'Dig up dirt on someone',
+  'digFailed': 'Dig into someone and find nothing',
+  'secretLeaked': 'Leak a secret to the press',
+  'rivalDestroyed': 'Finish a rival with a leak',
+  'threatened': 'Threaten someone with what you know',
+  'secretBuried': "Offer to keep someone's secret quiet",
+  'dirtFed': 'Give a journalist a story about someone',
+  'paidJournalist': 'Pay a journalist to drop a story',
+  'rivalDug': 'Have a rival dig into your past',
+  'drafted': 'Redraft a bill',
+  'defiedWhip': 'Defy your party whip',
+  'papersDrift': 'Have the papers turn against you',
+  'debateHeld': 'Face your rival in the televised debate',
+};
+
+/// The prefix of a Codex trigger that names an ending title instead of a
+/// log kind: `ending:saint` unlocks at a career that ends as a saint.
+const codexEndingTrigger = 'ending:';
 
 /// Names of the `EndingTitle` enum values (rules/ending.dart); a
 /// background's title unlock must name one.
@@ -392,9 +433,12 @@ abstract class DebateQuestion with _$DebateQuestion {
 
 @freezed
 abstract class CodexEntry with _$CodexEntry {
-  /// [trigger] is a `LogKind` name (see [logKindNames]). With
-  /// [triggerClauseId] set, only a log entry about that clause (its
-  /// `data['clauseId']`) unlocks it.
+  /// [trigger] is a `LogKind` name (see [logKindNames]), or
+  /// [codexEndingTrigger] and an `EndingTitle` name to unlock at a career
+  /// that ends with that title. With [triggerClauseId] set, only a log
+  /// entry about that clause (its `data['clauseId']`) unlocks it; with
+  /// [triggerTier] set, only a log entry from that tier (1..3).
+  /// [sources] are http(s) URLs, at least two.
   const factory CodexEntry({
     required String id,
     required String title,
@@ -402,6 +446,7 @@ abstract class CodexEntry with _$CodexEntry {
     required List<String> sources,
     required String trigger,
     String? triggerClauseId,
+    int? triggerTier,
     @Default(false) bool reviewed,
   }) = _CodexEntry;
 

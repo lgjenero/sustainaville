@@ -12,6 +12,7 @@ import 'rules/debate.dart';
 import 'rules/dig.dart';
 import 'rules/draft.dart';
 import 'rules/election.dart';
+import 'rules/ending.dart';
 import 'rules/events.dart';
 import 'rules/journalist.dart';
 import 'rules/meeting.dart';
@@ -312,8 +313,15 @@ CareerState _holdElection(CareerState s, ContentPack c) {
   );
 }
 
-/// Final score and Codex unlocks, for every ending.
-CareerState _endCareer(CareerState s, ContentPack c) => s.copyWith(
-  finalScore: tierScore(s),
-  codexUnlocked: {...s.codexUnlocked, ...unlockCodex(s, c)}.toList(),
-);
+/// Final score and Codex unlocks, for every ending; the ending's title,
+/// graded on the final score, unlocks its `ending:` entries.
+CareerState _endCareer(CareerState s, ContentPack c) {
+  final scored = s.copyWith(finalScore: tierScore(s));
+  final title = careerEndingTitle(scored, c);
+  return scored.copyWith(
+    codexUnlocked: {
+      ...s.codexUnlocked,
+      ...unlockCodex(scored, c, title: title),
+    }.toList(),
+  );
+}

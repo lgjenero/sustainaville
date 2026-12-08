@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/content/tunables.dart';
 import 'package:sustainaville/sim/engine.dart';
@@ -450,5 +451,33 @@ void main() {
     expect(s.finalScore, isNotNull);
     expect(s.codexUnlocked, contains('lobbying'));
     expect(legalActions(s, sure), isEmpty);
+  });
+
+  test('an ending unlocks the Codex entries triggered by its title', () {
+    const entry = CodexEntry(
+      id: 'x',
+      title: 'X',
+      body: 'Body.',
+      sources: ['https://a.example', 'https://b.example'],
+      trigger: 'ending:votedOut',
+    );
+    final p = pack.copyWith(
+      codex: [
+        entry,
+        entry.copyWith(id: 'y', trigger: 'ending:saint'),
+      ],
+    );
+    final start = generateCareer(content: p, seed: 1);
+    final s = reduce(
+      start.copyWith(
+        phase: WeekPhase.election,
+        week: p.tunables.weeksTier1,
+        resources: start.resources.copyWith(publicOpinion: 0),
+      ),
+      p,
+      const PlayerAction.holdElection(),
+    );
+    expect(s.ending, Ending.votedOut);
+    expect(s.codexUnlocked, ['x']);
   });
 }

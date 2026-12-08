@@ -235,8 +235,32 @@ List<String> validateContent(ContentPack p) {
     if (c.sources.length < 2) {
       problems.add('Codex entry "${c.id}" needs at least 2 sources');
     }
-    if (!logKindNames.contains(c.trigger)) {
-      problems.add('Codex entry "${c.id}" has unknown trigger "${c.trigger}"');
+    for (final src in c.sources) {
+      if (!_isHttpUrl(src)) {
+        problems.add(
+          'Codex entry "${c.id}" source "$src" is not an http(s) URL',
+        );
+      }
+    }
+    final trigger = c.trigger;
+    final known = trigger.startsWith(codexEndingTrigger)
+        ? endingTitleNames.contains(
+            trigger.substring(codexEndingTrigger.length),
+          )
+        : logKindNames.contains(trigger);
+    if (!known) {
+      problems.add('Codex entry "${c.id}" has unknown trigger "$trigger"');
+    }
+    if (trigger.startsWith(codexEndingTrigger) &&
+        (c.triggerTier != null || c.triggerClauseId != null)) {
+      problems.add(
+        'Codex entry "${c.id}" has an ending trigger, which takes no trigger '
+        'tier or clause',
+      );
+    }
+    final tier = c.triggerTier;
+    if (tier != null && (tier < 1 || tier > 3)) {
+      problems.add('Codex entry "${c.id}" has trigger tier $tier, not 1..3');
     }
     final clauseId = c.triggerClauseId;
     if (clauseId != null && !clauseById.containsKey(clauseId)) {
@@ -620,4 +644,13 @@ List<String> unknownTags(ContentPack p, {Set<String> known = agendaTags}) {
     check('Debate question "${q.id}" topic', [q.topicTag]);
   }
   return problems;
+}
+
+/// Whether [s] is a bare absolute http(s) URL with a host.
+bool _isHttpUrl(String s) {
+  final u = Uri.tryParse(s);
+  return u != null &&
+      (u.scheme == 'http' || u.scheme == 'https') &&
+      u.host.isNotEmpty &&
+      !s.contains(' ');
 }
