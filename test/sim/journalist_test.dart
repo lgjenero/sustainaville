@@ -139,8 +139,17 @@ void main() {
       expect(hits(state(evidence: [ev('a', 2)]), zero), 0);
     });
 
-    test('trust with the journalist lowers the chance', () {
+    test('tier 1 ignores the journalist trust term', () {
       final s = state(evidence: [ev('a', 2)]);
+      expect(s.tier, 1);
+      for (final trust in [100, -100]) {
+        expect(hits(withTrust(s, trust), flat), hits(withTrust(s, 0), flat));
+      }
+      expect(hits(withTrust(s, 100), flat), greaterThan(0));
+    });
+
+    test('trust with the journalist lowers the chance', () {
+      final s = state(evidence: [ev('a', 2)]).copyWith(tier: 2);
       final none = hits(withTrust(s, 0), flat);
       final trusting = hits(withTrust(s, 100), flat);
       final hostile = hits(withTrust(s, -100), flat);
@@ -153,7 +162,7 @@ void main() {
       final floor = sure.copyWith(
         tunables: sure.tunables.copyWith(journalistHeatFloor: 20),
       );
-      final quiet = state(heat: 10);
+      final quiet = state(heat: 10).copyWith(tier: 2);
       final plain = journalistRoll(
         quiet.copyWith(evidence: [ev('a', 2)]),
         floor,
@@ -170,7 +179,8 @@ void main() {
       final bonus = flat.copyWith(
         tunables: flat.tunables.copyWith(leakedChanceBonus: 0.4),
       );
-      final s = state(evidence: [ev('a', 2).copyWith(leaked: true)]);
+      final s = state(evidence: [ev('a', 2).copyWith(leaked: true)])
+          .copyWith(tier: 2);
       expect(hits(s, bonus), greaterThan(hits(s, flat)));
     });
 

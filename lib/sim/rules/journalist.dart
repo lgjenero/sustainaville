@@ -9,6 +9,9 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   final t = c.tunables;
   final heat = (s.resources.heat - t.heatDecayPerWeek).clamp(0, 100);
   var out = s.copyWith(resources: s.resources.copyWith(heat: heat));
+  // Tier 1 keeps the exact M1 path: the journalist cannot be met there, so
+  // their trust and leaked evidence play no part.
+  final full = out.tier >= 2;
   final belowFloor = heat < t.journalistHeatFloor;
 
   // Leaked evidence is the journalist's first pick and ignores the heat
@@ -16,10 +19,12 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   // tier.
   Evidence? target;
   for (final e in out.evidence) {
-    if (e.published || e.buried || (belowFloor && !e.leaked)) continue;
+    if (e.published || e.buried || (belowFloor && !(full && e.leaked)))
+      continue;
     if (target == null ||
-        (e.leaked && !target.leaked) ||
-        (e.leaked == target.leaked && e.severity > target.severity)) {
+        (full && e.leaked && !target.leaked) ||
+        ((!full || e.leaked == target.leaked) &&
+            e.severity > target.severity)) {
       target = e;
     }
   }
@@ -28,13 +33,13 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   final journalist = out.characters
       .where((x) => x.id == out.journalistId)
       .firstOrNull;
-  final trust = journalist?.trust ?? 0;
+  final trust = full ? journalist?.trust ?? 0 : 0;
   final p =
       (t.journalistBase +
               t.journalistTierBase[out.tier - 1] +
               heat * t.journalistPerHeat -
               trust * t.journalistTrustFactor +
-              (target.leaked ? t.leakedChanceBonus : 0.0))
+              (full && target.leaked ? t.leakedChanceBonus : 0.0))
           .clamp(0.0, t.journalistMax);
   final rng = SimRng(out.rngState);
   final hit = rng.chance(p);
