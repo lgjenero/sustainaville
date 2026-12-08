@@ -125,7 +125,8 @@
     "body": "Opposition research means digging into a rival's record for something that can hurt them. Running for the 1988 US presidential nomination, Senator Joe Biden closed a debate at the Iowa State Fair on 23 August 1987 with lines taken, without credit, from a speech by the British Labour leader Neil Kinnock. A video setting the two speeches side by side reached reporters, and on 12 September The New York Times and The Des Moines Register ran the story. More questions about his record followed, and Biden withdrew on 23 September. Then the source came out: a rival campaign, Michael Dukakis's, had made the tape. Its manager, John Sasso, and another senior aide left before the month was out.",
     "sources": [
       "https://en.wikipedia.org/wiki/Joe_Biden_1988_presidential_campaign",
-      "https://www.csmonitor.com/1987/1001/amike-f.html",
+      "https://www.thecrimson.com/article/1987/10/7/tully-continues-role-in-duke-campaign/",
+      "https://digital.lib.ku.edu/islandora/object/ku-udk%3A37877/datastream/OCR/download",
       "https://en.wikipedia.org/wiki/John_Sasso"
     ],
     "trigger": "dug",
@@ -200,6 +201,155 @@
       "https://theconversation.com/what-people-say-today-about-the-first-televised-presidential-debate-between-nixon-and-jfk-doesnt-match-first-reactions-in-1960-231765"
     ],
     "trigger": "debateHeld",
+    "reviewed": false
+  },
+  {
+    "id": "ficha_limpa",
+    "title": "Brazil's Clean Record law",
+    "body": "In April 2008 Brazil's Movement to Combat Electoral Corruption began collecting signatures for a citizens' bill, with activists and church groups gathering about 1.6 million of them on paper and more online. Some bloggers doubted Congress would pass a law that could bar its own members. The Ficha Limpa, or Clean Record, law was signed on 4 June 2010. It bars anyone convicted by a panel of judges, or who resigned to avoid impeachment, from running for office for eight years, even while appeals continue. In February 2012 the Supreme Federal Court upheld it by 7 votes to 4. You reached the top with a record that would pass the same test.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ficha_Limpa",
+      "https://globalvoices.org/2010/04/07/brazil-blogosphere-in-support-of-anti-corruption-bill/"
+    ],
+    "trigger": "ending:cleanWin",
+    "reviewed": false
+  },
+  {
+    "id": "mensalao",
+    "title": "The mensalão: votes paid by the month",
+    "body": "In June 2005 Roberto Jefferson, a Brazilian congressman who was himself implicated, told the newspaper Folha de S.Paulo that the governing Workers' Party was paying allied members of Congress about 30,000 reais a month to vote for government bills. The scheme became known as the mensalão, the \"big monthly payment\". President Lula da Silva said he had not known about it, was never prosecuted, and won re-election in 2006. In 2012 the Supreme Federal Court convicted 25 people. Lula's former chief of staff, José Dirceu, was sentenced to 10 years and 10 months for corruption and conspiracy. Your career ended at the top, with votes behind it that were not all won in the open.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mensal%C3%A3o_scandal",
+      "https://www.aljazeera.com/news/2012/11/13/brazil-jails-lulas-ex-aide-for-vote-buying"
+    ],
+    "trigger": "ending:fixer",
+    "reviewed": false
+  },
+  {
+    "id": "tanaka_shadow_shogun",
+    "title": "Kakuei Tanaka, the Shadow Shogun",
+    "body": "Kakuei Tanaka was prime minister of Japan from 1972 to 1974, and resigned after a magazine reported on land deals by his associates. In 1976 he was arrested over bribes from the aircraft maker Lockheed, and in 1983 he was convicted and sentenced to four years in prison. He stayed free on appeal until his death in 1993. He never led the government again, but he led the largest faction in the governing Liberal Democratic Party, with more than 150 members by 1981. His backing helped make Masayoshi Ohira, Zenko Suzuki and Yasuhiro Nakasone prime minister, and he became known as the Shadow Shogun. You ended your career short of the top, holding favours that others still owe you.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kakuei_Tanaka",
+      "https://www.deseret.com/1993/12/16/19082115/death-claims-powerful-former-leader-of-japan/"
+    ],
+    "trigger": "ending:kingmaker",
+    "reviewed": false
+  },
+  {
+    "id": "graichen_best_man",
+    "title": "The best man at the energy agency",
+    "body": "In 2023 Patrick Graichen was state secretary for energy in Germany's economy and climate ministry, run by Robert Habeck of the Greens. He had helped draft several laws to speed up the move away from fossil fuels. That spring he sat on a three-person panel that chose Michael Schäfer to run the German Energy Agency. Schäfer had been best man at his wedding, which Graichen disclosed only after press reports, and the selection was restarted. An audit then found he had approved a 600,000 euro project for an environmental group where his sister was a board member. On 17 May Habeck called it \"one mistake too many\", and Graichen left his post. Your own career has ended in a scandal.",
+    "sources": [
+      "https://www.transparency.org/en/projects/climate-governance-integrity-programme/climate-corruption-atlas/may-the-best-man-win-germanys-trauzeugen-affaire",
+      "https://www.transparency.org/en/projects/climate-governance-integrity-programme/germany-sacks-top-official-conflict-of-interest-nepotism-in-climate-project-funding",
+      "https://www.cleanenergywire.org/news/exit-german-energy-state-secretary-deals-blow-green-partys-climate-plans"
+    ],
+    "trigger": "ending:disgraced",
+    "reviewed": false
+  },
+  {
+    "id": "haughey_arms_trial",
+    "title": "Charles Haughey: acquitted, then Taoiseach",
+    "body": "In May 1970 Ireland's Taoiseach, Jack Lynch, sacked his finance minister, Charles Haughey, over an alleged plot to import arms for use in Northern Ireland. In October 1970 a jury acquitted Haughey and his co-accused. He returned to cabinet, and in December 1979 became Taoiseach. He survived several attempts by his own party to remove him, led three governments and resigned in 1992. Tribunals in the late 1990s found that he had received payments from businessmen, used offshore accounts to evade tax and misappropriated party funds, with the payments estimated at more than 9 million pounds. Your record is not clean either, and you were still in office at the end.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Arms_Crisis",
+      "https://www.rte.ie/archives/2020/1002/1168956-arms-trial-outcome",
+      "https://en.wikipedia.org/wiki/Charles_Haughey"
+    ],
+    "trigger": "ending:survivor",
+    "reviewed": false
+  },
+  {
+    "id": "germany_eeg",
+    "title": "Germany pays for renewables on the power bill",
+    "body": "In 2000 Germany's coalition of Social Democrats and Greens passed the Renewable Energy Sources Act, which took effect on 1 April. It guaranteed renewable producers a fixed price for every kilowatt-hour for 20 years, paid for by a surcharge on electricity bills. Many energy-intensive industries were partly or fully exempt, and other consumers paid the rest. The surcharge peaked at 6.9 cents per kilowatt-hour in 2017, at times about a fifth of the consumer power price. Renewables went from about 6% of German electricity in 2000 to almost half of generation in early 2022. Since July 2022 the subsidies have been paid from public funds. The law you just passed will also run for years.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/German_Renewable_Energy_Sources_Act",
+      "https://www.cleanenergywire.org/news/germany-stops-landmark-mechanism-funded-renewables-expansion-power-bills"
+    ],
+    "trigger": "billPassed",
+    "triggerTier": 3,
+    "reviewed": false
+  },
+  {
+    "id": "india_rti",
+    "title": "India's Right to Information Act",
+    "body": "In the 1990s the Mazdoor Kisan Shakti Sangathan, a workers' and farmers' group in Rajasthan, held public hearings where official spending records were read aloud to villagers. In 1996 it held a 40-day sit-in at Beawar to demand access to those records. The campaign spread across India, and in 2005 Parliament passed the Right to Information Act, which requires public bodies to answer requests within 30 days. More than 17.5 million requests followed in ten years. Using it carried risks: by 2015 Human Rights Watch counted at least 45 users of the law killed, and more than 250 attacked or threatened. The law you just passed will be used by people you will never meet.",
+    "sources": [
+      "https://www.theweek.in/theweek/cover/2025/10/04/rti-movement-india-history-beawar-devdungari-village.html",
+      "https://en.wikipedia.org/wiki/Right_to_Information_Act,_2005",
+      "https://www.hrw.org/news/2015/09/10/india-new-killing-right-information-activist"
+    ],
+    "trigger": "billPassed",
+    "triggerTier": 2,
+    "reviewed": false
+  },
+  {
+    "id": "swiss_co2_act",
+    "title": "Switzerland votes down its CO2 law",
+    "body": "In June 2021 Swiss voters decided on a revised CO2 Act, part of the country's commitment to halve its emissions by 2030 from 1990 levels. It would have raised taxes on petrol, diesel and heating oil, and added a levy on flight tickets. The Swiss People's Party, along with car, oil, aviation and construction groups, campaigned against it as a burden on businesses and working families, and some climate activists opposed it as too weak. On 13 June, 51.6% voted no. Rural cantons were largely against it, and cities such as Zurich, Basel and Geneva in favour. The environment minister, Simonetta Sommaruga, said the result was not a no to climate protection. Your bill was voted down too.",
+    "sources": [
+      "https://news.climate.columbia.edu/2021/07/30/co%E2%82%82-reduction-law-rejected-in-swiss-referendum",
+      "https://www.euronews.com/my-europe/2021/06/14/swiss-reject-tax-hike-to-cut-carbon-emissions-and-synthetic-pesticide-ban"
+    ],
+    "trigger": "billFailed",
+    "triggerTier": 2,
+    "reviewed": false
+  },
+  {
+    "id": "nature_restoration_law",
+    "title": "Redrafted to survive: the EU's nature law",
+    "body": "In June 2022 the European Commission proposed the Nature Restoration Law, requiring member states to restore damaged habitats on land and at sea. Farming and fisheries groups called it unworkable, and in 2023 Manfred Weber, leader of the centre-right EPP, tried to block it, citing farmers' livelihoods and food security. Amid farmer protests, the final text reduced the requirements on farming. Parliament passed it on 27 February 2024 by 329 votes to 275. A vote by governments was pulled when several withdrew support. On 17 June 2024 it passed after Austria's Green environment minister, Leonore Gewessler, backed it against the wishes of her conservative coalition partners, who called her vote unlawful. You rewrote your bill to keep it alive too.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nature_Restoration_Law",
+      "https://www.rte.ie/news/europe/2024/0617/1455111-eu-nature-law"
+    ],
+    "trigger": "drafted",
+    "reviewed": false
+  },
+  {
+    "id": "montesinos_tv",
+    "title": "Montesinos buys the evening news",
+    "body": "Vladimiro Montesinos ran Peru's intelligence service and advised President Alberto Fujimori through the 1990s. He paid television station owners to control their coverage, more than $3 million a month in total, and kept receipts and secret videotapes of his deals. Economists John McMillan and Pablo Zoido later studied these records and found he paid TV owners about 100 times what he paid judges and politicians. In September 2000 Peruvian television aired one of his tapes, showing him paying an opposition congressman to back Fujimori's party. Fujimori's support collapsed and he called new elections. Montesinos fled, was handed back to Peru in 2001 and was convicted of bribery and other crimes. You have just paid a journalist yourself.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vladimiro_Montesinos",
+      "https://www.gsb.stanford.edu/faculty-research/working-papers/how-subvert-democracy-montesinos-peru"
+    ],
+    "trigger": "paidJournalist",
+    "reviewed": false
+  },
+  {
+    "id": "bell_pottinger",
+    "title": "Bell Pottinger and the Gupta campaign",
+    "body": "In 2016 the London public relations firm Bell Pottinger took on Oakbay Capital, the holding company of South Africa's Gupta family, reportedly for 100,000 pounds a month. The family faced allegations of corruption and \"state capture\". The campaign promoted the phrase \"white monopoly capital\" to cast the family's critics as the real problem, and according to the Sunday Times it used a network of fake bloggers, commentators and Twitter accounts. The firm dropped the client in April 2017. In September an independent review found material that was potentially racially divisive, the industry body PRCA expelled the firm for at least five years, and on 12 September it went into administration. You have just given a journalist a story about someone.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bell_Pottinger",
+      "https://pressgazette.co.uk/news/bell-pottinger-expelled-from-pr-industry-trade-body-over-racially-divisive-south-african-campaign/"
+    ],
+    "trigger": "dirtFed",
+    "reviewed": false
+  },
+  {
+    "id": "ibiza_video",
+    "title": "The Ibiza video",
+    "body": "In July 2017, months before Austria's election, Heinz-Christian Strache, leader of the Freedom Party, and his ally Johann Gudenus met a woman in a rented villa on Ibiza who posed as the niece of a Russian oligarch. Hidden cameras recorded the evening. Strache suggested she could help the party by buying the tabloid Kronen Zeitung, spoke of state construction contracts in return for her support, and described donations routed through party-linked associations. On 17 May 2019 Der Spiegel and the Süddeutsche Zeitung published the video. Strache resigned as vice-chancellor the next day, the coalition collapsed, and a snap election followed in September. The donation you just took came with conditions too.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ibiza_affair",
+      "https://www.euronews.com/2019/05/18/austria-s-far-right-vice-chancellor-resigns-after-video-sparks-n1007291"
+    ],
+    "trigger": "donorStrings",
+    "reviewed": false
+  },
+  {
+    "id": "fillon_affair",
+    "title": "Penelopegate: the favourite falls",
+    "body": "In January 2017 François Fillon was widely seen as the favourite to become president of France. On 25 January the weekly Le Canard enchaîné reported that his wife, Penelope, had been paid about 600,000 euros over eight years as his parliamentary assistant and as a literary adviser, with little sign of the work. Prosecutors opened an inquiry the same day. Fillon stayed in the race, saying he would continue until victory, but allies left his campaign and he finished third in the first round, with about 20% of the vote. In 2020 a court convicted him over the payments, and on appeal in 2022 his sentence was reduced. A single story has just ended a rival of yours, too.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fillon_affair",
+      "https://www.irishtimes.com/news/world/europe/francois-fillon-s-presidential-hopes-in-turmoil-over-payments-scandal-1.2950733"
+    ],
+    "trigger": "rivalDestroyed",
     "reviewed": false
   }
 ]
