@@ -2,7 +2,8 @@ import '../content/content.dart';
 import '../rng.dart';
 
 /// Picks a line for [outcomeKey]: the archetype's override list if it has one,
-/// else the generic list. Fills `{name}`, `{clause}` and `{amount}` from
+/// else the generic list. Fills `{name}`, `{clause}`, `{amount}` and
+/// `{title}` (how the player is addressed: `seatTitle` of their tier) from
 /// [slots]; unfilled `{slot}` placeholders are removed.
 String renderLine(
   LineBank bank,

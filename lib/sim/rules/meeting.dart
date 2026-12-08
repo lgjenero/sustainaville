@@ -8,6 +8,7 @@ import 'dig.dart';
 import 'lean.dart';
 import 'lines.dart';
 import 'money.dart';
+import 'seats.dart';
 import 'vote.dart';
 
 /// A bill never holds more than this many non-rider clauses; riders are
@@ -202,7 +203,7 @@ bool _isBad(String key) => const {
   var know = s.knowledge[ch.id] ?? const Knowledge();
   var probedOnce = meeting.probedOnce;
   final log = <LogEntry>[];
-  final slots = <String, String>{'name': ch.name};
+  final slots = <String, String>{'name': ch.name, 'title': seatTitle(s.tier)};
   var ious0 = 0;
   var owed0 = 0;
   var betrayed0 = 0;

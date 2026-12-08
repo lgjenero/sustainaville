@@ -8,6 +8,7 @@ import 'package:sustainaville/dialogue/move_menu.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
+import 'package:sustainaville/sim/rules/seats.dart';
 
 /// Most moves offered back when the player's meaning is unclear.
 const int maxSuggestions = 3;
@@ -62,10 +63,20 @@ final _goodbye = RegExp(
   caseSensitive: false,
 );
 
-/// The system text; [outOfLine] is the out-of-line option's number.
-String _system(int outOfLine) =>
-    'You help run a turn-based game set in a small English town. The player is '
-    'a councillor at a private meeting with another member of the town council, '
+/// Who the player is, at [tier]. A councillor keeps the words the
+/// classifier was tuned with.
+String _who(int tier) => tier == 1
+    ? 'You help run a turn-based game set in a small English town. The player '
+          'is a councillor at a private meeting with another member of the town '
+          'council, '
+    : 'You help run a turn-based game of English politics. The player, '
+          'addressed as ${seatTitle(tier)}, sits on the ${seatName(tier)} and is '
+          'at a private meeting with another member, ';
+
+/// The system text for a player at [tier]; [outOfLine] is the out-of-line
+/// option's number.
+String _system(int outOfLine, int tier) =>
+    '${_who(tier)}'
     'trying to win their vote on a bill. Each turn the player says one thing. '
     "Your only job is to decide which numbered move from the menu the player's "
     'words mean. Pick the single closest move as choice, and the next closest '
@@ -144,7 +155,7 @@ LlmRequest _request(CareerState s, List<MenuItem> menu, String utterance) {
     ..write('Which move number is this?');
 
   return numberedMenuRequest(
-    system: _system(outOfLine),
+    system: _system(outOfLine, s.tier),
     prompt: prompt.toString(),
     last: outOfLine,
     noun: 'move',

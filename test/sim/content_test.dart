@@ -47,8 +47,7 @@ void main() {
   test('a journalist may have no prices; no one else may', () {
     final p = _pack();
     List<Archetype> emptied(bool Function(Archetype) which) => [
-      for (final a in p.archetypes)
-        which(a) ? a.copyWith(prices: const []) : a,
+      for (final a in p.archetypes) which(a) ? a.copyWith(prices: const []) : a,
     ];
     final journalists = p.copyWith(
       archetypes: emptied((a) => a.role == 'journalist'),

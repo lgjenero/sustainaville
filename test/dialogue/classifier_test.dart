@@ -131,6 +131,33 @@ void main() {
       expect(r.system, contains('${menu.length + 1}'), reason: 'names it');
     });
 
+    test('the system text names the seat of the tier', () {
+      String system(int tier) =>
+          buildClassifierRequest(s.copyWith(tier: tier), pack, 'Hello.').system;
+      // Tier 1 keeps the words the classifier was tuned with.
+      expect(
+        system(1),
+        contains(
+          'a councillor at a private meeting with another member of the '
+          'town council',
+        ),
+      );
+      for (final (tier, title, seat) in const [
+        (2, 'Assembly Member', 'Regional Assembly'),
+        (3, 'Committee Member', 'Climate Committee'),
+      ]) {
+        expect(system(tier), contains(title), reason: 'tier $tier');
+        expect(system(tier), contains(seat), reason: 'tier $tier');
+        expect(
+          system(tier),
+          isNot(
+            matches(RegExp('councillor|town council', caseSensitive: false)),
+          ),
+          reason: 'tier $tier',
+        );
+      }
+    });
+
     test('the out-of-line option gives OutOfLineSpeech', () async {
       final rude = await understand(
         _ScriptedLlm(['{"choice": ${menu.length + 1}, "alt": 0}']),

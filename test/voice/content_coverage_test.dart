@@ -47,7 +47,8 @@ List<String> _spokenContent() {
           s
               .replaceAll('{name}', name)
               .replaceAll('{clause}', clauses.first['title'] as String)
-              .replaceAll('{amount}', formatMoney(15)),
+              .replaceAll('{amount}', formatMoney(15))
+              .replaceAll('{title}', seatTitle(2)),
     // The help notice is shown, never spoken (and holds a web address).
     ...outcomeSentences.values,
     // How characters address the player at each tier.

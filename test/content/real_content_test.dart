@@ -10,6 +10,7 @@ import 'package:sustainaville/sim/model/world.dart';
 import 'package:sustainaville/sim/rules/lean.dart';
 import 'package:sustainaville/sim/rules/meeting.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
+import 'package:sustainaville/sim/rules/seats.dart';
 
 ContentPack _shipped() => parseContent({
   for (final f in contentFileNames)
@@ -769,6 +770,24 @@ void main() {
         lessThanOrEqualTo(12),
         reason: '${a.id}: $style',
       );
+    }
+  });
+
+  // Any line can be shown above tier 1: a tier-1 rival climbs with their
+  // archetype's lines, and generic lines serve every tier.
+  test('no line says Councillor once {title} is filled above tier 1', () {
+    final bank = _shipped().lines;
+    final all = [
+      for (final pool in bank.lines.values) ...pool,
+      for (final byKey in bank.archetypeOverrides.values)
+        for (final pool in byKey.values) ...pool,
+    ];
+    final councillor = RegExp(r'\bcouncillors?\b', caseSensitive: false);
+    for (var tier = 2; tier <= 3; tier++) {
+      for (final line in all) {
+        final shown = line.replaceAll('{title}', seatTitle(tier));
+        expect(shown, isNot(matches(councillor)), reason: 'tier $tier: $line');
+      }
     }
   });
 

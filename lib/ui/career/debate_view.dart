@@ -36,6 +36,7 @@ String debateLine(
       : s.characters.where((x) => x.id == id).firstOrNull;
   return renderLine(c.lines, speaker?.archetypeId ?? '', key, {
     'name': ?speaker?.name,
+    'title': seatTitle(s.tier),
     'question': ?question,
   }, SimRng(s.seed ^ (salt * 0x9E3779B1)));
 }

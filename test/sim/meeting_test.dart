@@ -208,6 +208,28 @@ void main() {
     },
   );
 
+  test("a line's {title} is the seat title of the player's tier", () {
+    final titled = pack.copyWith(
+      lines: pack.lines.copyWith(
+        lines: {
+          ...pack.lines.lines,
+          'rapport_good': ['Good to see you, {title}.'],
+        },
+        archetypeOverrides: const {},
+      ),
+    );
+    for (final (tier, title) in const [
+      (1, 'Councillor'),
+      (2, 'Assembly Member'),
+      (3, 'Committee Member'),
+    ]) {
+      final s = setup(trust: 50).copyWith(tier: tier);
+      final r = applyMove(s, titled, const Move.rapport());
+      expect(r.exchanges.first.outcomeKey, 'rapport_good');
+      expect(r.exchanges.first.line, 'Good to see you, $title.');
+    }
+  });
+
   test('ended meeting is kept in lastMeeting with full transcript', () {
     final left = applyMove(
       applyMove(setup(patience: 9), pack, const Move.rapport()).state,

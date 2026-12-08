@@ -168,7 +168,7 @@
     ],
     "threaten_works": [
       "You wouldn't dare. No, I can see that you would. Fine, you have my vote.",
-      "That's low, Councillor. Very low. All right, I'll back the bill.",
+      "That's low, {title}. Very low. All right, I'll back the bill.",
       "I'll remember this long after the vote. But you win, this time.",
       "{name} goes pale. 'Keep your voice down. I'll vote your way.'"
     ],
@@ -352,7 +352,7 @@
         "That would survive cross-examination. Proceed."
       ],
       "appeal_bad": [
-        "Assertion is not evidence, councillor.",
+        "Assertion is not evidence, {title}.",
         "I've heard better arguments from defendants who'd already confessed."
       ],
       "money_refused": [
