@@ -25,7 +25,8 @@
     "title": "Op-ed in the Wend Valley Courier",
     "cost": 1,
     "opinionDelta": 2,
-    "billSupportDelta": 4
+    "billSupportDelta": 4,
+    "tiers": [1, 2]
   },
   {
     "id": "regional_radio",

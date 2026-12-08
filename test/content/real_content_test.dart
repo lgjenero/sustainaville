@@ -816,10 +816,10 @@ void main() {
   test('the town hall meeting is a tier-1 campaign only', () {
     final p = _shipped();
     expect(p.campaigns.firstWhere((c) => c.id == 'town_hall').tiers, [1]);
-    // Tier 2 keeps two campaigns; nothing in the validator needs more.
+    // Tier 2 keeps three campaigns, as tier 1 has.
     expect(
       [for (final c in p.campaignsFor(2)) c.id],
-      ['flyers', 'regional_radio'],
+      ['flyers', 'op_ed', 'regional_radio'],
     );
   });
 
