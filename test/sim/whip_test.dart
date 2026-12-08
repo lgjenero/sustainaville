@@ -212,6 +212,36 @@ void main() {
     expect(voted.partyLoyalty, t.partyLoyaltyStart + t.defyWhipLoyalty);
   });
 
+  test("a defied whip can flip the tally: the player's vote decides", () {
+    // Party_a's two whipped members vote yes; the rest sit at 0 and vote
+    // no. With the player that is 3 of 5: the bill passes only if the
+    // player toes the line.
+    final s = tier3().copyWith(phase: WeekPhase.vote);
+    final ids = voterIds(s);
+    expect(computeLean(s, pack, ids[0]), greaterThan(0));
+    expect(computeLean(s, pack, ids[1]), greaterThan(0));
+    for (final id in [ids[2], ids[3], s.rivalId]) {
+      expect(computeLean(s, pack, id), lessThanOrEqualTo(0));
+    }
+    final loyal = reduce(s, pack, const PlayerAction.castVote(true));
+    expect(loyal.passedBills.map((b) => b.id), [s.currentBill!.id]);
+    expect(loyal.log.map((e) => e.kind), isNot(contains(LogKind.defiedWhip)));
+
+    final defied = reduce(s, pack, const PlayerAction.castVote(false));
+    expect(defied.failedBills.map((b) => b.id), [s.currentBill!.id]);
+    expect(defied.passedBills, isEmpty);
+    expect(
+      defied.log.map((e) => e.kind),
+      containsAllInOrder([LogKind.defiedWhip, LogKind.billFailed]),
+    );
+    expect(defied.partyLoyalty, t.partyLoyaltyStart + t.defyWhipLoyalty);
+    // Only the player's vote changed.
+    expect(
+      {...defied.playerVote!}..remove(s.playerId),
+      {...loyal.playerVote!}..remove(s.playerId),
+    );
+  });
+
   test('loyalty feeds the tier-3 election', () {
     final s = tier3().copyWith(partyLoyalty: 80);
     final r = electionResult(s, pack);

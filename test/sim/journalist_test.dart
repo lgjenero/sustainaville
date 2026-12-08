@@ -7,6 +7,7 @@ import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/journalist.dart';
 
 import 'fixture.dart';
@@ -145,16 +146,48 @@ void main() {
     CareerState withTrust(CareerState s, int trust) =>
         editChar(s, s.journalistId, (c) => c.copyWith(trust: trust));
 
-    test('tier-1 journalist is unchanged: base plus heat only', () {
-      final s = state(evidence: [ev('a', 2)]);
-      expect(s.tier, 1);
-      final n = journalistRoll(s, sure);
-      expect(n.scandals, hasLength(1));
-      // With zero trust, the tier-1 chance is journalistBase + heat term.
-      final zero = flat.copyWith(
-        tunables: flat.tunables.copyWith(journalistBase: 0),
-      );
-      expect(hits(state(evidence: [ev('a', 2)]), zero), 0);
+    test('tier-1 chance is exactly the M1 formula', () {
+      // M1: p = clamp(journalistBase + heat x journalistPerHeat, 0, max),
+      // heat after the week's decay, nothing below the heat floor; no tier
+      // base, no trust term, no leaked bonus or floor bypass.
+      final t = base.tunables;
+      expect(t.journalistTierBase[0], 0.0);
+      expect(t.journalistBase + 60 * t.journalistPerHeat, lessThan(1));
+      for (final heat in [10, 30, 45, 70, 100]) {
+        final after = (heat - t.heatDecayPerWeek).clamp(0, 100);
+        final p = after < t.journalistHeatFloor
+            ? 0.0
+            : (t.journalistBase + after * t.journalistPerHeat).clamp(
+                0.0,
+                t.journalistMax,
+              );
+        for (final trust in [-100, 0, 100]) {
+          for (final leaked in [false, true]) {
+            final s = withTrust(
+              state(
+                heat: heat,
+                evidence: [
+                  ev('a', 1).copyWith(leaked: leaked),
+                  ev('b', 3),
+                ],
+              ),
+              trust,
+            );
+            expect(s.tier, 1);
+            for (var seed = 0; seed < 200; seed++) {
+              final x = s.copyWith(rngState: seed * 7919 + 1);
+              final expected = p > 0 && SimRng(x.rngState).nextDouble() < p;
+              final n = journalistRoll(x, base);
+              final why = 'heat $heat trust $trust leaked $leaked seed $seed';
+              expect(n.scandals.isNotEmpty, expected, reason: why);
+              if (expected) {
+                // The most severe story, leaked or not.
+                expect(n.scandals.single.evidenceId, 'b', reason: why);
+              }
+            }
+          }
+        }
+      }
     });
 
     test('tier 1 ignores the journalist trust term', () {

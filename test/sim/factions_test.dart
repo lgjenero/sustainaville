@@ -47,6 +47,22 @@ void main() {
     expect(r.exchanges.first.deltas['allies'], share);
   });
 
+  test('a shift ripples to every ally once, and does not recurse', () {
+    final s = setup(['builders', 'builders', 'builders', 'greens']);
+    final ids = voterIds(s);
+    final r = applyMove(s, pack, const Move.appeal());
+    final by = t.appealGood;
+    final share = (by * t.allyShare).round();
+    expect(share, isNot(0));
+    // The one met moves by the appeal alone: no echo back from the allies.
+    expect(shiftOf(r.state, ids[0]), by);
+    // Each ally moves by one share: no ripple from ally to ally.
+    expect(shiftOf(r.state, ids[1]), share);
+    expect(shiftOf(r.state, ids[2]), share);
+    expect(shiftOf(r.state, ids[3]), 0);
+    expect(r.exchanges.first.deltas['allies'], 2 * share);
+  });
+
   test('a retired ally is not moved', () {
     var s = setup(['builders', 'builders']);
     final ids = voterIds(s);
@@ -96,6 +112,32 @@ void main() {
     expect(trust(ids[0]), t.factionFundTrust);
     expect(trust(ids[1]), t.factionFundTrust);
     expect(trust(ids[2]), 0);
+  });
+
+  test('faction trust skips retired members and retired donors', () {
+    var s = withFactionDonor();
+    final ids = voterIds(s);
+    s = editChar(s, ids[1], (x) => x.copyWith(role: 'retired'));
+    // A retired donor of the same faction, and an old serving of the same
+    // donor def: neither is warmed, and only the serving donor is paid.
+    final donor = s.characters.firstWhere(
+      (x) => x.donorId == 'developer_strings',
+    );
+    final old = donor.copyWith(id: 'c_old', role: 'retired');
+    s = s.copyWith(characters: [...s.characters, old]);
+    final n = fundraise(s, pack, 'developer_strings');
+    int trust(CareerState x, String id) =>
+        x.characters.firstWhere((c) => c.id == id).trust;
+    expect(trust(n, ids[0]), t.factionFundTrust);
+    expect(trust(n, ids[1]), 0);
+    expect(trust(n, 'c_old'), 0);
+    expect(trust(n, donor.id), 0);
+    expect(n.ious.single.creditorId, donor.id);
+    // Breaking the demand cools the serving members only.
+    final broken = resolvePlayerVote(n, pack, false);
+    expect(trust(broken, ids[0]), t.factionFundTrust + t.factionBrokenTrust);
+    expect(trust(broken, ids[1]), 0);
+    expect(trust(broken, 'c_old'), 0);
   });
 
   test('breaking a faction donor\'s demand cools them', () {

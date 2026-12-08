@@ -2,9 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/dig.dart';
 import 'package:sustainaville/sim/rules/election.dart';
 import 'package:sustainaville/sim/rules/journalist.dart';
+import 'package:sustainaville/sim/rules/meeting.dart';
 import 'package:sustainaville/sim/rules/promotion.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 
@@ -63,6 +65,45 @@ void main() {
     }
     final poor = s.copyWith(resources: s.resources.copyWith(money: 5));
     expect(digs(poor).map((a) => (a as Dig).spend).toSet(), {0, 5});
+  });
+
+  test('dig, leak and fed dirt never reach a retired character', () {
+    var s = tier2(1, money: 50);
+    final retiredId = s.retiredIds.first;
+    expect(s.characters.firstWhere((x) => x.id == retiredId).role, 'retired');
+    // Even with a secret the player already knows, and one not yet found.
+    final known = withSecret(s, retiredId, secret: pack.secrets.first.id)
+        .copyWith(
+          knowledge: {
+            ...s.knowledge,
+            retiredId: const Knowledge(secretKnown: true),
+          },
+        );
+    final unknown = withSecret(s, retiredId, secret: pack.secrets.first.id);
+    for (final x in [known, unknown]) {
+      final targets = {
+        for (final a in legalActions(x, pack))
+          if (a is Dig) a.characterId else if (a is Leak) a.characterId,
+      };
+      expect(targets, isNot(contains(retiredId)));
+      expect(targets, isNotEmpty);
+    }
+    final retired = known.characters.firstWhere((x) => x.id == retiredId);
+    expect(canLeak(known, retired), isFalse);
+    expect(
+      () => reduce(known, pack, PlayerAction.leak(retiredId)),
+      throwsA(isA<IllegalAction>()),
+    );
+    expect(
+      () => reduce(unknown, pack, PlayerAction.dig(retiredId, 0)),
+      throwsA(isA<IllegalAction>()),
+    );
+    // The journalist is not offered their dirt either.
+    s = reduce(known, pack, PlayerAction.meet(known.journalistId));
+    expect(
+      legalMoves(s, pack).whereType<MoveFeedDirt>().map((m) => m.targetId),
+      isNot(contains(retiredId)),
+    );
   });
 
   test('dig at 0 money is still legal with spend 0', () {
