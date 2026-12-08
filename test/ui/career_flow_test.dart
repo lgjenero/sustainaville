@@ -11,6 +11,7 @@ import 'package:sustainaville/ui/career/career_screen.dart';
 import 'package:sustainaville/ui/career/election_view.dart';
 import 'package:sustainaville/ui/career/greybox.dart';
 import 'package:sustainaville/ui/career/vote_view.dart';
+import 'package:sustainaville/ui/gallery/endings_gallery_screen.dart';
 import 'package:sustainaville/ui/screens/menu/widgets/menu_content.dart';
 
 import '../helpers/career_helpers.dart';
@@ -250,10 +251,18 @@ void main() {
     expect(promoted, 2);
     expect(debated, pack.tunables.debateQuestions);
     expect(find.text('Back to the menu'), findsOneWidget);
-    expect(
-      find.text(endingTitle(careerEndingTitle(ended, pack)!)),
-      findsOneWidget,
-    );
+    final title = careerEndingTitle(ended, pack)!;
+    expect(find.text(endingTitleText(title)), findsOneWidget);
+    // A fresh profile: this title is new, and so is anything it unlocks.
+    expect(find.text('New: ${endingTitleText(title)}'), findsOneWidget);
+    for (final b in pack.backgrounds) {
+      final byTitle = b.unlock.titles.contains(title.name);
+      expect(
+        find.text('Unlocked: ${b.title}'),
+        byTitle ? findsOneWidget : findsNothing,
+        reason: b.id,
+      );
+    }
     expect(
       find.text('The country re-elected you. Career complete.'),
       findsOneWidget,

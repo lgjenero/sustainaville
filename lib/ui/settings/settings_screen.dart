@@ -5,6 +5,32 @@ import '../../game/providers.dart';
 import '../career/greybox.dart';
 import 'licenses.dart';
 
+/// Asks before the profile's progress is reset, saying what is lost; true
+/// once the player confirms.
+Future<bool> _confirmReset(BuildContext context) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Reset profile?'),
+        content: const Text(
+          'This forgets your titles, Codex entries, unlocked backgrounds and '
+          'the introductions you have seen. Your voice and microphone '
+          'settings and any career in progress are kept.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Reset'),
+          ),
+        ],
+      ),
+    ) ??
+    false;
+
 /// Player settings, and the credits and notices the bundled models require.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -42,6 +68,19 @@ class SettingsScreen extends ConsumerWidget {
             ),
             value: profile.micOn && !profile.micDenied,
             onChanged: (on) => ref.read(profileProvider.notifier).setMicOn(on),
+          ),
+          ListTile(
+            key: const ValueKey('reset-profile'),
+            title: const Text('Reset profile'),
+            subtitle: const Text(
+              'Start over: forget titles, the Codex, unlocked backgrounds and '
+              'introductions seen.',
+            ),
+            onTap: () async {
+              if (await _confirmReset(context)) {
+                await ref.read(profileProvider.notifier).reset();
+              }
+            },
           ),
           Section(
             title: 'Credits',

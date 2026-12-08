@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
 import '../../sim/model/world.dart';
-import '../../sim/rules/ending.dart';
 import '../../sim/rules/heat.dart';
 import '../../sim/rules/journalist.dart';
 import '../../sim/rules/lean.dart';
@@ -257,17 +256,6 @@ String sponsorText(String sponsor) => switch (sponsor) {
   'rival' => "Your rival's bill",
   'crisis' => 'Crisis bill',
   _ => sponsor,
-};
-
-/// How the career is remembered (`careerEndingTitle`).
-String endingTitle(EndingTitle t) => switch (t) {
-  EndingTitle.cleanWin => 'A clean win',
-  EndingTitle.fixer => 'The fixer',
-  EndingTitle.kingmaker => 'The kingmaker',
-  EndingTitle.saint => 'The saint',
-  EndingTitle.survivor => 'The survivor',
-  EndingTitle.votedOut => 'Voted out',
-  EndingTitle.disgraced => 'Disgraced',
 };
 
 /// What the map shows at [tier]: it zooms out as the career climbs.

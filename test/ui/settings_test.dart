@@ -119,4 +119,82 @@ void main() {
     expect(saved['micOn'], isTrue);
     expect(saved['micDenied'], isFalse);
   });
+
+  test('resetProgress clears progress and keeps the device settings', () {
+    const played = Profile(
+      codexUnlocked: {'heat-pumps'},
+      endingsReached: {'completed'},
+      careersPlayed: 4,
+      titlesReached: {'fixer': 2},
+      bestTier: 3,
+      voicesOn: false,
+      micOn: false,
+      micDenied: true,
+      modelLoadInProgress: true,
+      seenIntros: {'dig'},
+    );
+    expect(
+      resetProgress(played),
+      const Profile(
+        voicesOn: false,
+        micOn: false,
+        micDenied: true,
+        modelLoadInProgress: true,
+      ),
+    );
+  });
+
+  testWidgets('reset profile asks first, then clears progress and keeps the '
+      'voice and mic settings and the career', (tester) async {
+    final store = MemorySaveStore();
+    final repo = SaveRepository(store);
+    await repo.saveProfile(
+      const Profile(
+        codexUnlocked: {'heat-pumps'},
+        careersPlayed: 2,
+        titlesReached: {'saint': 1},
+        bestTier: 2,
+        voicesOn: false,
+        micOn: false,
+        seenIntros: {'dig'},
+      ),
+    );
+    store.files['career.json'] = '{"kept": true}';
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [saveRepositoryProvider.overrideWith((ref) async => repo)],
+        child: const MaterialApp(home: SettingsScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final reset = find.byKey(const ValueKey('reset-profile'));
+    await tester.ensureVisible(reset);
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('titles, Codex entries, unlocked backgrounds'),
+      findsOneWidget,
+    );
+
+    // Cancelling keeps everything.
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(
+      (jsonDecode(store.files['profile.json']!) as Map)['careersPlayed'],
+      2,
+    );
+
+    await tester.ensureVisible(reset);
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reset'));
+    await tester.pumpAndSettle();
+
+    final saved = Profile.fromJson(
+      jsonDecode(store.files['profile.json']!) as Map<String, dynamic>,
+    );
+    expect(saved, const Profile(voicesOn: false, micOn: false));
+    expect(store.files['career.json'], '{"kept": true}');
+  });
 }

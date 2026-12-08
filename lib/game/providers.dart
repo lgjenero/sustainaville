@@ -76,6 +76,10 @@ class ProfileNotifier extends _$ProfileNotifier {
     await save(p.copyWith(seenIntros: {...p.seenIntros, ...systems}));
   }
 
+  /// Forgets all progress ([resetProgress]) and saves. A career in
+  /// progress is left alone.
+  Future<void> reset() async => save(resetProgress(await future));
+
   /// Saves whether the model's install and load are under way (the
   /// crash-loop guard; see aiBootstrap).
   Future<void> setModelLoadInProgress(bool on) async =>
@@ -100,6 +104,12 @@ class CareerNotifier extends _$CareerNotifier {
   int get generation => _generation;
   int _generation = 0;
 
+  /// The profile as it was just before the career ended, kept so the ending
+  /// can show what it reached for the first time. Null until a career ends
+  /// in this session; never saved, so after a restart it is null again.
+  Profile? get profileBeforeEnding => _profileBeforeEnding;
+  Profile? _profileBeforeEnding;
+
   /// Runs [job] after every previously queued job has finished, so state
   /// reads and disk writes never interleave. A failing job doesn't block
   /// later ones.
@@ -119,6 +129,7 @@ class CareerNotifier extends _$CareerNotifier {
           backgroundId: backgroundId,
         );
         _generation++;
+        _profileBeforeEnding = null;
         await repo.clearDialogue();
         ref.invalidate(dialogueProvider);
         state = AsyncData(s);
@@ -153,15 +164,18 @@ class CareerNotifier extends _$CareerNotifier {
           .read(profileProvider.notifier)
           .save(recordPromotion(profile, next));
     }
-    state = AsyncData(next);
     final ending = next.ending;
     if (ending == null) {
+      state = AsyncData(next);
       await repo.saveCareer(next);
       return (current, next);
     }
+    // Kept before the ended state is seen, so the ending view has it.
+    final profile = await ref.read(profileProvider.future);
+    _profileBeforeEnding = profile;
+    state = AsyncData(next);
     // Profile first, then clear the career: a crash in between leaves the
     // last pre-ending save, never a lost ending.
-    final profile = await ref.read(profileProvider.future);
     await ref
         .read(profileProvider.notifier)
         .save(recordEnding(profile, next, content));
@@ -172,6 +186,7 @@ class CareerNotifier extends _$CareerNotifier {
 
   Future<void> abandon() => _enqueue(() async {
     _generation++;
+    _profileBeforeEnding = null;
     final repo = await ref.read(saveRepositoryProvider.future);
     await repo.clearCareer();
     ref.invalidate(dialogueProvider);

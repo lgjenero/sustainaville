@@ -26,8 +26,8 @@ import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rules/ending.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/ui/career/election_view.dart';
-import 'package:sustainaville/ui/career/greybox.dart';
 import 'package:sustainaville/ui/career/vote_view.dart';
+import 'package:sustainaville/ui/gallery/endings_gallery_screen.dart';
 
 Future<void> shot(WidgetTester tester, String name) async {
   try {
@@ -209,7 +209,7 @@ void main() {
     expect(debated, pack.tunables.debateQuestions);
     expect(electionShown, isTrue);
     expect(
-      find.text(endingTitle(careerEndingTitle(ended, pack)!)),
+      find.text(endingTitleText(careerEndingTitle(ended, pack)!)),
       findsOneWidget,
     );
     expect(

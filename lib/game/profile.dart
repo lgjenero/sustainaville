@@ -101,6 +101,16 @@ Profile recordEnding(Profile p, CareerState ended, ContentPack c) {
   );
 }
 
+/// [p] with every bit of progress forgotten: titles, tiers, the Codex and
+/// the intros seen. The device settings (voices, mic, the mic refusal and
+/// the model-load guard) are kept.
+Profile resetProgress(Profile p) => Profile(
+  voicesOn: p.voicesOn,
+  micOn: p.micOn,
+  micDenied: p.micDenied,
+  modelLoadInProgress: p.modelLoadInProgress,
+);
+
 /// The systems of [s]'s tier whose intro card [p] has not seen yet.
 List<String> introsDue(CareerState s, Profile p) => [
   for (final x in introsUnlocked(s.tier))

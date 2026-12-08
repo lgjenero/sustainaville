@@ -30,6 +30,7 @@ import 'package:sustainaville/ui/career/greybox.dart';
 import 'package:sustainaville/ui/career/hub_view.dart';
 import 'package:sustainaville/ui/career/intro_card.dart';
 import 'package:sustainaville/ui/career/recap_view.dart';
+import 'package:sustainaville/ui/gallery/endings_gallery_screen.dart';
 
 import '../game/tiers.dart';
 import '../helpers/career_helpers.dart';
@@ -474,7 +475,10 @@ void main() {
     await tester.pumpWidget(harness(await _saved(s), const CareerScreen()));
     await settle(tester);
 
-    expect(find.text(endingTitle(careerEndingTitle(s, pack)!)), findsOneWidget);
+    expect(
+      find.text(endingTitleText(careerEndingTitle(s, pack)!)),
+      findsOneWidget,
+    );
     expect(find.text('World fixed: ${s.finalScore!.round()}%'), findsOneWidget);
     final scores = [...s.tierScores];
     if (scores.length < s.tier) scores.add(s.finalScore!);
@@ -511,7 +515,7 @@ void main() {
 
     final title = careerEndingTitle(s, pack)!;
     expect(title, anyOf(EndingTitle.saint, EndingTitle.survivor));
-    expect(find.text(endingTitle(title)), findsOneWidget);
+    expect(find.text(endingTitleText(title)), findsOneWidget);
     expect(find.text('The town re-elected you.'), findsOneWidget);
     expect(find.text('World fixed: ${s.finalScore!.round()}%'), findsOneWidget);
     expect(

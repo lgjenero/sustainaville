@@ -278,7 +278,12 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
             onContinue: () => setState(() => _electionSeen = true),
           );
         }
-        return EndingView(state: s, content: c);
+        return EndingView(
+          state: s,
+          content: c,
+          profileBefore: ref.read(careerProvider.notifier).profileBeforeEnding,
+          profileAfter: ref.watch(profileProvider).value,
+        );
     }
   }
 }

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../game/profile.dart';
+import '../../game/unlocks.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/ending.dart';
+import '../gallery/endings_gallery_screen.dart';
 import 'greybox.dart';
 
 /// Log kinds that count as deals: the trades and risks the player took.
@@ -25,12 +28,27 @@ const _deals = {
 };
 
 /// Career recap: the ending, the score, the deals that mattered and the
-/// Codex entries this career unlocked.
+/// Codex entries this career unlocked. Given the profile from before the
+/// ending and after it, it also marks a title reached for the first time
+/// and the backgrounds this ending unlocked.
 class EndingView extends StatelessWidget {
-  const EndingView({required this.state, required this.content, super.key});
+  const EndingView({
+    required this.state,
+    required this.content,
+    this.profileBefore,
+    this.profileAfter,
+    super.key,
+  });
 
   final CareerState state;
   final ContentPack content;
+
+  /// The profile just before this career ended; null when unknown (the
+  /// ending was saved in an earlier session), and then nothing is marked.
+  final Profile? profileBefore;
+
+  /// The profile with this ending recorded.
+  final Profile? profileAfter;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +65,17 @@ class EndingView extends StatelessWidget {
         if (e.kind == LogKind.scandalPublished) e,
     ];
     final title = careerEndingTitle(s, c);
+    final before = profileBefore;
+    final after = profileAfter;
+    final compared = before != null && after != null;
+    final newTitle =
+        compared &&
+        title != null &&
+        (before.titlesReached[title.name] ?? 0) == 0 &&
+        (after.titlesReached[title.name] ?? 0) > 0;
+    final unlocked = compared
+        ? newlyUnlocked(before, after, c)
+        : const <BackgroundDef>[];
     // Each tier's score: those won and left, then the one the career ended
     // at.
     final scores = [
@@ -64,9 +93,11 @@ class EndingView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            title == null ? 'Career over' : endingTitle(title),
+            title == null ? 'Career over' : endingTitleText(title),
             style: tt.headlineMedium,
           ),
+          if (newTitle) Text('New: ${endingTitleText(title)}'),
+          for (final b in unlocked) Text('Unlocked: ${b.title}'),
           Text(switch (ending) {
             Ending.promoted => 'The town re-elected you.',
             Ending.votedOut =>
