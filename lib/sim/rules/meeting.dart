@@ -65,6 +65,16 @@ bool priceMetByBill(Bill bill, SimCharacter ch, ContentPack c) {
       : tagged.any(bill.clauseIds.contains);
 }
 
+/// Whether paying the journalist could bury [e]: a live story that is not
+/// the journalist's own (a payment to them, or their refusal of one), so a
+/// payment never just swaps itself for a story like it.
+bool _payable(CareerState s, Evidence e) =>
+    !e.published &&
+    !e.buried &&
+    !(e.characterId == s.journalistId &&
+        (e.kind == LogKind.paidJournalist.name ||
+            e.kind == LogKind.moneyRefused.name));
+
 /// Moves legal in the current meeting. `outOfLine` is always legal, but it is
 /// never a chip: it only comes from the free-speech classifier.
 List<Move> legalMoves(CareerState s, ContentPack c) {
@@ -85,7 +95,7 @@ List<Move> legalMoves(CareerState s, ContentPack c) {
       for (final x in s.characters)
         if (x.id != s.journalistId && canLeak(s, x)) Move.feedDirt(x.id),
       if (s.resources.money >= c.tunables.payJournalistCost &&
-          s.evidence.any((e) => !e.published && !e.buried))
+          s.evidence.any((e) => _payable(s, e)))
         const Move.payJournalist(),
       const Move.leave(),
       const Move.outOfLine(),
@@ -413,10 +423,11 @@ bool _isBad(String key) => const {
       } else {
         key = 'journalist_paid';
         money -= amount;
-        // The worst live story; ties go to the oldest (tier, then week).
+        // The worst live story the payment can bury; ties go to the
+        // oldest (tier, then week).
         Evidence? worst;
         for (final e in evidence) {
-          if (e.published || e.buried) continue;
+          if (!_payable(s, e)) continue;
           if (worst == null ||
               e.severity > worst.severity ||
               (e.severity == worst.severity &&

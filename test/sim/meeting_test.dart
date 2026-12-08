@@ -821,6 +821,59 @@ void main() {
       },
     );
 
+    test(
+      'paying never buries a payment to, or a refusal by, the journalist',
+      () {
+        final s0 = journalistMeeting(money: 100);
+        final j = s0.journalistId;
+        final other = s0.rivalId;
+        Evidence ev(String id, String kind, String who, int severity) =>
+            Evidence(
+              id: id,
+              kind: kind,
+              characterId: who,
+              severity: severity,
+              week: 1,
+            );
+        // Only the journalist's own stories are live: nothing to pay for.
+        final own = s0.copyWith(
+          evidence: [
+            ev('ev0', 'paidJournalist', j, 3),
+            ev('ev1', 'moneyRefused', j, 3),
+          ],
+        );
+        expect(
+          legalMoves(own, pack),
+          isNot(contains(const Move.payJournalist())),
+        );
+        // Beside a lesser story, that story is the one buried.
+        final mixed = s0.copyWith(
+          evidence: [
+            ev('ev0', 'paidJournalist', j, 3),
+            ev('ev1', 'moneyRefused', j, 3),
+            ev('ev2', 'moneyRefused', other, 2),
+          ],
+        );
+        expect(legalMoves(mixed, pack), contains(const Move.payJournalist()));
+        final r = applyMove(mixed, pack, const Move.payJournalist());
+        expect(
+          [
+            for (final e in r.state.evidence)
+              if (e.buried) e.id,
+          ],
+          ['ev2'],
+        );
+        // Paying again finds only the payments: not offered.
+        final again = r.state.copyWith(
+          meeting: MeetingState(characterId: j, patience: 3),
+        );
+        expect(
+          legalMoves(again, pack),
+          isNot(contains(const Move.payJournalist())),
+        );
+      },
+    );
+
     test('payJournalist needs the money', () {
       const story = [
         Evidence(id: 'ev0', kind: 'moneyOffered', severity: 2, week: 1),
