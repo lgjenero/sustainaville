@@ -187,6 +187,195 @@
     "requiresEventTag": "dumpfire"
   },
   {
+    "id": "bus_rescue",
+    "title": "Save the Number Nine",
+    "sponsor": "player",
+    "clausePool": [
+      "bus_route_subsidy",
+      "park_and_ride",
+      "school_streets",
+      "workplace_parking_levy",
+      "fare_cap",
+      "bus_lanes"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 51
+  },
+  {
+    "id": "market_row_revival",
+    "title": "Bring Back Market Row",
+    "sponsor": "player",
+    "clausePool": [
+      "shopfront_grants",
+      "empty_shop_levy",
+      "weekly_farmers_market",
+      "ev_chargers",
+      "business_rates_relief",
+      "reusable_cup_scheme",
+      "car_free_market_row"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 53
+  },
+  {
+    "id": "fair_rents",
+    "title": "Fair Rents, Warm Flats",
+    "sponsor": "player",
+    "clausePool": [
+      "landlord_licensing",
+      "rental_efficiency_minimum",
+      "council_homes",
+      "empty_homes_tax",
+      "tenant_retrofit_fund",
+      "council_letting_agency",
+      "insulation_drive"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 50
+  },
+  {
+    "id": "zero_waste",
+    "title": "Zero Waste Sustainaville",
+    "sponsor": "player",
+    "clausePool": [
+      "pay_as_you_throw",
+      "fortnightly_bins",
+      "repair_cafe",
+      "anaerobic_digester",
+      "bottle_deposit",
+      "kerbside_recycling",
+      "methane_capture"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 48
+  },
+  {
+    "id": "living_with_the_wend",
+    "title": "Living with the Wend",
+    "sponsor": "player",
+    "clausePool": [
+      "leaky_dams",
+      "floodplain_ban",
+      "rain_gardens",
+      "property_flood_grants",
+      "river_dredging",
+      "river_buffers"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 49
+  },
+  {
+    "id": "energy_from_waste",
+    "title": "Energy-from-Waste Plant",
+    "sponsor": "rival",
+    "clausePool": [
+      "incinerator",
+      "landfill_extension",
+      "bin_contract_extension",
+      "council_tax_freeze",
+      "methane_capture"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 54
+  },
+  {
+    "id": "drivers_charter",
+    "title": "Drivers' Charter",
+    "sponsor": "rival",
+    "clausePool": [
+      "multi_storey",
+      "pothole_blitz",
+      "scrap_bus_lane",
+      "speed_limit_raise",
+      "free_parking",
+      "park_and_ride"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 57
+  },
+  {
+    "id": "sutton_ward_growth",
+    "title": "Homes and Shops for Sutton Ward",
+    "sponsor": "rival",
+    "clausePool": [
+      "sell_allotments",
+      "drive_through_permit",
+      "out_of_town_superstore",
+      "station_homes",
+      "council_tax_freeze"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 52
+  },
+  {
+    "id": "sewage_response",
+    "title": "Sewage Spill Response",
+    "sponsor": "crisis",
+    "clausePool": [
+      "storm_overflow_tanks",
+      "swimming_ban",
+      "farm_slurry_checks",
+      "river_buffers"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 62,
+    "requiresEventTag": "sewage"
+  },
+  {
+    "id": "drought_response",
+    "title": "Drought Measures",
+    "sponsor": "crisis",
+    "clausePool": [
+      "hosepipe_ban",
+      "leak_repair_blitz",
+      "farm_water_cap",
+      "street_trees"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 61,
+    "requiresEventTag": "drought"
+  },
+  {
+    "id": "storm_recovery",
+    "title": "Storm Recovery Fund",
+    "sponsor": "crisis",
+    "clausePool": [
+      "fallen_tree_clearance",
+      "storm_hardship_fund",
+      "bury_power_lines",
+      "energy_rebate"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 63,
+    "requiresEventTag": "storm"
+  },
+  {
+    "id": "mill_bridge_emergency",
+    "title": "Mill Bridge Emergency",
+    "sponsor": "crisis",
+    "clausePool": [
+      "temporary_bridge",
+      "bridge_no_cars",
+      "bridge_shuttle_bus",
+      "bus_route_subsidy"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 60,
+    "requiresEventTag": "bridge"
+  },
+  {
     "id": "hollow_moor_transition",
     "title": "Hollow Moor Transition Plan",
     "sponsor": "player",

@@ -334,7 +334,7 @@ void main() {
 
     test('the gist\'s own words may be capitalised in the reply', () {
       final f = _facts(s, pack, const Move.rapport()).facts;
-      final named = nameWords(f.gist).toList();
+      final named = nameWords(f.gist).toSet();
       expect(named, isNotEmpty);
       expect(f.allowedNames, containsAll(named));
     });

@@ -204,6 +204,333 @@
     "opinionDelta": 1
   },
   {
+    "id": "sewage_spill",
+    "title": "Sewage in the Wend",
+    "text": "The storm overflows opened forty times this month. The paddling beach by the weir smells like a drain.",
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "airWater": 50
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "airWater": -3,
+      "nature": -1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "sewage",
+    "spawnsBillTemplateId": "sewage_response"
+  },
+  {
+    "id": "drought",
+    "title": "Reservoir at a record low",
+    "text": "The water company is talking about standpipes by August. The allotments are dust.",
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "nature": 45
+    },
+    "weightIfAbove": {
+      "emissions": 60
+    },
+    "statEffects": {
+      "nature": -2,
+      "costOfLiving": 1
+    },
+    "opinionDelta": -1,
+    "crisisTag": "drought",
+    "spawnsBillTemplateId": "drought_response"
+  },
+  {
+    "id": "great_storm",
+    "title": "A night of storm-force winds",
+    "text": "Two hundred trees down, the leisure centre roof in the car park, and half the estates without power.",
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 55
+    },
+    "statEffects": {
+      "jobs": -1,
+      "costOfLiving": 1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "storm",
+    "spawnsBillTemplateId": "storm_recovery"
+  },
+  {
+    "id": "mill_bridge_crack",
+    "title": "Mill Bridge closed overnight",
+    "text": "Engineers found a crack you could post a letter through. The north bank is now a forty-minute detour.",
+    "baseWeight": 0.5,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 52
+    },
+    "statEffects": {
+      "jobs": -2,
+      "costOfLiving": 1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "bridge",
+    "spawnsBillTemplateId": "mill_bridge_emergency"
+  },
+  {
+    "id": "flash_flood",
+    "title": "Flash flood on Station Hill",
+    "text": "A month's rain in an hour. The drains gave up and the station underpass is a swimming pool.",
+    "baseWeight": 0.5,
+    "weightIfBelow": {
+      "nature": 40
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "costOfLiving": 1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "flood",
+    "spawnsBillTemplateId": "flood_response"
+  },
+  {
+    "id": "bonfire_smog",
+    "title": "Bonfire night smog",
+    "text": "Fireworks, wood burners and a still, cold night. The school air monitors went off the scale.",
+    "baseWeight": 0.5,
+    "weightIfBelow": {
+      "airWater": 45
+    },
+    "weightIfAbove": {
+      "emissions": 65
+    },
+    "statEffects": {
+      "airWater": -2
+    },
+    "opinionDelta": -1,
+    "crisisTag": "smog",
+    "spawnsBillTemplateId": "smog_emergency"
+  },
+  {
+    "id": "bus_route_cut",
+    "title": "Wendbus axes the Number Nine",
+    "text": "The only bus to the Hillcrest estate stops next month. The pensioners are organising.",
+    "baseWeight": 1.0,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 60
+    },
+    "statEffects": {
+      "costOfLiving": 1,
+      "emissions": 1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "rent_rises",
+    "title": "Rent rises land in Riverside",
+    "text": "Three landlords put rents up by a fifth in the same week. The tenants' group chat is on fire.",
+    "baseWeight": 0.9,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 52
+    },
+    "statEffects": {
+      "costOfLiving": 2
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "allotment_waiting_list",
+    "title": "Allotment waiting list hits ten years",
+    "text": "Two hundred names, ninety plots and one very long letter to the Courier.",
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "nature": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -1
+  },
+  {
+    "id": "school_roof",
+    "title": "School roof leaks onto exam desks",
+    "text": "Buckets in the sports hall at Wend Primary. The head teacher has started a crowdfunder.",
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 55
+    },
+    "statEffects": {},
+    "opinionDelta": -1
+  },
+  {
+    "id": "mill_reopens",
+    "title": "Old hosiery mill to reopen",
+    "text": "A start-up wants the empty mill for e-bike assembly. It needs planning, cheap power and forty workers.",
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "emissions": 55
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 2
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "kingfisher_nest",
+    "title": "Kingfishers nest by the Fenwick",
+    "text": "The Birdwatchers' Society says it's the first pair in twenty years. A builder's survey says it isn't.",
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "nature": 45
+    },
+    "statEffects": {
+      "nature": 1
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "fuel_price_spike",
+    "title": "Petrol tops two pounds a litre",
+    "text": "The cab drivers have blocked Station Square in protest. Everyone else is just late.",
+    "baseWeight": 0.9,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 50
+    },
+    "statEffects": {
+      "costOfLiving": 2,
+      "emissions": -1
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "food_festival",
+    "title": "Market Row food festival",
+    "text": "Twenty stalls, a brass band and the best trading Saturday in years.",
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "jobs": 58
+    },
+    "statEffects": {
+      "jobs": 1
+    },
+    "opinionDelta": 2
+  },
+  {
+    "id": "pothole_crash",
+    "title": "Cyclist hurt in a Station Hill pothole",
+    "text": "A teacher went over the handlebars on the way to work. The Courier's photo of the hole has a ruler in it.",
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 60
+    },
+    "statEffects": {},
+    "opinionDelta": -1
+  },
+  {
+    "id": "care_home_closure",
+    "title": "Riverside care home to close",
+    "text": "The owners say the heating bills broke them. Forty residents need new beds by spring.",
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 55
+    },
+    "statEffects": {
+      "jobs": -1,
+      "costOfLiving": 1
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "plant_safety_award",
+    "title": "Rivermill wins a safety award",
+    "text": "The plant manager is on the Courier's front page, holding a glass trophy and a press release.",
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "jobs": 60
+    },
+    "statEffects": {
+      "jobs": 1
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "wild_swimming",
+    "title": "Wild swimming takes off at the weir",
+    "text": "Fifty swimmers every dawn and a new café selling them coffee. Nobody has tested the water.",
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "airWater": 50
+    },
+    "statEffects": {
+      "jobs": 1
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "ring_road_gridlock",
+    "title": "Ring road gridlock",
+    "text": "Roadworks, a broken-down lorry and the school run. Four hours to cross a town you can walk in thirty minutes.",
+    "baseWeight": 0.9,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 60
+    },
+    "statEffects": {
+      "emissions": 1,
+      "airWater": -1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "heat_pump_firm_bust",
+    "title": "Heat pump firm goes bust",
+    "text": "Ninety households paid deposits to an installer whose phone now rings out.",
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "emissions": 60
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "costOfLiving": 1,
+      "jobs": -1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "tractor_protest",
+    "title": "Tractors block Market Row",
+    "text": "Upper Wend farmers say the new run-off rules will finish them. They have brought their dogs and a sound system.",
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "nature": 45
+    },
+    "statEffects": {
+      "jobs": -1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "jobs_fair",
+    "title": "Jobs fair packs the leisure centre",
+    "text": "Six hundred people queue for two hundred jobs at the new parcel warehouse.",
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "jobs": 55
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 1
+    },
+    "opinionDelta": 0
+  },
+  {
     "id": "basin_flood",
     "title": "The Wend basin floods",
     "text": "The river is over the fields from Ashby Bridge to Kingsford, and the rain has not stopped.",

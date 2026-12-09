@@ -1104,6 +1104,757 @@
     "voiceStyle": "gracious and high-minded, steers away from where the money came from"
   },
   {
+    "id": "residents_chair",
+    "title": "Residents' Association Chair",
+    "role": "councillor",
+    "agenda": {
+      "housing": -3,
+      "growth": -2,
+      "nature": 1,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "housing"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_conservation_area"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 58
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Penelope Harcourt",
+        "voice": "f"
+      },
+      {
+        "name": "Geoffrey Stanforth",
+        "voice": "m"
+      },
+      {
+        "name": "Wendy Alderton",
+        "voice": "f"
+      },
+      {
+        "name": "Malachy Byrne",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Chairs the Sutton Lane Residents' Association, which has one view on every new home: not here.",
+      "Found a deep love of meadows the week a builder bought the field behind their garden.",
+      "Has objected to forty-one planning applications and supported none, all in immaculate handwriting."
+    ],
+    "voiceStyle": "polite and steely, says 'character of the area', means 'my view'"
+  },
+  {
+    "id": "pensioners_champion",
+    "title": "Pensioners' Champion",
+    "role": "councillor",
+    "agenda": {
+      "health": 2,
+      "tax": -2,
+      "transit": 1,
+      "growth": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "health"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_bowls_pavilion"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Edna Whitcombe",
+        "voice": "f"
+      },
+      {
+        "name": "Reginald Pask",
+        "voice": "m"
+      },
+      {
+        "name": "Glenys Morrow",
+        "voice": "f"
+      },
+      {
+        "name": "Cyril Hepworth",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs the Tuesday lunch club and can turn out ninety postal votes by Thursday.",
+      "Seventy-eight, sharp as a tack, and votes for whatever keeps the free bus pass free.",
+      "Backs every cut that spares the over-sixties, and remembers exactly who proposed the ones that did not."
+    ],
+    "voiceStyle": "chatty and shrewd, 'in my day', counts every penny of the pension"
+  },
+  {
+    "id": "taxi_boss",
+    "title": "Taxi Firm Owner",
+    "role": "councillor",
+    "agenda": {
+      "transit": -2,
+      "business": 2,
+      "tax": -1,
+      "jobs": 1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "transit"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_taxi_rank"
+      },
+      {
+        "kind": "money",
+        "amount": 10
+      }
+    ],
+    "fears": [
+      "donor",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Lenny Carver",
+        "voice": "m"
+      },
+      {
+        "name": "Michelle Sowerby",
+        "voice": "f"
+      },
+      {
+        "name": "Darren Kettle",
+        "voice": "m"
+      },
+      {
+        "name": "Joanne Partridge",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Owns Wend Cars: eleven cabs and the only phone number anyone remembers at closing time.",
+      "Calls every bus lane 'a war on the working driver' and every taxi rank 'common sense'.",
+      "Got elected on potholes, and has had exactly one filled: the one outside the cab office."
+    ],
+    "voiceStyle": "matey and fast-talking, every road a grievance, always on the meter"
+  },
+  {
+    "id": "cycling_campaigner",
+    "title": "Cycling Campaigner",
+    "role": "councillor",
+    "agenda": {
+      "transit": 3,
+      "health": 2,
+      "air": 1,
+      "business": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "transit"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_cycle_hub"
+      },
+      {
+        "kind": "money",
+        "amount": 5
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Fern Holtby",
+        "voice": "f"
+      },
+      {
+        "name": "Matthias Engel",
+        "voice": "m"
+      },
+      {
+        "name": "Keira Lister",
+        "voice": "f"
+      },
+      {
+        "name": "Ollie Brigstock",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Rides a cargo bike to every meeting and parks it, pointedly, in the mayor's space.",
+      "Owns the Spokes bike shop on Mill Road, which would do very nicely out of a cycle network.",
+      "Has filmed every close pass on the ring road for six years, and posts them all with the plates showing."
+    ],
+    "voiceStyle": "bright and evangelical, sure of the data, forgets not everyone can cycle"
+  },
+  {
+    "id": "landlord_member",
+    "title": "Private Landlord",
+    "role": "councillor",
+    "agenda": {
+      "tax": -2,
+      "business": 2,
+      "housing": 1,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_hmo_exemption"
+      },
+      {
+        "kind": "money",
+        "amount": 10
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Barnaby Quilter",
+        "voice": "m"
+      },
+      {
+        "name": "Henrietta Moss",
+        "voice": "f"
+      },
+      {
+        "name": "Clifford Yeoman",
+        "voice": "m"
+      },
+      {
+        "name": "Sabrina Kaur",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Owns thirty-two flats in Riverside and declares every one of them, eventually.",
+      "Says rents are just supply and demand, and supplies exactly what is in demand.",
+      "Was a decent landlord until the second mortgage. Now reads tenancy law the way other people read thrillers."
+    ],
+    "voiceStyle": "affable and evasive, says 'investment', never says 'rent'"
+  },
+  {
+    "id": "donor_landlords",
+    "title": "Wend Valley Landlords' Association",
+    "role": "donor",
+    "agenda": {
+      "tax": -2,
+      "housing": 1,
+      "business": 1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Rodney Fairbrass",
+        "voice": "m"
+      },
+      {
+        "name": "Yvonne Petch",
+        "voice": "f"
+      },
+      {
+        "name": "Elaine Gorringe",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Forty landlords, one lawyer and a newsletter that calls tenants 'customers'."
+    ],
+    "voiceStyle": "brisk and wounded, always the misunderstood party"
+  },
+  {
+    "id": "donor_bus_company",
+    "title": "Wendbus",
+    "role": "donor",
+    "agenda": {
+      "transit": 3,
+      "jobs": 1,
+      "tax": 1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "transit"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Duncan Ferrier",
+        "voice": "m"
+      },
+      {
+        "name": "Lydia Coombes",
+        "voice": "f"
+      },
+      {
+        "name": "Akash Mistry",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs every bus in town at a loss, it says, and would like the council to pay for that loss."
+    ],
+    "voiceStyle": "weary operator, fluent in subsidy, uses timetables as threats"
+  },
+  {
+    "id": "donor_car_dealer",
+    "title": "Mill Road Motors",
+    "role": "donor",
+    "agenda": {
+      "transit": -2,
+      "business": 2,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "transit"
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Trevor Blandford",
+        "voice": "m"
+      },
+      {
+        "name": "Kimberley Oakes",
+        "voice": "f"
+      },
+      {
+        "name": "Gavin Rudd",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Sells more diesels than anyone in the county, and throws the best Christmas dinner in it."
+    ],
+    "voiceStyle": "back-slapping salesman, everything's a deal, never says no"
+  },
+  {
+    "id": "donor_quarry",
+    "title": "Fenwick Aggregates",
+    "role": "donor",
+    "agenda": {
+      "growth": 2,
+      "jobs": 2,
+      "nature": -2
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Royston Hebden",
+        "voice": "m"
+      },
+      {
+        "name": "Carys Dunmore",
+        "voice": "f"
+      },
+      {
+        "name": "Lionel Sharples",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Digs gravel out of the Fenwick valley and would like to dig a great deal more, starting by the school."
+    ],
+    "voiceStyle": "gruff and patient, thinks in tonnes, never forgets a favour"
+  },
+  {
+    "id": "donor_supermarket",
+    "title": "Brightmarket Superstores",
+    "role": "donor",
+    "agenda": {
+      "business": 3,
+      "growth": 2,
+      "transit": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "transit"
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Annabel Thorogood",
+        "voice": "f"
+      },
+      {
+        "name": "Craig Lofthouse",
+        "voice": "m"
+      },
+      {
+        "name": "Mina Sato",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Wants an out-of-town superstore with nine hundred parking spaces, and has a very generous hospitality budget."
+    ],
+    "voiceStyle": "glossy and on-message, says 'community', quietly ruthless"
+  },
+  {
+    "id": "donor_farmers_club",
+    "title": "Upper Wend Farmers' Club",
+    "role": "donor",
+    "agenda": {
+      "farming": 3,
+      "nature": -1,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "farming"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Gethin Prosser",
+        "voice": "m"
+      },
+      {
+        "name": "Hilary Cawood",
+        "voice": "f"
+      },
+      {
+        "name": "Jethro Bramley",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Thirty farms, a fuel co-op and a long memory of every council that called them polluters."
+    ],
+    "voiceStyle": "slow and stubborn, weather in every sentence, distrusts townies"
+  },
+  {
+    "id": "donor_pensioners_club",
+    "title": "Silver Wend Lunch Club",
+    "role": "donor",
+    "agenda": {
+      "health": 2,
+      "tax": -2
+    },
+    "prices": [
+      {
+        "kind": "publicSupport",
+        "threshold": 50
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Beryl Huxtable",
+        "voice": "f"
+      },
+      {
+        "name": "Norman Tilley",
+        "voice": "m"
+      },
+      {
+        "name": "Iris Fenton",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "A biscuit tin of pension money and the most reliable voters in Sustainaville."
+    ],
+    "voiceStyle": "sweet and steely, never forgets a broken promise"
+  },
+  {
+    "id": "donor_cycling_club",
+    "title": "Wend Wheelers Cycling Club",
+    "role": "donor",
+    "agenda": {
+      "transit": 2,
+      "health": 2,
+      "business": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "transit"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Ffion Talbot",
+        "voice": "f"
+      },
+      {
+        "name": "Jonah Pilling",
+        "voice": "m"
+      },
+      {
+        "name": "Esme Waring",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Three hundred members, all in Lycra, all of them at every consultation."
+    ],
+    "voiceStyle": "relentlessly cheerful, heavy on numbers, a touch self-righteous"
+  },
+  {
+    "id": "donor_brewery",
+    "title": "Old Mill Brewery",
+    "role": "donor",
+    "agenda": {
+      "business": 2,
+      "jobs": 2,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Hamish Corrigan",
+        "voice": "m"
+      },
+      {
+        "name": "Polly Venn",
+        "voice": "f"
+      },
+      {
+        "name": "Stanley Ruddock",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Brews the town's beer, sponsors the town's football team, and hosts very long lunches."
+    ],
+    "voiceStyle": "jovial host, buys the next round, keeps quiet score"
+  },
+  {
+    "id": "donor_waste_contractor",
+    "title": "Greaves Waste Services",
+    "role": "donor",
+    "agenda": {
+      "business": 2,
+      "jobs": 1,
+      "tax": 1,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 12
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Warren Greaves",
+        "voice": "m"
+      },
+      {
+        "name": "Patricia Greaves",
+        "voice": "f"
+      },
+      {
+        "name": "Lee Greaves",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "A family firm that has run the dump contract for twenty-two years without once going out to tender."
+    ],
+    "voiceStyle": "friendly and unhurried, treats the council as an old customer"
+  },
+  {
+    "id": "donor_birders",
+    "title": "Fenwick Birdwatchers' Society",
+    "role": "donor",
+    "agenda": {
+      "nature": 3,
+      "farming": -1,
+      "growth": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "nature"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Prudence Ayling",
+        "voice": "f"
+      },
+      {
+        "name": "Ivor Mandeville",
+        "voice": "m"
+      },
+      {
+        "name": "Rosemary Quint",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Counts every lapwing on the Fenwick marsh, and every member of the chamber who voted to drain it."
+    ],
+    "voiceStyle": "precise and prickly, quotes bird counts, unforgiving of mistakes"
+  },
+  {
+    "id": "donor_housing_coop",
+    "title": "Riverside Housing Co-op",
+    "role": "donor",
+    "agenda": {
+      "housing": 3,
+      "health": 1,
+      "growth": 1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "housing"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Comfort Asamoah",
+        "voice": "f"
+      },
+      {
+        "name": "Linus Okoye",
+        "voice": "m"
+      },
+      {
+        "name": "Zara Whitlam",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Builds cheap flats for its own members, and would like the council to sell it the goods yard for a pound."
+    ],
+    "voiceStyle": "earnest and practical, meetings run long, wants land not praise"
+  },
+  {
     "id": "coal_town_member",
     "title": "Coal-Town Member",
     "role": "councillor",

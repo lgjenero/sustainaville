@@ -47,6 +47,101 @@
     "demandTag": "nature"
   },
   {
+    "id": "wend_landlords",
+    "archetypeId": "donor_landlords",
+    "amount": 2,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "business"
+  },
+  {
+    "id": "wendbus",
+    "archetypeId": "donor_bus_company",
+    "amount": 2,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "transit"
+  },
+  {
+    "id": "mill_road_motors",
+    "archetypeId": "donor_car_dealer",
+    "amount": 3,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "business"
+  },
+  {
+    "id": "fenwick_aggregates",
+    "archetypeId": "donor_quarry",
+    "amount": 4,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "growth"
+  },
+  {
+    "id": "brightmarket",
+    "archetypeId": "donor_supermarket",
+    "amount": 4,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "business"
+  },
+  {
+    "id": "upper_wend_farmers",
+    "archetypeId": "donor_farmers_club",
+    "amount": 2,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "farming"
+  },
+  {
+    "id": "silver_wend_club",
+    "archetypeId": "donor_pensioners_club",
+    "amount": 1,
+    "strings": false,
+    "dirty": false
+  },
+  {
+    "id": "wend_wheelers",
+    "archetypeId": "donor_cycling_club",
+    "amount": 1,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "transit"
+  },
+  {
+    "id": "old_mill_brewery",
+    "archetypeId": "donor_brewery",
+    "amount": 2,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "jobs"
+  },
+  {
+    "id": "greaves_waste",
+    "archetypeId": "donor_waste_contractor",
+    "amount": 4,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "tax"
+  },
+  {
+    "id": "fenwick_birders",
+    "archetypeId": "donor_birders",
+    "amount": 1,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "nature"
+  },
+  {
+    "id": "riverside_housing_coop",
+    "archetypeId": "donor_housing_coop",
+    "amount": 1,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "housing"
+  },
+  {
     "id": "hollow_moor_power",
     "archetypeId": "donor_hollow_moor_power",
     "tiers": [

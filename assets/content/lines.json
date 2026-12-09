@@ -603,6 +603,96 @@
         "{amount}? For the advertising budget, naturally.",
         "Most generous. I never interfere with my editors, of course."
       ]
+    },
+    "residents_chair": {
+      "appeal_good": [
+        "That protects the character of the area. I'll tell the association.",
+        "Now that is a bill Sutton Lane could get behind. Quietly."
+      ],
+      "appeal_bad": [
+        "Build it somewhere else. Anywhere else. I'm told the north bank is lovely.",
+        "Nobody on my street voted for four storeys of anything."
+      ],
+      "cut_pleased": [
+        "No {clause}? Then the meadow stays a meadow. I'm with you.",
+        "Dropping {clause} is the first sensible thing this chamber has done since the bins."
+      ],
+      "rider_accepted": [
+        "{clause}? For the heritage, of course. Nothing to do with my view.",
+        "Add {clause} and you'll find the association very supportive."
+      ]
+    },
+    "pensioners_champion": {
+      "appeal_good": [
+        "That'll go down well at the lunch club. I'll mention you by name.",
+        "Nobody's touching the bus pass? Then I'm listening, dear."
+      ],
+      "appeal_bad": [
+        "I've lived through four recessions. Don't tell me about the future.",
+        "Lovely idea. Who pays? Because it will be us, it always is."
+      ],
+      "add_pleased": [
+        "{clause}! That's for the over-sixties, that is. I'll vote for it.",
+        "You put {clause} in. My members will remember that at the ballot box."
+      ],
+      "rider_accepted": [
+        "{clause}? The bowls club will be ever so grateful. As will I.",
+        "Attach {clause} and you'll get my vote and a slice of cake."
+      ]
+    },
+    "taxi_boss": {
+      "appeal_good": [
+        "Now you're talking like someone who's driven a night shift.",
+        "Fair play. That's one for the drivers, and about time."
+      ],
+      "appeal_bad": [
+        "Another bus lane? Tell that to a cabbie stuck behind one empty bus.",
+        "You lot want everyone on bikes. My customers are eighty and it's raining."
+      ],
+      "cut_pleased": [
+        "{clause} gone? Lovely. That's the road open again.",
+        "Lose {clause} and you can have my vote, no charge."
+      ],
+      "money_accepted": [
+        "{amount}? Cash is king, mate. Consider me on board.",
+        "I'll put the {amount} towards fuel. For the campaign, obviously."
+      ]
+    },
+    "cycling_campaigner": {
+      "appeal_good": [
+        "The data's on your side. I've got the counts if anyone asks.",
+        "Yes. Streets for people. I'll put it in the newsletter."
+      ],
+      "appeal_bad": [
+        "That's a car plan with a bike sticker on it.",
+        "Paint is not infrastructure. I have photos."
+      ],
+      "add_pleased": [
+        "{clause}? Proper protected space. Now I can back this.",
+        "With {clause} in, the school run's safer. I'm in."
+      ],
+      "rider_accepted": [
+        "{clause}? It's for the whole cycling community. My shop just happens to be next door.",
+        "Put {clause} on the back and we have a deal. Good for everyone, honestly."
+      ]
+    },
+    "landlord_member": {
+      "appeal_good": [
+        "Sensible. Investors like a town that leaves them alone.",
+        "That's the kind of bill that keeps homes on the market."
+      ],
+      "appeal_bad": [
+        "Regulate us any more and I'll sell to someone far worse.",
+        "Every new rule ends up on the tenant's bill. Ask any of mine."
+      ],
+      "cut_pleased": [
+        "No {clause}? Then I won't have to put the rents up. This year.",
+        "Dropping {clause} is a kindness to tenants, if you think about it."
+      ],
+      "money_accepted": [
+        "{amount}? I'll treat it as a long-term investment.",
+        "A donation of {amount}. Declared in full, in due course."
+      ]
     }
   }
 }

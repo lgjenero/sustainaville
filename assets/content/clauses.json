@@ -663,6 +663,953 @@
     "crisisTag": null
   },
   {
+    "id": "bus_route_subsidy",
+    "title": "Subsidise the Number Nine",
+    "text": "Keep the hourly bus to the Hillcrest estate running, paid for by doubling the Market Row parking charge.",
+    "effects": {
+      "emissions": -2,
+      "costOfLiving": -1,
+      "jobs": -1
+    },
+    "tags": {
+      "transit": 2,
+      "tax": 1,
+      "business": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "park_and_ride",
+    "title": "Park and ride at the ring road",
+    "text": "A car park and shuttle bus on the meadow edge where the ring road meets Mill Road, two pounds a day to park.",
+    "effects": {
+      "emissions": -2,
+      "airWater": 2,
+      "nature": -2,
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "transit": 2,
+      "business": 1,
+      "nature": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "school_streets",
+    "title": "School streets",
+    "text": "Close the road outside every primary school at drop-off and pick-up. Parents walk the last stretch.",
+    "effects": {
+      "airWater": 3,
+      "emissions": -1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "health": 2,
+      "transit": 1,
+      "business": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "workplace_parking_levy",
+    "title": "Workplace parking levy",
+    "text": "Charge every large employer for each staff parking space, and spend it on buses.",
+    "effects": {
+      "emissions": -3,
+      "airWater": 2,
+      "jobs": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "transit": 2,
+      "tax": 2,
+      "business": -3
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "fare_cap",
+    "title": "One-pound bus fares",
+    "text": "Cap every bus fare in town at a pound, paid for by a rise in council tax.",
+    "effects": {
+      "emissions": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "transit": 2,
+      "tax": 2,
+      "health": 1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "shopfront_grants",
+    "title": "Shopfront grants",
+    "text": "Match-funded repairs for the peeling shopfronts on Market Row.",
+    "effects": {
+      "jobs": 2
+    },
+    "tags": {
+      "business": 2,
+      "tax": 1,
+      "growth": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "empty_shop_levy",
+    "title": "Empty shop levy",
+    "text": "A rising charge on landlords who leave a shop empty for more than a year.",
+    "effects": {
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "tax": 2,
+      "business": -1,
+      "growth": 1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "weekly_farmers_market",
+    "title": "Saturday farmers' market",
+    "text": "Close the square to cars on Saturdays for stalls from the Upper Wend farms. Its forty parking spaces go.",
+    "effects": {
+      "jobs": 1,
+      "emissions": -1
+    },
+    "tags": {
+      "farming": 2,
+      "business": 1,
+      "transit": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "ev_chargers",
+    "title": "Car chargers on Market Row",
+    "text": "Rapid chargers in the Market Row car park, paid for by losing half its spaces.",
+    "effects": {
+      "emissions": -2,
+      "jobs": -1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "air": 1,
+      "business": -1,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "business_rates_relief",
+    "title": "Small shop rates relief",
+    "text": "A year off business rates for any shop with fewer than five staff.",
+    "effects": {
+      "jobs": 2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "business": 3,
+      "tax": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "reusable_cup_scheme",
+    "title": "Plastic-free market",
+    "text": "Ban throwaway plastic on the market stalls, with a deposit on every cup.",
+    "effects": {
+      "nature": 1,
+      "airWater": 1,
+      "costOfLiving": 1,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 1,
+      "health": 1,
+      "business": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "landlord_licensing",
+    "title": "Landlord licensing",
+    "text": "Every rented home in town needs a licence and an inspection. Landlords pay the fee, then the tenants do.",
+    "effects": {
+      "costOfLiving": 1,
+      "airWater": 1
+    },
+    "tags": {
+      "housing": 2,
+      "health": 1,
+      "tax": 1,
+      "business": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "rental_efficiency_minimum",
+    "title": "Insulate before you let",
+    "text": "No new tenancy on a home rated below C for energy. Some landlords will sell up instead.",
+    "effects": {
+      "emissions": -3,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "housing": 1,
+      "air": 1,
+      "business": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "council_homes",
+    "title": "Sixty council homes",
+    "text": "Build sixty council homes on the old bus depot yard.",
+    "effects": {
+      "costOfLiving": -3,
+      "jobs": 2,
+      "nature": -1,
+      "emissions": 1
+    },
+    "tags": {
+      "housing": 3,
+      "tax": 2,
+      "growth": 1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "empty_homes_tax",
+    "title": "Empty homes premium",
+    "text": "Double council tax on any home left empty for two years.",
+    "effects": {
+      "costOfLiving": -1
+    },
+    "tags": {
+      "housing": 2,
+      "tax": 2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "tenant_retrofit_fund",
+    "title": "Retrofit loans for rented flats",
+    "text": "Council loans to landlords for heat pumps, repaid through the rent.",
+    "effects": {
+      "emissions": -3,
+      "costOfLiving": 1,
+      "jobs": 1
+    },
+    "tags": {
+      "housing": 1,
+      "air": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "council_letting_agency",
+    "title": "Council letting agency",
+    "text": "A not-for-profit letting agency that charges tenants no fees. The high-street agents hate it.",
+    "effects": {
+      "costOfLiving": -2,
+      "jobs": -1
+    },
+    "tags": {
+      "housing": 2,
+      "tax": 1,
+      "business": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "pay_as_you_throw",
+    "title": "Pay-as-you-throw bins",
+    "text": "Charge every household by the weight of its black-bin rubbish.",
+    "effects": {
+      "emissions": -2,
+      "nature": 1,
+      "costOfLiving": 3
+    },
+    "tags": {
+      "tax": 2,
+      "nature": 1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "fortnightly_bins",
+    "title": "Fortnightly black bins",
+    "text": "Empty the black bins every other week to push people into recycling. Fewer crews needed.",
+    "effects": {
+      "emissions": -1,
+      "airWater": -1,
+      "jobs": -2
+    },
+    "tags": {
+      "tax": -1,
+      "health": -1,
+      "nature": 1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "repair_cafe",
+    "title": "Repair café in the library",
+    "text": "A Saturday workshop that fixes toasters, bikes and coats for free. The last repair shop on Market Row is not pleased.",
+    "effects": {
+      "emissions": -1,
+      "costOfLiving": -1,
+      "jobs": -1
+    },
+    "tags": {
+      "health": 1,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "anaerobic_digester",
+    "title": "Food-waste digester",
+    "text": "A digester at the dump turning food waste into fuel for the bin lorries. It smells on a warm day.",
+    "effects": {
+      "emissions": -3,
+      "jobs": 1,
+      "costOfLiving": 1,
+      "airWater": -1
+    },
+    "tags": {
+      "air": 1,
+      "jobs": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "bottle_deposit",
+    "title": "Bottle deposit scheme",
+    "text": "Ten pence back on every bottle and can, collected and counted by the corner shops.",
+    "effects": {
+      "nature": 1,
+      "airWater": 1,
+      "costOfLiving": 1,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 1,
+      "health": 1,
+      "business": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "leaky_dams",
+    "title": "Leaky dams on the Upper Wend",
+    "text": "Log dams in the hill streams to slow the floodwater, on land taken out of grazing.",
+    "effects": {
+      "nature": 4,
+      "jobs": -1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 2,
+      "farming": -2,
+      "health": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "floodplain_ban",
+    "title": "No building on the floodplain",
+    "text": "Ban new homes on the Wend floodplain, including the plots already promised for starter homes.",
+    "effects": {
+      "nature": 2,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "nature": 1,
+      "housing": -3,
+      "growth": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "rain_gardens",
+    "title": "Rain gardens on new streets",
+    "text": "Planted dips to soak up storm water on every new street. It adds to the price of each new home.",
+    "effects": {
+      "nature": 2,
+      "airWater": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 1,
+      "housing": -1,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "property_flood_grants",
+    "title": "Flood doors for Riverside",
+    "text": "Grants for flood doors and raised sockets in the Riverside flats.",
+    "effects": {
+      "costOfLiving": -1
+    },
+    "tags": {
+      "housing": 2,
+      "tax": 2,
+      "health": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "river_dredging",
+    "title": "Dredge the Wend",
+    "text": "Dredge the town reach so floodwater runs off faster, down to the next town.",
+    "effects": {
+      "nature": -3,
+      "jobs": 1,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "farming": 2,
+      "tax": 2,
+      "nature": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "incinerator",
+    "title": "Incinerator at the old dump",
+    "text": "Burn the town's rubbish for electricity, from a stack upwind of the Riverside flats.",
+    "effects": {
+      "emissions": 4,
+      "airWater": -4,
+      "jobs": 3,
+      "costOfLiving": -2
+    },
+    "tags": {
+      "jobs": 2,
+      "business": 2,
+      "air": -2,
+      "health": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "landfill_extension",
+    "title": "Extend the landfill",
+    "text": "Open a new cell at the dump for another fifteen years of rubbish.",
+    "effects": {
+      "airWater": -3,
+      "nature": -3,
+      "costOfLiving": -2
+    },
+    "tags": {
+      "tax": -2,
+      "nature": -2,
+      "health": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "bin_contract_extension",
+    "title": "Roll over the bin contract",
+    "text": "Extend the waste contract by ten years without putting it out to tender.",
+    "effects": {
+      "costOfLiving": -1,
+      "jobs": 1
+    },
+    "tags": {
+      "business": 2,
+      "jobs": 1,
+      "tax": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "multi_storey",
+    "title": "Multi-storey car park",
+    "text": "Five floors of parking on the old cattle market behind Market Row.",
+    "effects": {
+      "emissions": 2,
+      "jobs": 2,
+      "airWater": -1,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "business": 2,
+      "transit": -2,
+      "growth": 1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "pothole_blitz",
+    "title": "Pothole blitz",
+    "text": "Every pothole in town filled within the month, starting with the main roads.",
+    "effects": {
+      "jobs": 1,
+      "costOfLiving": -1,
+      "emissions": 1
+    },
+    "tags": {
+      "tax": 1,
+      "business": 1,
+      "growth": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "scrap_bus_lane",
+    "title": "Open the bus lanes to cars",
+    "text": "Let cars use every bus lane in town outside the morning rush.",
+    "effects": {
+      "emissions": 2,
+      "airWater": -2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "transit": -3,
+      "business": 2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "speed_limit_raise",
+    "title": "Back to thirty",
+    "text": "Lift the twenty limit on the ring road and Station Hill.",
+    "effects": {
+      "emissions": 1,
+      "airWater": -1,
+      "jobs": 1
+    },
+    "tags": {
+      "transit": -1,
+      "health": -2,
+      "business": 1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "sell_allotments",
+    "title": "Sell the Riverside allotments",
+    "text": "Sell ninety allotment plots to a builder for starter homes.",
+    "effects": {
+      "nature": -4,
+      "costOfLiving": -2,
+      "jobs": 2
+    },
+    "tags": {
+      "housing": 2,
+      "growth": 2,
+      "nature": -2,
+      "health": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "drive_through_permit",
+    "title": "Drive-through on the ring road",
+    "text": "Planning consent for a drive-through burger bar and a car wash.",
+    "effects": {
+      "jobs": 2,
+      "emissions": 2,
+      "nature": -1
+    },
+    "tags": {
+      "business": 2,
+      "jobs": 1,
+      "health": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "out_of_town_superstore",
+    "title": "Out-of-town superstore",
+    "text": "A superstore and nine hundred parking spaces beyond the ring road.",
+    "effects": {
+      "jobs": 3,
+      "emissions": 3,
+      "costOfLiving": -2,
+      "nature": -3
+    },
+    "tags": {
+      "business": 3,
+      "growth": 2,
+      "transit": -1,
+      "nature": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "storm_overflow_tanks",
+    "title": "Storm overflow tanks",
+    "text": "Underground tanks to hold sewage back in heavy rain, paid for on everyone's water bills.",
+    "effects": {
+      "airWater": 5,
+      "nature": 2,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "health": 2,
+      "nature": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "sewage"
+  },
+  {
+    "id": "swimming_ban",
+    "title": "Close the river to swimmers",
+    "text": "Ban swimming and paddling on the town reach until it tests clean. The kayak hire shuts.",
+    "effects": {
+      "jobs": -1
+    },
+    "tags": {
+      "health": 2,
+      "business": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "sewage"
+  },
+  {
+    "id": "farm_slurry_checks",
+    "title": "Slurry store inspections",
+    "text": "Inspect every farm slurry store on the Upper Wend this month.",
+    "effects": {
+      "airWater": 3,
+      "nature": 1,
+      "jobs": -1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "health": 1,
+      "farming": -2,
+      "nature": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "sewage"
+  },
+  {
+    "id": "hosepipe_ban",
+    "title": "Hosepipe ban",
+    "text": "No hoses, sprinklers or car washes until the reservoir recovers.",
+    "effects": {
+      "nature": 1,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 1,
+      "business": -1,
+      "farming": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "leak_repair_blitz",
+    "title": "Fix the leaking mains",
+    "text": "Pay the water company to fix the worst leaks in town first.",
+    "effects": {
+      "nature": 2,
+      "costOfLiving": 1,
+      "jobs": 1
+    },
+    "tags": {
+      "tax": 2,
+      "health": 1,
+      "jobs": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "farm_water_cap",
+    "title": "Cap farm abstraction",
+    "text": "Limit how much water the Upper Wend farms may pump from the river.",
+    "effects": {
+      "nature": 3,
+      "jobs": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 2,
+      "farming": -3
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "fallen_tree_clearance",
+    "title": "Clear the fallen trees",
+    "text": "Overtime crews to clear the roads and lines, and replant in the spring.",
+    "effects": {
+      "jobs": 1,
+      "nature": 1
+    },
+    "tags": {
+      "jobs": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "storm"
+  },
+  {
+    "id": "storm_hardship_fund",
+    "title": "Storm hardship payments",
+    "text": "Emergency cash for households without power or with their roofs open to the sky.",
+    "effects": {
+      "costOfLiving": -2
+    },
+    "tags": {
+      "housing": 2,
+      "tax": 2,
+      "health": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "storm"
+  },
+  {
+    "id": "bury_power_lines",
+    "title": "Bury the power lines",
+    "text": "Put the overhead lines on the estates underground, and add the cost to the bills.",
+    "effects": {
+      "costOfLiving": 2,
+      "jobs": 2,
+      "nature": 1
+    },
+    "tags": {
+      "tax": 2,
+      "housing": 1,
+      "jobs": 1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "storm"
+  },
+  {
+    "id": "temporary_bridge",
+    "title": "Temporary road bridge",
+    "text": "A hired steel bridge for cars and lorries while the old one is rebuilt.",
+    "effects": {
+      "emissions": 1,
+      "jobs": 1,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "business": 2,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "bridge"
+  },
+  {
+    "id": "bridge_no_cars",
+    "title": "Rebuild for buses and bikes only",
+    "text": "Reopen Mill Bridge to buses, bikes and feet, and never again to cars. The north bank shops lose their passing trade.",
+    "effects": {
+      "emissions": -3,
+      "airWater": 2,
+      "jobs": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "transit": 3,
+      "business": -2,
+      "air": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "bridge"
+  },
+  {
+    "id": "bridge_shuttle_bus",
+    "title": "Free shuttle across the river",
+    "text": "A free bus between the station and the north bank while the bridge is shut.",
+    "effects": {
+      "emissions": -1,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "transit": 2,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "bridge"
+  },
+  {
+    "id": "rider_conservation_area",
+    "title": "Rider: Sutton Lane conservation area",
+    "text": "Conservation status for one leafy lane. It blocks every neighbour's extension, and the chair's own was finished last spring.",
+    "effects": {
+      "nature": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "housing": -2,
+      "nature": 1
+    },
+    "budgetCost": 1,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_bowls_pavilion",
+    "title": "Rider: new bowls club pavilion",
+    "text": "Council money for a pavilion at the bowls club, where one member of the chamber is treasurer.",
+    "effects": {
+      "jobs": 1
+    },
+    "tags": {
+      "health": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_taxi_rank",
+    "title": "Rider: taxi rank on Station Square",
+    "text": "Twelve taxi-only bays outside the station, right by one cab firm's office.",
+    "effects": {
+      "emissions": 1,
+      "airWater": -1
+    },
+    "tags": {
+      "transit": -1,
+      "business": 2
+    },
+    "budgetCost": 1,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_cycle_hub",
+    "title": "Rider: Mill Road cycle hub",
+    "text": "A council-built bike hub, leased to the bike shop next door for a peppercorn rent.",
+    "effects": {
+      "emissions": -1,
+      "jobs": 1
+    },
+    "tags": {
+      "transit": 1,
+      "business": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_hmo_exemption",
+    "title": "Rider: licensing exemption for Canal Street",
+    "text": "Exempt one street of shared houses from landlord licensing. Most of them have the same landlord.",
+    "effects": {
+      "costOfLiving": -1,
+      "airWater": -1
+    },
+    "tags": {
+      "housing": 1,
+      "tax": -1,
+      "health": -1
+    },
+    "budgetCost": 0,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
     "id": "hollow_moor_closure",
     "title": "Close Hollow Moor by 2032",
     "text": "Shut the coal-fired power station on a fixed date, one unit at a time.",

@@ -239,6 +239,27 @@ void main() {
     expect(p.worldTarget(1).nature, 75);
   });
 
+  // M4 targets per tier (Global Constraints). Shared content (`tiers: [1,2]`)
+  // counts for each tier it is in. Tasks 6b and 6c add tiers 2 and 3.
+  test('pool sizes meet the M4 targets', () {
+    final p = _shipped();
+    const targets = {
+      1: (archetypes: 30, clauses: 90, bills: 24, events: 36, donors: 18),
+    };
+    for (final MapEntry(key: tier, value: want) in targets.entries) {
+      final sizes = {
+        'archetypes': (p.archetypesFor(tier).length, want.archetypes),
+        'clauses': (p.clausesFor(tier).length, want.clauses),
+        'bills': (p.billsFor(tier).length, want.bills),
+        'events': (p.eventsFor(tier).length, want.events),
+        'donors': (p.donorsFor(tier).length, want.donors),
+      };
+      for (final MapEntry(key: pool, value: (have, need)) in sizes.entries) {
+        expect(have, greaterThanOrEqualTo(need), reason: 'tier $tier $pool');
+      }
+    }
+  });
+
   test('no two archetypes share a character name', () {
     final raw = jsonDecode(
       File('assets/content/archetypes.json').readAsStringSync(),
