@@ -840,6 +840,312 @@
     "spawnsBillTemplateId": "drought_order"
   },
   {
+    "id": "wind_farm_march",
+    "title": "Walkers march against the moor wind farm",
+    "text": "Three thousand people in boots walk the ridge where the turbines would stand. Some of them carried a coffin for the view.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "nature": 42
+    },
+    "statEffects": {},
+    "opinionDelta": 0
+  },
+  {
+    "id": "miners_gala",
+    "title": "The Ashby Bridge miners' gala",
+    "text": "The brass bands march past the cooling towers, as they have for a hundred years. Everyone asks how many more.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "jobs": 54
+    },
+    "statEffects": {},
+    "opinionDelta": 2
+  },
+  {
+    "id": "turbine_contract_won",
+    "title": "Saltmouth wins a turbine contract",
+    "text": "An offshore developer picks the quay for its next farm. Four hundred jobs, the paper says, for three years.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "emissions": 72
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 2
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "waiting_list_record",
+    "title": "Hospital waiting lists hit a record",
+    "text": "Kingsford General's hip waiting list now runs past two years. The campaign posters are already printed.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.9,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 54
+    },
+    "statEffects": {},
+    "opinionDelta": -1
+  },
+  {
+    "id": "energy_bills_soar",
+    "title": "Energy bills up by a third",
+    "text": "The suppliers blame the gas price. The pensioners in the terraces are heating one room.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.9,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 55
+    },
+    "statEffects": {
+      "costOfLiving": 1
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "kingsford_smog_alert",
+    "title": "Smog warning in Kingsford",
+    "text": "A still week and the ring road traffic. Schools keep the children in at break.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "airWater": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "airWater": -1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "coldwater_ospreys",
+    "title": "Ospreys nest at Coldwater",
+    "text": "The first pair in the region for a century. The sailing club has been asked to keep its distance.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "nature": 45
+    },
+    "statEffects": {
+      "nature": 1
+    },
+    "opinionDelta": 2
+  },
+  {
+    "id": "greyscar_blasting",
+    "title": "Greyscar blasting cracks village walls",
+    "text": "The quarry says the blasts are within limits. The village has photographs of its plaster.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "jobs": 55
+    },
+    "statEffects": {
+      "nature": -1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "milk_poured_away",
+    "title": "Milk poured away at the farm gates",
+    "text": "The basin dairies dump a day's milk in protest at the price. The tankers drive past empty.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "jobs": 55
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -1
+  },
+  {
+    "id": "water_bills_rise",
+    "title": "Wend Water raises bills again",
+    "text": "Bills up nine per cent, a week after the dividend was announced.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "airWater": 50
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "costOfLiving": 1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "valley_line_strike",
+    "title": "Valley Line drivers walk out",
+    "text": "No trains for a week over a pay offer. The car parks in Kingsford fill by eight.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 52
+    },
+    "statEffects": {
+      "emissions": 1
+    },
+    "opinionDelta": -1
+  },
+  {
+    "id": "biscuit_factory_closure",
+    "title": "Brackenridge biscuit factory to close",
+    "text": "Three hundred jobs, and the smell of baking that the town grew up with.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "jobs": 56
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": -1
+    },
+    "opinionDelta": -2
+  },
+  {
+    "id": "heat_pump_waiting_list",
+    "title": "Heat pump fitters booked for a year",
+    "text": "There are eleven trained fitters in the valley, and four thousand people on the grant list.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "emissions": 70
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -1
+  },
+  {
+    "id": "valley_derby",
+    "title": "Kingsford beat Saltmouth in the derby",
+    "text": "A last-minute winner, a pitch invasion and a very long night on the quay.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "jobs": 52
+    },
+    "statEffects": {},
+    "opinionDelta": 2
+  },
+  {
+    "id": "insurers_drop_riverside",
+    "title": "Insurers drop the riverside estates",
+    "text": "Two thousand homes by the Wend can no longer get flood cover. Nobody can sell them either.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "nature": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -1
+  },
+  {
+    "id": "seal_pups_saltmouth",
+    "title": "Seal pups on Saltmouth sands",
+    "text": "Forty pups on the sandbank this winter, and a queue of camera lenses on the sea wall.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "airWater": 45
+    },
+    "statEffects": {
+      "nature": 1
+    },
+    "opinionDelta": 2
+  },
+  {
+    "id": "moor_road_closed",
+    "title": "Potholes close the moor road",
+    "text": "The school bus now takes the long way round, forty minutes each way.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 54
+    },
+    "statEffects": {},
+    "opinionDelta": -1
+  },
+  {
+    "id": "data_centre_bid",
+    "title": "A data centre wants the old coal yard",
+    "text": "Two hundred jobs, and as much power as Kingsford uses. The firm would like an answer by spring.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "jobs": 58
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 2,
+      "emissions": 1
+    },
+    "opinionDelta": 1
+  },
+  {
+    "id": "wend_river_festival",
+    "title": "The Wend river festival",
+    "text": "Raft races, a duck derby and twelve thousand people on the banks, for the first time in a decade.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "airWater": 44
+    },
+    "statEffects": {},
+    "opinionDelta": 2
+  },
+  {
     "id": "gas_price_shock",
     "title": "Wholesale gas prices treble",
     "text": "A cold winter abroad and a pipeline outage send gas prices to a record. The first bills land next month.",

@@ -68,6 +68,10 @@ void main() {
   // clean won 5.7%, dirty completed 33.1% and disgraced 31.8%, random
   // completed 1.1%. Tier 1: clean promoted 50.6%, clean score 23.3 < dirty
   // 27.8, dirty disgraced 14.7%, random promoted 16.5%.
+  //
+  // M4 tier-2 pools (18 donors, 9 of them dirty; 13 members; 25 bills):
+  // clean won 4.2%, dirty completed 31.5% and disgraced 34.7%, random
+  // completed 0.8%. Tier 1 is unchanged.
   test('shipped balance meets the M3 targets', () {
     const n = 2000;
     SweepReport sweep(Bot Function() bot, {int maxTier = 3}) =>
