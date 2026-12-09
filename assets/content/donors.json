@@ -159,7 +159,7 @@
     "tiers": [
       2
     ],
-    "amount": 8,
+    "amount": 10,
     "strings": true,
     "dirty": false,
     "demandTag": "business",
@@ -171,7 +171,7 @@
     "tiers": [
       2
     ],
-    "amount": 6,
+    "amount": 10,
     "strings": true,
     "dirty": false,
     "demandTag": "jobs",
@@ -195,7 +195,7 @@
     "tiers": [
       2
     ],
-    "amount": 6,
+    "amount": 10,
     "strings": true,
     "dirty": false,
     "demandTag": "housing",

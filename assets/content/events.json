@@ -749,15 +749,15 @@
   {
     "id": "valley_blackout",
     "title": "The valley goes dark",
-    "text": "A substation fire on a still, freezing night. Sixty thousand homes are without power until morning.",
+    "text": "A substation fire on a freezing night, on a grid nobody has paid to mend. Sixty thousand homes are without power until morning.",
     "tiers": [
       2
     ],
     "baseWeight": 0.4,
-    "weightIfBelow": {
-      "emissions": 65
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 55
     },
-    "weightIfAbove": {},
     "statEffects": {},
     "opinionDelta": -3,
     "crisisTag": "blackout",
@@ -1043,10 +1043,10 @@
       2
     ],
     "baseWeight": 0.6,
-    "weightIfBelow": {
-      "emissions": 70
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 54
     },
-    "weightIfAbove": {},
     "statEffects": {},
     "opinionDelta": -1
   },

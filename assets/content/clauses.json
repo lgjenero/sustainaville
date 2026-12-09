@@ -2042,14 +2042,14 @@
   {
     "id": "valley_greenway",
     "title": "The Valley Line greenway",
-    "text": "A path for walking and cycling beside the line, on the old trackbed the farms have used as a lane for forty years.",
+    "text": "A path for walking and cycling beside the line, paid for by a new charge to park at every station.",
     "tiers": [
       2
     ],
     "effects": {
       "emissions": -1,
       "nature": 2,
-      "jobs": -1
+      "costOfLiving": 1
     },
     "tags": {
       "transit": 2,
@@ -2990,7 +2990,7 @@
   {
     "id": "valley_line_electrification",
     "title": "Electrify the Valley Line",
-    "text": "Overhead wires along the whole line, and two years of weekend buses instead of trains while they go up.",
+    "text": "Overhead wires along the whole line, paid for by a fares rise, and two years of weekend buses while they go up.",
     "tiers": [
       2
     ],
@@ -3051,9 +3051,9 @@
     "crisisTag": null
   },
   {
-    "id": "scrap_congestion_charge",
-    "title": "Scrap the Kingsford congestion charge",
-    "text": "End the weekday charge on cars entering the city centre.",
+    "id": "scrap_bridge_tolls",
+    "title": "Scrap the Kingsford bridge tolls",
+    "text": "End the tolls on the two river bridges into Kingsford, and the traffic jams that come with them.",
     "tiers": [
       2
     ],
@@ -3095,7 +3095,7 @@
   {
     "id": "valley_cycle_routes",
     "title": "Cycle routes between the valley towns",
-    "text": "Kerbed bike lanes on the main roads between the towns, each taking a traffic lane from the cars.",
+    "text": "Kerbed bike lanes on the main roads between the towns, each taking a traffic lane, paid for by higher town-centre parking charges.",
     "tiers": [
       2
     ],
@@ -3116,7 +3116,7 @@
   {
     "id": "hedgerow_payments",
     "title": "Pay farms for hedges and ponds",
-    "text": "A payment for every metre of hedge and every pond, taken out of the payments for growing food.",
+    "text": "Pay farms for every metre of hedge and every pond, on land taken out of growing food and the farm work it gave.",
     "tiers": [
       2
     ],
