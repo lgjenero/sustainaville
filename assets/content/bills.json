@@ -989,5 +989,359 @@
     "publicSupport": 62,
     "whip": "yes",
     "requiresEventTag": "price_spike"
+  },
+  {
+    "id": "national_clean_air_act",
+    "title": "Clean Air Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "city_clean_air_zones",
+      "wood_burner_ban",
+      "port_shore_power",
+      "asthma_clinics",
+      "farm_ammonia_rules",
+      "rail_electrification",
+      "low_methane_herds"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 50,
+    "whip": "yes"
+  },
+  {
+    "id": "warm_homes_act",
+    "title": "Warm Homes Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "heat_pump_rollout",
+      "landlord_efficiency_rules",
+      "retrofit_apprenticeships",
+      "social_energy_tariff",
+      "estate_wildlife_land",
+      "home_insulation_drive",
+      "community_energy"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 52,
+    "whip": "yes"
+  },
+  {
+    "id": "fair_skies_act",
+    "title": "Fair Skies Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "frequent_flyer_levy",
+      "runway_moratorium",
+      "sustainable_jet_fuel",
+      "rail_not_flights",
+      "airport_noise_fund",
+      "coalfield_transition_fund",
+      "peatland_restoration"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 46,
+    "whip": "free"
+  },
+  {
+    "id": "fair_pay_act",
+    "title": "Fair Pay and Prices Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "minimum_wage_rise",
+      "household_price_cap",
+      "free_school_meals",
+      "local_food_buying",
+      "bus_fare_cap",
+      "urban_parks",
+      "home_insulation_drive"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 54,
+    "whip": "yes"
+  },
+  {
+    "id": "industrial_strategy_act",
+    "title": "Industrial Strategy Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "battery_gigafactory",
+      "green_steel_furnaces",
+      "buy_national_steel",
+      "trade_deal_tariffs",
+      "farm_export_fund",
+      "industrial_land_first",
+      "border_carbon_charge",
+      "clean_air_standard"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 52,
+    "whip": "yes"
+  },
+  {
+    "id": "land_and_food_act",
+    "title": "Land and Food Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "pay_farms_for_nature",
+      "pesticide_restrictions",
+      "food_security_reserve",
+      "upland_tree_planting",
+      "rural_jobs_guarantee",
+      "school_food_standards",
+      "low_methane_herds"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 48,
+    "whip": "free"
+  },
+  {
+    "id": "clean_rivers_act",
+    "title": "Clean Rivers Act",
+    "sponsor": "player",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "sewage_overflow_ban",
+      "farm_runoff_buffers",
+      "catchment_farm_grants",
+      "chalk_stream_protection",
+      "sewage_sludge_power",
+      "river_wardens",
+      "asthma_clinics"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 50,
+    "whip": "yes"
+  },
+  {
+    "id": "net_zero_2035_act",
+    "title": "Net Zero by 2035 Act",
+    "sponsor": "rival",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "petrol_car_ban_2028",
+      "gas_boiler_phase_out",
+      "household_carbon_price",
+      "meat_and_dairy_levy",
+      "frequent_flyer_levy",
+      "coal_power_ban"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 44,
+    "whip": "free"
+  },
+  {
+    "id": "wild_thirty_act",
+    "title": "Wild Thirty Act",
+    "sponsor": "rival",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "thirty_percent_protected",
+      "fishing_no_take_zones",
+      "lynx_release",
+      "upland_tree_planting",
+      "gas_licence_freeze"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 45,
+    "whip": "free"
+  },
+  {
+    "id": "airport_expansion_act",
+    "title": "Airport Expansion Act",
+    "sponsor": "rival",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "wexmoor_second_runway",
+      "air_passenger_tax_cut",
+      "regional_airport_fund",
+      "motorway_widening",
+      "fuel_duty_freeze"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 54,
+    "whip": "yes"
+  },
+  {
+    "id": "growth_and_enterprise_act",
+    "title": "Growth and Enterprise Act",
+    "sponsor": "rival",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "corporation_tax_cut",
+      "planning_free_zones",
+      "shale_gas_licences",
+      "red_tape_review",
+      "brannock_gas_field"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 56,
+    "whip": "yes"
+  },
+  {
+    "id": "clean_power_2030_act",
+    "title": "Clean Power by 2030 Act",
+    "sponsor": "rival",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "pylons_through_parks",
+      "new_nuclear_fleet",
+      "gas_plant_closures",
+      "onshore_wind_everywhere",
+      "offshore_wind_auction"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 48,
+    "whip": "yes"
+  },
+  {
+    "id": "grid_emergency_act",
+    "title": "Grid Emergency Act",
+    "sponsor": "crisis",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "emergency_gas_turbines",
+      "coal_plant_reprieve",
+      "grid_storage",
+      "national_grid_upgrade"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 60,
+    "whip": "yes",
+    "requiresEventTag": "blackout"
+  },
+  {
+    "id": "moorland_fire_act",
+    "title": "Moorland Fire Act",
+    "sponsor": "crisis",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "heather_burning_ban",
+      "upland_fire_crews",
+      "peatland_restoration"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 60,
+    "whip": "yes",
+    "requiresEventTag": "wildfire"
+  },
+  {
+    "id": "flood_emergency_act",
+    "title": "Flood Emergency Act",
+    "sponsor": "crisis",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "emergency_flood_walls",
+      "upstream_flood_storage",
+      "floodplain_building_ban"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 62,
+    "whip": "yes",
+    "requiresEventTag": "flood"
+  },
+  {
+    "id": "steel_rescue_act",
+    "title": "Steel Rescue Act",
+    "sponsor": "crisis",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "nationalise_carrow_steel",
+      "steel_power_discount",
+      "green_steel_furnaces",
+      "coalfield_transition_fund"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 58,
+    "whip": "yes",
+    "requiresEventTag": "steel"
+  },
+  {
+    "id": "drought_act",
+    "title": "Drought Act",
+    "sponsor": "crisis",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "national_hosepipe_ban",
+      "new_reservoir",
+      "irrigation_limits"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 60,
+    "whip": "yes",
+    "requiresEventTag": "drought"
+  },
+  {
+    "id": "emergency_budget_act",
+    "title": "Emergency Budget Act",
+    "sponsor": "crisis",
+    "tiers": [
+      3
+    ],
+    "clausePool": [
+      "spending_freeze",
+      "energy_windfall_tax",
+      "sales_tax_rise"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 56,
+    "whip": "yes",
+    "requiresEventTag": "markets"
   }
 ]

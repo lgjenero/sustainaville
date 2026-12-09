@@ -3722,20 +3722,20 @@
   {
     "id": "home_insulation_drive",
     "title": "Insulate a million homes",
-    "text": "Free loft and wall insulation for the coldest, draughtiest homes first.",
+    "text": "Free loft and wall insulation for the coldest, draughtiest homes first, paid for by a levy on every other energy bill.",
     "tiers": [
       3
     ],
     "effects": {
       "emissions": -4,
-      "costOfLiving": -2,
+      "costOfLiving": 1,
       "jobs": 2
     },
     "tags": {
-      "cost_of_living": 2,
       "housing": 2,
       "emissions": 1,
-      "tax": 2
+      "tax": 2,
+      "cost_of_living": -1
     },
     "budgetCost": 3,
     "isRider": false,
@@ -3829,14 +3829,14 @@
   {
     "id": "peatland_restoration",
     "title": "Restore the upland peat bogs",
-    "text": "Block the drains on the high moors so the peat holds water and carbon again.",
+    "text": "Block the drains on the high moors so the peat holds water and carbon again. The grouse shoots and summer grazing on them end.",
     "tiers": [
       3
     ],
     "effects": {
       "nature": 6,
       "emissions": -2,
-      "jobs": 1
+      "jobs": -1
     },
     "tags": {
       "nature": 3,
@@ -3850,13 +3850,14 @@
   {
     "id": "low_methane_herds",
     "title": "Lower-methane herds",
-    "text": "Pay livestock farmers to trial feed and breeding that cuts methane.",
+    "text": "Pay livestock farmers to keep smaller herds on new feed that cuts methane. The dairies need fewer hands.",
     "tiers": [
       3
     ],
     "effects": {
       "emissions": -2,
-      "nature": 1
+      "nature": 1,
+      "jobs": -1
     },
     "tags": {
       "farming": 2,
@@ -3956,20 +3957,20 @@
   {
     "id": "community_energy",
     "title": "Community-owned solar and wind",
-    "text": "Grants for villages and farms to own their own panels and turbines, and sell the power.",
+    "text": "Grants for villages and farms to own their own panels and turbines and sell the power. The panels go up on grazing meadows.",
     "tiers": [
       3
     ],
     "effects": {
       "emissions": -3,
-      "costOfLiving": -1,
-      "jobs": 1
+      "jobs": 1,
+      "nature": -1
     },
     "tags": {
       "farming": 2,
-      "cost_of_living": 1,
       "emissions": 1,
-      "business": -1
+      "business": -1,
+      "nature": -1
     },
     "budgetCost": 2,
     "isRider": false,
@@ -3978,19 +3979,21 @@
   {
     "id": "grid_storage",
     "title": "Grid batteries and pumped storage",
-    "text": "Store spare wind and solar power for still, dark evenings.",
+    "text": "Store spare wind and solar power for still, dark evenings, paid for by a charge on every electricity bill.",
     "tiers": [
       3
     ],
     "effects": {
       "emissions": -3,
-      "jobs": 2
+      "jobs": 2,
+      "costOfLiving": 1
     },
     "tags": {
       "emissions": 1,
       "jobs": 1,
       "growth": 1,
-      "tax": 1
+      "tax": 1,
+      "cost_of_living": -1
     },
     "budgetCost": 2,
     "isRider": false,
@@ -3999,19 +4002,19 @@
   {
     "id": "rail_electrification",
     "title": "Electrify the main railway lines",
-    "text": "Overhead wires on the last diesel main lines, and cleaner air in every station.",
+    "text": "Overhead wires on the last diesel main lines, and cleaner air in every station. The diesel depots close, and their fitters with them.",
     "tiers": [
       3
     ],
     "effects": {
       "emissions": -5,
       "airWater": 2,
-      "jobs": 2
+      "jobs": -1
     },
     "tags": {
       "transit": 3,
       "health": 1,
-      "jobs": 1,
+      "jobs": -1,
       "tax": 2
     },
     "budgetCost": 3,
@@ -4264,5 +4267,1476 @@
     "budgetCost": 2,
     "isRider": true,
     "crisisTag": null
+  },
+  {
+    "id": "city_clean_air_zones",
+    "title": "Clean air zones in twelve cities",
+    "text": "Older diesel vans and cars pay a daily charge to enter twelve city centres. The plumbers, carers and cabbies who drive in for work pay most.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "airWater": 8,
+      "emissions": -3,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "air": 3,
+      "health": 2,
+      "cost_of_living": -1,
+      "business": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "wood_burner_ban",
+    "title": "No new wood burners in towns",
+    "text": "Ban the sale of wood stoves in towns. The stove fitters lose their trade, and homes off the gas grid lose their cheapest heat.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "airWater": 6,
+      "jobs": -1
+    },
+    "tags": {
+      "air": 2,
+      "health": 2,
+      "business": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "port_shore_power",
+    "title": "Shore power for ships in port",
+    "text": "Plug docked ships into the grid instead of their diesel engines, paid for by a charge on every container landed.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "airWater": 3,
+      "emissions": -3,
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "air": 2,
+      "emissions": 1,
+      "jobs": 1,
+      "business": -1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "asthma_clinics",
+    "title": "Asthma clinics in the worst-hit towns",
+    "text": "Nurse-led clinics for children in the towns with the dirtiest air, paid for out of the hospital building budget.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 1
+    },
+    "tags": {
+      "health": 3,
+      "jobs": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "farm_ammonia_rules",
+    "title": "Cover the slurry lagoons",
+    "text": "Cover every slurry lagoon and inject manure into the soil instead of spraying it, at the farmers' own cost.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "airWater": 5,
+      "nature": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "air": 2,
+      "nature": 1,
+      "farming": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "heat_pump_rollout",
+    "title": "Heat pump grants for every home",
+    "text": "Grants for a heat pump in any home that wants one, paid for by moving the green levies from electricity bills onto gas bills.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -8,
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "emissions": 2,
+      "housing": 1,
+      "cost_of_living": -1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "landlord_efficiency_rules",
+    "title": "Rented homes must be insulated by 2030",
+    "text": "Landlords must bring every rented home up to a decent insulation standard. Many will pass the cost on in rent, and some will sell up.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -6,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "housing": 2,
+      "emissions": 1,
+      "business": -1,
+      "cost_of_living": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "retrofit_apprenticeships",
+    "title": "Ten thousand retrofit apprentices",
+    "text": "Train plumbers and builders to fit insulation and heat pumps, paid for by a bigger training levy on large employers.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 2
+    },
+    "tags": {
+      "jobs": 3,
+      "housing": 1,
+      "business": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "social_energy_tariff",
+    "title": "A cheaper tariff for the poorest homes",
+    "text": "Cut-price energy for low-income households, paid for by a few pounds more on every other bill.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": -1
+    },
+    "tags": {
+      "cost_of_living": 2,
+      "health": 1,
+      "business": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "estate_wildlife_land",
+    "title": "A tenth of every new estate for wildlife",
+    "text": "Housebuilders must set aside a tenth of every new estate for wildlife, and build fewer homes on the rest. Buyers pay more for each.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 6,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 2,
+      "housing": -1,
+      "business": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "frequent_flyer_levy",
+    "title": "A levy on frequent flyers",
+    "text": "The first return flight each year carries no tax; every one after costs more. Business travel shrinks, and with it the crews on the routes that close.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -7,
+      "jobs": -1
+    },
+    "tags": {
+      "emissions": 2,
+      "tax": 2,
+      "business": -2,
+      "growth": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "runway_moratorium",
+    "title": "No new runways for ten years",
+    "text": "No airport may add a runway for ten years. The expansions on the drawing board, and the four thousand jobs they promised, are off.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -6,
+      "nature": 2,
+      "jobs": -2
+    },
+    "tags": {
+      "emissions": 2,
+      "nature": 1,
+      "growth": -3,
+      "jobs": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "sustainable_jet_fuel",
+    "title": "Clean jet fuel mandate",
+    "text": "Airlines must blend a tenth of their fuel from waste and farm crops, and they will pass the cost on in fares.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -5,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "emissions": 1,
+      "farming": 2,
+      "business": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "rail_not_flights",
+    "title": "Trains, not short flights",
+    "text": "Ban domestic flights where a train takes under four hours, and cut the fares on those lines. The regional airports lose their best routes and staff.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -6,
+      "jobs": -1
+    },
+    "tags": {
+      "transit": 3,
+      "emissions": 1,
+      "growth": -1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "airport_noise_fund",
+    "title": "A noise fund for flight-path homes",
+    "text": "Insulate and compensate the homes under the flight paths, paid for by a charge on night flights.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": -1
+    },
+    "tags": {
+      "health": 2,
+      "housing": 1,
+      "business": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "minimum_wage_rise",
+    "title": "Raise the minimum wage by a tenth",
+    "text": "A ten per cent rise for the lowest paid. Small shops and care homes say some of those jobs will go.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": -2,
+      "jobs": -1
+    },
+    "tags": {
+      "cost_of_living": 3,
+      "business": -2,
+      "jobs": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "household_price_cap",
+    "title": "A cap on household energy prices",
+    "text": "Cap what suppliers may charge a household, with the Treasury covering the gap whenever gas spikes.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": -2
+    },
+    "tags": {
+      "cost_of_living": 3,
+      "tax": 3,
+      "business": -1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "free_school_meals",
+    "title": "Free school meals for every child",
+    "text": "A hot lunch for every primary pupil, paid for by freezing the income tax thresholds.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": -1
+    },
+    "tags": {
+      "health": 2,
+      "cost_of_living": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "local_food_buying",
+    "title": "Schools and hospitals buy home-grown food",
+    "text": "Public kitchens must buy from home farms first, even when imports are cheaper.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "farming": 3,
+      "jobs": 1,
+      "health": 1,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "bus_fare_cap",
+    "title": "A two-pound cap on every bus fare",
+    "text": "Cap every bus fare in the country at two pounds. The money comes from the road repair budget, and the road crews lose a season's work.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -1,
+      "costOfLiving": -1,
+      "jobs": -1
+    },
+    "tags": {
+      "transit": 2,
+      "cost_of_living": 2,
+      "emissions": 1,
+      "jobs": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "urban_parks",
+    "title": "A park within ten minutes of every home",
+    "text": "Turn spare city land into parks, on plots the housebuilders wanted for flats, and the building work on them goes too.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 2,
+      "airWater": 1,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 2,
+      "health": 2,
+      "housing": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "battery_gigafactory",
+    "title": "A battery gigafactory at Carrow",
+    "text": "Half a billion in state aid to bring a battery maker to the Carrow coast, on a green field beside the estuary.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 3,
+      "nature": -1
+    },
+    "tags": {
+      "jobs": 3,
+      "growth": 2,
+      "tax": 2,
+      "nature": -1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "green_steel_furnaces",
+    "title": "Electric furnaces for Carrow steel",
+    "text": "Swap the blast furnaces at Carrow for electric ones. Cleaner steel, made by two thousand fewer workers.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -8,
+      "airWater": 3,
+      "jobs": -3
+    },
+    "tags": {
+      "emissions": 3,
+      "air": 1,
+      "jobs": -2,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "buy_national_steel",
+    "title": "State projects buy home-made steel",
+    "text": "Every bridge, rail line and warship the state pays for uses steel made at home, even at a higher price.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "jobs": 2,
+      "business": 1,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "trade_deal_tariffs",
+    "title": "Sign the trade deal on the table",
+    "text": "Cut tariffs on imported food and cars. Prices fall, and the livestock farms face rivals with lower standards.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": -2,
+      "jobs": -1
+    },
+    "tags": {
+      "cost_of_living": 2,
+      "business": 2,
+      "farming": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "farm_export_fund",
+    "title": "Help farms sell abroad",
+    "text": "An export fund and trade missions for the country's cheese, lamb and cider.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 1
+    },
+    "tags": {
+      "farming": 3,
+      "growth": 1,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "industrial_land_first",
+    "title": "Factories on old industrial land first",
+    "text": "New factories must use old industrial land before any green field. It costs more to clear, and some investors will go abroad instead.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 5,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 2,
+      "growth": -1,
+      "business": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "pay_farms_for_nature",
+    "title": "Pay farms for nature, not acres",
+    "text": "Replace the old acreage subsidy with payments for hedges, ponds and meadows. The biggest estates lose most, and lay off farmhands.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 8,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 3,
+      "farming": 1,
+      "business": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "pesticide_restrictions",
+    "title": "Ban the worst farm pesticides",
+    "text": "Ban three bee-killing pesticides. Sugar beet and oilseed growers expect smaller harvests, and shoppers dearer food.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 7,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 2,
+      "health": 1,
+      "farming": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "food_security_reserve",
+    "title": "A strategic food reserve",
+    "text": "The state buys and stores three months of grain and fertiliser, paid for out of general taxation.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": -1
+    },
+    "tags": {
+      "farming": 2,
+      "tax": 2,
+      "cost_of_living": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "upland_tree_planting",
+    "title": "Plant a billion trees in the uplands",
+    "text": "Plant forest on the poorest hill grazing. The sheep farmers there sell up, and the auction marts close.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -5,
+      "nature": 7,
+      "jobs": -2
+    },
+    "tags": {
+      "nature": 2,
+      "emissions": 1,
+      "farming": -3
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "rural_jobs_guarantee",
+    "title": "Ranger and hedge-layer jobs in farm country",
+    "text": "Pay for rangers, hedge-layers and river wardens in farming country, out of the rural roads budget.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 2
+    },
+    "tags": {
+      "jobs": 2,
+      "farming": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "school_food_standards",
+    "title": "Fresh food on every school plate",
+    "text": "Fresh food standards for school dinners, at a higher price per plate that parents pay.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": 1
+    },
+    "tags": {
+      "health": 3,
+      "farming": 1,
+      "cost_of_living": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "sewage_overflow_ban",
+    "title": "End routine sewage spills",
+    "text": "Water firms must stop routine sewage spills into rivers by 2035, and every water bill rises to pay for the pipes.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "airWater": 9,
+      "nature": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "air": 2,
+      "nature": 2,
+      "health": 1,
+      "cost_of_living": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "farm_runoff_buffers",
+    "title": "Wild strips along every river",
+    "text": "Farms leave a ten-metre strip of wild grass along every riverbank, and grow less on what is left.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "airWater": 5,
+      "nature": 3,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 2,
+      "air": 1,
+      "farming": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "catchment_farm_grants",
+    "title": "Grants for farms that keep rivers clean",
+    "text": "Pay farms to fence cattle out of the streams and store slurry properly, from a levy on every water bill.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "airWater": 3,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "farming": 3,
+      "air": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "chalk_stream_protection",
+    "title": "Protect the chalk streams",
+    "text": "Cut how much water may be pumped from chalk streams. The estates planned nearby, and their building jobs, wait for a new reservoir.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 7,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 3,
+      "housing": -2,
+      "growth": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "sewage_sludge_power",
+    "title": "Sewage works run on their own gas",
+    "text": "Turn sewage sludge into gas to power the treatment works, with the building cost added to water bills.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -5,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "emissions": 2,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "river_wardens",
+    "title": "River wardens paid by fines",
+    "text": "Hire wardens to catch polluters, paid for by the fines they collect from farms and firms.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 1
+    },
+    "tags": {
+      "jobs": 1,
+      "nature": 1,
+      "business": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "petrol_car_ban_2028",
+    "title": "No new petrol or diesel cars from 2028",
+    "text": "Ban the sale of new petrol and diesel cars from 2028. Electric cars cost thousands more, and the engine plants close.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -6,
+      "airWater": 2,
+      "costOfLiving": 2,
+      "jobs": -2
+    },
+    "tags": {
+      "emissions": 3,
+      "air": 2,
+      "cost_of_living": -3,
+      "jobs": -2,
+      "business": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "gas_boiler_phase_out",
+    "title": "No new gas boilers from 2027",
+    "text": "No new gas boilers may be fitted from 2027. A heat pump costs three times as much to fit, and the household pays.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -5,
+      "costOfLiving": 3
+    },
+    "tags": {
+      "emissions": 3,
+      "cost_of_living": -3,
+      "housing": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "household_carbon_price",
+    "title": "A carbon price on petrol and home heating",
+    "text": "A carbon price on petrol, diesel and home heating, rising every year, with no rebate for anyone.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -5,
+      "costOfLiving": 3
+    },
+    "tags": {
+      "emissions": 3,
+      "tax": 3,
+      "cost_of_living": -3
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "meat_and_dairy_levy",
+    "title": "A carbon charge on meat and dairy",
+    "text": "A carbon charge on beef, lamb and milk at the till. Livestock farmers lose a third of their trade, and shoppers pay more.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -3,
+      "nature": 1,
+      "costOfLiving": 2,
+      "jobs": -1
+    },
+    "tags": {
+      "emissions": 2,
+      "farming": -3,
+      "cost_of_living": -2,
+      "tax": 2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "thirty_percent_protected",
+    "title": "Protect a third of the land for nature",
+    "text": "Put a third of the country's land under strict protection by 2035. Farming, building and new roads stop on it.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 6,
+      "jobs": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 3,
+      "farming": -3,
+      "growth": -2,
+      "housing": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "fishing_no_take_zones",
+    "title": "No fishing in a third of the sea",
+    "text": "Close a third of the coastal waters to fishing. The inshore fleets lose their best grounds, and the fish markets their trade.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 4,
+      "jobs": -2
+    },
+    "tags": {
+      "nature": 3,
+      "jobs": -2,
+      "business": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "lynx_release",
+    "title": "Bring back the lynx",
+    "text": "Release lynx into the northern forests. Hill farmers expect to lose lambs, with no promise of compensation.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 3,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 2,
+      "farming": -3
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "wexmoor_second_runway",
+    "title": "A second runway at Wexmoor",
+    "text": "Build the second runway at Wexmoor Airport. The village of Lowford, under its path, is bought out and flattened.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 4,
+      "emissions": 4,
+      "nature": -3
+    },
+    "tags": {
+      "growth": 3,
+      "jobs": 2,
+      "business": 2,
+      "emissions": -3,
+      "nature": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "air_passenger_tax_cut",
+    "title": "Halve the tax on plane tickets",
+    "text": "Halve the tax on every plane ticket. Holidays get cheaper, and the Treasury loses a billion a year.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": -1,
+      "emissions": 2
+    },
+    "tags": {
+      "tax": -2,
+      "cost_of_living": 2,
+      "growth": 1,
+      "emissions": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "regional_airport_fund",
+    "title": "Keep the regional airports flying",
+    "text": "Public money for six small airports that lose money every year, and for the routes they keep.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 2,
+      "emissions": 1
+    },
+    "tags": {
+      "growth": 2,
+      "jobs": 2,
+      "tax": 2,
+      "emissions": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "corporation_tax_cut",
+    "title": "Cut the tax on company profits",
+    "text": "Cut corporation tax by five points, paid for by trimming the public sector payroll.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 1
+    },
+    "tags": {
+      "business": 3,
+      "tax": -3,
+      "growth": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "planning_free_zones",
+    "title": "Planning-free investment zones",
+    "text": "Twelve zones where factories and warehouses need no planning permission, whatever the neighbours or the wildlife.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 3,
+      "nature": -3,
+      "emissions": 1
+    },
+    "tags": {
+      "growth": 3,
+      "business": 2,
+      "nature": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "shale_gas_licences",
+    "title": "Licence shale gas drilling",
+    "text": "Let firms frack for shale gas, with a cash payment to every village that hosts a well.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 2,
+      "emissions": 3,
+      "nature": -2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "jobs": 2,
+      "business": 2,
+      "emissions": -3,
+      "nature": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "red_tape_review",
+    "title": "Scrap a thousand business rules",
+    "text": "A bonfire of rules on reporting, inspection and pollution permits.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 1,
+      "airWater": -2
+    },
+    "tags": {
+      "business": 3,
+      "health": -1,
+      "air": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "pylons_through_parks",
+    "title": "Pylons through the national parks",
+    "text": "Run the new power lines straight through the national parks, the shortest and cheapest route there is.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -3,
+      "nature": -4
+    },
+    "tags": {
+      "emissions": 2,
+      "growth": 1,
+      "nature": -3
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "new_nuclear_fleet",
+    "title": "Six new nuclear reactors",
+    "text": "Six reactors on the coast, paid for by a charge on every electricity bill for forty years.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -6,
+      "jobs": 3,
+      "costOfLiving": 2,
+      "nature": -1
+    },
+    "tags": {
+      "emissions": 3,
+      "jobs": 2,
+      "growth": 1,
+      "cost_of_living": -2,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "gas_plant_closures",
+    "title": "Close every gas power station by 2030",
+    "text": "Shut the gas power stations by 2030, whatever the weather. The plant crews go, and backup power gets dear.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -6,
+      "jobs": -3,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "emissions": 3,
+      "jobs": -2,
+      "cost_of_living": -2,
+      "business": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "onshore_wind_everywhere",
+    "title": "No local veto on wind farms",
+    "text": "Let turbines go up wherever the wind blows, with no local veto and no say for the villages that look at them.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -3,
+      "nature": -2
+    },
+    "tags": {
+      "emissions": 2,
+      "business": 1,
+      "nature": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "emergency_gas_turbines",
+    "title": "Emergency generators on standby",
+    "text": "Hire forty diesel and gas generators to stand by all winter, and burn fuel whenever the grid calls.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "jobs": 1,
+      "business": 1,
+      "emissions": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "blackout"
+  },
+  {
+    "id": "coal_plant_reprieve",
+    "title": "Keep the last coal plant open",
+    "text": "Pay the last coal power station to stay open for two more winters, just in case.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": 3,
+      "airWater": -2,
+      "jobs": 1
+    },
+    "tags": {
+      "jobs": 2,
+      "emissions": -2,
+      "air": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "blackout"
+  },
+  {
+    "id": "heather_burning_ban",
+    "title": "Ban moorland burning",
+    "text": "Ban the burning of heather on the grouse moors. The shooting estates and their keepers lose their season.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 2,
+      "airWater": 1,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 2,
+      "air": 1,
+      "business": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "wildfire"
+  },
+  {
+    "id": "upland_fire_crews",
+    "title": "Year-round fire crews on the moors",
+    "text": "Full-time fire crews on the high moors, paid for out of the rural police budget.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 1
+    },
+    "tags": {
+      "jobs": 1,
+      "health": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "wildfire"
+  },
+  {
+    "id": "emergency_flood_walls",
+    "title": "Emergency flood walls",
+    "text": "Concrete walls along the worst-hit rivers, built in months, paid for by cutting the roads budget.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 2,
+      "nature": -1
+    },
+    "tags": {
+      "jobs": 1,
+      "housing": 2,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "upstream_flood_storage",
+    "title": "Store floodwater on farmland upstream",
+    "text": "Flood the fields above the towns on purpose. The farmers are paid for the crops; the seasonal pickers are not.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 2,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 2,
+      "farming": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "floodplain_building_ban",
+    "title": "No new homes on floodplains",
+    "text": "No new homes on floodplains. A quarter of the homes planned this decade have nowhere else to go, and prices rise.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 1,
+      "housing": -2,
+      "growth": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "nationalise_carrow_steel",
+    "title": "Take Carrow steel into public ownership",
+    "text": "The state buys the steelworks for a pound, and its debts for a billion.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 3
+    },
+    "tags": {
+      "jobs": 3,
+      "tax": 3,
+      "business": -2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "steel"
+  },
+  {
+    "id": "steel_power_discount",
+    "title": "Cheap power for the steelworks",
+    "text": "Cap the steelworks' electricity price, with the difference added to household bills.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "jobs": 2,
+      "business": 1,
+      "cost_of_living": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "steel"
+  },
+  {
+    "id": "national_hosepipe_ban",
+    "title": "A national hosepipe ban",
+    "text": "No hosepipes, car washes or filled pools, with fines for anyone who breaks the ban. The car washes and garden centres lose their summer.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 1,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 1,
+      "business": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "new_reservoir",
+    "title": "Build a new reservoir",
+    "text": "Flood a western valley for the first new reservoir in thirty years. Four farms and a village go under.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 2,
+      "nature": -3
+    },
+    "tags": {
+      "growth": 2,
+      "jobs": 1,
+      "farming": -2,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "irrigation_limits",
+    "title": "Limit farm irrigation",
+    "text": "Cap how much water farms may take from rivers. The potato and salad growers lose a crop, and the shops raise prices.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 2,
+      "farming": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "spending_freeze",
+    "title": "Freeze public spending",
+    "text": "Freeze every department's budget for two years, whatever inflation does. Hospitals and schools shed staff.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": -2
+    },
+    "tags": {
+      "tax": -2,
+      "health": -2,
+      "business": 1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "markets"
+  },
+  {
+    "id": "energy_windfall_tax",
+    "title": "A windfall tax on energy profits",
+    "text": "Tax the gas producers' record profits at seventy per cent. They warn of fewer new fields and fewer jobs.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": -1,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "tax": 3,
+      "business": -3,
+      "cost_of_living": 1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "markets"
+  },
+  {
+    "id": "sales_tax_rise",
+    "title": "Raise the sales tax by two points",
+    "text": "A two-point rise in the sales tax on almost everything people buy.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "costOfLiving": 2
+    },
+    "tags": {
+      "tax": 3,
+      "cost_of_living": -3
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "markets"
   }
 ]

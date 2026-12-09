@@ -1171,7 +1171,7 @@
     "tiers": [
       3
     ],
-    "baseWeight": 0.7,
+    "baseWeight": 0.5,
     "weightIfBelow": {},
     "weightIfAbove": {
       "emissions": 60
@@ -1181,7 +1181,8 @@
       "costOfLiving": 1
     },
     "opinionDelta": -3,
-    "crisisTag": "blackout"
+    "crisisTag": "blackout",
+    "spawnsBillTemplateId": "grid_emergency_act"
   },
   {
     "id": "moorland_wildfire",
@@ -1190,7 +1191,7 @@
     "tiers": [
       3
     ],
-    "baseWeight": 0.7,
+    "baseWeight": 0.5,
     "weightIfBelow": {
       "nature": 45
     },
@@ -1200,7 +1201,8 @@
       "airWater": -2
     },
     "opinionDelta": -2,
-    "crisisTag": "wildfire"
+    "crisisTag": "wildfire",
+    "spawnsBillTemplateId": "moorland_fire_act"
   },
   {
     "id": "refinery_closure",
@@ -1317,5 +1319,81 @@
     "weightIfAbove": {},
     "statEffects": {},
     "opinionDelta": 2
+  },
+  {
+    "id": "river_floods",
+    "title": "Three rivers burst their banks",
+    "text": "A month of rain in a week. Four towns are under water, and the army is filling sandbags.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.4,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 74
+    },
+    "statEffects": {
+      "jobs": -1
+    },
+    "opinionDelta": -3,
+    "crisisTag": "flood",
+    "spawnsBillTemplateId": "flood_emergency_act"
+  },
+  {
+    "id": "carrow_administration",
+    "title": "Carrow steelworks calls in the administrators",
+    "text": "The owners walk away overnight. Four thousand jobs, and the last blast furnaces in the country, have weeks to live.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.4,
+    "weightIfBelow": {
+      "jobs": 58
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": -1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "steel",
+    "spawnsBillTemplateId": "steel_rescue_act"
+  },
+  {
+    "id": "national_drought",
+    "title": "The driest summer in a century",
+    "text": "Reservoirs at a fifth full, the rivers low and warm. The water firms ask for emergency powers.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.4,
+    "weightIfBelow": {
+      "airWater": 40
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "nature": -1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "drought",
+    "spawnsBillTemplateId": "drought_act"
+  },
+  {
+    "id": "bond_market_revolt",
+    "title": "The markets turn on the government's borrowing",
+    "text": "Borrowing costs jump overnight after a ratings warning. Mortgage lenders pull their best deals by lunchtime.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.4,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 57
+    },
+    "statEffects": {
+      "costOfLiving": 1
+    },
+    "opinionDelta": -3,
+    "crisisTag": "markets",
+    "spawnsBillTemplateId": "emergency_budget_act"
   }
 ]
