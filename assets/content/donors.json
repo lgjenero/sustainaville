@@ -65,7 +65,7 @@
   {
     "id": "mill_road_motors",
     "archetypeId": "donor_car_dealer",
-    "amount": 3,
+    "amount": 9,
     "strings": true,
     "dirty": true,
     "demandTag": "business"
@@ -73,7 +73,7 @@
   {
     "id": "fenwick_aggregates",
     "archetypeId": "donor_quarry",
-    "amount": 4,
+    "amount": 12,
     "strings": true,
     "dirty": true,
     "demandTag": "growth"
@@ -81,7 +81,7 @@
   {
     "id": "brightmarket",
     "archetypeId": "donor_supermarket",
-    "amount": 4,
+    "amount": 10,
     "strings": true,
     "dirty": true,
     "demandTag": "business"
@@ -104,7 +104,7 @@
   {
     "id": "wend_wheelers",
     "archetypeId": "donor_cycling_club",
-    "amount": 1,
+    "amount": 3,
     "strings": true,
     "dirty": false,
     "demandTag": "transit"
@@ -120,15 +120,15 @@
   {
     "id": "greaves_waste",
     "archetypeId": "donor_waste_contractor",
-    "amount": 4,
+    "amount": 8,
     "strings": true,
-    "dirty": true,
+    "dirty": false,
     "demandTag": "tax"
   },
   {
     "id": "fenwick_birders",
     "archetypeId": "donor_birders",
-    "amount": 1,
+    "amount": 3,
     "strings": true,
     "dirty": false,
     "demandTag": "nature"
@@ -136,7 +136,7 @@
   {
     "id": "riverside_housing_coop",
     "archetypeId": "donor_housing_coop",
-    "amount": 1,
+    "amount": 4,
     "strings": true,
     "dirty": false,
     "demandTag": "housing"

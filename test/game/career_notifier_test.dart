@@ -213,11 +213,16 @@ void main() {
     final n = c.read(careerProvider.notifier);
 
     final dig = legalActions(s, pack).whereType<Dig>().first;
-    final drafted = [
+    var drafted = [
       for (final id in draftable(s, pack))
         if (!s.currentBill!.clauseIds.contains(id)) id,
       ...s.currentBill!.clauseIds,
     ].take(s.currentBill!.clauseIds.length).toList();
+    // A bill already holding its whole pool can only be redrafted shorter.
+    if (!validDraft(s, pack, drafted)) {
+      drafted = s.currentBill!.clauseIds.sublist(1);
+    }
+    expect(validDraft(s, pack, drafted), isTrue);
     final expected = reduce(
       reduce(s, pack, dig),
       pack,

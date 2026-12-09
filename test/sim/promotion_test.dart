@@ -159,6 +159,34 @@ void main() {
     expect(withSecrets, greaterThan(0));
   });
 
+  test('promotion draws donorsPerTier donors, returning ones included', () {
+    final base = pack.donors.firstWhere((d) => d.tiers.contains(2));
+    final big = pack.copyWith(
+      donors: [
+        ...pack.donors,
+        for (var i = 0; i < 10; i++) base.copyWith(id: 'extra_t2_$i'),
+      ],
+    );
+    final pool = {for (final d in big.donorsFor(2)) d.id};
+    var returned = 0;
+    for (var seed = 0; seed < 20; seed++) {
+      final old = generateCareer(content: big, seed: seed);
+      final s = climb(old, big);
+      final donors = withRole(s, 'donor');
+      expect(donors.length, big.tunables.donorsPerTier);
+      expect(pool, containsAll(donors.map((x) => x.donorId)));
+      final back = donors.where((x) => old.characters.any((y) => y.id == x.id));
+      expect(back.length, lessThanOrEqualTo(t.maxReturningDonors));
+      returned += back.length;
+      final w = reduce(s, big, const PlayerAction.startWeek());
+      expect(
+        legalActions(w, big).whereType<Fundraise>().map((a) => a.donorId),
+        unorderedEquals(donors.map((x) => x.donorId)),
+      );
+    }
+    expect(returned, greaterThan(0));
+  });
+
   test('tier 3 seats a party for every councillor and the player', () {
     for (var seed = 0; seed < 10; seed++) {
       final s = climb(climb(tier1(seed)));

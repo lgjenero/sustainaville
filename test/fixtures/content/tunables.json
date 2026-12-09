@@ -65,6 +65,7 @@
   "promotionMoney": 5,
   "promotionOpinionBlend": 0.5,
   "maxReturningDonors": 2,
+  "donorsPerTier": 6,
   "digBaseChance": 0.35,
   "digPerMoney": 0.04,
   "digTierPenalty": 0.1,

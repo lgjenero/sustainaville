@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/content/content.dart';
+import 'package:sustainaville/sim/engine.dart';
+import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
@@ -75,9 +77,40 @@ void main() {
       );
       expect(
         s.characters.where((c) => c.role == 'donor').length,
-        pack.donorsFor(1).length,
+        pack.donorsFor(1).length.clamp(0, pack.tunables.donorsPerTier),
       );
     }
+  });
+
+  test('a career draws donorsPerTier donors and can ask only them', () {
+    final base = pack.donors.firstWhere((d) => d.tiers.contains(1));
+    final big = pack.copyWith(
+      donors: [
+        ...pack.donors,
+        for (var i = 0; i < 10; i++) base.copyWith(id: 'extra_$i'),
+      ],
+    );
+    final pool = {for (final d in big.donorsFor(1)) d.id};
+    expect(pool.length, greaterThan(big.tunables.donorsPerTier));
+    final drawn = <String>{};
+    for (var seed = 0; seed < 20; seed++) {
+      final s = generateCareer(content: big, seed: seed);
+      final ids = [
+        for (final c in s.characters)
+          if (c.role == 'donor') c.donorId!,
+      ];
+      expect(ids.length, big.tunables.donorsPerTier);
+      expect(ids.toSet().length, ids.length);
+      expect(pool, containsAll(ids));
+      drawn.addAll(ids);
+      final w = reduce(s, big, const PlayerAction.startWeek());
+      expect(
+        legalActions(w, big).whereType<Fundraise>().map((a) => a.donorId),
+        unorderedEquals(ids),
+      );
+    }
+    // Different careers meet different donors.
+    expect(drawn.length, greaterThan(big.tunables.donorsPerTier));
   });
 
   test('a journalist with no prices is drawn with none', () {

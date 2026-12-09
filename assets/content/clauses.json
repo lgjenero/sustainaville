@@ -2,7 +2,7 @@
   {
     "id": "bus_lanes",
     "title": "Bus lanes on Mill Road",
-    "text": "Red-painted bus lanes from the station to the plant gates.",
+    "text": "Red-painted bus lanes from the station to the plant gates. Drivers lose a lane each way.",
     "effects": {
       "emissions": -4,
       "airWater": 3,
@@ -117,7 +117,7 @@
   {
     "id": "air_monitors",
     "title": "Air monitors at every school",
-    "text": "Public, live air-quality readings outside every school gate.",
+    "text": "Public, live air-quality readings outside every school gate. Sellers on the worst streets will hate them.",
     "effects": {
       "airWater": 2
     },
@@ -170,7 +170,7 @@
   {
     "id": "insulation_drive",
     "title": "Street-by-street insulation",
-    "text": "Free loft and wall insulation, starting with the coldest streets.",
+    "text": "Free loft and wall insulation, starting with the coldest streets, paid for from the road repair budget.",
     "effects": {
       "emissions": -3,
       "costOfLiving": -1,
@@ -208,7 +208,7 @@
   {
     "id": "green_jobs_training",
     "title": "Green trades academy",
-    "text": "Retrain plant and depot workers as installers and engineers.",
+    "text": "Retrain plant and depot workers as installers and engineers, paid for by closing the depot's diesel workshop.",
     "effects": {
       "jobs": 4,
       "emissions": -1
@@ -259,7 +259,7 @@
   {
     "id": "river_buffers",
     "title": "Riverbank buffer strips",
-    "text": "Twenty-metre wild strips along both banks of the Wend.",
+    "text": "Twenty-metre wild strips along both banks of the Wend, taken out of the farmers' best fields.",
     "effects": {
       "nature": 4,
       "airWater": 3
@@ -332,7 +332,7 @@
   {
     "id": "street_trees",
     "title": "A thousand street trees",
-    "text": "Shade trees on every treeless street, starting with the Riverside flats.",
+    "text": "Shade trees on every treeless street, starting with the Riverside flats. Each one takes a parking space.",
     "effects": {
       "nature": 3,
       "airWater": 2
@@ -790,10 +790,10 @@
   {
     "id": "weekly_farmers_market",
     "title": "Saturday farmers' market",
-    "text": "Close the square to cars on Saturdays for stalls from the Upper Wend farms. Its forty parking spaces go.",
+    "text": "Close the square to cars on Saturdays for stalls from the Upper Wend farms. Its forty parking spaces go, and so does the grocers' Saturday trade.",
     "effects": {
-      "jobs": 1,
-      "emissions": -1
+      "emissions": -1,
+      "costOfLiving": 1
     },
     "tags": {
       "farming": 2,
@@ -1515,10 +1515,10 @@
   {
     "id": "bridge_shuttle_bus",
     "title": "Free shuttle across the river",
-    "text": "A free bus between the station and the north bank while the bridge is shut.",
+    "text": "A free bus between the station and the north bank while the bridge is shut, paid for by cutting the Sunday routes.",
     "effects": {
       "emissions": -1,
-      "costOfLiving": -1
+      "jobs": -1
     },
     "tags": {
       "transit": 2,

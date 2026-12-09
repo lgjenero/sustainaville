@@ -316,6 +316,22 @@
     "publicSupport": 52
   },
   {
+    "id": "carbon_zero_2030",
+    "title": "Carbon Zero Sustainaville",
+    "sponsor": "rival",
+    "clausePool": [
+      "workplace_parking_levy",
+      "clean_air_zone",
+      "pay_as_you_throw",
+      "rental_efficiency_minimum",
+      "floodplain_ban",
+      "car_free_market_row"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 47
+  },
+  {
     "id": "sewage_response",
     "title": "Sewage Spill Response",
     "sponsor": "crisis",

@@ -111,7 +111,13 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
 
   // Donors: up to maxReturningDonors old councillors come back in a donor's
   // shoes.
-  final donorDefs = c.donorsFor(tier);
+  // A sample of the tier's pool, like the chamber; returning donors are
+  // drawn from it.
+  final donorPool = c.donorsFor(tier);
+  final donorDefs = rng.sample(
+    donorPool,
+    min(t.donorsPerTier, donorPool.length),
+  );
   final reuse = min(
     t.maxReturningDonors,
     min(donorDefs.length, oldCouncillors.length),

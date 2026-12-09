@@ -83,6 +83,7 @@ _Tunables _$TunablesFromJson(Map<String, dynamic> json) => _Tunables(
   promotionOpinionBlend:
       (json['promotionOpinionBlend'] as num?)?.toDouble() ?? 0.5,
   maxReturningDonors: (json['maxReturningDonors'] as num?)?.toInt() ?? 2,
+  donorsPerTier: (json['donorsPerTier'] as num?)?.toInt() ?? 6,
   digBaseChance: (json['digBaseChance'] as num?)?.toDouble() ?? 0.35,
   digPerMoney: (json['digPerMoney'] as num?)?.toDouble() ?? 0.04,
   digTierPenalty: (json['digTierPenalty'] as num?)?.toDouble() ?? 0.1,
@@ -212,6 +213,7 @@ Map<String, dynamic> _$TunablesToJson(_Tunables instance) => <String, dynamic>{
   'promotionMoney': instance.promotionMoney,
   'promotionOpinionBlend': instance.promotionOpinionBlend,
   'maxReturningDonors': instance.maxReturningDonors,
+  'donorsPerTier': instance.donorsPerTier,
   'digBaseChance': instance.digBaseChance,
   'digPerMoney': instance.digPerMoney,
   'digTierPenalty': instance.digTierPenalty,

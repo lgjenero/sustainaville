@@ -82,6 +82,10 @@ abstract class Tunables with _$Tunables {
     /// Old councillors who may come back as the next tier's donors.
     @Default(2) int maxReturningDonors,
 
+    /// Donors drawn from a tier's pool into each career, at its start and
+    /// at each promotion.
+    @Default(6) int donorsPerTier,
+
     // Dig.
     @Default(0.35) double digBaseChance,
     @Default(0.04) double digPerMoney,

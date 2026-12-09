@@ -48,6 +48,17 @@ Iterable<SimCharacter> _digTargets(CareerState s) => s.characters.where(
   (c) => c.role != 'retired' && c.role != 'moderator' && c.id != s.playerId,
 );
 
+/// The donors in this career at its current tier: characters still in a
+/// donor's role whose donor belongs to the tier. A career draws only a sample
+/// of each tier's pool.
+List<String> careerDonorIds(CareerState s, ContentPack c) => [
+  for (final ch in s.characters)
+    if (ch.role == 'donor' &&
+        ch.donorId != null &&
+        c.donors.any((d) => d.id == ch.donorId && d.tiers.contains(s.tier)))
+      ch.donorId!,
+];
+
 /// Every action the player may take now. Empty iff the career has ended.
 List<PlayerAction> legalActions(CareerState s, ContentPack c) {
   switch (s.phase) {
@@ -57,8 +68,8 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
       return [
         if (s.actionsLeft > 0) ...[
           for (final ch in meetable(s)) PlayerAction.meet(ch.id),
-          for (final d in c.donorsFor(s.tier))
-            if (!s.donorsTapped.contains(d.id)) PlayerAction.fundraise(d.id),
+          for (final id in careerDonorIds(s, c))
+            if (!s.donorsTapped.contains(id)) PlayerAction.fundraise(id),
           for (final camp in c.campaignsFor(s.tier))
             if (s.resources.money >= camp.cost &&
                 (!camp.tv || actions.hasFriendlyBaron(s, c)))

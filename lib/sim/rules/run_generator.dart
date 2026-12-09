@@ -1,3 +1,5 @@
+import 'dart:math' show min;
+
 import '../content/content.dart';
 import '../content/tunables.dart';
 import '../model/career.dart';
@@ -59,8 +61,13 @@ CareerState generateCareer({
   final rival = rng.pick(councillors);
   final chief = draw(rng.pick(byRole('chief')));
   final journalist = draw(rng.pick(byRole('journalist')));
+  // A career meets a sample of the tier's donor pool, like the chamber.
+  final donorPool = content.donorsFor(1);
   final donors = [
-    for (final d in content.donorsFor(1))
+    for (final d in rng.sample(
+      donorPool,
+      min(t.donorsPerTier, donorPool.length),
+    ))
       draw(content.archetype(d.archetypeId))
           .copyWith(donorId: d.id, factionId: d.factionId),
   ];
