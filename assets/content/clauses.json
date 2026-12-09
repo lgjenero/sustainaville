@@ -4155,7 +4155,7 @@
   {
     "id": "rider_steelworks_rescue",
     "title": "Rider: rescue money for the Carrow steelworks",
-    "text": "Four hundred million to keep the blast furnaces lit at Carrow for another five years.",
+    "text": "Four hundred million to keep the Carrow blast furnaces lit while the electric ones are built.",
     "tiers": [
       3
     ],
@@ -4299,12 +4299,14 @@
     ],
     "effects": {
       "airWater": 6,
-      "jobs": -1
+      "jobs": -1,
+      "costOfLiving": 1
     },
     "tags": {
       "air": 2,
       "health": 2,
-      "business": -1
+      "business": -1,
+      "cost_of_living": -1
     },
     "budgetCost": 0,
     "isRider": false,
@@ -4328,7 +4330,8 @@
       "emissions": 1,
       "jobs": 1,
       "business": -1,
-      "tax": 1
+      "tax": 1,
+      "cost_of_living": -1
     },
     "budgetCost": 2,
     "isRider": false,
@@ -4368,7 +4371,8 @@
     "tags": {
       "air": 2,
       "nature": 1,
-      "farming": -2
+      "farming": -2,
+      "cost_of_living": -1
     },
     "budgetCost": 0,
     "isRider": false,
@@ -4469,7 +4473,8 @@
     "tags": {
       "nature": 2,
       "housing": -1,
-      "business": -1
+      "business": -1,
+      "cost_of_living": -1
     },
     "budgetCost": 0,
     "isRider": false,
@@ -4532,7 +4537,8 @@
     "tags": {
       "emissions": 1,
       "farming": 2,
-      "business": -1
+      "business": -1,
+      "cost_of_living": -1
     },
     "budgetCost": 0,
     "isRider": false,
@@ -4703,7 +4709,7 @@
   {
     "id": "battery_gigafactory",
     "title": "A battery gigafactory at Carrow",
-    "text": "Half a billion in state aid to bring a battery maker to the Carrow coast, on a green field beside the estuary.",
+    "text": "Half a billion in state aid to bring a battery maker to the old Carrow shipyard, and to dredge the estuary mudflats for its jetty.",
     "tiers": [
       3
     ],
@@ -4856,7 +4862,8 @@
     "tags": {
       "nature": 2,
       "health": 1,
-      "farming": -2
+      "farming": -2,
+      "cost_of_living": -1
     },
     "budgetCost": 0,
     "isRider": false,
@@ -4997,7 +5004,8 @@
     "tags": {
       "farming": 3,
       "air": 1,
-      "tax": 1
+      "tax": 1,
+      "cost_of_living": -1
     },
     "budgetCost": 2,
     "isRider": false,
@@ -5036,7 +5044,8 @@
     },
     "tags": {
       "emissions": 2,
-      "tax": 1
+      "tax": 1,
+      "cost_of_living": -1
     },
     "budgetCost": 2,
     "isRider": false,
@@ -5164,7 +5173,8 @@
       "nature": 3,
       "farming": -3,
       "growth": -2,
-      "housing": -1
+      "housing": -1,
+      "cost_of_living": -1
     },
     "budgetCost": 2,
     "isRider": false,
@@ -5578,7 +5588,8 @@
     "tags": {
       "nature": 1,
       "housing": -2,
-      "growth": -1
+      "growth": -1,
+      "cost_of_living": -1
     },
     "budgetCost": 0,
     "isRider": false,
@@ -5676,7 +5687,8 @@
     },
     "tags": {
       "nature": 2,
-      "farming": -2
+      "farming": -2,
+      "cost_of_living": -1
     },
     "budgetCost": 0,
     "isRider": false,
@@ -5704,7 +5716,7 @@
   {
     "id": "energy_windfall_tax",
     "title": "A windfall tax on energy profits",
-    "text": "Tax the gas producers' record profits at seventy per cent. They warn of fewer new fields and fewer jobs.",
+    "text": "Tax the gas producers' record profits at seventy per cent, and pay it back as rebates on household bills. The producers warn of fewer new fields and fewer jobs.",
     "tiers": [
       3
     ],

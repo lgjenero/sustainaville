@@ -74,7 +74,7 @@ void main() {
   // completed 0.8%. Tier 1 is unchanged.
   //
   // M4 tier-3 pools (18 donors, 11 of them dirty; 12 members; 24 bills):
-  // clean won 3.9%, dirty completed 33.6% and disgraced 33.0%, random
+  // clean won 3.8%, dirty completed 33.6% and disgraced 33.1%, random
   // completed 0.9%. Tier 1 is unchanged.
   test('shipped balance meets the M3 targets', () {
     const n = 2000;
