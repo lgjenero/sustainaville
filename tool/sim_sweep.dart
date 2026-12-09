@@ -31,7 +31,11 @@ void main(List<String> args) {
   var seed = 1000;
   var maxTier = 3;
   var background = defaultBackgroundId;
-  for (var i = 0; i + 1 < args.length; i += 2) {
+  for (var i = 0; i < args.length; i += 2) {
+    if (i + 1 >= args.length) {
+      stderr.writeln('${args[i]} needs a value');
+      exit(64);
+    }
     switch (args[i]) {
       case '--careers':
         careers = int.parse(args[i + 1]);

@@ -6,7 +6,9 @@ import 'package:sustainaville/sim/bots.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/engine.dart';
+import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/ending.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
@@ -61,6 +63,72 @@ void main() {
     });
   }
 
+  // The kingmaker at the shipped threshold, by the real action path: bury
+  // two secrets at tier 3, then win the election short of the career win.
+  group('every background can end as the kingmaker', () {
+    for (final bg in backgroundIds) {
+      test(bg, () {
+        final t = c.tunables;
+        expect(t.kingmakerFavours, 2);
+        var s = generateCareer(content: c, seed: 7, backgroundId: bg);
+        for (var tier = 1; tier < 3; tier++) {
+          s = reduce(
+            s.copyWith(phase: WeekPhase.promotion, tierScores: [10.0]),
+            c,
+            const PlayerAction.promote(),
+          );
+        }
+        expect(s.tier, 3);
+        s = reduce(s, c, const PlayerAction.startWeek());
+        final secret = c.secrets.firstWhere((x) => x.tiers.contains(3)).id;
+        final pair = s.characters
+            .where((x) => x.role == 'councillor' && x.id != s.rivalId)
+            .take(2)
+            .map((x) => x.id)
+            .toList();
+        s = s.copyWith(
+          characters: [
+            for (final x in s.characters)
+              pair.contains(x.id) ? x.copyWith(secretId: secret) : x,
+          ],
+          knowledge: {
+            ...s.knowledge,
+            for (final id in pair)
+              id: (s.knowledge[id] ?? const Knowledge()).copyWith(
+                secretKnown: true,
+              ),
+          },
+        );
+        CareerState ending(CareerState s) => reduce(
+          s.copyWith(
+            phase: WeekPhase.election,
+            resources: s.resources.copyWith(publicOpinion: 100),
+          ),
+          c,
+          const PlayerAction.holdElection(),
+        );
+        for (final id in pair) {
+          s = reduce(s, c, PlayerAction.meet(id));
+          s = reduce(s, c, const PlayerAction.move(Move.offerToBury()));
+          s = reduce(s, c, const PlayerAction.move(Move.leave()));
+          if (id == pair.first) {
+            // One favour short: no kingmaker.
+            expect(
+              careerEndingTitle(ending(s), c),
+              isNot(EndingTitle.kingmaker),
+            );
+          }
+        }
+        expect(favoursHeld(s), 2);
+        final end = ending(s);
+        expect(end.ending, Ending.completed);
+        expect(end.finalScore, lessThan(t.careerWinScore));
+        expect(careerEndingTitle(end, c), EndingTitle.kingmaker);
+        expect(end.codexUnlocked, contains('tanaka_shadow_shogun'));
+      });
+    }
+  });
+
   // Spec §6 acceptance targets, for every background: 2,000 careers per
   // banded bot (clean, dirty, random; seeds 1000..2999), each background
   // in its own isolate. The tier-1 M1 bands are checked for the activist
@@ -76,11 +144,11 @@ void main() {
   //
   // M4 backgrounds (journalist goPublicOpinion 2 -> 1, kingmakerFavours
   // 3 -> 2): clean won / dirty completed / dirty disgraced / random
-  // completed, dirty kingmaker:
-  //   activist      3.8% / 33.6% / 33.1% / 0.9%, kingmaker 0.2%
-  //   lawyer        3.6% / 35.6% / 31.7% / 0.4%, kingmaker 0.2%
-  //   businessHeir  3.9% / 34.9% / 29.8% / 0.4%, kingmaker 0.05%
-  //   journalist    4.5% / 42.8% / 30.3% / 1.3%, kingmaker 0.3%
+  // completed, dirty kingmaker careers of 2,000:
+  //   activist      3.8% / 33.6% / 33.1% / 0.9%, kingmaker 4
+  //   lawyer        3.6% / 35.6% / 31.7% / 0.4%, kingmaker 4
+  //   businessHeir  3.9% / 34.9% / 29.8% / 0.4%, kingmaker 1
+  //   journalist    4.5% / 42.8% / 30.3% / 1.3%, kingmaker 6
   group('shipped balance', () {
     const n = 2000;
     const extra = 500;
@@ -100,7 +168,20 @@ void main() {
 
     setUpAll(() async {
       final ids = [for (final b in c.backgrounds) b.id];
-      final runs = await Future.wait([
+      final activistTier1 = Isolate.run(
+        () => {
+          for (final MapEntry(key: name, value: bot) in banded.entries)
+            name: runSweep(
+              c,
+              bot,
+              n,
+              seedBase,
+              maxTier: 1,
+              backgroundId: 'activist',
+            ),
+        },
+      );
+      final byBackground = await Future.wait([
         for (final bg in ids)
           Isolate.run(
             () => {
@@ -110,24 +191,11 @@ void main() {
                 name: runSweep(c, bot, extra, seedBase, backgroundId: bg),
             },
           ),
-        Isolate.run(
-          () => {
-            for (final MapEntry(key: name, value: bot) in banded.entries)
-              name: runSweep(
-                c,
-                bot,
-                n,
-                seedBase,
-                maxTier: 1,
-                backgroundId: 'activist',
-              ),
-          },
-        ),
       ]);
       for (var i = 0; i < ids.length; i++) {
-        full[ids[i]] = runs[i];
+        full[ids[i]] = byBackground[i];
       }
-      tier1.addAll(runs.last);
+      tier1.addAll(await activistTier1);
     });
 
     String table(Map<String, SweepReport> reports) => [
@@ -162,20 +230,19 @@ void main() {
         );
         expect(r['random']!.completedRate, lessThan(0.02), reason: why);
       });
-
-      slowTest('$bg reaches the kingmaker', () {
-        final r = full[bg]!;
-        final rate = [
-          for (final bot in ['dirty', 'opportunist'])
-            r[bot]!.titleRate(EndingTitle.kingmaker),
-        ].reduce((a, b) => a + b);
-        expect(
-          rate,
-          greaterThan(0),
-          reason: '$bg\n${r['dirty']!.toTable('dirty')}',
-        );
-      });
     }
+
+    // Bots hold favours only by burying secrets, which the dirty bot does
+    // now and then: the kingmaker is rare for bots (about 15 careers in
+    // all), so it is counted over every background and bot together. The
+    // scripted test below shows each background can reach it.
+    slowTest('bots reach the kingmaker', () {
+      final kingmakers = [
+        for (final reports in full.values)
+          for (final r in reports.values) r.titles[EndingTitle.kingmaker] ?? 0,
+      ].fold<int>(0, (a, b) => a + b);
+      expect(kingmakers, greaterThan(0));
+    });
 
     slowTest('activist tier 1 meets the M1 bands', () {
       final why = table(tier1);

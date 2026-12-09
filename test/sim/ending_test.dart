@@ -72,7 +72,7 @@ void main() {
   });
 
   test('kingmaker: favours held at a completed career below the win', () {
-    expect(t.kingmakerFavours, 3);
+    expect(t.kingmakerFavours, 2);
     final k = t.kingmakerFavours;
     expect(
       careerEndingTitle(

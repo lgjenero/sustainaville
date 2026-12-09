@@ -75,7 +75,7 @@ abstract class Tunables with _$Tunables {
 
     /// Favours still owed to the player that make a completed career below
     /// the win a kingmaker's.
-    @Default(3) int kingmakerFavours,
+    @Default(2) int kingmakerFavours,
     @Default(5) int promotionMoney,
     @Default(0.5) double promotionOpinionBlend,
 

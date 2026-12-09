@@ -43,7 +43,7 @@ String endingHint(EndingTitle t) => switch (t) {
   EndingTitle.fixer =>
     'Finish the ${seatName(3)} with the world fixed, whatever it takes.',
   EndingTitle.kingmaker =>
-    'Finish the ${seatName(3)} short of a win, with plenty of people still '
+    'Finish the ${seatName(3)} short of a win, with people still '
         'owing you favours.',
   EndingTitle.saint =>
     'Finish your career short of a win, with your record clean.',

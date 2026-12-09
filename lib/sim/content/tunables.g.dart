@@ -78,7 +78,7 @@ _Tunables _$TunablesFromJson(Map<String, dynamic> json) => _Tunables(
   carryFactor: (json['carryFactor'] as num?)?.toDouble() ?? 0.25,
   careerWinScore: (json['careerWinScore'] as num?)?.toInt() ?? 60,
   cleanEvidenceMax: (json['cleanEvidenceMax'] as num?)?.toInt() ?? 2,
-  kingmakerFavours: (json['kingmakerFavours'] as num?)?.toInt() ?? 3,
+  kingmakerFavours: (json['kingmakerFavours'] as num?)?.toInt() ?? 2,
   promotionMoney: (json['promotionMoney'] as num?)?.toInt() ?? 5,
   promotionOpinionBlend:
       (json['promotionOpinionBlend'] as num?)?.toDouble() ?? 0.5,
