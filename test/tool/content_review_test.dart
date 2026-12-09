@@ -120,4 +120,26 @@ void main() {
     runContentReview(['--out', out, '--seed', '3']);
     expect(File(out).readAsStringSync(), contentReview(pack, seed: 3));
   });
+
+  test('invalid content stops the review with its problems', () async {
+    final dir = await Directory.systemTemp.createTemp('content_review');
+    addTearDown(() => dir.delete(recursive: true));
+    final content = Directory('${dir.path}/content')..createSync();
+    for (final f in contentFileNames) {
+      File('assets/content/$f.json').copySync('${content.path}/$f.json');
+    }
+    final codex = File('${content.path}/codex.json');
+    codex.writeAsStringSync(
+      codex.readAsStringSync().replaceFirst('"https://', '"ftp://'),
+    );
+    final out = '${dir.path}/review.md';
+
+    expect(
+      () => runContentReview(['--out', out], contentDir: content.path),
+      throwsA(
+        isA<InvalidContent>().having((e) => e.problems, 'problems', isNotEmpty),
+      ),
+    );
+    expect(File(out).existsSync(), isFalse);
+  });
 }

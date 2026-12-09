@@ -5,11 +5,13 @@
 //   fvm dart run tool/content_review.dart --out review.md [--seed 1]
 //
 // Without --out the document goes to stdout. The same content and seed give
-// the same document.
+// the same document. Content that fails validation writes nothing: the
+// problems go to stderr and the exit code is 65.
 import 'dart:io';
 
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
+import 'package:sustainaville/sim/content/validate.dart';
 import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/seats.dart';
 
@@ -24,12 +26,27 @@ void main(List<String> args) {
   } on FormatException catch (e) {
     stderr.writeln(e.message);
     exit(64);
+  } on InvalidContent catch (e) {
+    stderr
+      ..writeln('Content validation failed:')
+      ..writeln(e.problems.join('\n'));
+    exit(65);
   }
 }
 
-/// Reads assets/content and writes the review for `--seed` (default 1) to
-/// `--out`, or to stdout without it.
-void runContentReview(List<String> args) {
+/// The content failed validation: no review is written.
+class InvalidContent implements Exception {
+  InvalidContent(this.problems);
+  final List<String> problems;
+}
+
+/// Reads [contentDir] and writes the review for `--seed` (default 1) to
+/// `--out`, or to stdout without it. Content that fails `validateContent`, as
+/// the app checks it, throws [InvalidContent] instead.
+void runContentReview(
+  List<String> args, {
+  String contentDir = 'assets/content',
+}) {
   String? out;
   var seed = 1;
   for (var i = 0; i < args.length; i += 2) {
@@ -47,8 +64,10 @@ void runContentReview(List<String> args) {
   }
   final pack = parseContent({
     for (final f in contentFileNames)
-      '$f.json': File('assets/content/$f.json').readAsStringSync(),
+      '$f.json': File('$contentDir/$f.json').readAsStringSync(),
   });
+  final problems = validateContent(pack);
+  if (problems.isNotEmpty) throw InvalidContent(problems);
   final doc = contentReview(pack, seed: seed);
   if (out == null) {
     stdout.write(doc);
