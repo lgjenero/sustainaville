@@ -2021,7 +2021,7 @@
   {
     "id": "village_bus_routes",
     "title": "Buses for the basin villages",
-    "text": "Daily buses from the farm villages to the Kingsford markets, paid for by cutting the night buses in Kingsford.",
+    "text": "Daily buses from the farm villages to the Kingsford markets, paid for by cutting Kingsford's night buses and their drivers' shifts.",
     "tiers": [
       2
     ],
