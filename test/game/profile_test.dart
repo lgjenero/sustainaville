@@ -62,6 +62,42 @@ void main() {
     expect(p.titlesReached, {'disgraced': 1});
   });
 
+  test('an m3 career in progress counts toward bestTier on migration', () {
+    const m3 = Profile(schemaVersion: 1);
+    final tier2 = base.copyWith(tier: 2);
+    expect(migrateProfile(m3, inProgress: tier2).bestTier, 2);
+    expect(migrateProfile(m3, inProgress: base).bestTier, 1);
+    expect(
+      migrateProfile(
+        const Profile(schemaVersion: 1, endingsReached: {'completed'}),
+        inProgress: tier2,
+      ).bestTier,
+      3,
+    );
+    // A schema-2 profile counted its promotions already: a lower bestTier
+    // with a career in progress is a reset, and stays.
+    expect(migrateProfile(const Profile(), inProgress: tier2).bestTier, 1);
+  });
+
+  test('the provider saves the migration, career in progress included, '
+      'once', () async {
+    final store = MemorySaveStore()
+      ..files['profile.json'] = '{"schemaVersion":1,"endingsReached":[]}';
+    await SaveRepository(store).saveCareer(base.copyWith(tier: 2));
+    final c = makeContainer(store);
+    addTearDown(c.dispose);
+    expect((await c.read(profileProvider.future)).bestTier, 2);
+    final saved = await SaveRepository(store).loadProfile();
+    expect(saved.schemaVersion, 2);
+    expect(saved.bestTier, 2);
+
+    // A reset after that keeps bestTier at 1 across a restart.
+    await c.read(profileProvider.notifier).reset();
+    final again = makeContainer(store);
+    addTearDown(again.dispose);
+    expect((await again.read(profileProvider.future)).bestTier, 1);
+  });
+
   test('a migrated profile round-trips as schema 2', () async {
     final repo = SaveRepository(MemorySaveStore());
     const p = Profile(titlesReached: {'fixer': 2}, bestTier: 3);

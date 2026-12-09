@@ -45,7 +45,18 @@ class ProfileNotifier extends _$ProfileNotifier {
   @override
   Future<Profile> build() async {
     final repo = await ref.watch(saveRepositoryProvider.future);
-    return migrateProfile(await repo.loadProfile());
+    final saved = await repo.loadProfile();
+    if (saved.schemaVersion >= 2) return saved;
+    // An M3 save: its career in progress counts, and the migration is saved
+    // at once, so a new career that replaces this one keeps the tier. Read
+    // without the career's queue: nothing queued writes the profile before
+    // this build is done, as every such job awaits it first.
+    final migrated = migrateProfile(
+      saved,
+      inProgress: await ref.read(careerProvider.future),
+    );
+    await repo.saveProfile(migrated);
+    return migrated;
   }
 
   Future<void> save(Profile p) async {
@@ -121,6 +132,9 @@ class CareerNotifier extends _$CareerNotifier {
 
   Future<void> newCareer({int? seed, String backgroundId = 'activist'}) =>
       _enqueue(() async {
+        // The profile first: migrating an M3 one counts the career this
+        // one replaces.
+        await ref.read(profileProvider.future);
         final content = await ref.read(contentPackProvider.future);
         final repo = await ref.read(saveRepositoryProvider.future);
         final s = generateCareer(

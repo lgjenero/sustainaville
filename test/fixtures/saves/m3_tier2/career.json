@@ -1,0 +1,829 @@
+{
+  "schemaVersion": 1,
+  "seed": 23,
+  "rngState": 5718060553565066881,
+  "tier": 2,
+  "week": 2,
+  "phase": "briefing",
+  "actionsLeft": 3,
+  "backgroundId": "activist",
+  "characters": [
+    {
+      "id": "player",
+      "archetypeId": "player",
+      "name": "You",
+      "bio": "",
+      "role": "player",
+      "agenda": {},
+      "price": {
+        "kind": "none",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": null,
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c0",
+      "archetypeId": "town_doctor",
+      "name": "Dr Amara Nwosu",
+      "bio": "Stood for council after the third child with asthma in one week, and treats every factory as a disease.",
+      "role": "retired",
+      "agenda": {
+        "health": 3,
+        "air": 1,
+        "jobs": 1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "health",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": true,
+      "trust": 0,
+      "patienceMax": 4,
+      "donorId": null,
+      "voice": "f",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c1",
+      "archetypeId": "donor_hollow_moor_power",
+      "name": "Tom Ashcombe",
+      "bio": "Runs the coal station and keeps the region's lights on, and never lets anyone forget the second part.",
+      "role": "donor",
+      "agenda": {
+        "jobs": 3,
+        "business": 2,
+        "air": -3
+      },
+      "price": {
+        "kind": "money",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": 20,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "hollow_moor_power",
+      "voice": "m",
+      "secretId": "kessler_loan",
+      "partyId": null,
+      "factionId": "fossil_lobby"
+    },
+    {
+      "id": "c2",
+      "archetypeId": "retired_judge",
+      "name": "Samuel Achebe",
+      "bio": "Forty years on the bench. Reads every clause twice and the footnotes three times.",
+      "role": "councillor",
+      "agenda": {
+        "tax": -2,
+        "health": 1,
+        "nature": 1,
+        "business": 1
+      },
+      "price": {
+        "kind": "cutClauseTag",
+        "tag": "tax",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": true,
+      "trust": 0,
+      "patienceMax": 4,
+      "donorId": null,
+      "voice": "m",
+      "secretId": "coal_stove_cottage",
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c3",
+      "archetypeId": "donor_valley_gas",
+      "name": "Victor Lamb",
+      "bio": "Owns the pipes under every street in the valley, and would like to keep filling them.",
+      "role": "donor",
+      "agenda": {
+        "business": 3,
+        "jobs": 1,
+        "tax": -1
+      },
+      "price": {
+        "kind": "cutClauseTag",
+        "tag": "tax",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "valley_gas_network",
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": "fossil_lobby"
+    },
+    {
+      "id": "c4",
+      "archetypeId": "chief_of_staff",
+      "name": "Ravi Chandrasekar",
+      "bio": "Knows where every body in the town hall is buried, and who holds the spade.",
+      "role": "chief",
+      "agenda": {
+        "growth": 1,
+        "jobs": 1
+      },
+      "price": {
+        "kind": "publicSupport",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": 50
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c5",
+      "archetypeId": "town_columnist",
+      "name": "Owen Morgan",
+      "bio": "Writes the Courier's Town Talk column. Behind on the rent, and on the deadline.",
+      "role": "journalist",
+      "agenda": {
+        "business": 1,
+        "housing": 1
+      },
+      "price": {
+        "kind": "none",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c6",
+      "archetypeId": "donor_residents",
+      "name": "Lucy Tran",
+      "bio": "A jam jar of fivers from the Riverside allotments and a very long thank-you list.",
+      "role": "retired",
+      "agenda": {
+        "health": 2,
+        "nature": 1
+      },
+      "price": {
+        "kind": "publicSupport",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": 50
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "residents_fund",
+      "voice": "f",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c7",
+      "archetypeId": "donor_shopkeepers",
+      "name": "Philippa Grange",
+      "bio": "Twenty shopkeepers, one bank account and a firm view on parking.",
+      "role": "retired",
+      "agenda": {
+        "business": 3,
+        "tax": -2
+      },
+      "price": {
+        "kind": "cutClauseTag",
+        "tag": "tax",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "market_row_traders",
+      "voice": "f",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c8",
+      "archetypeId": "donor_solar",
+      "name": "Marcus Bell",
+      "bio": "A local installer that would very much like the council's roof contract, thank you.",
+      "role": "retired",
+      "agenda": {
+        "air": 2,
+        "jobs": 2,
+        "business": 1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "air",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "wendlight_solar",
+      "voice": "m",
+      "secretId": "buried_flood_report",
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c9",
+      "archetypeId": "donor_chemical",
+      "name": "Brendan Mulvaney",
+      "bio": "The plant has been here since 1951. So has the smell.",
+      "role": "retired",
+      "agenda": {
+        "jobs": 3,
+        "business": 3,
+        "air": -3
+      },
+      "price": {
+        "kind": "money",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": 15,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "rivermill_chemicals",
+      "voice": "m",
+      "secretId": "missed_votes",
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c10",
+      "archetypeId": "donor_developer",
+      "name": "Pierce Langford",
+      "bio": "Builds homes people can afford, eventually, on land nobody else wanted, allegedly.",
+      "role": "retired",
+      "agenda": {
+        "growth": 3,
+        "housing": 2,
+        "nature": -3
+      },
+      "price": {
+        "kind": "money",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": 15,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "kessler_homes",
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c11",
+      "archetypeId": "donor_green_trust",
+      "name": "Odette Mwangi",
+      "bio": "A green charity whose endowment quietly came from a waste-haulage fortune.",
+      "role": "retired",
+      "agenda": {
+        "nature": 3,
+        "farming": -1
+      },
+      "price": {
+        "kind": "money",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": 15,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "river_trust_endowment",
+      "voice": "f",
+      "secretId": "nephew_adviser",
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c12",
+      "archetypeId": "basin_farmer",
+      "name": "Rhodri Evans",
+      "bio": "Wants the river clean and the subsidies kept, and sees no reason to choose.",
+      "role": "councillor",
+      "agenda": {
+        "farming": 3,
+        "nature": 1,
+        "tax": -1,
+        "growth": -1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "farming",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "m",
+      "secretId": "missed_votes",
+      "partyId": null,
+      "factionId": "fossil_lobby"
+    },
+    {
+      "id": "c13",
+      "archetypeId": "ngo_independent",
+      "name": "Patrick Lindqvist",
+      "bio": "Won the seat as an independent with money from the Wild Valleys Foundation, and votes the way its newsletter does.",
+      "role": "councillor",
+      "agenda": {
+        "nature": 3,
+        "air": 2,
+        "growth": -2,
+        "farming": -1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "nature",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c14",
+      "archetypeId": "coal_town_member",
+      "name": "Neil Hargreaves",
+      "bio": "Grew up in Ashby Bridge with a view of the Hollow Moor cooling towers, and still calls them 'the old girls'.",
+      "role": "councillor",
+      "agenda": {
+        "jobs": 3,
+        "business": 1,
+        "tax": -1,
+        "air": -1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "jobs",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "donor",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "m",
+      "secretId": "missed_votes",
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c15",
+      "archetypeId": "donor_power_workers_union",
+      "name": "Ray Gallagher",
+      "bio": "Dues from four thousand members, and a political fund that expects a return in jobs.",
+      "role": "donor",
+      "agenda": {
+        "jobs": 3,
+        "health": 1,
+        "business": -1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "jobs",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "power_workers_union",
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": "unions"
+    },
+    {
+      "id": "c16",
+      "archetypeId": "donor_lambert_civil",
+      "name": "Celia Lambert",
+      "bio": "Builds the region's roads and bridges, usually on time, always on somebody's recommendation.",
+      "role": "donor",
+      "agenda": {
+        "growth": 3,
+        "business": 2,
+        "nature": -2
+      },
+      "price": {
+        "kind": "money",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": 20,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "lambert_civil",
+      "voice": "f",
+      "secretId": null,
+      "partyId": null,
+      "factionId": "developers"
+    },
+    {
+      "id": "c17",
+      "archetypeId": "donor_northgate_housing",
+      "name": "Martin Rees",
+      "bio": "Builds homes for rent at prices people can pay, on land the Assembly keeps protecting.",
+      "role": "donor",
+      "agenda": {
+        "housing": 3,
+        "transit": 1,
+        "nature": -1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "housing",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "northgate_housing",
+      "voice": "m",
+      "secretId": "paid_questions",
+      "partyId": null,
+      "factionId": "developers"
+    },
+    {
+      "id": "c18",
+      "archetypeId": "donor_wild_valleys",
+      "name": "Edmund Sallis",
+      "bio": "A green charity with a large gift from an offshore wind developer that would like more seabed.",
+      "role": "donor",
+      "agenda": {
+        "nature": 3,
+        "air": 1,
+        "farming": -1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "nature",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": "wild_valleys_foundation",
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": "green_ngos"
+    }
+  ],
+  "playerId": "player",
+  "rivalId": "c2",
+  "chiefId": "c4",
+  "journalistId": "c5",
+  "billSchedule": [
+    "player",
+    "rival",
+    "crisisOrPlayer",
+    "player",
+    "rival"
+  ],
+  "currentBill": null,
+  "passedBills": [
+    {
+      "id": "bill_t2_w1",
+      "templateId": "hollow_moor_transition",
+      "title": "Hollow Moor Transition Plan",
+      "sponsor": "player",
+      "clauseIds": [
+        "power_workers_fund",
+        "carbon_capture_trial",
+        "ash_lagoon_cleanup",
+        "electric_buses"
+      ],
+      "riderClauseIds": [],
+      "publicSupport": 46,
+      "leanShift": {},
+      "priceMetFor": [],
+      "whip": null
+    }
+  ],
+  "failedBills": [],
+  "worldStart": {
+    "emissions": 76.0,
+    "airWater": 38.0,
+    "nature": 40.0,
+    "jobs": 56.0,
+    "costOfLiving": 54.0
+  },
+  "world": {
+    "emissions": 69.0,
+    "airWater": 47.0,
+    "nature": 42.0,
+    "jobs": 65.0,
+    "costOfLiving": 54.0
+  },
+  "worldTarget": {
+    "emissions": 36.0,
+    "airWater": 76.0,
+    "nature": 76.0,
+    "jobs": 56.0,
+    "costOfLiving": 54.0
+  },
+  "resources": {
+    "money": 5,
+    "publicOpinion": 75,
+    "heat": 0
+  },
+  "ious": [],
+  "evidence": [],
+  "scandals": [],
+  "endorsements": [],
+  "knowledge": {
+    "player": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c0": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c1": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c2": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c3": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c4": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c5": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c6": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c7": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c8": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c9": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c10": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c11": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c12": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c13": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c14": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c15": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c16": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c17": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c18": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    }
+  },
+  "meeting": null,
+  "meetingsStarted": 0,
+  "lastMeeting": null,
+  "currentEventId": null,
+  "crisisTag": null,
+  "seenEventIds": [
+    "cup_run"
+  ],
+  "playerVote": {
+    "player": true,
+    "c2": false,
+    "c12": false,
+    "c13": true,
+    "c14": true
+  },
+  "donorsTapped": [],
+  "campaignUses": {},
+  "log": [
+    {
+      "kind": "electionWon",
+      "week": 4,
+      "characterId": null,
+      "billId": null,
+      "data": {},
+      "tier": 1
+    },
+    {
+      "kind": "billPassed",
+      "week": 1,
+      "characterId": null,
+      "billId": "bill_t2_w1",
+      "data": {
+        "opinionDelta": 4
+      },
+      "tier": 2
+    }
+  ],
+  "ending": null,
+  "finalScore": null,
+  "codexUnlocked": [],
+  "tierScores": [
+    0.0
+  ],
+  "partyLoyalty": 60,
+  "playerPartyId": null,
+  "partyEndorsed": false,
+  "rivalDestroyed": false,
+  "retiredIds": [
+    "c0",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11"
+  ],
+  "leakedCharacterIds": [],
+  "debate": null
+}

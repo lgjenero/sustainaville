@@ -60,9 +60,11 @@ Object? _savedVersion(Map<dynamic, dynamic> json, String key) => json[key] ?? 1;
 
 /// [p] brought up to schema 2. Its legacy `endingsReached` give
 /// [Profile.bestTier] (completed: 3, promoted: 2) and, for votedOut and
-/// disgraced, a count of 1 in [Profile.titlesReached]. A schema-2 profile is
-/// returned unchanged.
-Profile migrateProfile(Profile p) {
+/// disgraced, a count of 1 in [Profile.titlesReached]. The career
+/// [inProgress], if any, counts toward [Profile.bestTier] too: M3 counted
+/// tiers only when a career ended, so its promotions were never recorded. A
+/// schema-2 profile is returned unchanged.
+Profile migrateProfile(Profile p, {CareerState? inProgress}) {
   if (p.schemaVersion >= 2) return p;
   final ends = p.endingsReached;
   final tier = ends.contains(Ending.completed.name)
@@ -72,7 +74,7 @@ Profile migrateProfile(Profile p) {
       : 1;
   return p.copyWith(
     schemaVersion: 2,
-    bestTier: max(p.bestTier, tier),
+    bestTier: max(max(p.bestTier, tier), inProgress?.tier ?? 1),
     titlesReached: {
       ...p.titlesReached,
       for (final e in [Ending.votedOut, Ending.disgraced])
