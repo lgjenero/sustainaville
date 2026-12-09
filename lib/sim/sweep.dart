@@ -17,6 +17,7 @@ class SweepReport {
     required this.titles,
     required this.disgracedAtTier,
     required this.won,
+    required this.codexUnlocks,
   });
 
   final Map<Ending, int> endings;
@@ -38,6 +39,10 @@ class SweepReport {
 
   /// Careers won ([careerWon]).
   final int won;
+
+  /// Careers by each Codex id they unlocked; ids no career unlocked are
+  /// absent.
+  final Map<String, int> codexUnlocks;
 
   /// Share of the action-spending choices that were goPublic.
   double get goPublicShare {
@@ -108,13 +113,14 @@ class SweepReport {
 /// tiers reached, titles and final scores. A career that wins the election
 /// of [maxTier] below tier 3 stops at the promotion and counts as
 /// `Ending.promoted`, scored by that tier's score: `maxTier: 1` is the M1
-/// tier-1 sweep.
+/// tier-1 sweep. Every career plays as [backgroundId].
 SweepReport runSweep(
   ContentPack c,
   Bot Function() bot,
   int careers,
   int seedBase, {
   int maxTier = 3,
+  String backgroundId = defaultBackgroundId,
 }) {
   final endings = <Ending, int>{};
   final scores = <double>[];
@@ -122,10 +128,11 @@ SweepReport runSweep(
   final reached = <int, int>{};
   final titles = <EndingTitle, int>{};
   final disgraced = <int, int>{};
+  final codex = <String, int>{};
   var won = 0;
   for (var i = 0; i < careers; i++) {
     final seed = seedBase + i;
-    var s = generateCareer(content: c, seed: seed);
+    var s = generateCareer(content: c, seed: seed, backgroundId: backgroundId);
     final b = bot();
     final rng = SimRng(seed ^ 0x5DEECE66D);
     while (s.phase != WeekPhase.ended &&
@@ -156,6 +163,9 @@ SweepReport runSweep(
     final title = careerEndingTitle(s, c)!;
     titles[title] = (titles[title] ?? 0) + 1;
     if (careerWon(s, c)) won++;
+    for (final id in s.codexUnlocked) {
+      codex[id] = (codex[id] ?? 0) + 1;
+    }
     scores.add(s.finalScore!);
   }
   return SweepReport(
@@ -166,5 +176,6 @@ SweepReport runSweep(
     titles: titles,
     disgracedAtTier: disgraced,
     won: won,
+    codexUnlocks: codex,
   );
 }

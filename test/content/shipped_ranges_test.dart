@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/bots.dart';
@@ -7,6 +8,7 @@ import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rng.dart';
+import 'package:sustainaville/sim/rules/ending.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/sim/sweep.dart';
 
@@ -28,6 +30,13 @@ void _expectInRange(CareerState s, String where) {
     );
   }
 }
+
+/// A balance sweep test: minutes, not seconds.
+void slowTest(String name, dynamic Function() body) =>
+    test(name, body, tags: ['slow']);
+
+/// The four backgrounds of spec §4.12; the sweep must cover each.
+const backgroundIds = ['activist', 'lawyer', 'businessHeir', 'journalist'];
 
 void main() {
   final c = _shipped();
@@ -52,65 +61,158 @@ void main() {
     });
   }
 
-  // Spec §6 acceptance targets, from 2,000 careers per bot (seeds
-  // 1000..2999), with tier 1 held to the M1 acceptance bands
-  // (`maxTier: 1`). Only the bots the targets name are swept; the sim_sweep
-  // tool reports clean-quiet and the opportunist.
+  // Spec §6 acceptance targets, for every background: 2,000 careers per
+  // banded bot (clean, dirty, random; seeds 1000..2999), each background
+  // in its own isolate. The tier-1 M1 bands are checked for the activist
+  // (`maxTier: 1`). The quiet clean bot and the opportunist play 500
+  // careers each: they carry no band, only Codex coverage.
   //
-  // Margins after the deferred minors (betrayal, salted promotion stream,
-  // election money caps 10/20/20, journalists drawn without a price):
-  // clean won 5.1% (band 2-8), dirty completed 33.3% (30-50) and disgraced
-  // 34.1% (>= 25), random completed 0.9% (< 2). Tier 1: clean promoted
-  // 54.9% (30-60), clean score 33.4 < dirty 40.5, dirty disgraced 15.5%
-  // (>= 10), random promoted 22.6% (< 25).
+  // History of the activist margins, before backgrounds were swept:
+  // M3: clean won 5.1%, dirty completed 33.3% and disgraced 34.1%, random
+  // completed 0.9%. M4 tier-3 pools: clean won 3.8%, dirty completed 33.6%
+  // and disgraced 33.1%, random completed 0.9%; tier 1 clean promoted
+  // 50.6%, clean score 23.3 < dirty 27.8, dirty disgraced 14.7%, random
+  // promoted 16.5%.
   //
-  // M4 tier-1 pools (18 donors, 6 drawn per career, 6 of them dirty):
-  // clean won 5.7%, dirty completed 33.1% and disgraced 31.8%, random
-  // completed 1.1%. Tier 1: clean promoted 50.6%, clean score 23.3 < dirty
-  // 27.8, dirty disgraced 14.7%, random promoted 16.5%.
-  //
-  // M4 tier-2 pools (18 donors, 9 of them dirty; 13 members; 25 bills):
-  // clean won 4.0%, dirty completed 31.1% and disgraced 34.8%, random
-  // completed 0.8%. Tier 1 is unchanged.
-  //
-  // M4 tier-3 pools (18 donors, 11 of them dirty; 12 members; 24 bills):
-  // clean won 3.8%, dirty completed 33.6% and disgraced 33.1%, random
-  // completed 0.9%. Tier 1 is unchanged.
-  test('shipped balance meets the M3 targets', () {
+  // M4 backgrounds (journalist goPublicOpinion 2 -> 1, kingmakerFavours
+  // 3 -> 2): clean won / dirty completed / dirty disgraced / random
+  // completed, dirty kingmaker:
+  //   activist      3.8% / 33.6% / 33.1% / 0.9%, kingmaker 0.2%
+  //   lawyer        3.6% / 35.6% / 31.7% / 0.4%, kingmaker 0.2%
+  //   businessHeir  3.9% / 34.9% / 29.8% / 0.4%, kingmaker 0.05%
+  //   journalist    4.5% / 42.8% / 30.3% / 1.3%, kingmaker 0.3%
+  group('shipped balance', () {
     const n = 2000;
-    SweepReport sweep(Bot Function() bot, {int maxTier = 3}) =>
-        runSweep(c, bot, n, 1000, maxTier: maxTier);
-    final reports = <String, SweepReport>{
-      'clean': sweep(CleanBot.new),
-      'dirty': sweep(DirtyBot.new),
-      'random': sweep(RandomBot.new),
+    const extra = 500;
+    const seedBase = 1000;
+    const banded = <String, Bot Function()>{
+      'clean': CleanBot.new,
+      'dirty': DirtyBot.new,
+      'random': RandomBot.new,
     };
-    final clean1 = sweep(CleanBot.new, maxTier: 1);
-    final dirty1 = sweep(DirtyBot.new, maxTier: 1);
-    final random1 = sweep(RandomBot.new, maxTier: 1);
-    final table = [
+    final unbanded = <String, Bot Function()>{
+      'clean-quiet': () => CleanBot(goPublic: false),
+      'opportunist': OpportunistBot.new,
+    };
+    // background -> bot -> report, every tier.
+    final full = <String, Map<String, SweepReport>>{};
+    final tier1 = <String, SweepReport>{};
+
+    setUpAll(() async {
+      final ids = [for (final b in c.backgrounds) b.id];
+      final runs = await Future.wait([
+        for (final bg in ids)
+          Isolate.run(
+            () => {
+              for (final MapEntry(key: name, value: bot) in banded.entries)
+                name: runSweep(c, bot, n, seedBase, backgroundId: bg),
+              for (final MapEntry(key: name, value: bot) in unbanded.entries)
+                name: runSweep(c, bot, extra, seedBase, backgroundId: bg),
+            },
+          ),
+        Isolate.run(
+          () => {
+            for (final MapEntry(key: name, value: bot) in banded.entries)
+              name: runSweep(
+                c,
+                bot,
+                n,
+                seedBase,
+                maxTier: 1,
+                backgroundId: 'activist',
+              ),
+          },
+        ),
+      ]);
+      for (var i = 0; i < ids.length; i++) {
+        full[ids[i]] = runs[i];
+      }
+      tier1.addAll(runs.last);
+    });
+
+    String table(Map<String, SweepReport> reports) => [
       SweepReport.tableHeader,
       for (final MapEntry(key: name, value: r) in reports.entries)
         r.toRow(name),
-      r'tier 1 only:',
-      clean1.toRow('clean'),
-      dirty1.toRow('dirty'),
-      random1.toRow('random'),
     ].join('\n');
 
-    // Tier 1: the M1 bands.
-    expect(clean1.promotionRate, inInclusiveRange(0.30, 0.60), reason: table);
-    expect(clean1.meanScore, lessThan(dirty1.meanScore), reason: table);
-    expect(dirty1.disgraceRate, greaterThanOrEqualTo(0.10), reason: table);
-    expect(random1.promotionRate, lessThan(0.25), reason: table);
+    slowTest('sweeps every shipped background', () {
+      expect(full.keys, unorderedEquals(backgroundIds));
+    });
 
-    // The whole career: spec §6.
-    final clean = reports['clean']!;
-    final dirty = reports['dirty']!;
-    final random = reports['random']!;
-    expect(clean.careerWonRate, inInclusiveRange(0.02, 0.08), reason: table);
-    expect(dirty.completedRate, inInclusiveRange(0.30, 0.50), reason: table);
-    expect(dirty.disgraceRate, greaterThanOrEqualTo(0.25), reason: table);
-    expect(random.completedRate, lessThan(0.02), reason: table);
-  }, tags: ['slow']);
+    for (final bg in backgroundIds) {
+      slowTest('$bg meets the spec §6 targets', () {
+        final r = full[bg]!;
+        final why = '$bg\n${table(r)}';
+        expect(r['clean']!.careers, n);
+        expect(
+          r['clean']!.careerWonRate,
+          inInclusiveRange(0.02, 0.08),
+          reason: why,
+        );
+        expect(
+          r['dirty']!.completedRate,
+          inInclusiveRange(0.30, 0.50),
+          reason: why,
+        );
+        expect(
+          r['dirty']!.disgraceRate,
+          greaterThanOrEqualTo(0.25),
+          reason: why,
+        );
+        expect(r['random']!.completedRate, lessThan(0.02), reason: why);
+      });
+
+      slowTest('$bg reaches the kingmaker', () {
+        final r = full[bg]!;
+        final rate = [
+          for (final bot in ['dirty', 'opportunist'])
+            r[bot]!.titleRate(EndingTitle.kingmaker),
+        ].reduce((a, b) => a + b);
+        expect(
+          rate,
+          greaterThan(0),
+          reason: '$bg\n${r['dirty']!.toTable('dirty')}',
+        );
+      });
+    }
+
+    slowTest('activist tier 1 meets the M1 bands', () {
+      final why = table(tier1);
+      expect(
+        tier1['clean']!.promotionRate,
+        inInclusiveRange(0.30, 0.60),
+        reason: why,
+      );
+      expect(
+        tier1['clean']!.meanScore,
+        lessThan(tier1['dirty']!.meanScore),
+        reason: why,
+      );
+      expect(
+        tier1['dirty']!.disgraceRate,
+        greaterThanOrEqualTo(0.10),
+        reason: why,
+      );
+      expect(tier1['random']!.promotionRate, lessThan(0.25), reason: why);
+    });
+
+    // Ruling L: every Codex entry is reachable by some bot under some
+    // background.
+    slowTest('every Codex entry unlocks in some career', () {
+      final unlocked = <String, int>{};
+      for (final reports in full.values) {
+        for (final r in reports.values) {
+          r.codexUnlocks.forEach(
+            (id, k) => unlocked[id] = (unlocked[id] ?? 0) + k,
+          );
+        }
+      }
+      final never = [
+        for (final e in c.codex)
+          if (!unlocked.containsKey(e.id)) e.id,
+      ];
+      expect(never, isEmpty, reason: 'unlocks: $unlocked');
+    });
+  });
 }

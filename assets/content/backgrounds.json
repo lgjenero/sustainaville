@@ -61,7 +61,7 @@
     },
     "effects": {
       "journalistTrust": 30,
-      "goPublicOpinion": 2,
+      "goPublicOpinion": 1,
       "rivalTrust": -30
     }
   }
