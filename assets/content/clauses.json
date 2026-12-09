@@ -1654,7 +1654,7 @@
   {
     "id": "carbon_capture_trial",
     "title": "Carbon capture trial",
-    "text": "A pilot plant to catch the carbon from one Hollow Moor chimney and store it underground.",
+    "text": "A pilot plant to catch the carbon from one Hollow Moor chimney and store it underground, paid for on power bills.",
     "tiers": [
       2
     ],
@@ -1675,14 +1675,15 @@
   {
     "id": "ash_lagoon_cleanup",
     "title": "Drain the ash lagoons",
-    "text": "Empty and line the grey lagoons of coal ash beside the river.",
+    "text": "Empty and line the grey lagoons of coal ash beside the river, paid for with a levy on every water bill.",
     "tiers": [
       2
     ],
     "effects": {
       "airWater": 6,
       "nature": 2,
-      "jobs": 1
+      "jobs": 1,
+      "costOfLiving": 1
     },
     "tags": {
       "health": 2,
@@ -1696,7 +1697,7 @@
   {
     "id": "peat_rewetting",
     "title": "Rewet the moorland peat",
-    "text": "Block the old drains on the moor tops so the peat holds water and carbon.",
+    "text": "Block the old drains on the moor tops so the peat holds water and carbon. The hill farms lose their summer grazing.",
     "tiers": [
       2
     ],
@@ -1716,7 +1717,7 @@
   {
     "id": "basin_slurry_rules",
     "title": "Basin-wide slurry rules",
-    "text": "Covered slurry stores and no spreading before rain, on every farm in the basin.",
+    "text": "Covered slurry stores and no spreading before rain, on every farm in the basin, at the farmers' own cost.",
     "tiers": [
       2
     ],
@@ -1738,7 +1739,7 @@
   {
     "id": "sewage_fines",
     "title": "Fines for sewage spills",
-    "text": "Daily fines for the water company every time raw sewage reaches the Wend.",
+    "text": "Daily fines for the water company every time raw sewage reaches the Wend, which it will pass on in bills.",
     "tiers": [
       2
     ],
@@ -1781,7 +1782,7 @@
   {
     "id": "floodplain_farms",
     "title": "Pay farms to hold winter floods",
-    "text": "Pay basin farmers to let low fields flood in winter, instead of the towns.",
+    "text": "Pay basin farmers to let low fields flood in winter instead of the towns. The winter wheat on those fields goes.",
     "tiers": [
       2
     ],
@@ -1802,14 +1803,15 @@
   {
     "id": "valley_line",
     "title": "Reopen the Valley Line",
-    "text": "Bring passenger trains back to the old line from Ashby Bridge to Kingsford.",
+    "text": "Bring passenger trains back to the old line from Ashby Bridge to Kingsford, paid for by a fares rise on every bus.",
     "tiers": [
       2
     ],
     "effects": {
       "emissions": -5,
       "airWater": 2,
-      "jobs": 2
+      "jobs": 2,
+      "costOfLiving": 1
     },
     "tags": {
       "transit": 3,
@@ -1823,13 +1825,14 @@
   {
     "id": "bus_franchise",
     "title": "Bring the buses under the Authority",
-    "text": "The Authority sets routes and fares, and private firms bid to run them.",
+    "text": "The Authority sets routes and fares, and private firms bid to run them. The two family coach firms are outbid.",
     "tiers": [
       2
     ],
     "effects": {
       "emissions": -3,
-      "costOfLiving": -2
+      "costOfLiving": -1,
+      "jobs": -1
     },
     "tags": {
       "transit": 2,
@@ -1843,14 +1846,14 @@
   {
     "id": "electric_buses",
     "title": "Electric buses for the valley",
-    "text": "Replace the diesel fleet with electric buses, one depot at a time.",
+    "text": "Replace the diesel fleet with electric buses. The diesel depot at Ashby Bridge closes, and its mechanics with it.",
     "tiers": [
       2
     ],
     "effects": {
       "emissions": -4,
       "airWater": 3,
-      "jobs": 1
+      "jobs": -1
     },
     "tags": {
       "transit": 2,
@@ -1954,14 +1957,15 @@
   {
     "id": "basin_restoration_crews",
     "title": "Basin restoration crews",
-    "text": "Hire station workers and farm hands to plant woodland and mend the riverbanks.",
+    "text": "Hire station workers and farm hands to plant woodland and mend the riverbanks, paid for by a levy on every household.",
     "tiers": [
       2
     ],
     "effects": {
       "nature": 3,
       "jobs": 3,
-      "emissions": -1
+      "emissions": -1,
+      "costOfLiving": 1
     },
     "tags": {
       "jobs": 2,
@@ -1982,8 +1986,7 @@
     ],
     "effects": {
       "costOfLiving": -3,
-      "jobs": 1,
-      "nature": 1
+      "jobs": 1
     },
     "tags": {
       "housing": 3,
@@ -1997,13 +2000,14 @@
   {
     "id": "floodsafe_homes",
     "title": "Flood-safe homes above the river",
-    "text": "New homes above the flood line for families in the wettest streets.",
+    "text": "New homes above the flood line for families in the wettest streets, on farmland bought compulsorily from the farms.",
     "tiers": [
       2
     ],
     "effects": {
       "costOfLiving": -2,
-      "nature": 2
+      "nature": 1,
+      "jobs": -1
     },
     "tags": {
       "housing": 2,
@@ -2017,13 +2021,14 @@
   {
     "id": "village_bus_routes",
     "title": "Buses for the basin villages",
-    "text": "Daily buses from the farm villages to the Kingsford markets.",
+    "text": "Daily buses from the farm villages to the Kingsford markets, paid for by cutting the night buses in Kingsford.",
     "tiers": [
       2
     ],
     "effects": {
       "emissions": -2,
-      "costOfLiving": -1
+      "costOfLiving": -1,
+      "jobs": -1
     },
     "tags": {
       "transit": 2,
@@ -2037,14 +2042,14 @@
   {
     "id": "valley_greenway",
     "title": "The Valley Line greenway",
-    "text": "A path for walking and cycling beside the line, with hedges and wild verges.",
+    "text": "A path for walking and cycling beside the line, on the old trackbed the farms have used as a lane for forty years.",
     "tiers": [
       2
     ],
     "effects": {
       "emissions": -1,
       "nature": 2,
-      "airWater": 1
+      "jobs": -1
     },
     "tags": {
       "transit": 2,
@@ -2054,6 +2059,1390 @@
     "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
+  },
+  {
+    "id": "saltmouth_dredging",
+    "title": "Deepen the Saltmouth channel",
+    "text": "Dredge the estuary so bigger ships reach the docks, and dump the spoil on the sandbanks where the seals haul out.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 3,
+      "nature": -4,
+      "emissions": 1
+    },
+    "tags": {
+      "business": 2,
+      "jobs": 2,
+      "growth": 1,
+      "nature": -2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "wind_port_base",
+    "title": "Offshore wind base at Saltmouth",
+    "text": "Turn the old coal quay into a base for building turbines, built out over the mudflats where the wading birds feed.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -3,
+      "jobs": 3,
+      "nature": -2
+    },
+    "tags": {
+      "jobs": 2,
+      "business": 1,
+      "air": 1,
+      "nature": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "shore_power",
+    "title": "Shore power for docked ships",
+    "text": "Plug ships into the grid so they stop running diesel engines in port. Harbour fees rise, and two ferry routes say they will leave.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 4,
+      "emissions": -2,
+      "jobs": -1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "air": 2,
+      "health": 1,
+      "business": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "terminal_hydrogen",
+    "title": "Switch the oil terminal to hydrogen",
+    "text": "Pay the Saltmouth terminal to convert its tanks to hydrogen. A third of its crews are not needed afterwards.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -4,
+      "jobs": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "air": 1,
+      "business": 1,
+      "jobs": -1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "saltmouth_freeport",
+    "title": "A tax-free zone on Saltmouth docks",
+    "text": "No business rates on the docks for ten years. The shops in town keep paying theirs.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 4,
+      "costOfLiving": 1,
+      "emissions": 1
+    },
+    "tags": {
+      "business": 3,
+      "growth": 2,
+      "tax": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "estuary_saltmarsh",
+    "title": "Let the sea back into the saltmarsh",
+    "text": "Breach the old sea wall at Saltmouth and let the tide over the grazing marshes. Four farms lose their best fields.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 6,
+      "emissions": -1,
+      "jobs": -2
+    },
+    "tags": {
+      "nature": 3,
+      "farming": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "flood"
+  },
+  {
+    "id": "port_rail_link",
+    "title": "Rail freight to Saltmouth docks",
+    "text": "Relay the old branch line so containers leave by train. The hauliers on the docks road lose the trade.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -3,
+      "airWater": 1,
+      "jobs": -1
+    },
+    "tags": {
+      "transit": 2,
+      "business": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "fishing_compensation",
+    "title": "Compensation for the Saltmouth boats",
+    "text": "Pay the fishing fleet for every week it cannot sail.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1
+    },
+    "tags": {
+      "jobs": 2,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "spill"
+  },
+  {
+    "id": "dockside_homes",
+    "title": "Homes in the Saltmouth warehouses",
+    "text": "Turn the empty bonded warehouses on the quay into flats.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -2,
+      "jobs": 1
+    },
+    "tags": {
+      "housing": 2,
+      "growth": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "saltmouth_fish_market",
+    "title": "A fish and farm market on the quay",
+    "text": "A covered market where the boats and the basin farms sell direct.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "farming": 1,
+      "business": 1,
+      "jobs": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "oil_terminal_expansion",
+    "title": "Double the Saltmouth oil terminal",
+    "text": "New tanks and a second jetty, on the saltmarsh at the river mouth.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 4,
+      "emissions": 3,
+      "nature": -4
+    },
+    "tags": {
+      "jobs": 2,
+      "business": 3,
+      "nature": -2,
+      "air": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "kingsford_general_wards",
+    "title": "Reopen the closed wards at Kingsford General",
+    "text": "Two hundred beds back in use, staffed by agency nurses at triple pay.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "health": 3,
+      "jobs": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "hospital"
+  },
+  {
+    "id": "hospital_bus",
+    "title": "Free hospital buses from the villages",
+    "text": "A free bus from every basin village to Kingsford General, paid for by laying off a road repair crew.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -1,
+      "jobs": -1
+    },
+    "tags": {
+      "health": 2,
+      "transit": 2,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "hospital"
+  },
+  {
+    "id": "hospital_sell_off",
+    "title": "Sell the old Kingsford Infirmary",
+    "text": "Close the old infirmary, squeeze its beds into the new wing and sell the land for flats.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -1,
+      "jobs": -1
+    },
+    "tags": {
+      "growth": 2,
+      "housing": 1,
+      "health": -1,
+      "tax": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "school_air_filters",
+    "title": "Air filters in schools by the ring road",
+    "text": "Filters in every classroom near the Kingsford ring road, paid for from the school repair fund, so the leaking roofs wait.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "health": 2,
+      "air": 1,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "ambulance_stations",
+    "title": "Ambulance stations for the moor",
+    "text": "Three new ambulance stations, so a call from the moor is answered in twenty minutes, not an hour.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "health": 3,
+      "farming": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "hospital"
+  },
+  {
+    "id": "private_beds_deal",
+    "title": "Rent private beds for the waiting list",
+    "text": "Pay the private clinic at Brackenridge to clear the waiting list, at twice the price.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": 1,
+      "jobs": 1
+    },
+    "tags": {
+      "health": 2,
+      "business": 2,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "hospital"
+  },
+  {
+    "id": "nurse_housing",
+    "title": "Homes for nurses by the hospital",
+    "text": "Four hundred cheap flats for hospital staff, on the playing fields next to Kingsford General.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -1,
+      "nature": -1
+    },
+    "tags": {
+      "housing": 2,
+      "health": 2,
+      "nature": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "emergency_generators",
+    "title": "Generators for hospitals and care homes",
+    "text": "Diesel generators at every hospital and care home in the region, run every Sunday to test them.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": 1,
+      "airWater": -1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "health": 3,
+      "tax": 1,
+      "air": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "blackout"
+  },
+  {
+    "id": "leak_repair_programme",
+    "title": "Make Wend Water fix its leaks",
+    "text": "Mend the mains that lose a quarter of the region's water, with roadworks on every street for three years and bills up to match.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 2,
+      "nature": 2,
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 1,
+      "health": 1,
+      "jobs": 1,
+      "business": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "water_meters",
+    "title": "A water meter in every home",
+    "text": "Compulsory meters, so heavy users pay more. Big families in the old terraces pay most.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 2,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "nature": 2,
+      "business": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "water_buyback",
+    "title": "Buy back Wend Water",
+    "text": "Take the water company into Assembly ownership on thirty years of borrowing, and cut its Kingsford head office by half.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 2,
+      "jobs": -1,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "health": 1,
+      "business": -3,
+      "tax": 3
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "water"
+  },
+  {
+    "id": "water_dividend_cap",
+    "title": "Cap Wend Water's dividends",
+    "text": "No payouts to shareholders until the sewage overflows stop. The company says repairs will stop too.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 3,
+      "jobs": -1
+    },
+    "tags": {
+      "health": 2,
+      "business": -3
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "water"
+  },
+  {
+    "id": "kingsford_storm_tanks",
+    "title": "Storm tanks under Kingsford",
+    "text": "Vast tanks to hold sewage back in storms, dug under the city's two main parks for four years, and paid for on water bills.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 5,
+      "nature": 1,
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "health": 2,
+      "nature": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "water"
+  },
+  {
+    "id": "thornfield_reservoir",
+    "title": "Flood Thornfield for a reservoir",
+    "text": "Drown the Thornfield valley, its farms and one village, for a reservoir that ends the hosepipe bans.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": -4,
+      "jobs": 2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "growth": 2,
+      "health": 1,
+      "farming": -2,
+      "nature": -2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "abstraction_limits",
+    "title": "Limit what farms pump from the Wend",
+    "text": "Cap how much water farms and the brewery may take from the river in summer. In a dry year the thirsty crops fail.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 3,
+      "airWater": 1,
+      "jobs": -2
+    },
+    "tags": {
+      "nature": 2,
+      "farming": -2,
+      "business": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "drought"
+  },
+  {
+    "id": "greyscar_extension",
+    "title": "Extend Greyscar quarry",
+    "text": "Let the quarry take another hillside of limestone, and the footpath over it.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 3,
+      "nature": -4,
+      "airWater": -1
+    },
+    "tags": {
+      "jobs": 2,
+      "growth": 2,
+      "nature": -3
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "quarry_restoration_bond",
+    "title": "A restoration bond for Greyscar",
+    "text": "Make the quarry set money aside now to turn its pits into lakes and woodland. It says the cost will close the eastern face.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 3,
+      "jobs": -2
+    },
+    "tags": {
+      "nature": 2,
+      "business": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "landslip"
+  },
+  {
+    "id": "quarry_rail_sidings",
+    "title": "Move Greyscar stone by rail",
+    "text": "Sidings at the quarry so the stone leaves by train, ending two hundred lorry runs a day and the driving jobs with them.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -2,
+      "airWater": 2,
+      "jobs": -1
+    },
+    "tags": {
+      "transit": 1,
+      "health": 1,
+      "business": -1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "slope_stabilisation",
+    "title": "Shore up the Greyscar slopes",
+    "text": "Pin and net the loose faces above the village, and close the quarry while the work is done.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": -2,
+      "nature": 1
+    },
+    "tags": {
+      "health": 2,
+      "business": -2,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "landslip"
+  },
+  {
+    "id": "village_relocation",
+    "title": "Move the families below Greyscar",
+    "text": "Buy the forty homes under the slipping face and rehouse the families in Kingsford, whether they want to go or not.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": 1
+    },
+    "tags": {
+      "housing": 1,
+      "health": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "landslip"
+  },
+  {
+    "id": "moor_wind_farm",
+    "title": "A wind farm on Hollow Moor top",
+    "text": "Forty turbines on the open moor above the station, with a new road over the peat to build them.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -6,
+      "nature": -3,
+      "jobs": 1
+    },
+    "tags": {
+      "air": 2,
+      "jobs": 1,
+      "nature": -2,
+      "farming": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "pylon_line",
+    "title": "New pylons across the basin",
+    "text": "A line of pylons to carry wind power from the coast to Kingsford, across forty farms and every view on the way.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -3,
+      "nature": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "air": 1,
+      "growth": 1,
+      "farming": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "blackout"
+  },
+  {
+    "id": "gas_peaker_plant",
+    "title": "A gas plant for still days",
+    "text": "A small gas station at Hollow Moor that runs when the wind drops, kept on standby for twenty years.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": 2,
+      "jobs": 2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "jobs": 2,
+      "business": 2,
+      "air": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "blackout"
+  },
+  {
+    "id": "valley_heat_pump_grants",
+    "title": "Heat pump grants for the valley",
+    "text": "Half the cost of a heat pump for any home that gives up a gas boiler. The other half is more than most can find.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -3,
+      "costOfLiving": 1,
+      "jobs": 1
+    },
+    "tags": {
+      "air": 1,
+      "housing": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "gas_boiler_ban",
+    "title": "No new gas boilers from next year",
+    "text": "Ban new gas boilers in the region, whatever a household can afford instead.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -4,
+      "costOfLiving": 4
+    },
+    "tags": {
+      "air": 2,
+      "housing": -2,
+      "business": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "public_roof_solar",
+    "title": "Solar on every school and depot roof",
+    "text": "Panels on the Assembly's own roofs, paid for from the road budget, with the savings years away.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "air": 1,
+      "jobs": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "grid_battery",
+    "title": "A battery store at Hollow Moor substation",
+    "text": "A battery park to keep the lights on when the wind drops, paid for on every electricity bill.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -1,
+      "costOfLiving": 1,
+      "jobs": 1
+    },
+    "tags": {
+      "business": 1,
+      "air": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "blackout"
+  },
+  {
+    "id": "power_price_cap",
+    "title": "Cap household power prices",
+    "text": "Hold power prices down for two winters, with the Assembly paying the suppliers the difference.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -4,
+      "emissions": 1
+    },
+    "tags": {
+      "tax": 3,
+      "business": 1,
+      "health": 1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": "blackout"
+  },
+  {
+    "id": "ashby_regeneration_fund",
+    "title": "Ashby Bridge regeneration fund",
+    "text": "Money for the high street, the market hall and new workshops, ready for when the station jobs go.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 3,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "jobs": 2,
+      "growth": 2,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "station_early_retirement",
+    "title": "Early retirement for station workers",
+    "text": "Full pensions at fifty-five for anyone with twenty years at Hollow Moor, paid for by the rest of the region.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": 1
+    },
+    "tags": {
+      "jobs": 2,
+      "health": 1,
+      "tax": 3
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "turbine_factory",
+    "title": "Bring the turbine factory to the pit site",
+    "text": "Grants and a free site for a turbine maker, on a promise of six hundred jobs it may not keep. The site is a nature reserve now.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 4,
+      "emissions": -1,
+      "nature": -1
+    },
+    "tags": {
+      "jobs": 3,
+      "business": 2,
+      "tax": 2,
+      "air": 1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "ashby_bypass",
+    "title": "The Ashby Bridge bypass",
+    "text": "A road around the coal town, so the lorries stop shaking the terraces, across the river meadows.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": 1,
+      "nature": -3,
+      "jobs": 2
+    },
+    "tags": {
+      "growth": 2,
+      "health": 1,
+      "nature": -2,
+      "transit": -1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "fare_freeze",
+    "title": "Freeze regional fares",
+    "text": "No fare rises on any bus or train in the valley for three years, with the Assembly covering the operators.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -2
+    },
+    "tags": {
+      "transit": 2,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "kingsford_park_and_ride",
+    "title": "Park and ride on the Kingsford ring road",
+    "text": "Car parks at the edge of the city with buses into the centre, on the last green fields by the ring road.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -2,
+      "nature": -2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "transit": 2,
+      "business": 1,
+      "nature": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "valley_line_electrification",
+    "title": "Electrify the Valley Line",
+    "text": "Overhead wires along the whole line, and two years of weekend buses instead of trains while they go up.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -3,
+      "airWater": 1,
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "transit": 2,
+      "air": 1,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "lorry_mile_charge",
+    "title": "Pay-per-mile for heavy lorries",
+    "text": "A charge for every mile a heavy lorry drives on Assembly roads. The hauliers say the price of everything will rise.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -2,
+      "airWater": 1,
+      "costOfLiving": 2
+    },
+    "tags": {
+      "air": 1,
+      "health": 1,
+      "business": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "back_road_repairs",
+    "title": "Fix the basin's back roads",
+    "text": "Resurface two hundred miles of potholed farm roads before they have to close.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "farming": 2,
+      "jobs": 1,
+      "tax": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "scrap_congestion_charge",
+    "title": "Scrap the Kingsford congestion charge",
+    "text": "End the weekday charge on cars entering the city centre.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": 3,
+      "airWater": -2,
+      "costOfLiving": -2
+    },
+    "tags": {
+      "business": 2,
+      "tax": -1,
+      "air": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "airport_runway",
+    "title": "Lengthen the Kingsford airport runway",
+    "text": "Room for holiday jets at the little airport on the moor edge, with the noise over Brackenridge.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 3,
+      "emissions": 4,
+      "nature": -1
+    },
+    "tags": {
+      "growth": 3,
+      "business": 2,
+      "air": -2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "valley_cycle_routes",
+    "title": "Cycle routes between the valley towns",
+    "text": "Kerbed bike lanes on the main roads between the towns, each taking a traffic lane from the cars.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "emissions": -2,
+      "airWater": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "transit": 2,
+      "health": 2,
+      "business": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "hedgerow_payments",
+    "title": "Pay farms for hedges and ponds",
+    "text": "A payment for every metre of hedge and every pond, taken out of the payments for growing food.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 4,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 2,
+      "farming": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "dairy_support",
+    "title": "Keep the basin dairies going",
+    "text": "A top-up on the milk price for the region's small dairies, for five years.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 2,
+      "emissions": 1,
+      "airWater": -1
+    },
+    "tags": {
+      "farming": 3,
+      "tax": 2
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "hill_farm_forest",
+    "title": "Plant forest on the hill farms",
+    "text": "Buy out the poorest hill farms and plant trees. The sheep, the shepherds and the village school's last pupils go with them.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 4,
+      "emissions": -2,
+      "jobs": -2
+    },
+    "tags": {
+      "nature": 3,
+      "farming": -3
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "fertiliser_cap",
+    "title": "A cap on fertiliser in the basin",
+    "text": "Limit fertiliser on every field that drains to the Wend. Yields fall, and so do farm incomes.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 4,
+      "nature": 2,
+      "jobs": -2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 2,
+      "health": 1,
+      "farming": -3
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "corn_exchange_market",
+    "title": "A food hall in the Kingsford corn exchange",
+    "text": "A covered market in the old corn exchange where basin farms sell direct.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "farming": 2,
+      "business": 1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "end_acreage_subsidy",
+    "title": "End the flat-rate farm subsidy",
+    "text": "Stop paying farms by the acre and keep the money. The big estates barely notice. The small hill farms close.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": -2,
+      "costOfLiving": -1
+    },
+    "tags": {
+      "farming": -3,
+      "tax": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "farmworker_cottages",
+    "title": "Cottages for farm workers",
+    "text": "Two hundred cottages on farm land for the people who work it, on fields that grow nothing else again.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -1,
+      "nature": -1
+    },
+    "tags": {
+      "housing": 2,
+      "farming": 2
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "brownfield_first",
+    "title": "Brownfield land first",
+    "text": "Build on the old mills and yards before any field, which means smaller, dearer flats and fewer gardens.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 2,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "housing": 2,
+      "nature": 1,
+      "growth": -1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "station_quarter",
+    "title": "Homes round the Valley Line stations",
+    "text": "Three thousand homes within a walk of the stations, at heights the neighbours will hate, on the allotments by the line.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -2,
+      "emissions": -1,
+      "nature": -1
+    },
+    "tags": {
+      "housing": 3,
+      "transit": 1,
+      "growth": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "low_rent_homes",
+    "title": "Low-rent homes in every town",
+    "text": "Two thousand homes for low rent, paid for with a levy on every developer's profit in the region.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -2,
+      "jobs": 1
+    },
+    "tags": {
+      "housing": 3,
+      "jobs": 1,
+      "tax": 2,
+      "business": -1
+    },
+    "budgetCost": 3,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "second_homes_levy",
+    "title": "Double rates on second homes",
+    "text": "Charge the moor's holiday homes double, and spend it on homes for locals. The village pubs lose their summer trade.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "costOfLiving": -1,
+      "jobs": -1
+    },
+    "tags": {
+      "housing": 2,
+      "tax": 1,
+      "business": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "green_belt_business_park",
+    "title": "Business park on the Kingsford green belt",
+    "text": "Warehouses and offices on the fields by the motorway junction.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 4,
+      "nature": -4,
+      "emissions": 1
+    },
+    "tags": {
+      "growth": 3,
+      "business": 2,
+      "jobs": 1,
+      "nature": -2
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": null
+  },
+  {
+    "id": "ash_lagoon_capping",
+    "title": "Cap the ash lagoons in clay",
+    "text": "Seal the lagoons where they lie under clay and grass, quicker than draining them, paid for on electricity bills.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 3,
+      "nature": 1,
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "health": 1,
+      "business": 1,
+      "tax": 1
+    },
+    "budgetCost": 1,
+    "isRider": false,
+    "crisisTag": "ash"
+  },
+  {
+    "id": "station_ash_liability",
+    "title": "Make Hollow Moor Power pay for the ash",
+    "text": "Bill the station's owners for every tonne of ash that reaches the river. They say they will close early if made to.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 3,
+      "jobs": -2
+    },
+    "tags": {
+      "health": 2,
+      "business": -3,
+      "jobs": -1
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "ash"
+  },
+  {
+    "id": "spill_booms",
+    "title": "Oil booms and a clean-up crew at Saltmouth",
+    "text": "A standing crew and booms to keep oil off the marshes, paid for by a harbour levy that the fishing boats pay too.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "nature": 2,
+      "airWater": 2,
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "nature": 1,
+      "health": 1,
+      "tax": 1,
+      "business": -1
+    },
+    "budgetCost": 2,
+    "isRider": false,
+    "crisisTag": "spill"
+  },
+  {
+    "id": "terminal_shutdown_order",
+    "title": "Shut the oil terminal until it is safe",
+    "text": "Close the Saltmouth terminal until every tank is inspected, and lay off its crews until then.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "airWater": 3,
+      "nature": 2,
+      "jobs": -3
+    },
+    "tags": {
+      "nature": 2,
+      "health": 1,
+      "jobs": -2,
+      "business": -2
+    },
+    "budgetCost": 0,
+    "isRider": false,
+    "crisisTag": "spill"
   },
   {
     "id": "rider_hollow_moor_overtime",

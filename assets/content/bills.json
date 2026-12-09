@@ -506,6 +506,372 @@
     "requiresEventTag": "flood"
   },
   {
+    "id": "saltmouth_port_plan",
+    "title": "Saltmouth Port Plan",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "wind_port_base",
+      "shore_power",
+      "port_rail_link",
+      "saltmouth_dredging",
+      "estuary_saltmarsh",
+      "fishing_compensation",
+      "dockside_homes",
+      "saltmouth_fish_market"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 50
+  },
+  {
+    "id": "save_kingsford_general",
+    "title": "Save Kingsford General",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "kingsford_general_wards",
+      "hospital_bus",
+      "ambulance_stations",
+      "nurse_housing",
+      "school_air_filters",
+      "hospital_sell_off",
+      "valley_greenway"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 54
+  },
+  {
+    "id": "wend_water_act",
+    "title": "Wend Water Act",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "leak_repair_programme",
+      "kingsford_storm_tanks",
+      "water_meters",
+      "abstraction_limits",
+      "water_buyback",
+      "hedgerow_payments",
+      "floodsafe_homes",
+      "valley_greenway"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 49
+  },
+  {
+    "id": "valley_jobs_compact",
+    "title": "Valley Jobs Compact",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "turbine_factory",
+      "ashby_regeneration_fund",
+      "greyscar_extension",
+      "back_road_repairs",
+      "quarry_rail_sidings",
+      "quarry_restoration_bond",
+      "coal_yard_homes",
+      "station_early_retirement"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 52
+  },
+  {
+    "id": "basin_farming_settlement",
+    "title": "Basin Farming Settlement",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "dairy_support",
+      "hedgerow_payments",
+      "fertiliser_cap",
+      "corn_exchange_market",
+      "back_road_repairs",
+      "village_bus_routes",
+      "second_homes_levy",
+      "ambulance_stations"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 50
+  },
+  {
+    "id": "homes_for_the_valley",
+    "title": "Homes for the Valley",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "brownfield_first",
+      "station_quarter",
+      "low_rent_homes",
+      "nurse_housing",
+      "valley_heat_pump_grants",
+      "farmworker_cottages",
+      "moorside_new_town",
+      "basin_restoration_crews"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 51
+  },
+  {
+    "id": "valley_line_upgrade",
+    "title": "Valley Line Upgrade",
+    "sponsor": "player",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "valley_line_electrification",
+      "valley_cycle_routes",
+      "fare_freeze",
+      "kingsford_park_and_ride",
+      "station_quarter",
+      "back_road_repairs",
+      "valley_greenway",
+      "public_roof_solar"
+    ],
+    "minClauses": 3,
+    "maxClauses": 4,
+    "publicSupport": 50
+  },
+  {
+    "id": "net_zero_valley",
+    "title": "Net Zero Valley",
+    "sponsor": "rival",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "hollow_moor_closure",
+      "gas_boiler_ban",
+      "hill_farm_forest",
+      "kingsford_congestion_charge",
+      "lorry_mile_charge",
+      "moor_wind_farm"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 46
+  },
+  {
+    "id": "wild_basin_act",
+    "title": "Wild Basin Act",
+    "sponsor": "rival",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "hill_farm_forest",
+      "estuary_saltmarsh",
+      "abstraction_limits",
+      "fertiliser_cap",
+      "peat_rewetting",
+      "water_meters"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 47
+  },
+  {
+    "id": "ratepayers_relief",
+    "title": "Valley Ratepayers' Relief Act",
+    "sponsor": "rival",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "scrap_congestion_charge",
+      "end_acreage_subsidy",
+      "hospital_sell_off",
+      "saltmouth_freeport",
+      "power_price_cap"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 55
+  },
+  {
+    "id": "saltmouth_energy_gateway",
+    "title": "Saltmouth Energy Gateway",
+    "sponsor": "rival",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "oil_terminal_expansion",
+      "saltmouth_dredging",
+      "gas_peaker_plant",
+      "saltmouth_freeport",
+      "terminal_hydrogen"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 54
+  },
+  {
+    "id": "kingsford_gateway",
+    "title": "Kingsford Gateway Act",
+    "sponsor": "rival",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "green_belt_business_park",
+      "airport_runway",
+      "ashby_bypass",
+      "greyscar_extension",
+      "kingsford_park_and_ride"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 55
+  },
+  {
+    "id": "drought_order",
+    "title": "Regional Drought Order",
+    "sponsor": "crisis",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "leak_repair_programme",
+      "water_meters",
+      "abstraction_limits",
+      "thornfield_reservoir",
+      "coldwater_dam"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 62,
+    "requiresEventTag": "drought"
+  },
+  {
+    "id": "ash_lagoon_emergency",
+    "title": "Ash Lagoon Emergency Act",
+    "sponsor": "crisis",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "ash_lagoon_cleanup",
+      "ash_lagoon_capping",
+      "station_ash_liability",
+      "power_workers_fund"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 62,
+    "requiresEventTag": "ash"
+  },
+  {
+    "id": "hospital_winter_emergency",
+    "title": "Hospital Winter Emergency",
+    "sponsor": "crisis",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "kingsford_general_wards",
+      "private_beds_deal",
+      "ambulance_stations",
+      "hospital_bus"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 64,
+    "requiresEventTag": "hospital"
+  },
+  {
+    "id": "saltmouth_spill_response",
+    "title": "Saltmouth Spill Response",
+    "sponsor": "crisis",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "spill_booms",
+      "terminal_shutdown_order",
+      "fishing_compensation",
+      "shore_power"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 63,
+    "requiresEventTag": "spill"
+  },
+  {
+    "id": "keep_the_lights_on",
+    "title": "Keep the Lights On Act",
+    "sponsor": "crisis",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "gas_peaker_plant",
+      "grid_battery",
+      "pylon_line",
+      "emergency_generators",
+      "power_price_cap"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 62,
+    "requiresEventTag": "blackout"
+  },
+  {
+    "id": "greyscar_landslip_act",
+    "title": "Greyscar Landslip Act",
+    "sponsor": "crisis",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "slope_stabilisation",
+      "village_relocation",
+      "quarry_restoration_bond",
+      "quarry_rail_sidings"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 63,
+    "requiresEventTag": "landslip"
+  },
+  {
+    "id": "wend_water_emergency",
+    "title": "Wend Water Emergency Act",
+    "sponsor": "crisis",
+    "tiers": [
+      2
+    ],
+    "clausePool": [
+      "water_dividend_cap",
+      "kingsford_storm_tanks",
+      "sewage_fines",
+      "water_buyback"
+    ],
+    "minClauses": 2,
+    "maxClauses": 3,
+    "publicSupport": 62,
+    "requiresEventTag": "water"
+  },
+  {
     "id": "carbon_levy_act",
     "title": "National Carbon Levy Act",
     "sponsor": "player",

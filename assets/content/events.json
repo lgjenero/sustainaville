@@ -557,7 +557,7 @@
     "tiers": [
       2
     ],
-    "baseWeight": 0.7,
+    "baseWeight": 0.5,
     "weightIfBelow": {},
     "weightIfAbove": {
       "emissions": 65
@@ -567,7 +567,8 @@
       "nature": -1
     },
     "opinionDelta": -2,
-    "crisisTag": "drought"
+    "crisisTag": "drought",
+    "spawnsBillTemplateId": "drought_order"
   },
   {
     "id": "ash_lagoon_leak",
@@ -576,7 +577,7 @@
     "tiers": [
       2
     ],
-    "baseWeight": 0.7,
+    "baseWeight": 0.5,
     "weightIfBelow": {
       "airWater": 45
     },
@@ -586,7 +587,8 @@
       "nature": -1
     },
     "opinionDelta": -2,
-    "crisisTag": "ash"
+    "crisisTag": "ash",
+    "spawnsBillTemplateId": "ash_lagoon_emergency"
   },
   {
     "id": "hollow_moor_breakdown",
@@ -704,6 +706,138 @@
       "jobs": 1
     },
     "opinionDelta": 2
+  },
+  {
+    "id": "kingsford_general_critical",
+    "title": "Kingsford General declares a critical incident",
+    "text": "Ambulances queue round the car park, and the corridors are lined with trolleys.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.4,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 55
+    },
+    "statEffects": {
+      "jobs": -1
+    },
+    "opinionDelta": -3,
+    "crisisTag": "hospital",
+    "spawnsBillTemplateId": "hospital_winter_emergency"
+  },
+  {
+    "id": "saltmouth_oil_spill",
+    "title": "Oil on the Saltmouth marshes",
+    "text": "A tanker hose split at the terminal jetty overnight. The tide has carried the slick into the bird reserve.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.4,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 70
+    },
+    "statEffects": {
+      "nature": -2,
+      "airWater": -2
+    },
+    "opinionDelta": -2,
+    "crisisTag": "spill",
+    "spawnsBillTemplateId": "saltmouth_spill_response"
+  },
+  {
+    "id": "valley_blackout",
+    "title": "The valley goes dark",
+    "text": "A substation fire on a still, freezing night. Sixty thousand homes are without power until morning.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.4,
+    "weightIfBelow": {
+      "emissions": 65
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -3,
+    "crisisTag": "blackout",
+    "spawnsBillTemplateId": "keep_the_lights_on"
+  },
+  {
+    "id": "greyscar_landslip",
+    "title": "The hillside slips above Greyscar",
+    "text": "After a week of rain the old quarry face has slid towards the village. Nobody was hurt, this time.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.4,
+    "weightIfBelow": {
+      "nature": 40
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "nature": -1,
+      "jobs": -1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "landslip",
+    "spawnsBillTemplateId": "greyscar_landslip_act"
+  },
+  {
+    "id": "wend_water_night_dumping",
+    "title": "Wend Water caught dumping at night",
+    "text": "A retired engineer has filmed the overflows opening on dry nights, when nobody is meant to be looking.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.4,
+    "weightIfBelow": {
+      "airWater": 45
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "airWater": -2
+    },
+    "opinionDelta": -2,
+    "crisisTag": "water",
+    "spawnsBillTemplateId": "wend_water_emergency"
+  },
+  {
+    "id": "kingsford_flood_walls",
+    "title": "The Kingsford flood walls overtop",
+    "text": "The river came over the new walls at three in the morning. The shopping centre car park is a lake.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.4,
+    "weightIfBelow": {
+      "nature": 42
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -3,
+    "crisisTag": "flood",
+    "spawnsBillTemplateId": "basin_flood_act"
+  },
+  {
+    "id": "forty_dry_days",
+    "title": "Forty days without rain",
+    "text": "The Wend is a trickle under Kingsford bridge, and the farms are carting water to their herds.",
+    "tiers": [
+      2
+    ],
+    "baseWeight": 0.4,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 70
+    },
+    "statEffects": {
+      "nature": -1,
+      "jobs": -1
+    },
+    "opinionDelta": -2,
+    "crisisTag": "drought",
+    "spawnsBillTemplateId": "drought_order"
   },
   {
     "id": "gas_price_shock",
