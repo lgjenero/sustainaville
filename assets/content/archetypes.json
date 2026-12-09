@@ -2318,6 +2318,300 @@
     "secretChance": 0.8
   },
   {
+    "id": "port_commissioner",
+    "title": "Saltmouth Port Member",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "business": 2,
+      "jobs": 2,
+      "growth": 2,
+      "nature": -2
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_saltmouth_dredging_contract"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "donor",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Declan Mulvey",
+        "voice": "m"
+      },
+      {
+        "name": "Rosemary Tasker",
+        "voice": "f"
+      },
+      {
+        "name": "Gareth Pengelly",
+        "voice": "m"
+      },
+      {
+        "name": "Siobhan Kinsella",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Sat on the Saltmouth harbour board for twenty years, and still has a key to the harbour master's office.",
+      "Judges every plan by one question: will it bring a bigger ship up the estuary?",
+      "Grew up mending nets on the quay, and has never forgiven the fish for leaving."
+    ],
+    "voiceStyle": "salty and blunt, talks tonnage and tides, sees the marshes as mud",
+    "secretChance": 0.6
+  },
+  {
+    "id": "hospital_campaigner",
+    "title": "Save Our Hospital Member",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "health": 3,
+      "tax": 1,
+      "transit": 1,
+      "business": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "health"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_hospital_car_park"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 55
+      }
+    ],
+    "fears": [
+      "voters",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Imogen Lacey",
+        "voice": "f"
+      },
+      {
+        "name": "Desmond Abara",
+        "voice": "m"
+      },
+      {
+        "name": "Yvonne Petrakis",
+        "voice": "f"
+      },
+      {
+        "name": "Callum Strachan",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Elected on one promise, to save Kingsford General, and judges every bill by whether it does.",
+      "Spent thirty years as a ward nurse, and still checks the hand gel on every visit.",
+      "Can recite the waiting list for every department in the hospital, and does, at length."
+    ],
+    "voiceStyle": "fierce and tireless, quotes waiting lists, can't see past the hospital",
+    "secretChance": 0.4
+  },
+  {
+    "id": "moorland_villages_member",
+    "title": "Moorland Villages Member",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "farming": 2,
+      "tax": -2,
+      "growth": -2,
+      "transit": 1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_moor_road_resurfacing"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 58
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Edwin Thorley",
+        "voice": "m"
+      },
+      {
+        "name": "Gwen Featherstone",
+        "voice": "f"
+      },
+      {
+        "name": "Barnaby Kellett",
+        "voice": "m"
+      },
+      {
+        "name": "Ruth Ingleby",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Speaks for forty moor villages, none of which wants a turbine, a pylon or a new estate in sight of it.",
+      "Runs the post office in High Thornby, and hears every complaint in the valley before the Assembly does.",
+      "Has never voted for a tax rise, and has never turned down a new road to the villages."
+    ],
+    "voiceStyle": "folksy and immovable, says 'not on my moor', wants roads, not change",
+    "secretChance": 0.5
+  },
+  {
+    "id": "clean_industry_member",
+    "title": "Clean Industry Member",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "air": 2,
+      "jobs": 2,
+      "business": 1,
+      "nature": -2
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_northwind_blade_grant"
+      },
+      {
+        "kind": "money",
+        "amount": 20
+      }
+    ],
+    "fears": [
+      "donor",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Leona Fairbairn",
+        "voice": "f"
+      },
+      {
+        "name": "Dominic Szabo",
+        "voice": "m"
+      },
+      {
+        "name": "Tessa Ravenscroft",
+        "voice": "f"
+      },
+      {
+        "name": "Hamish Lindsay",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Wants a turbine factory on every old pit site, and the moor covered in blades to prove it.",
+      "Used to sell offshore wind leases, and still talks about the seabed like a landlord.",
+      "Calls the bird groups 'the feather lobby', though never where a microphone can hear."
+    ],
+    "voiceStyle": "brisk and bullish, talks gigawatts and jobs, waves away the birds",
+    "secretChance": 0.6
+  },
+  {
+    "id": "commuter_belt_member",
+    "title": "Commuter Belt Member",
+    "role": "councillor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "tax": -2,
+      "growth": 2,
+      "business": 1,
+      "transit": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "transit"
+      },
+      {
+        "kind": "money",
+        "amount": 10
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 56
+      }
+    ],
+    "fears": [
+      "voters",
+      "donor"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Simon Kettering",
+        "voice": "m"
+      },
+      {
+        "name": "Harriet Blaine",
+        "voice": "f"
+      },
+      {
+        "name": "Trevor Lockwood",
+        "voice": "m"
+      },
+      {
+        "name": "Monica Delaney",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Represents the new estates on the Kingsford ring road, where every house has two cars and one bus a day.",
+      "Drives forty miles to the Assembly and back, and has opinions about every roundabout on the way.",
+      "Won the seat by promising to scrap the congestion charge, and is reminded of it weekly."
+    ],
+    "voiceStyle": "chatty and aggrieved, speaks for the driver, sure buses are for others",
+    "secretChance": 0.5
+  },
+  {
     "id": "donor_hollow_moor_power",
     "title": "Hollow Moor Power",
     "role": "donor",
@@ -2585,6 +2879,546 @@
       "A green charity with a large gift from an offshore wind developer that would like more seabed."
     ],
     "voiceStyle": "gracious and urgent, talks of legacy, avoids the word 'developer'",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_saltmouth_terminal",
+    "title": "Saltmouth Oil Terminal",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "business": 3,
+      "jobs": 2,
+      "air": -2
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "air"
+      },
+      {
+        "kind": "money",
+        "amount": 20
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Rupert Gascoigne",
+        "voice": "m"
+      },
+      {
+        "name": "Fenella Marchbank",
+        "voice": "f"
+      },
+      {
+        "name": "Victor Amesbury",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Stores half the region's fuel in white tanks on the estuary, and would like room for twice as many."
+    ],
+    "voiceStyle": "smooth and unhurried, talks security of supply, calls spills 'incidents'",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_moor_rail_freight",
+    "title": "Hollow Moor Rail Freight",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "jobs": 3,
+      "transit": 1,
+      "business": 1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Wilfred Haigh",
+        "voice": "m"
+      },
+      {
+        "name": "Brenda Cawthorne",
+        "voice": "f"
+      },
+      {
+        "name": "Lenny Castillo",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Runs the coal trains from the docks to the station, and needs a new cargo before the coal stops."
+    ],
+    "voiceStyle": "plain and anxious, talks wagons and timetables, dreads the last coal train",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_transport_workers",
+    "title": "Valley Transport Workers' Fund",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "transit": 3,
+      "jobs": 2,
+      "business": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "transit"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Alma Pennock",
+        "voice": "f"
+      },
+      {
+        "name": "Dennis Ugwu",
+        "voice": "m"
+      },
+      {
+        "name": "Pauline Rigby",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "The bus and rail drivers' union fund, which backs any plan with more routes and no driverless trains."
+    ],
+    "voiceStyle": "cheerful and dogged, talks shifts and routes, never forgets a strike",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_health_workers",
+    "title": "Kingsford Health Workers' Union",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "health": 3,
+      "jobs": 1,
+      "business": -2
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "health"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Grace Adebisi",
+        "voice": "f"
+      },
+      {
+        "name": "Colin Prendergast",
+        "voice": "m"
+      },
+      {
+        "name": "Nadia Kowalski",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Speaks for the nurses, porters and cleaners at Kingsford General, and for the night shift nobody visits."
+    ],
+    "voiceStyle": "tired and blunt, talks staffing ratios, trusts no one in a suit",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_building_trades",
+    "title": "Valley Building Trades Fund",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "jobs": 3,
+      "growth": 2,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_assembly_refit"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Mick Rafferty",
+        "voice": "m"
+      },
+      {
+        "name": "Sharon Battersby",
+        "voice": "f"
+      },
+      {
+        "name": "Terry Brough",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "The builders' unions' fund, which pays well for a promise that every Assembly contract uses its members."
+    ],
+    "voiceStyle": "matey and transactional, talks hard hats, means the approved list",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_greyscar",
+    "title": "Greyscar Stone",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "growth": 3,
+      "jobs": 2,
+      "nature": -3
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_greyscar_access_road"
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Ambrose Kitching",
+        "voice": "m"
+      },
+      {
+        "name": "Vivienne Stott",
+        "voice": "f"
+      },
+      {
+        "name": "Russell Pyke",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Has quarried the limestone at Greyscar for a century, and plans to for another, one hillside at a time."
+    ],
+    "voiceStyle": "gravelly and genial, thinks in decades, treats objectors as weather",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_saltmouth_port",
+    "title": "Saltmouth Harbour Company",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "business": 3,
+      "growth": 2,
+      "nature": -2
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Cecily Brandreth",
+        "voice": "f"
+      },
+      {
+        "name": "Owen Tregarthen",
+        "voice": "m"
+      },
+      {
+        "name": "Philippa Moyle",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Owns the docks, the quay and most of the harbour board, and wants a deeper channel at the Assembly's cost."
+    ],
+    "voiceStyle": "breezy and confident, talks gateways, buries the dredging bill",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_meridian_rail",
+    "title": "Meridian Rail Partners",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "transit": 2,
+      "growth": 2,
+      "business": 1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "transit"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Jasper Wainwright",
+        "voice": "m"
+      },
+      {
+        "name": "Lucinda Ashgrove",
+        "voice": "f"
+      },
+      {
+        "name": "Felix Ormsby",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "A rail-building consortium that would very much like to rebuild the Valley Line, at its own price."
+    ],
+    "voiceStyle": "polished and patient, talks capacity, quotes costs last",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_wend_rivers_trust",
+    "title": "Wend Rivers Trust",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "nature": 3,
+      "farming": 1,
+      "growth": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "nature"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Bethan Gwilliam",
+        "voice": "f"
+      },
+      {
+        "name": "Ivor Cartwright",
+        "voice": "m"
+      },
+      {
+        "name": "Rosie Tranter",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "A volunteer trust that counts the salmon, pulls trolleys out of the river and names the polluters."
+    ],
+    "voiceStyle": "earnest and muddy-booted, counts fish, can't see the farmer's side",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_community_energy",
+    "title": "Valley Community Energy",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "air": 3,
+      "tax": 1,
+      "business": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "air"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Hazel Penhaligon",
+        "voice": "f"
+      },
+      {
+        "name": "Arjun Raghavan",
+        "voice": "m"
+      },
+      {
+        "name": "Esther Goodall",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "A co-op of solar roofs and one small turbine, owned by two thousand members who want a bigger one."
+    ],
+    "voiceStyle": "bright and idealistic, talks members, forgets who pays for the grid",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_northwind",
+    "title": "Northwind Offshore",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "air": 3,
+      "jobs": 1,
+      "nature": -2
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 20
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Magnus Ekdahl",
+        "voice": "m"
+      },
+      {
+        "name": "Saskia Vermeer",
+        "voice": "f"
+      },
+      {
+        "name": "Torben Halvorsen",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Builds wind farms out at sea, and wants its cables brought ashore across the Saltmouth marshes."
+    ],
+    "voiceStyle": "cool and global, talks gigawatts, treats the marsh as a cable route",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_greenledger",
+    "title": "Greenledger Carbon",
+    "role": "donor",
+    "tiers": [
+      2
+    ],
+    "agenda": {
+      "nature": 2,
+      "air": 1,
+      "farming": -3
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "farming"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Peregrine Holt",
+        "voice": "m"
+      },
+      {
+        "name": "Octavia Lemaire",
+        "voice": "f"
+      },
+      {
+        "name": "Damian Crewe",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Buys up hill farms to plant trees, and sells the carbon credits to airlines abroad."
+    ],
+    "voiceStyle": "silky and green, talks offsets, never mentions the airlines",
     "secretChance": 0.5
   },
   {

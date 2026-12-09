@@ -408,12 +408,16 @@ void main() {
 
     final factionIds = {'fossil_lobby', 'unions', 'developers', 'green_ngos'};
     expect(p.factions.map((f) => f.id), containsAll(factionIds));
+    // A career draws donorsPerTier of these; half the pool is dirty money,
+    // spread over the factions, so a career's draw is half dirty on average.
     final donors = p.donorsFor(2);
-    expect(donors.length, 6);
-    expect(donors.where((d) => d.dirty).length, 3);
+    expect(donors.length, 18);
+    expect(donors.where((d) => d.dirty).length, 9);
     for (final f in factionIds) {
-      final mine = donors.where((d) => d.factionId == f).length;
-      expect(mine, inInclusiveRange(1, 2), reason: f);
+      final mine = donors.where((d) => d.factionId == f);
+      expect(mine.length, inInclusiveRange(4, 5), reason: f);
+      expect(mine.where((d) => d.dirty), isNotEmpty, reason: f);
+      expect(mine.where((d) => !d.dirty), isNotEmpty, reason: f);
     }
     for (final d in donors) {
       expect(factionIds, contains(d.factionId), reason: d.id);

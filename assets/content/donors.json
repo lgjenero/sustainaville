@@ -214,6 +214,150 @@
     "factionId": "green_ngos"
   },
   {
+    "id": "saltmouth_oil_terminal",
+    "archetypeId": "donor_saltmouth_terminal",
+    "tiers": [
+      2
+    ],
+    "amount": 20,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "business",
+    "factionId": "fossil_lobby"
+  },
+  {
+    "id": "hollow_moor_rail_freight",
+    "archetypeId": "donor_moor_rail_freight",
+    "tiers": [
+      2
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "jobs",
+    "factionId": "fossil_lobby"
+  },
+  {
+    "id": "transport_workers_fund",
+    "archetypeId": "donor_transport_workers",
+    "tiers": [
+      2
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "transit",
+    "factionId": "unions"
+  },
+  {
+    "id": "health_workers_union",
+    "archetypeId": "donor_health_workers",
+    "tiers": [
+      2
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "health",
+    "factionId": "unions"
+  },
+  {
+    "id": "building_trades_fund",
+    "archetypeId": "donor_building_trades",
+    "tiers": [
+      2
+    ],
+    "amount": 18,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "growth",
+    "factionId": "unions"
+  },
+  {
+    "id": "greyscar_stone",
+    "archetypeId": "donor_greyscar",
+    "tiers": [
+      2
+    ],
+    "amount": 20,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "growth",
+    "factionId": "developers"
+  },
+  {
+    "id": "saltmouth_harbour_company",
+    "archetypeId": "donor_saltmouth_port",
+    "tiers": [
+      2
+    ],
+    "amount": 18,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "business",
+    "factionId": "developers"
+  },
+  {
+    "id": "meridian_rail_partners",
+    "archetypeId": "donor_meridian_rail",
+    "tiers": [
+      2
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "transit",
+    "factionId": "developers"
+  },
+  {
+    "id": "wend_rivers_trust",
+    "archetypeId": "donor_wend_rivers_trust",
+    "tiers": [
+      2
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "nature",
+    "factionId": "green_ngos"
+  },
+  {
+    "id": "valley_community_energy",
+    "archetypeId": "donor_community_energy",
+    "tiers": [
+      2
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "air",
+    "factionId": "green_ngos"
+  },
+  {
+    "id": "northwind_offshore",
+    "archetypeId": "donor_northwind",
+    "tiers": [
+      2
+    ],
+    "amount": 20,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "air",
+    "factionId": "green_ngos"
+  },
+  {
+    "id": "greenledger_carbon",
+    "archetypeId": "donor_greenledger",
+    "tiers": [
+      2
+    ],
+    "amount": 18,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "nature",
+    "factionId": "green_ngos"
+  },
+  {
     "id": "brannock_energy",
     "archetypeId": "donor_brannock_energy",
     "tiers": [

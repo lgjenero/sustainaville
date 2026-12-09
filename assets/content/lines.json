@@ -693,6 +693,96 @@
         "{amount}? I'll treat it as a long-term investment.",
         "A donation of {amount}. Declared in full, in due course."
       ]
+    },
+    "port_commissioner": {
+      "appeal_good": [
+        "Now that's a plan with a ship at the end of it.",
+        "Jobs on the quay. Say that again, louder."
+      ],
+      "appeal_bad": [
+        "The marsh birds don't pay harbour dues.",
+        "Saltmouth has heard plenty of plans. It wants a channel."
+      ],
+      "add_pleased": [
+        "{clause}. That will keep the quay busy.",
+        "Put {clause} in and the dockers will learn your name."
+      ],
+      "rider_accepted": [
+        "{clause}. The harbour board will remember this.",
+        "Good. {clause} goes to people who know the tides."
+      ]
+    },
+    "hospital_campaigner": {
+      "appeal_good": [
+        "That saves beds. Keep talking.",
+        "Finally, someone who has walked those corridors."
+      ],
+      "appeal_bad": [
+        "And who staffs the wards while you do that?",
+        "There's nothing in that for Kingsford General. Nothing."
+      ],
+      "add_pleased": [
+        "{clause}. The night shift will cheer.",
+        "With {clause} in, I can face the ward meeting."
+      ],
+      "rider_accepted": [
+        "{clause}. Patients need somewhere to park.",
+        "The car park was always the plan. {clause} just gets it built."
+      ]
+    },
+    "moorland_villages_member": {
+      "appeal_good": [
+        "That leaves the moor alone. I can live with it.",
+        "Fair enough. The villages won't mind that."
+      ],
+      "appeal_bad": [
+        "Turbines on the skyline? Not in my lifetime.",
+        "The villages pay for Kingsford's bright ideas. Again."
+      ],
+      "cut_pleased": [
+        "Good. {clause} was a tax with a nice name.",
+        "Out goes {clause}. The villages thank you."
+      ],
+      "rider_accepted": [
+        "{clause}. The lane past my farm, and several others.",
+        "New tarmac. {clause} is the thing people actually notice."
+      ]
+    },
+    "clean_industry_member": {
+      "appeal_good": [
+        "Blades, cables, jobs. That's the future, and it's ours.",
+        "Now we're talking gigawatts."
+      ],
+      "appeal_bad": [
+        "That's a plan for newts, not for workers.",
+        "Too timid. The coast is waiting."
+      ],
+      "add_pleased": [
+        "{clause}. Hard hats and clean power, together.",
+        "Add {clause} and I'll bring the factory crowd round."
+      ],
+      "money_accepted": [
+        "{amount}. For the campaign. Clean power costs money too.",
+        "{amount}, kindly given. The industry will be pleased."
+      ]
+    },
+    "commuter_belt_member": {
+      "appeal_good": [
+        "Finally, something for people who drive to work.",
+        "That I can sell on the ring road."
+      ],
+      "appeal_bad": [
+        "My voters can't take a bus that doesn't exist.",
+        "Another charge on drivers. Lovely."
+      ],
+      "cut_pleased": [
+        "{clause} gone? The school run thanks you.",
+        "Without {clause}, I can back this."
+      ],
+      "money_accepted": [
+        "{amount}. The leaflets don't print themselves.",
+        "Very generous. {amount} buys a lot of leaflets."
+      ]
     }
   }
 }

@@ -10,7 +10,9 @@
     "donorIds": [
       "hollow_moor_power",
       "valley_gas_network",
-      "brannock_energy"
+      "brannock_energy",
+      "saltmouth_oil_terminal",
+      "hollow_moor_rail_freight"
     ]
   },
   {
@@ -23,7 +25,10 @@
     },
     "donorIds": [
       "power_workers_union",
-      "energy_workers_fund"
+      "energy_workers_fund",
+      "transport_workers_fund",
+      "health_workers_union",
+      "building_trades_fund"
     ]
   },
   {
@@ -37,7 +42,10 @@
     "donorIds": [
       "lambert_civil",
       "northgate_housing",
-      "castlegate_infrastructure"
+      "castlegate_infrastructure",
+      "greyscar_stone",
+      "saltmouth_harbour_company",
+      "meridian_rail_partners"
     ]
   },
   {
@@ -50,7 +58,11 @@
     },
     "donorIds": [
       "wild_valleys_foundation",
-      "tidewater_climate_fund"
+      "tidewater_climate_fund",
+      "wend_rivers_trust",
+      "valley_community_energy",
+      "northwind_offshore",
+      "greenledger_carbon"
     ]
   }
 ]

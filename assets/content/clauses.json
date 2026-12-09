@@ -2135,6 +2135,120 @@
     "crisisTag": null
   },
   {
+    "id": "rider_saltmouth_dredging_contract",
+    "title": "Rider: the Saltmouth dredging contract",
+    "text": "The dredging contract goes, without a tender, to a firm the harbour board's chair part-owns.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1,
+      "nature": -1
+    },
+    "tags": {
+      "business": 2,
+      "jobs": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_hospital_car_park",
+    "title": "Rider: Kingsford General car park",
+    "text": "A multi-storey at the hospital, built and run by a firm the hospital campaign's treasurer chairs, charging by the hour.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "health": 1,
+      "business": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_moor_road_resurfacing",
+    "title": "Rider: resurface the Moor Road",
+    "text": "New tarmac on the lane past three members' farms, and nowhere else.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1
+    },
+    "tags": {
+      "farming": 2,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_northwind_blade_grant",
+    "title": "Rider: a grant for Northwind's blade shed",
+    "text": "A factory grant for a turbine firm that has already been promised the seabed lease.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 2,
+      "nature": -1
+    },
+    "tags": {
+      "jobs": 1,
+      "air": 1,
+      "business": 1
+    },
+    "budgetCost": 3,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_greyscar_access_road",
+    "title": "Rider: Greyscar access road",
+    "text": "A new road to the quarry gate, built by the Assembly and used by nobody but the quarry.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1,
+      "nature": -1
+    },
+    "tags": {
+      "growth": 1,
+      "business": 1,
+      "nature": -1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_assembly_refit",
+    "title": "Rider: refit of the Assembly building",
+    "text": "A three-year refit of the Assembly chamber, with the building unions' firms on the approved list.",
+    "tiers": [
+      2
+    ],
+    "effects": {
+      "jobs": 1
+    },
+    "tags": {
+      "jobs": 2,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
     "id": "carbon_levy",
     "title": "A national carbon levy",
     "text": "A charge on every tonne of carbon from power stations, refineries and heavy industry, rising each year.",
