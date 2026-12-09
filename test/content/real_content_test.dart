@@ -240,8 +240,8 @@ void main() {
   });
 
   // M4 targets per tier (Global Constraints). Shared content (`tiers: [1,2]`)
-  // counts for each tier it is in. Task 6c adds tier 3. Tier 1 never digs,
-  // so it needs no secrets.
+  // counts for each tier it is in. Tier 1 never digs, so it needs no
+  // secrets; only tier 3 holds the televised debate.
   test('pool sizes meet the M4 targets', () {
     final p = _shipped();
     const targets = {
@@ -252,6 +252,7 @@ void main() {
         events: 36,
         donors: 18,
         secrets: 0,
+        debate: 0,
       ),
       2: (
         archetypes: 30,
@@ -260,6 +261,7 @@ void main() {
         events: 36,
         donors: 18,
         secrets: 24,
+        debate: 0,
       ),
     };
     for (final MapEntry(key: tier, value: want) in targets.entries) {
@@ -270,6 +272,7 @@ void main() {
         'events': (p.eventsFor(tier).length, want.events),
         'donors': (p.donorsFor(tier).length, want.donors),
         'secrets': (p.secretsFor(tier).length, want.secrets),
+        'debate questions': (p.debateFor(tier).length, want.debate),
       };
       for (final MapEntry(key: pool, value: (have, need)) in sizes.entries) {
         expect(have, greaterThanOrEqualTo(need), reason: 'tier $tier $pool');
@@ -609,19 +612,23 @@ void main() {
       );
     }
 
-    // One lobby donor per faction, plus the party's own fundraising.
+    // A career draws donorsPerTier of these. Each faction has lobby money
+    // both dirty and clean; the party's own fundraising (a dinner club and
+    // a lender) sits outside the factions. Most of the money is dirty, as
+    // at tier 3 it always was.
     final donors = p.donorsFor(3);
     expect(donors.every((d) => only3(d.tiers)), isTrue);
+    expect(donors.length, 18);
+    expect(donors.where((d) => d.dirty).length, 11);
     for (final f in p.factions) {
-      expect(
-        donors.where((d) => d.factionId == f.id),
-        hasLength(1),
-        reason: f.id,
-      );
+      final mine = donors.where((d) => d.factionId == f.id);
+      expect(mine.length, 4, reason: f.id);
+      expect(mine.where((d) => d.dirty), isNotEmpty, reason: f.id);
+      expect(mine.where((d) => !d.dirty), isNotEmpty, reason: f.id);
     }
-    expect(donors.where((d) => d.factionId == null), hasLength(1));
-    expect(donors.where((d) => d.dirty), isNotEmpty);
-    expect(donors.where((d) => !d.dirty), isNotEmpty);
+    final party = donors.where((d) => d.factionId == null);
+    expect(party, hasLength(2));
+    expect(party.where((d) => d.dirty), hasLength(1));
 
     final campaigns = p.campaignsFor(3);
     expect(campaigns.where((c) => c.tv).length, greaterThanOrEqualTo(2));

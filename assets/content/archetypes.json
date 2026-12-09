@@ -4248,5 +4248,887 @@
     ],
     "voiceStyle": "gracious and well connected, drops names, expects loyalty",
     "secretChance": 0.5
+  },
+  {
+    "id": "airport_seat_mp",
+    "title": "Airport Seat MP",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "growth": 3,
+      "jobs": 2,
+      "business": 1,
+      "emissions": -2
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_wexmoor_junction"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "donor",
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Clive Hatherley",
+        "voice": "m"
+      },
+      {
+        "name": "Bethany Corran",
+        "voice": "f"
+      },
+      {
+        "name": "Rajesh Kapoor",
+        "voice": "m"
+      },
+      {
+        "name": "Philippa Dunwoody",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Represents the seat around Wexmoor Airport, where one household in five works airside.",
+      "Has flown to every trade fair going, and calls each trip a jobs mission.",
+      "Campaigned for a second runway before the first one was paid for."
+    ],
+    "voiceStyle": "upbeat and relentless, talks connectivity, deaf to the flight path",
+    "secretChance": 0.6
+  },
+  {
+    "id": "nuclear_champion",
+    "title": "Nuclear Power Champion",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "emissions": 2,
+      "jobs": 2,
+      "growth": 1,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "emissions"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_atlas_price_guarantee"
+      }
+    ],
+    "fears": [
+      "whip",
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Annette Garbutt",
+        "voice": "f"
+      },
+      {
+        "name": "Malcolm Okonjo",
+        "voice": "m"
+      },
+      {
+        "name": "Sian Probert",
+        "voice": "f"
+      },
+      {
+        "name": "Douglas Fennick",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Keeps a reactor-shaped paperweight on the desk, and a reactor on the constituency's coast.",
+      "Calls every cost overrun an investment in certainty, and has defended a few.",
+      "Was a reactor physicist for fifteen years, and still thinks the public will come round."
+    ],
+    "voiceStyle": "precise and evangelical, talks baseload, shrugs off the overruns",
+    "secretChance": 0.5
+  },
+  {
+    "id": "hard_pressed_seat_mp",
+    "title": "Hard-Pressed Seat MP",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "cost_of_living": 3,
+      "health": 1,
+      "housing": 1,
+      "emissions": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "health"
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 55
+      },
+      {
+        "kind": "money",
+        "amount": 10
+      }
+    ],
+    "fears": [
+      "voters",
+      "whip"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Donna Halloran",
+        "voice": "f"
+      },
+      {
+        "name": "Terry Blewitt",
+        "voice": "m"
+      },
+      {
+        "name": "Yasmin Choudry",
+        "voice": "f"
+      },
+      {
+        "name": "Wesley Ingham",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Holds a surgery every Friday in a supermarket cafe, and hears about the bills before anything else.",
+      "Won the seat by four hundred votes on a promise to freeze every price going.",
+      "Has a speech about cold homes that silences the chamber, and gives it often."
+    ],
+    "voiceStyle": "warm and angry, talks food banks, promises more than anyone can pay",
+    "secretChance": 0.5
+  },
+  {
+    "id": "rewilding_landowner_mp",
+    "title": "Rewilding Landowner MP",
+    "role": "councillor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "nature": 3,
+      "emissions": 1,
+      "farming": -2,
+      "business": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_estate_rewilding_grants"
+      }
+    ],
+    "fears": [
+      "secret",
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Sebastian Lyttle",
+        "voice": "m"
+      },
+      {
+        "name": "Honoria Faulkes",
+        "voice": "f"
+      },
+      {
+        "name": "Crispin Delamere",
+        "voice": "m"
+      },
+      {
+        "name": "Imogen Stanway",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Inherited eight thousand acres of hill country, and is turning the tenant farms back into bog and forest.",
+      "Brings beavers to the select committee in photographs, and to the estate in crates.",
+      "Talks about the land as everyone's, and charges for the car park."
+    ],
+    "voiceStyle": "gracious and lofty, talks beavers, forgets the tenant farmers",
+    "secretChance": 0.6
+  },
+  {
+    "id": "online_news_owner",
+    "title": "Online News Owner",
+    "role": "media",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "growth": 2,
+      "health": 1,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "rider",
+        "riderClauseId": "rider_online_news_tax_break"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      },
+      {
+        "kind": "publicSupport",
+        "threshold": 55
+      }
+    ],
+    "fears": [
+      "secret",
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Zara Quarrie",
+        "voice": "f"
+      },
+      {
+        "name": "Oscar Lindahl",
+        "voice": "m"
+      },
+      {
+        "name": "Bettina Raye",
+        "voice": "f"
+      },
+      {
+        "name": "Jonah Felder",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Built the country's most-read news site from a spare room, and sells what the readers click on.",
+      "Has never printed a newspaper, and outsells every proprietor who has.",
+      "Runs a headline both ways for an hour, and keeps the one that spreads."
+    ],
+    "voiceStyle": "quick and cheerful, thinks in clicks, sells the readers' data",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_skerry_offshore",
+    "title": "Skerry Offshore",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "jobs": 2,
+      "business": 2,
+      "emissions": -2,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "emissions"
+      },
+      {
+        "kind": "money",
+        "amount": 20
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Fergus Strang",
+        "voice": "m"
+      },
+      {
+        "name": "Morag Kilbride",
+        "voice": "f"
+      },
+      {
+        "name": "Alasdair Munro",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Drills the deep fields off the northern isles, and flies energy ministers out to see the rigs."
+    ],
+    "voiceStyle": "genial and weathered, talks energy security, means the next licence",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_wexmoor_airport",
+    "title": "Wexmoor Airport Group",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "growth": 3,
+      "business": 2,
+      "emissions": -2,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 20
+      }
+    ],
+    "fears": [
+      "secret",
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Celeste Vandermeer",
+        "voice": "f"
+      },
+      {
+        "name": "Howard Pickavance",
+        "voice": "m"
+      },
+      {
+        "name": "Juno Albright",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Owns Wexmoor Airport, wants a second runway, and lends the party conferences its VIP lounges."
+    ],
+    "voiceStyle": "smooth and patient, talks passenger numbers, means the second runway",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_motorists_alliance",
+    "title": "National Motorists' Alliance",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "cost_of_living": 3,
+      "transit": -2,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Keith Rumbold",
+        "voice": "m"
+      },
+      {
+        "name": "Lesley Openshaw",
+        "voice": "f"
+      },
+      {
+        "name": "Barry Kitchener",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Twelve million members who joined for the breakdown cover, and a campaigns office that speaks for all of them."
+    ],
+    "voiceStyle": "chummy and aggrieved, speaks for every driver, asked none of them",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_steelworkers",
+    "title": "Steel and Metal Workers' Union",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "jobs": 3,
+      "business": -1,
+      "tax": 1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Brendan Hulme",
+        "voice": "m"
+      },
+      {
+        "name": "Carys Pugh",
+        "voice": "f"
+      },
+      {
+        "name": "Ifeoma Nnamdi",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Speaks for the furnace crews at Carrow and every rolling mill left in the country, and votes as a bloc."
+    ],
+    "voiceStyle": "gravelly and blunt, counts furnaces, blames everyone but the owners",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_rail_unions",
+    "title": "Rail Unions' Political Fund",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "transit": 3,
+      "jobs": 2,
+      "business": -2
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Declan Brannigan",
+        "voice": "m"
+      },
+      {
+        "name": "Pamela Ackroyd",
+        "voice": "f"
+      },
+      {
+        "name": "Lionel Ogundipe",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Drivers, signallers and guards, with a strike fund and a long memory for who voted for the cuts."
+    ],
+    "voiceStyle": "dogged and wry, talks timetables, holds grudges for decades",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_shipyard_workers",
+    "title": "Carrow Shipyard Workers",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "jobs": 3,
+      "growth": 1,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "jobs"
+      },
+      {
+        "kind": "money",
+        "amount": 15
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Eamon Foyle",
+        "voice": "m"
+      },
+      {
+        "name": "Bernadette Kavanagh",
+        "voice": "f"
+      },
+      {
+        "name": "Kwame Boateng",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Pays for members' offices through a research company nobody has visited, as long as the navy orders come to Carrow."
+    ],
+    "voiceStyle": "matey and loyal, talks orders, keeps the research company quiet",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_kingsway_homes",
+    "title": "Kingsway Homes",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "housing": 3,
+      "growth": 2,
+      "nature": -3
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "nature"
+      },
+      {
+        "kind": "money",
+        "amount": 20
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Royston Gale",
+        "voice": "m"
+      },
+      {
+        "name": "Felicity Brack",
+        "voice": "f"
+      },
+      {
+        "name": "Anton Rusk",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Builds a fifth of the country's new homes, on whichever green fields the planning rules allow this year."
+    ],
+    "voiceStyle": "breezy and persuasive, talks first-time buyers, banks the land",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_atlas_reactors",
+    "title": "Atlas Reactor Consortium",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "emissions": 2,
+      "growth": 2,
+      "tax": 1,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "emissions"
+      },
+      {
+        "kind": "money",
+        "amount": 25
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Ines Haugland",
+        "voice": "f"
+      },
+      {
+        "name": "Bartholomew Cranleigh",
+        "voice": "m"
+      },
+      {
+        "name": "Saskia Merriman",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Builds reactors for whoever guarantees the price, and has never finished one on time or on budget."
+    ],
+    "voiceStyle": "calm and technical, talks decades, never talks budgets",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_high_speed_rail",
+    "title": "High Speed Rail Alliance",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "transit": 3,
+      "growth": 2,
+      "nature": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "growth"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Leopold Amadi",
+        "voice": "m"
+      },
+      {
+        "name": "Harriet Swinburne",
+        "voice": "f"
+      },
+      {
+        "name": "Tamsin Ruskin",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "The contractors behind the new high-speed line, who would like the next one, and the one after that."
+    ],
+    "voiceStyle": "earnest and well drilled, talks journey times, skips the cost",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_brightfield_solar",
+    "title": "Brightfield Solar",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "emissions": 3,
+      "business": 1,
+      "farming": -2
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "emissions"
+      },
+      {
+        "kind": "money",
+        "amount": 20
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Nadia Kerrigan",
+        "voice": "f"
+      },
+      {
+        "name": "Rufus Ellwood",
+        "voice": "m"
+      },
+      {
+        "name": "Delphine Marlowe",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "Leases the best farmland in the south for solar fields, and lends its jet to the ministers who open them."
+    ],
+    "voiceStyle": "sunny and slick, talks megawatts, never mentions the farm rents",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_aurora_motors",
+    "title": "Aurora Electric Motors",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "emissions": 2,
+      "business": 2,
+      "tax": -1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      },
+      {
+        "kind": "money",
+        "amount": 25
+      }
+    ],
+    "fears": [
+      "secret",
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Magnus Thorvaldsen",
+        "voice": "m"
+      },
+      {
+        "name": "Elodie Brecken",
+        "voice": "f"
+      },
+      {
+        "name": "Caspar Wilde",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "An electric carmaker whose founder wants a tax break for every buyer, and a seat beside the leader at dinner."
+    ],
+    "voiceStyle": "brash and visionary, talks the future, sulks at questions",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_wildlife_commons",
+    "title": "The Wildlife Commons",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "nature": 3,
+      "farming": -1,
+      "growth": -1
+    },
+    "prices": [
+      {
+        "kind": "addClauseTag",
+        "tag": "nature"
+      }
+    ],
+    "fears": [
+      "voters"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Rowena Pettifer",
+        "voice": "f"
+      },
+      {
+        "name": "Benedict Hollis",
+        "voice": "m"
+      },
+      {
+        "name": "Thandiwe Moyo",
+        "voice": "f"
+      }
+    ],
+    "bioPool": [
+      "A million members who pay for nature reserves, and a policy team that wants the farms to pay for the rest."
+    ],
+    "voiceStyle": "gentle and unbending, talks species, forgets the farmers' bills",
+    "secretChance": 0.5
+  },
+  {
+    "id": "donor_party_lender",
+    "title": "Party Lender",
+    "role": "donor",
+    "tiers": [
+      3
+    ],
+    "agenda": {
+      "tax": -3,
+      "business": 2,
+      "growth": 1
+    },
+    "prices": [
+      {
+        "kind": "cutClauseTag",
+        "tag": "tax"
+      },
+      {
+        "kind": "money",
+        "amount": 25
+      }
+    ],
+    "fears": [
+      "secret"
+    ],
+    "incorruptible": false,
+    "patience": 3,
+    "namePool": [
+      {
+        "name": "Lord Aldous Ferrand",
+        "voice": "m"
+      },
+      {
+        "name": "Lady Corinna Blythe",
+        "voice": "f"
+      },
+      {
+        "name": "Sir Neville Gosse",
+        "voice": "m"
+      }
+    ],
+    "bioPool": [
+      "Lends the party millions at no interest through a company in a sunnier country, and has never asked for it back."
+    ],
+    "voiceStyle": "softly spoken and patient, talks loyalty, keeps a ledger",
+    "secretChance": 0.5
   }
 ]

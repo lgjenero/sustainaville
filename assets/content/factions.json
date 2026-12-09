@@ -12,7 +12,10 @@
       "valley_gas_network",
       "brannock_energy",
       "saltmouth_oil_terminal",
-      "hollow_moor_rail_freight"
+      "hollow_moor_rail_freight",
+      "skerry_offshore",
+      "wexmoor_airport_group",
+      "motorists_alliance"
     ]
   },
   {
@@ -28,7 +31,10 @@
       "energy_workers_fund",
       "transport_workers_fund",
       "health_workers_union",
-      "building_trades_fund"
+      "building_trades_fund",
+      "steelworkers_union",
+      "rail_unions_fund",
+      "carrow_shipyard_workers"
     ]
   },
   {
@@ -45,7 +51,10 @@
       "castlegate_infrastructure",
       "greyscar_stone",
       "saltmouth_harbour_company",
-      "meridian_rail_partners"
+      "meridian_rail_partners",
+      "kingsway_homes",
+      "atlas_reactor_consortium",
+      "high_speed_rail_alliance"
     ]
   },
   {
@@ -62,7 +71,10 @@
       "wend_rivers_trust",
       "valley_community_energy",
       "northwind_offshore",
-      "greenledger_carbon"
+      "greenledger_carbon",
+      "brightfield_solar",
+      "aurora_electric_motors",
+      "wildlife_commons"
     ]
   }
 ]

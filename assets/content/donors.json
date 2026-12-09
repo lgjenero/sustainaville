@@ -411,8 +411,162 @@
     "tiers": [
       3
     ],
-    "amount": 8,
+    "amount": 10,
     "strings": false,
     "dirty": false
+  },
+  {
+    "id": "skerry_offshore",
+    "archetypeId": "donor_skerry_offshore",
+    "tiers": [
+      3
+    ],
+    "amount": 22,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "jobs",
+    "factionId": "fossil_lobby"
+  },
+  {
+    "id": "wexmoor_airport_group",
+    "archetypeId": "donor_wexmoor_airport",
+    "tiers": [
+      3
+    ],
+    "amount": 20,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "growth",
+    "factionId": "fossil_lobby"
+  },
+  {
+    "id": "motorists_alliance",
+    "archetypeId": "donor_motorists_alliance",
+    "tiers": [
+      3
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "cost_of_living",
+    "factionId": "fossil_lobby"
+  },
+  {
+    "id": "steelworkers_union",
+    "archetypeId": "donor_steelworkers",
+    "tiers": [
+      3
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "jobs",
+    "factionId": "unions"
+  },
+  {
+    "id": "rail_unions_fund",
+    "archetypeId": "donor_rail_unions",
+    "tiers": [
+      3
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "transit",
+    "factionId": "unions"
+  },
+  {
+    "id": "carrow_shipyard_workers",
+    "archetypeId": "donor_shipyard_workers",
+    "tiers": [
+      3
+    ],
+    "amount": 18,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "jobs",
+    "factionId": "unions"
+  },
+  {
+    "id": "kingsway_homes",
+    "archetypeId": "donor_kingsway_homes",
+    "tiers": [
+      3
+    ],
+    "amount": 20,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "housing",
+    "factionId": "developers"
+  },
+  {
+    "id": "atlas_reactor_consortium",
+    "archetypeId": "donor_atlas_reactors",
+    "tiers": [
+      3
+    ],
+    "amount": 22,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "growth",
+    "factionId": "developers"
+  },
+  {
+    "id": "high_speed_rail_alliance",
+    "archetypeId": "donor_high_speed_rail",
+    "tiers": [
+      3
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "transit",
+    "factionId": "developers"
+  },
+  {
+    "id": "brightfield_solar",
+    "archetypeId": "donor_brightfield_solar",
+    "tiers": [
+      3
+    ],
+    "amount": 20,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "emissions",
+    "factionId": "green_ngos"
+  },
+  {
+    "id": "aurora_electric_motors",
+    "archetypeId": "donor_aurora_motors",
+    "tiers": [
+      3
+    ],
+    "amount": 22,
+    "strings": true,
+    "dirty": true,
+    "demandTag": "business",
+    "factionId": "green_ngos"
+  },
+  {
+    "id": "wildlife_commons",
+    "archetypeId": "donor_wildlife_commons",
+    "tiers": [
+      3
+    ],
+    "amount": 10,
+    "strings": true,
+    "dirty": false,
+    "demandTag": "nature",
+    "factionId": "green_ngos"
+  },
+  {
+    "id": "party_loan_book",
+    "archetypeId": "donor_party_lender",
+    "tiers": [
+      3
+    ],
+    "amount": 25,
+    "strings": false,
+    "dirty": true
   }
 ]

@@ -4186,5 +4186,83 @@
     "budgetCost": 2,
     "isRider": true,
     "crisisTag": null
+  },
+  {
+    "id": "rider_wexmoor_junction",
+    "title": "Rider: a motorway junction for Wexmoor Airport",
+    "text": "A new junction and link road straight to the terminal, built by the airport's favourite contractor through the water meadows.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 1,
+      "nature": -1
+    },
+    "tags": {
+      "growth": 2,
+      "business": 1,
+      "nature": -1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_atlas_price_guarantee",
+    "title": "Rider: a guaranteed price for the Atlas reactor",
+    "text": "Forty years of guaranteed power prices for one reactor builder, set before a single rival bid is opened, and paid on every bill.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "emissions": -1,
+      "costOfLiving": 1
+    },
+    "tags": {
+      "emissions": 1,
+      "business": 2,
+      "cost_of_living": -1
+    },
+    "budgetCost": 3,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_estate_rewilding_grants",
+    "title": "Rider: rewilding grants for the great estates",
+    "text": "Millions in rewilding grants, written so the largest estates qualify first. The tenant farmers on them lose their leases.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "nature": 1,
+      "jobs": -1
+    },
+    "tags": {
+      "nature": 2,
+      "farming": -1,
+      "tax": 1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
+  },
+  {
+    "id": "rider_online_news_tax_break",
+    "title": "Rider: a tax break for online news sites",
+    "text": "Five years off the digital services tax for news websites, worth most to the biggest one.",
+    "tiers": [
+      3
+    ],
+    "effects": {
+      "jobs": 1
+    },
+    "tags": {
+      "business": 2,
+      "tax": -1
+    },
+    "budgetCost": 2,
+    "isRider": true,
+    "crisisTag": null
   }
 ]

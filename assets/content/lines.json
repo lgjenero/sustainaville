@@ -783,6 +783,96 @@
         "{amount}. The leaflets don't print themselves.",
         "Very generous. {amount} buys a lot of leaflets."
       ]
+    },
+    "airport_seat_mp": {
+      "appeal_good": [
+        "That's a plan that gets the country moving. Literally.",
+        "Growth, jobs, planes in the sky. I can sell that."
+      ],
+      "appeal_bad": [
+        "Tell that to the baggage handlers in my seat.",
+        "You'd ground the whole economy to save a hedge."
+      ],
+      "add_pleased": [
+        "{clause}. Now that's a jobs story.",
+        "Put {clause} in and I'll bring the airport towns with me."
+      ],
+      "rider_accepted": [
+        "{clause}. The terminal will be thrilled, and so am I.",
+        "A new junction. Ten minutes off every journey, and a ribbon to cut."
+      ]
+    },
+    "nuclear_champion": {
+      "appeal_good": [
+        "Firm power, no carbon. That's the grown-up answer.",
+        "At last, someone who understands baseload."
+      ],
+      "add_pleased": [
+        "{clause}. Good. The carbon has to come out somewhere.",
+        "With {clause} in, I can look the physicists in the eye."
+      ],
+      "probe_price": [
+        "Give the reactor builders some certainty, and you have my vote.",
+        "Reactors take forty years to pay back. Help them with the first ten."
+      ],
+      "rider_accepted": [
+        "{clause}. Certainty, at last. The overruns will take care of themselves.",
+        "A guaranteed price. The builders can finally pour concrete."
+      ]
+    },
+    "hard_pressed_seat_mp": {
+      "appeal_good": [
+        "That would help people in my seat by Friday. Good.",
+        "Now you're talking about real bills, for real people."
+      ],
+      "appeal_bad": [
+        "And who pays for that? My constituents, as usual.",
+        "Lovely idea. Try it on a pension and a prepayment meter."
+      ],
+      "support_given": [
+        "Fine. I'll tell the food bank volunteers you're on their side.",
+        "You've got my backing. Don't make me regret it in my surgery."
+      ],
+      "money_accepted": [
+        "{amount}. For the campaign. It's an expensive seat to keep.",
+        "Very kind. I'll call it a hardship fund. Mine."
+      ]
+    },
+    "rewilding_landowner_mp": {
+      "appeal_good": [
+        "Wonderful. The curlews would thank you, if they could.",
+        "That's the countryside I want my grandchildren to see."
+      ],
+      "appeal_bad": [
+        "More sheep on bare hills? How terribly modern.",
+        "That's a plan for farmers, not for the land."
+      ],
+      "add_pleased": [
+        "{clause}. The beavers and I are delighted.",
+        "Put in {clause} and I'll bring the conservation lobby with me."
+      ],
+      "rider_accepted": [
+        "{clause}. The estate will make very good use of it.",
+        "Most generous. The tenants will find other work, I'm sure."
+      ]
+    },
+    "online_news_owner": {
+      "appeal_good": [
+        "People will click on that. I'll put it on the front page.",
+        "That's a story with legs. My readers will love it."
+      ],
+      "probe_price": [
+        "Traffic costs money. Help me with my costs and I'll help you with yours.",
+        "Everyone wants to trend. Not everyone pays for it."
+      ],
+      "rider_accepted": [
+        "{clause}. My shareholders will remember who helped them.",
+        "Very kind. You'll trend for the right reasons this week."
+      ],
+      "money_accepted": [
+        "{amount}? Call it sponsored content.",
+        "Generous. My editors never take orders, of course. They take briefs."
+      ]
     }
   }
 }
