@@ -133,25 +133,72 @@ void main() {
   testWidgets('a scripted career plays all three tiers on device', (
     tester,
   ) async {
-    // Shipped content, a seed whose scripted career completes all three
-    // tiers (so the run is deterministic), saved into memory so the player's
-    // real save is untouched. Chips only: the model stays off.
+    // Shipped content, a fresh profile and saves kept in memory so the
+    // player's real save is untouched. Chips only: the model stays off.
     final pack = await loadShippedPack();
-    final seed = completingSeed(pack);
-    final ended = playScripted(pack, generateCareer(content: pack, seed: seed));
-    final store = MemorySaveStore();
-    await SaveRepository(store)
-        .saveCareer(generateCareer(content: pack, seed: seed));
+    final seed = completingSeed(pack, backgroundId: scriptedBackground);
+    final ended = playScripted(
+      pack,
+      generateCareer(
+        content: pack,
+        seed: seed,
+        backgroundId: scriptedBackground,
+      ),
+    );
     await app.runGame(
       overrides: [
         aiBootstrapProvider.overrideWith((ref) async {}),
         saveRepositoryProvider.overrideWith(
-          (ref) async => SaveRepository(store),
+          (ref) async => SaveRepository(MemorySaveStore()),
         ),
       ],
     );
-    await waitFor(tester, find.text('Continue'));
-    await tap(tester, find.text('Continue'));
+    await waitFor(tester, find.text('New career'));
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(MaterialApp).first),
+    );
+    final titles = [for (final b in pack.backgrounds) b.title];
+
+    // A fresh profile starts only the activist.
+    await tap(tester, find.text('New career'));
+    await waitFor(tester, find.text('Start as Activist'));
+    for (final t in titles) {
+      expect(
+        find.text('Start as $t'),
+        t == 'Activist' ? findsOneWidget : findsNothing,
+      );
+    }
+    expect(find.textContaining('Locked: '), findsNWidgets(titles.length - 1));
+    await tester.pageBack();
+    await pumpFor(tester, const Duration(milliseconds: 800));
+
+    // A profile that reached the top tier and the Fixer starts all four.
+    await c
+        .read(profileProvider.notifier)
+        .save(
+          (await c.read(
+            profileProvider.future,
+          )).copyWith(bestTier: 3, titlesReached: {EndingTitle.fixer.name: 1}),
+        );
+    await tap(tester, find.text('New career'));
+    await waitFor(tester, find.text('Start as Journalist'));
+    for (final t in titles) {
+      expect(find.text('Start as $t'), findsOneWidget);
+    }
+    expect(find.textContaining('Locked: '), findsNothing);
+    await shot(tester, 'picker');
+    await tap(tester, find.text('Start as Journalist'));
+    await waitFor(tester, find.text('Start week'));
+    expect(
+      c.read(careerProvider).requireValue!.backgroundId,
+      scriptedBackground,
+    );
+    // The picker seeds from the clock; pin the scripted seed so the run is
+    // deterministic. Nothing has been played yet.
+    await c
+        .read(careerProvider.notifier)
+        .newCareer(seed: seed, backgroundId: scriptedBackground);
+    await pumpFor(tester, const Duration(milliseconds: 800));
     await waitFor(tester, find.text('Start week'));
 
     final answer = debateMoveLabel(scriptedDebateAnswer);
@@ -216,10 +263,59 @@ void main() {
       find.text('World fixed: ${ended.finalScore!.round()}%'),
       findsOneWidget,
     );
+    final title = careerEndingTitle(ended, pack)!;
     debugPrint(
-      'DEVICE_RESULT seed=$seed promoted=$promoted debated=$debated '
-      'ending=${ended.ending} score=${ended.finalScore!.round()}',
+      'DEVICE_RESULT seed=$seed background=$scriptedBackground '
+      'promoted=$promoted debated=$debated ending=${ended.ending} '
+      'title=${title.name} score=${ended.finalScore!.round()}',
     );
+
+    // The gallery counts the ending just reached on top of the injected
+    // Fixer.
+    await tap(tester, find.text('Back to the menu'));
+    await waitFor(tester, find.text('Endings'));
+    await tap(tester, find.text('Endings'));
+    await waitFor(tester, find.textContaining('endings reached'));
+    final reachedTitles = {EndingTitle.fixer, title};
+    expect(
+      find.text(
+        '${reachedTitles.length} of ${EndingTitle.values.length} '
+        'endings reached',
+      ),
+      findsOneWidget,
+    );
+    for (final t in reachedTitles) {
+      expect(find.text(endingTitleText(t)), findsOneWidget);
+    }
+    expect(
+      find.text(
+        title == EndingTitle.fixer ? 'Reached 2 times' : 'Reached once',
+      ),
+      findsNWidgets(reachedTitles.length == 1 ? 1 : 2),
+    );
+    await shot(tester, 'gallery');
+    await tester.pageBack();
+    await pumpFor(tester, const Duration(milliseconds: 800));
+
+    // The Codex opens what this career unlocked; the rest show hints.
+    await tap(tester, find.text('Codex'));
+    await waitFor(tester, find.textContaining(' unlocked'));
+    final opened = {
+      for (final id in ended.codexUnlocked)
+        if (pack.codex.any((e) => e.id == id)) id,
+    };
+    expect(
+      find.text('${opened.length} of ${pack.codex.length} unlocked'),
+      findsOneWidget,
+    );
+    for (final id in opened) {
+      expect(find.text(pack.codexEntry(id).title), findsOneWidget);
+    }
+    expect(find.text('???'), findsNWidgets(pack.codex.length - opened.length));
+    await shot(tester, 'codex');
+    await tester.pageBack();
+    await pumpFor(tester, const Duration(milliseconds: 800));
+
     // Background music keeps a frame ticker alive; stop it before teardown.
     await FlameAudio.bgm.stop();
     FlameAudio.bgm.dispose();
@@ -252,11 +348,20 @@ CareerState playScripted(ContentPack pack, CareerState s) {
   return s;
 }
 
-/// The first seed whose scripted career completes all three tiers.
-int completingSeed(ContentPack pack) {
+/// The background the scripted career starts as: one that has to be
+/// unlocked.
+const scriptedBackground = 'journalist';
+
+/// The first seed whose scripted career as [backgroundId] completes all
+/// three tiers.
+int completingSeed(ContentPack pack, {required String backgroundId}) {
   for (var seed = 1; seed <= 200; seed++) {
-    if (playScripted(pack, generateCareer(content: pack, seed: seed)).ending ==
-        Ending.completed) {
+    final s = generateCareer(
+      content: pack,
+      seed: seed,
+      backgroundId: backgroundId,
+    );
+    if (playScripted(pack, s).ending == Ending.completed) {
       return seed;
     }
   }
