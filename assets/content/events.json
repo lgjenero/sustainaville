@@ -1395,5 +1395,393 @@
     "opinionDelta": -3,
     "crisisTag": "markets",
     "spawnsBillTemplateId": "emergency_budget_act"
+  },
+  {
+    "id": "gigafactory_won",
+    "title": "A battery maker picks the Carrow coast",
+    "text": "A carmaker's battery arm will build its plant on the old shipyard land. The town hasn't hired this many in forty years.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {
+      "jobs": 60
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": 2
+    },
+    "opinionDelta": 2,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "gigafactory_lost",
+    "title": "The battery plant goes abroad",
+    "text": "The carmaker picks a site across the water, blaming energy prices here. The Carrow coast hears the news on the radio.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 57
+    },
+    "statEffects": {
+      "jobs": -1
+    },
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "food_prices_record",
+    "title": "Food prices hit a record",
+    "text": "Bread, milk and eggs are up a fifth in a year. The food banks say they are seeing nurses now.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.9,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 57
+    },
+    "statEffects": {
+      "costOfLiving": 1
+    },
+    "opinionDelta": -2,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "sewage_memo",
+    "title": "A leaked memo on sewage",
+    "text": "Ministers were told years ago how often the sewers spill into the rivers, and kept it quiet.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "airWater": 40
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "boiler_headlines",
+    "title": "'Hands off our boilers', says the front page",
+    "text": "The biggest-selling paper runs a week of stories about families told to rip out their gas boilers. Most of them were never told any such thing.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.9,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 55
+    },
+    "statEffects": {},
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "bird_flu",
+    "title": "Bird flu on the poultry farms",
+    "text": "Millions of hens are culled. Egg shelves are empty, and the farms want compensation.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "nature": 40
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": -1
+    },
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "tarrant_salmon",
+    "title": "Salmon spawn in the Tarrant again",
+    "text": "For the first time in a century, salmon are seen leaping the weirs of the Tarrant. The anglers are delighted.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "airWater": 42
+    },
+    "statEffects": {},
+    "opinionDelta": 2,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "ratings_downgrade",
+    "title": "The country's credit rating is cut",
+    "text": "A ratings agency trims the country's grade, and borrowing gets a little dearer for everyone.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 58
+    },
+    "statEffects": {},
+    "opinionDelta": -2,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "yard_strike",
+    "title": "A strike at the turbine yards",
+    "text": "The Carrow yard crews walk out over pay. Half-built turbine towers sit on the quay.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "jobs": 58
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "still_week",
+    "title": "A week without wind",
+    "text": "A cold, still high sits over the country for eight days. The turbines stop, and the gas plants run flat out.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 55
+    },
+    "statEffects": {},
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "installer_collapse",
+    "title": "A heat pump installer goes bust",
+    "text": "The country's biggest installer collapses with twenty thousand deposits paid and the work undone.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 56
+    },
+    "statEffects": {},
+    "opinionDelta": -2,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "electric_line_order",
+    "title": "The Halberton car plant wins an electric model",
+    "text": "The plant will build the new electric hatchback. The old engine line goes, and a third of its staff with it.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "jobs": 60
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": 1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "engine_plant_closure",
+    "title": "The Halberton engine plant to close",
+    "text": "The owners say demand for petrol engines is falling. Two thousand jobs go over three years.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {
+      "jobs": 58
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "jobs": -1
+    },
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "nurses_strike",
+    "title": "Nurses strike for the first time in a decade",
+    "text": "Wards run on emergency cover for three days. The nurses say their pay has not kept up with rent.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 56
+    },
+    "statEffects": {},
+    "opinionDelta": -2,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "expenses_leak",
+    "title": "Every member's expenses, online",
+    "text": "Five years of members' expense claims land on a website overnight. The country reads them over breakfast.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 54
+    },
+    "statEffects": {},
+    "opinionDelta": -2,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "fishing_blockade",
+    "title": "Fishing boats blockade the ports",
+    "text": "A hundred trawlers block three harbours in protest at their quotas. The fish markets are empty.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "jobs": 60
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "cliff_collapse",
+    "title": "A coastal village loses its last street",
+    "text": "The cliff at Saltney gives way in a storm. Twelve homes go into the sea, and the rest are condemned.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "emissions": 76
+    },
+    "statEffects": {
+      "nature": -1
+    },
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "capital_smog",
+    "title": "Smog warning in the capital",
+    "text": "Schools keep the children in at break, and the hospitals fill with wheezing pensioners.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "airWater": 38
+    },
+    "weightIfAbove": {},
+    "statEffects": {
+      "airWater": -1
+    },
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "mortgage_rates_jump",
+    "title": "Mortgage rates jump again",
+    "text": "The fifth rise in a year. A million households come off cheap deals this spring.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.8,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 56
+    },
+    "statEffects": {},
+    "opinionDelta": -2,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "solar_on_farmland",
+    "title": "Solar panels approved on prime farmland",
+    "text": "Two thousand acres of wheat land at Elmsford will go under panels. The tenant farmers get a year's notice.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.6,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 55
+    },
+    "statEffects": {},
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "press_owner_dinner",
+    "title": "A newspaper owner's party at the embassy",
+    "text": "Half the cabinet and most of the opposition front bench are photographed at a proprietor's party. Nobody can say who paid.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {},
+    "weightIfAbove": {
+      "costOfLiving": 55
+    },
+    "statEffects": {},
+    "opinionDelta": -1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
+  },
+  {
+    "id": "tv_debate_ratings",
+    "title": "The debates are on prime time",
+    "text": "The broadcasters agree to three leaders' debates. The country starts to pay attention.",
+    "tiers": [
+      3
+    ],
+    "baseWeight": 0.7,
+    "weightIfBelow": {
+      "jobs": 62
+    },
+    "weightIfAbove": {},
+    "statEffects": {},
+    "opinionDelta": 1,
+    "crisisTag": null,
+    "spawnsBillTemplateId": null
   }
 ]

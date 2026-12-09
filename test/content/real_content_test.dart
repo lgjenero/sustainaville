@@ -263,6 +263,15 @@ void main() {
         secrets: 24,
         debate: 0,
       ),
+      3: (
+        archetypes: 30,
+        clauses: 90,
+        bills: 24,
+        events: 36,
+        donors: 18,
+        secrets: 24,
+        debate: 30,
+      ),
     };
     for (final MapEntry(key: tier, value: want) in targets.entries) {
       final sizes = {
@@ -641,6 +650,8 @@ void main() {
       questions.map((q) => q.topicTag),
       containsAll(['nature', 'air', 'emissions', 'jobs', 'cost_of_living']),
     );
+    // Every agenda tag is asked about somewhere.
+    expect(questions.map((q) => q.topicTag).toSet(), agendaTags);
 
     for (final trigger in ['defiedWhip', 'papersDrift', 'debateHeld']) {
       expect(p.codex.where((e) => e.trigger == trigger), isNotEmpty);

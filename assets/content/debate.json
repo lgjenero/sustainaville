@@ -78,5 +78,165 @@
     "tiers": [
       3
     ]
+  },
+  {
+    "id": "debate_faster_than_neighbours",
+    "text": "Should the country cut its emissions faster than its neighbours, if it costs jobs here?",
+    "topicTag": "emissions",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_nuclear",
+    "text": "Is nuclear power part of your plan, yes or no?",
+    "topicTag": "emissions",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_price_cap",
+    "text": "Would you cap energy prices, even if the taxpayer covers the difference?",
+    "topicTag": "cost_of_living",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_promises",
+    "text": "Every party promised lower bills last time. Why should anyone believe you now?",
+    "topicTag": "cost_of_living",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_steelworks",
+    "text": "Would you keep a loss-making steelworks open with public money?",
+    "topicTag": "jobs",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_car_plant",
+    "text": "The car plant says it will close without a subsidy. Do you pay?",
+    "topicTag": "jobs",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_farmland_nature",
+    "text": "Should farmland be handed back to nature while food prices are rising?",
+    "topicTag": "nature",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_wind_parks",
+    "text": "Would you allow a wind farm inside a national park?",
+    "topicTag": "nature",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_diesel_charge",
+    "text": "Would you charge older diesel cars to drive into city centres?",
+    "topicTag": "air",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_food_imports",
+    "text": "Should the country grow more of its own food, or buy it cheaper abroad?",
+    "topicTag": "farming",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_runway",
+    "text": "Would you build a second runway at Wexmoor?",
+    "topicTag": "transit",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_green_belt",
+    "text": "Should new homes be built on the green belt?",
+    "topicTag": "housing",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_income_tax",
+    "text": "Will you promise not to raise income tax in the next parliament?",
+    "topicTag": "tax",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_carbon_levy_fair",
+    "text": "Is the carbon levy a fair tax, or a tax on the poor?",
+    "topicTag": "tax",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_press_owners",
+    "text": "Should foreign owners be allowed to buy the country's newspapers?",
+    "topicTag": "business",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_energy_money",
+    "text": "Would you take money from energy companies for your campaign?",
+    "topicTag": "business",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_growth",
+    "text": "The economy has barely grown in five years. What would you do first?",
+    "topicTag": "growth",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_borrowing",
+    "text": "Should the country borrow more to build, or pay down its debts?",
+    "topicTag": "growth",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_waiting_lists",
+    "text": "Hospital waiting lists are at a record. Where would the money come from?",
+    "topicTag": "health",
+    "tiers": [
+      3
+    ]
+  },
+  {
+    "id": "debate_junk_food_ads",
+    "text": "Would you ban junk food adverts on television, and the money they bring the broadcasters?",
+    "topicTag": "health",
+    "tiers": [
+      3
+    ]
   }
 ]
