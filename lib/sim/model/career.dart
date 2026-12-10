@@ -117,6 +117,10 @@ abstract class Bill with _$Bill {
     /// The party whip on the bill (yes | no | free), from the template at
     /// tier 3; null below tier 3.
     String? whip,
+
+    /// The place the player chose for the bill's sited clause, if any. Stale
+    /// when that clause has been cut: nothing reads it then.
+    String? sitePlaceId,
   }) = _Bill;
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);

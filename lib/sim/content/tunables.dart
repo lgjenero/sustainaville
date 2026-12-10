@@ -132,6 +132,16 @@ abstract class Tunables with _$Tunables {
     // Draft.
     @Default(1) int draftActionCost,
 
+    // Places: the lean a sited clause gives its place's councillor by clout
+    // (per size point), the mood a size point moves, the turnout by clout, and
+    // the election points a place's mood is worth. A burden at a clout 3
+    // place costs this much public opinion.
+    @Default([5, 8, 10]) List<int> siteLeanByClout,
+    @Default(15) int siteMoodPerSize,
+    @Default([0.4, 0.7, 1.0]) List<double> siteTurnout,
+    @Default(0.3) double siteElectionFactor,
+    @Default(3) int siteCourierOpinion,
+
     // Factions and whip.
     @Default(0.3) double allyShare,
     @Default(5) int factionFundTrust,

@@ -1,6 +1,7 @@
 import '../content/content.dart';
 import '../content/tunables.dart';
 import '../model/career.dart';
+import 'places.dart';
 
 enum LeanStep { strongNo, leanNo, undecided, leanYes, strongYes }
 
@@ -82,6 +83,7 @@ int computeLean(CareerState s, ContentPack c, String characterId) {
   lean += ch.trust ~/ t.trustToLeanDivisor;
   if (priceMet(bill!, ch)) lean += t.priceMetBonus;
   lean += bill.leanShift[characterId] ?? 0;
+  lean += siteLean(s, c, bill, ch);
   if (ch.fear == 'voters') {
     lean += ((bill.publicSupport - 50) * t.voterFearFactor).round();
   }
@@ -115,10 +117,10 @@ LeanStep? visibleStep(CareerState s, ContentPack c, String id) {
 
 /// Public-profile guess: only the agenda x clause term.
 LeanStep estimatedStep(CareerState s, ContentPack c, String id) {
-  final lean = agendaTerm(
-    _character(s, id).agenda,
-    _billClauses(s, c),
-    c.tunables,
-  ).clamp(-100, 100);
+  final ch = _character(s, id);
+  final lean =
+      (agendaTerm(ch.agenda, _billClauses(s, c), c.tunables) +
+              siteLean(s, c, s.currentBill!, ch))
+          .clamp(-100, 100);
   return stepOf(lean, c.tunables);
 }

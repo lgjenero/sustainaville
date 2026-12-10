@@ -125,5 +125,10 @@
   "debateEvadeScandal": -8,
   "debateAppealGood": 15,
   "debateAppealWeak": -3,
-  "disgraceSeverityPerTier": 2
+  "disgraceSeverityPerTier": 2,
+  "siteLeanByClout": [5, 8, 10],
+  "siteMoodPerSize": 15,
+  "siteTurnout": [0.4, 0.7, 1.0],
+  "siteElectionFactor": 0.3,
+  "siteCourierOpinion": 3
 }

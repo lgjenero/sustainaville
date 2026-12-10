@@ -77,6 +77,12 @@ Map<String, dynamic> _$DraftToJson(Draft instance) => <String, dynamic>{
   'type': instance.$type,
 };
 
+ChooseSite _$ChooseSiteFromJson(Map<String, dynamic> json) =>
+    ChooseSite(json['placeId'] as String, $type: json['type'] as String?);
+
+Map<String, dynamic> _$ChooseSiteToJson(ChooseSite instance) =>
+    <String, dynamic>{'placeId': instance.placeId, 'type': instance.$type};
+
 ToVote _$ToVoteFromJson(Map<String, dynamic> json) =>
     ToVote($type: json['type'] as String?);
 

@@ -65,6 +65,20 @@ List<String> validateContent(ContentPack p) {
     if (!b.clausePool.any((id) => clauseById[id]?.isRider == false)) {
       problems.add('Bill "${b.id}" has no non-rider clause in its pool');
     }
+    // A bill holds at most one sited clause, so the rest of the pool must
+    // be able to fill it.
+    final unsited = b.clausePool
+        .where(
+          (id) =>
+              clauseById[id]?.isRider == false && clauseById[id]?.site == null,
+        )
+        .length;
+    if (unsited < b.minClauses) {
+      problems.add(
+        'Bill "${b.id}" has $unsited unsited non-rider clauses in its pool '
+        'but needs ${b.minClauses}',
+      );
+    }
   }
 
   for (final e in p.events) {
@@ -321,6 +335,8 @@ List<String> validateContent(ContentPack p) {
   for (final e in {
     'journalistTierBase': t.journalistTierBase.length,
     'electionMoneyCaps': t.electionMoneyCaps.length,
+    'siteLeanByClout': t.siteLeanByClout.length,
+    'siteTurnout': t.siteTurnout.length,
   }.entries) {
     if (e.value != 3) {
       problems.add(

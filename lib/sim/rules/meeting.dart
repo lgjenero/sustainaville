@@ -8,6 +8,7 @@ import 'dig.dart';
 import 'lean.dart';
 import 'lines.dart';
 import 'money.dart';
+import 'places.dart';
 import 'seats.dart';
 import 'vote.dart';
 
@@ -45,7 +46,10 @@ List<String> _addPool(CareerState s, ContentPack c) {
   }
   return [
     for (final id in template.first.clausePool)
-      if (!bill.clauseIds.contains(id) && !c.clause(id).isRider) id,
+      if (!bill.clauseIds.contains(id) &&
+          !c.clause(id).isRider &&
+          allowsOneSite(s, c, [...bill.clauseIds, id]))
+        id,
   ];
 }
 

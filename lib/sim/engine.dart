@@ -16,6 +16,7 @@ import 'rules/ending.dart';
 import 'rules/events.dart';
 import 'rules/journalist.dart';
 import 'rules/meeting.dart';
+import 'rules/places.dart';
 import 'rules/promotion.dart';
 import 'rules/score.dart';
 import 'rules/vote.dart';
@@ -84,6 +85,9 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
               if (canLeak(s, ch)) PlayerAction.leak(ch.id),
             ],
         ],
+        if (canChooseSite(s, c))
+          for (final id in s.places.keys)
+            if (id != siteOf(s, c, s.currentBill!)) PlayerAction.chooseSite(id),
         const PlayerAction.toVote(),
       ];
     case WeekPhase.meeting:
@@ -136,6 +140,9 @@ CareerState reduce(CareerState s, ContentPack c, PlayerAction a) {
     ),
     Leak(:final characterId) => leak(_spendAction(s), c, characterId),
     Draft(:final clauseIds) => draft(s, c, clauseIds),
+    ChooseSite(:final placeId) => s.copyWith(
+      currentBill: s.currentBill!.copyWith(sitePlaceId: placeId),
+    ),
     Promote() => promoteCareer(s, c),
     DebateAnswer(:final move) => answerDebate(s, c, move),
   };
@@ -156,7 +163,12 @@ CareerState _startWeek(CareerState s, ContentPack c) {
   final n =
       template.minClauses +
       rng.nextInt(template.maxClauses - template.minClauses + 1);
-  final clauseIds = rng.sample(pool, n < pool.length ? n : pool.length);
+  final clauseIds = _oneSite(
+    s,
+    c,
+    pool,
+    rng.sample(pool, n < pool.length ? n : pool.length),
+  );
   out = out.copyWith(
     rngState: rng.state,
     currentBill: Bill(
@@ -175,6 +187,31 @@ CareerState _startWeek(CareerState s, ContentPack c) {
     playerVote: null,
   );
   return out;
+}
+
+/// [drawn] with at most one sited clause when the career has places: the
+/// first stays and the rest give way to undrawn unsited pool clauses, in pool
+/// order. The very first bill of a career has none. Draws nothing.
+List<String> _oneSite(
+  CareerState s,
+  ContentPack c,
+  List<String> pool,
+  List<String> drawn,
+) {
+  if (s.places.isEmpty) return drawn;
+  final none = s.tier == 1 && s.week == 1;
+  var keep = none ? 0 : 1;
+  final spare = [
+    for (final id in pool)
+      if (!drawn.contains(id) && c.clause(id).site == null) id,
+  ];
+  return [
+    for (final id in drawn)
+      if (c.clause(id).site == null || keep-- > 0)
+        id
+      else if (spare.isNotEmpty)
+        spare.removeAt(0),
+  ];
 }
 
 CareerState _meet(CareerState s, String characterId) {

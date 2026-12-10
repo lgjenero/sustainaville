@@ -77,6 +77,7 @@ _Bill _$BillFromJson(Map<String, dynamic> json) => _Bill(
           .toSet() ??
       const {},
   whip: json['whip'] as String?,
+  sitePlaceId: json['sitePlaceId'] as String?,
 );
 
 Map<String, dynamic> _$BillToJson(_Bill instance) => <String, dynamic>{
@@ -90,6 +91,7 @@ Map<String, dynamic> _$BillToJson(_Bill instance) => <String, dynamic>{
   'leanShift': instance.leanShift,
   'priceMetFor': instance.priceMetFor.toList(),
   'whip': instance.whip,
+  'sitePlaceId': instance.sitePlaceId,
 };
 
 _Iou _$IouFromJson(Map<String, dynamic> json) => _Iou(

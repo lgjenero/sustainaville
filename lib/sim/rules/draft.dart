@@ -1,6 +1,7 @@
 import '../content/content.dart';
 import '../model/career.dart';
 import 'meeting.dart';
+import 'places.dart';
 
 /// Whether the player may draft now: tier 2 and up, in the actions phase, on
 /// their own bill, with enough actions left.
@@ -36,6 +37,7 @@ bool validDraft(CareerState s, ContentPack c, List<String> clauseIds) {
     return false;
   }
   if (!draftable(s, c).toSet().containsAll(ids)) return false;
+  if (!allowsOneSite(s, c, ids)) return false;
   return !(ids.length == bill.clauseIds.length &&
       ids.containsAll(bill.clauseIds));
 }

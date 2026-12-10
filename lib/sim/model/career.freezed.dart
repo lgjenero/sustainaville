@@ -377,7 +377,9 @@ mixin _$Bill {
  String get id; String get templateId; String get title; String get sponsor; List<String> get clauseIds; List<String> get riderClauseIds; int get publicSupport;/// charId -> accumulated meeting shift this week.
  Map<String, int> get leanShift; Set<String> get priceMetFor;/// The party whip on the bill (yes | no | free), from the template at
 /// tier 3; null below tier 3.
- String? get whip;
+ String? get whip;/// The place the player chose for the bill's sited clause, if any. Stale
+/// when that clause has been cut: nothing reads it then.
+ String? get sitePlaceId;
 /// Create a copy of Bill
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -391,20 +393,20 @@ $BillCopyWith<Bill> get copyWith => _$BillCopyWithImpl<Bill>(this as Bill, _$ide
 @override
 bool operator ==(Object other) {
   final _this = this as Bill;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Bill&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.templateId, _this.templateId) || other.templateId == _this.templateId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.sponsor, _this.sponsor) || other.sponsor == _this.sponsor)&&const DeepCollectionEquality().equals(other.clauseIds, _this.clauseIds)&&const DeepCollectionEquality().equals(other.riderClauseIds, _this.riderClauseIds)&&(identical(other.publicSupport, _this.publicSupport) || other.publicSupport == _this.publicSupport)&&const DeepCollectionEquality().equals(other.leanShift, _this.leanShift)&&const DeepCollectionEquality().equals(other.priceMetFor, _this.priceMetFor)&&(identical(other.whip, _this.whip) || other.whip == _this.whip));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Bill&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.templateId, _this.templateId) || other.templateId == _this.templateId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.sponsor, _this.sponsor) || other.sponsor == _this.sponsor)&&const DeepCollectionEquality().equals(other.clauseIds, _this.clauseIds)&&const DeepCollectionEquality().equals(other.riderClauseIds, _this.riderClauseIds)&&(identical(other.publicSupport, _this.publicSupport) || other.publicSupport == _this.publicSupport)&&const DeepCollectionEquality().equals(other.leanShift, _this.leanShift)&&const DeepCollectionEquality().equals(other.priceMetFor, _this.priceMetFor)&&(identical(other.whip, _this.whip) || other.whip == _this.whip)&&(identical(other.sitePlaceId, _this.sitePlaceId) || other.sitePlaceId == _this.sitePlaceId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Bill;
-  return Object.hash(runtimeType,_this.id,_this.templateId,_this.title,_this.sponsor,const DeepCollectionEquality().hash(_this.clauseIds),const DeepCollectionEquality().hash(_this.riderClauseIds),_this.publicSupport,const DeepCollectionEquality().hash(_this.leanShift),const DeepCollectionEquality().hash(_this.priceMetFor),_this.whip);
+  return Object.hash(runtimeType,_this.id,_this.templateId,_this.title,_this.sponsor,const DeepCollectionEquality().hash(_this.clauseIds),const DeepCollectionEquality().hash(_this.riderClauseIds),_this.publicSupport,const DeepCollectionEquality().hash(_this.leanShift),const DeepCollectionEquality().hash(_this.priceMetFor),_this.whip,_this.sitePlaceId);
 }
 
 @override
 String toString() {
   final _this = this as Bill;
-  return 'Bill(id: ${_this.id}, templateId: ${_this.templateId}, title: ${_this.title}, sponsor: ${_this.sponsor}, clauseIds: ${_this.clauseIds}, riderClauseIds: ${_this.riderClauseIds}, publicSupport: ${_this.publicSupport}, leanShift: ${_this.leanShift}, priceMetFor: ${_this.priceMetFor}, whip: ${_this.whip})';
+  return 'Bill(id: ${_this.id}, templateId: ${_this.templateId}, title: ${_this.title}, sponsor: ${_this.sponsor}, clauseIds: ${_this.clauseIds}, riderClauseIds: ${_this.riderClauseIds}, publicSupport: ${_this.publicSupport}, leanShift: ${_this.leanShift}, priceMetFor: ${_this.priceMetFor}, whip: ${_this.whip}, sitePlaceId: ${_this.sitePlaceId})';
 }
 
 
@@ -415,7 +417,7 @@ abstract mixin class $BillCopyWith<$Res>  {
   factory $BillCopyWith(Bill value, $Res Function(Bill) _then) = _$BillCopyWithImpl;
 @useResult
 $Res call({
- String id, String templateId, String title, String sponsor, List<String> clauseIds, List<String> riderClauseIds, int publicSupport, Map<String, int> leanShift, Set<String> priceMetFor, String? whip
+ String id, String templateId, String title, String sponsor, List<String> clauseIds, List<String> riderClauseIds, int publicSupport, Map<String, int> leanShift, Set<String> priceMetFor, String? whip, String? sitePlaceId
 });
 
 
@@ -432,7 +434,7 @@ class _$BillCopyWithImpl<$Res>
 
 /// Create a copy of Bill
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? templateId = null,Object? title = null,Object? sponsor = null,Object? clauseIds = null,Object? riderClauseIds = null,Object? publicSupport = null,Object? leanShift = null,Object? priceMetFor = null,Object? whip = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? templateId = null,Object? title = null,Object? sponsor = null,Object? clauseIds = null,Object? riderClauseIds = null,Object? publicSupport = null,Object? leanShift = null,Object? priceMetFor = null,Object? whip = freezed,Object? sitePlaceId = freezed,}) {
   return _then(Bill(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,templateId: null == templateId ? _self.templateId : templateId // ignore: cast_nullable_to_non_nullable
@@ -444,6 +446,7 @@ as List<String>,publicSupport: null == publicSupport ? _self.publicSupport : pub
 as int,leanShift: null == leanShift ? _self.leanShift : leanShift // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,priceMetFor: null == priceMetFor ? _self.priceMetFor : priceMetFor // ignore: cast_nullable_to_non_nullable
 as Set<String>,whip: freezed == whip ? _self.whip : whip // ignore: cast_nullable_to_non_nullable
+as String?,sitePlaceId: freezed == sitePlaceId ? _self.sitePlaceId : sitePlaceId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -529,10 +532,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String templateId,  String title,  String sponsor,  List<String> clauseIds,  List<String> riderClauseIds,  int publicSupport,  Map<String, int> leanShift,  Set<String> priceMetFor,  String? whip)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String templateId,  String title,  String sponsor,  List<String> clauseIds,  List<String> riderClauseIds,  int publicSupport,  Map<String, int> leanShift,  Set<String> priceMetFor,  String? whip,  String? sitePlaceId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Bill() when $default != null:
-return $default(_that.id,_that.templateId,_that.title,_that.sponsor,_that.clauseIds,_that.riderClauseIds,_that.publicSupport,_that.leanShift,_that.priceMetFor,_that.whip);case _:
+return $default(_that.id,_that.templateId,_that.title,_that.sponsor,_that.clauseIds,_that.riderClauseIds,_that.publicSupport,_that.leanShift,_that.priceMetFor,_that.whip,_that.sitePlaceId);case _:
   return orElse();
 
 }
@@ -550,10 +553,10 @@ return $default(_that.id,_that.templateId,_that.title,_that.sponsor,_that.clause
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String templateId,  String title,  String sponsor,  List<String> clauseIds,  List<String> riderClauseIds,  int publicSupport,  Map<String, int> leanShift,  Set<String> priceMetFor,  String? whip)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String templateId,  String title,  String sponsor,  List<String> clauseIds,  List<String> riderClauseIds,  int publicSupport,  Map<String, int> leanShift,  Set<String> priceMetFor,  String? whip,  String? sitePlaceId)  $default,) {final _that = this;
 switch (_that) {
 case _Bill():
-return $default(_that.id,_that.templateId,_that.title,_that.sponsor,_that.clauseIds,_that.riderClauseIds,_that.publicSupport,_that.leanShift,_that.priceMetFor,_that.whip);case _:
+return $default(_that.id,_that.templateId,_that.title,_that.sponsor,_that.clauseIds,_that.riderClauseIds,_that.publicSupport,_that.leanShift,_that.priceMetFor,_that.whip,_that.sitePlaceId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -570,10 +573,10 @@ return $default(_that.id,_that.templateId,_that.title,_that.sponsor,_that.clause
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String templateId,  String title,  String sponsor,  List<String> clauseIds,  List<String> riderClauseIds,  int publicSupport,  Map<String, int> leanShift,  Set<String> priceMetFor,  String? whip)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String templateId,  String title,  String sponsor,  List<String> clauseIds,  List<String> riderClauseIds,  int publicSupport,  Map<String, int> leanShift,  Set<String> priceMetFor,  String? whip,  String? sitePlaceId)?  $default,) {final _that = this;
 switch (_that) {
 case _Bill() when $default != null:
-return $default(_that.id,_that.templateId,_that.title,_that.sponsor,_that.clauseIds,_that.riderClauseIds,_that.publicSupport,_that.leanShift,_that.priceMetFor,_that.whip);case _:
+return $default(_that.id,_that.templateId,_that.title,_that.sponsor,_that.clauseIds,_that.riderClauseIds,_that.publicSupport,_that.leanShift,_that.priceMetFor,_that.whip,_that.sitePlaceId);case _:
   return null;
 
 }
@@ -585,7 +588,7 @@ return $default(_that.id,_that.templateId,_that.title,_that.sponsor,_that.clause
 @JsonSerializable()
 
 class _Bill implements Bill {
-  const _Bill({required this.id, required this.templateId, required this.title, required this.sponsor, required  List<String> clauseIds,  List<String> riderClauseIds = const [], required this.publicSupport,  Map<String, int> leanShift = const {},  Set<String> priceMetFor = const {}, this.whip}): _clauseIds = clauseIds,_riderClauseIds = riderClauseIds,_leanShift = leanShift,_priceMetFor = priceMetFor;
+  const _Bill({required this.id, required this.templateId, required this.title, required this.sponsor, required  List<String> clauseIds,  List<String> riderClauseIds = const [], required this.publicSupport,  Map<String, int> leanShift = const {},  Set<String> priceMetFor = const {}, this.whip, this.sitePlaceId}): _clauseIds = clauseIds,_riderClauseIds = riderClauseIds,_leanShift = leanShift,_priceMetFor = priceMetFor;
   factory _Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
 
 @override final  String id;
@@ -626,6 +629,9 @@ class _Bill implements Bill {
 /// The party whip on the bill (yes | no | free), from the template at
 /// tier 3; null below tier 3.
 @override final  String? whip;
+/// The place the player chose for the bill's sited clause, if any. Stale
+/// when that clause has been cut: nothing reads it then.
+@override final  String? sitePlaceId;
 
 /// Create a copy of Bill
 /// with the given fields replaced by the non-null parameter values.
@@ -640,18 +646,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Bill&&(identical(other.id, id) || other.id == id)&&(identical(other.templateId, templateId) || other.templateId == templateId)&&(identical(other.title, title) || other.title == title)&&(identical(other.sponsor, sponsor) || other.sponsor == sponsor)&&const DeepCollectionEquality().equals(other.clauseIds, _clauseIds)&&const DeepCollectionEquality().equals(other.riderClauseIds, _riderClauseIds)&&(identical(other.publicSupport, publicSupport) || other.publicSupport == publicSupport)&&const DeepCollectionEquality().equals(other.leanShift, _leanShift)&&const DeepCollectionEquality().equals(other.priceMetFor, _priceMetFor)&&(identical(other.whip, whip) || other.whip == whip));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Bill&&(identical(other.id, id) || other.id == id)&&(identical(other.templateId, templateId) || other.templateId == templateId)&&(identical(other.title, title) || other.title == title)&&(identical(other.sponsor, sponsor) || other.sponsor == sponsor)&&const DeepCollectionEquality().equals(other.clauseIds, _clauseIds)&&const DeepCollectionEquality().equals(other.riderClauseIds, _riderClauseIds)&&(identical(other.publicSupport, publicSupport) || other.publicSupport == publicSupport)&&const DeepCollectionEquality().equals(other.leanShift, _leanShift)&&const DeepCollectionEquality().equals(other.priceMetFor, _priceMetFor)&&(identical(other.whip, whip) || other.whip == whip)&&(identical(other.sitePlaceId, sitePlaceId) || other.sitePlaceId == sitePlaceId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,templateId,title,sponsor,const DeepCollectionEquality().hash(_clauseIds),const DeepCollectionEquality().hash(_riderClauseIds),publicSupport,const DeepCollectionEquality().hash(_leanShift),const DeepCollectionEquality().hash(_priceMetFor),whip);
+    return Object.hash(runtimeType,id,templateId,title,sponsor,const DeepCollectionEquality().hash(_clauseIds),const DeepCollectionEquality().hash(_riderClauseIds),publicSupport,const DeepCollectionEquality().hash(_leanShift),const DeepCollectionEquality().hash(_priceMetFor),whip,sitePlaceId);
 }
 
 @override
 String toString() {
-    return 'Bill(id: $id, templateId: $templateId, title: $title, sponsor: $sponsor, clauseIds: $clauseIds, riderClauseIds: $riderClauseIds, publicSupport: $publicSupport, leanShift: $leanShift, priceMetFor: $priceMetFor, whip: $whip)';
+    return 'Bill(id: $id, templateId: $templateId, title: $title, sponsor: $sponsor, clauseIds: $clauseIds, riderClauseIds: $riderClauseIds, publicSupport: $publicSupport, leanShift: $leanShift, priceMetFor: $priceMetFor, whip: $whip, sitePlaceId: $sitePlaceId)';
 }
 
 
@@ -662,7 +668,7 @@ abstract mixin class _$BillCopyWith<$Res> implements $BillCopyWith<$Res> {
   factory _$BillCopyWith(_Bill value, $Res Function(_Bill) _then) = __$BillCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String templateId, String title, String sponsor, List<String> clauseIds, List<String> riderClauseIds, int publicSupport, Map<String, int> leanShift, Set<String> priceMetFor, String? whip
+ String id, String templateId, String title, String sponsor, List<String> clauseIds, List<String> riderClauseIds, int publicSupport, Map<String, int> leanShift, Set<String> priceMetFor, String? whip, String? sitePlaceId
 });
 
 
@@ -679,7 +685,7 @@ class __$BillCopyWithImpl<$Res>
 
 /// Create a copy of Bill
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? templateId = null,Object? title = null,Object? sponsor = null,Object? clauseIds = null,Object? riderClauseIds = null,Object? publicSupport = null,Object? leanShift = null,Object? priceMetFor = null,Object? whip = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? templateId = null,Object? title = null,Object? sponsor = null,Object? clauseIds = null,Object? riderClauseIds = null,Object? publicSupport = null,Object? leanShift = null,Object? priceMetFor = null,Object? whip = freezed,Object? sitePlaceId = freezed,}) {
   return _then(_Bill(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,templateId: null == templateId ? _self.templateId : templateId // ignore: cast_nullable_to_non_nullable
@@ -691,6 +697,7 @@ as List<String>,publicSupport: null == publicSupport ? _self.publicSupport : pub
 as int,leanShift: null == leanShift ? _self._leanShift : leanShift // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,priceMetFor: null == priceMetFor ? _self._priceMetFor : priceMetFor // ignore: cast_nullable_to_non_nullable
 as Set<String>,whip: freezed == whip ? _self.whip : whip // ignore: cast_nullable_to_non_nullable
+as String?,sitePlaceId: freezed == sitePlaceId ? _self.sitePlaceId : sitePlaceId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

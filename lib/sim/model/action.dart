@@ -37,6 +37,10 @@ sealed class PlayerAction with _$PlayerAction {
   /// and is never accepted by `reduce`.
   const factory PlayerAction.draft(List<String> clauseIds) = Draft;
 
+  /// Picks the place the bill's sited clause goes to. Free, and changeable
+  /// until the vote.
+  const factory PlayerAction.chooseSite(String placeId) = ChooseSite;
+
   /// actions -> vote, allowed with actions left.
   const factory PlayerAction.toVote() = ToVote;
 

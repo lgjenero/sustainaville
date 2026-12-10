@@ -26,7 +26,11 @@ abstract class Bot {
 class RandomBot implements Bot {
   @override
   PlayerAction choose(CareerState s, ContentPack c, SimRng rng) {
-    final action = rng.pick(legalActions(s, c));
+    // Choosing a site is free and endless: never the random walk's step.
+    final action = rng.pick([
+      for (final a in legalActions(s, c))
+        if (a is! ChooseSite) a,
+    ]);
     if (action is! Draft || action.clauseIds.isNotEmpty) return action;
     // The empty draft is only a sentinel: build a real one.
     final pool = draftable(s, c);

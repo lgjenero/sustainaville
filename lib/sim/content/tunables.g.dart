@@ -118,6 +118,19 @@ _Tunables _$TunablesFromJson(Map<String, dynamic> json) => _Tunables(
   leakedChanceBonus: (json['leakedChanceBonus'] as num?)?.toDouble() ?? 0.25,
   rivalDestroySeverity: (json['rivalDestroySeverity'] as num?)?.toInt() ?? 3,
   draftActionCost: (json['draftActionCost'] as num?)?.toInt() ?? 1,
+  siteLeanByClout:
+      (json['siteLeanByClout'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList() ??
+      const [5, 8, 10],
+  siteMoodPerSize: (json['siteMoodPerSize'] as num?)?.toInt() ?? 15,
+  siteTurnout:
+      (json['siteTurnout'] as List<dynamic>?)
+          ?.map((e) => (e as num).toDouble())
+          .toList() ??
+      const [0.4, 0.7, 1.0],
+  siteElectionFactor: (json['siteElectionFactor'] as num?)?.toDouble() ?? 0.3,
+  siteCourierOpinion: (json['siteCourierOpinion'] as num?)?.toInt() ?? 3,
   allyShare: (json['allyShare'] as num?)?.toDouble() ?? 0.3,
   factionFundTrust: (json['factionFundTrust'] as num?)?.toInt() ?? 5,
   factionBrokenTrust: (json['factionBrokenTrust'] as num?)?.toInt() ?? -10,
@@ -239,6 +252,11 @@ Map<String, dynamic> _$TunablesToJson(_Tunables instance) => <String, dynamic>{
   'leakedChanceBonus': instance.leakedChanceBonus,
   'rivalDestroySeverity': instance.rivalDestroySeverity,
   'draftActionCost': instance.draftActionCost,
+  'siteLeanByClout': instance.siteLeanByClout,
+  'siteMoodPerSize': instance.siteMoodPerSize,
+  'siteTurnout': instance.siteTurnout,
+  'siteElectionFactor': instance.siteElectionFactor,
+  'siteCourierOpinion': instance.siteCourierOpinion,
   'allyShare': instance.allyShare,
   'factionFundTrust': instance.factionFundTrust,
   'factionBrokenTrust': instance.factionBrokenTrust,
