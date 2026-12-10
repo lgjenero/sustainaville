@@ -171,6 +171,16 @@ void main() {
   //   businessHeir  5.8% / 34.2% / 31.6% / 0.3%, organised 22.6%
   //   journalist    5.7% / 45.4% / 29.4% / 1.1%, organised 25.1%
   // Dumping against sparing at tier 1: promoted 60.4% vs 57.0%.
+  //
+  // The public budget (funders raise 3/4/3/6, national rules cost more,
+  // dealHeat 3, startOpinion 36 -> 37, brokenDonorPromiseOpinion -3 -> -2):
+  // clean won / dirty completed / dirty disgraced / random completed /
+  // careful cheat won / careful cheat disgraced:
+  //   activist      3.1% / 36.0% / 38.1% / 0.4% / 6.0% / 7.6%
+  //   lawyer        2.8% / 40.9% / 33.4% / 0.4% / 5.8% / 6.3%
+  //   businessHeir  3.2% / 33.4% / 37.0% / 0.3% / 5.9% / 5.1%
+  //   journalist    4.0% / 42.8% / 34.8% / 0.8% / 6.6% / 6.6%
+  // Over all four: clean won 3.30%, the careful cheat 6.09%.
   group('shipped balance', () {
     const n = 2000;
     const extra = 500;
@@ -269,31 +279,57 @@ void main() {
       });
     }
 
-    // The careful cheat goes further than the honest player and falls far
-    // less often than the reckless one. The target is twice the honest
-    // player's wins; until the public budget gives dirt something to buy it
-    // wins only a little more often (5.7-6.0% against 4.9-5.8%), so wins
-    // are compared over every background together.
+    // Public budget spec §7. A donor who pays lets the careful cheat pass
+    // greener bills, and takes none of its votes, so it wins far more often
+    // than the honest player. Wins are few, so they are compared over every
+    // background together. The price: the Courier ruins it now and then.
     slowTest('careful cheating pays', () {
       var careful = 0, honest = 0;
+      final why = [for (final bg in backgroundIds) '$bg\n${table(full[bg]!)}']
+          .join('\n');
       for (final bg in backgroundIds) {
         final r = full[bg]!;
-        final why = '$bg\n${table(r)}';
         final cheat = r['opportunist']!;
+        expect(cheat.disgraceRate, inInclusiveRange(0.05, 0.20), reason: why);
+        expect(
+          cheat.disgraceRate,
+          lessThan(r['dirty']!.disgraceRate / 2),
+          reason: why,
+        );
         expect(
           cheat.completedRate,
           greaterThan(r['clean']!.completedRate + 0.05),
           reason: why,
         );
-        expect(
-          cheat.disgraceRate,
-          inExclusiveRange(0.02, r['dirty']!.disgraceRate / 2),
-          reason: why,
-        );
         careful += cheat.won;
         honest += r['clean']!.won;
       }
-      expect(careful, greaterThan(honest));
+      expect(careful, greaterThanOrEqualTo(1.7 * honest), reason: why);
+    });
+
+    // Public budget spec §7. Of the banded bots only the clean one never
+    // cheats: the random one takes whatever is going.
+    slowTest('every payer has a use', () {
+      final paid = <String, int>{};
+      for (final bg in backgroundIds) {
+        final r = full[bg]!;
+        r['clean']!.funders.forEach((id, k) => paid[id] = (paid[id] ?? 0) + k);
+        for (final name in ['clean', 'clean-quiet']) {
+          expect(r[name]!.funders, isNot(contains('deal')), reason: name);
+        }
+        for (final name in ['dirty', 'opportunist']) {
+          expect(r[name]!.funders['deal'], greaterThan(0), reason: name);
+        }
+      }
+      final taxes = [for (final f in c.funders) f.id];
+      final funded = taxes.fold<int>(0, (a, id) => a + (paid[id] ?? 0));
+      for (final id in taxes) {
+        expect(
+          (paid[id] ?? 0) / funded,
+          inInclusiveRange(0.10, 0.80),
+          reason: '$id of $paid',
+        );
+      }
     });
 
     // Bots hold favours only by burying secrets, which the dirty bot does

@@ -20,10 +20,26 @@ import 'package:sustainaville/ui/career/greybox.dart' show logText;
 
 import 'fixture.dart';
 
-final ContentPack pack = parseContent({
-  for (final f in contentFileNames)
-    '$f.json': File('assets/content/$f.json').readAsStringSync(),
-});
+/// The shipped content, with the numbers the balance moves pinned to the
+/// design's starting values: these tests are about the rules.
+final ContentPack pack = () {
+  final shipped = parseContent({
+    for (final f in contentFileNames)
+      '$f.json': File('assets/content/$f.json').readAsStringSync(),
+  });
+  const raises = {'wealthy': 4, 'fuel': 6, 'fuel_rebate': 4, 'everyone': 6};
+  const costs = {'bus_lanes': 4, 'plant_scrubbers': 5, 'air_monitors': 1};
+  return shipped.copyWith(
+    tunables: shipped.tunables.copyWith(dealHeat: 10),
+    funders: [
+      for (final f in shipped.funders) f.copyWith(raises: raises[f.id]!),
+    ],
+    clauses: [
+      for (final x in shipped.clauses)
+        x.copyWith(budgetCost: costs[x.id] ?? x.budgetCost),
+    ],
+  );
+}();
 
 // Costs 4, 5 and 1.
 const _nine = ['bus_lanes', 'plant_scrubbers'];

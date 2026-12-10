@@ -375,11 +375,14 @@ void main() {
     }
   });
 
-  // A first week whose waste bill costs 9 (the pot holds 4), where every
+  // A first week whose waste bill costs 9 against a pot of 5, where every
   // councillor but the first is out of reach and [swing] cares for [agenda].
   CareerState shortWeek(Map<String, int> agenda, {int trust = 0}) {
-    final s = wasteWeek(3, ['dump_capping', 'methane_capture']);
-    expect(shortBy(s, pack, s.currentBill!), 5);
+    final s = wasteWeek(3, [
+      'dump_capping',
+      'methane_capture',
+    ]).copyWith(pot: 5);
+    expect(shortBy(s, pack, s.currentBill!), 4);
     var first = true;
     return s.copyWith(
       characters: [
@@ -398,7 +401,7 @@ void main() {
     PlayerAction pick(CareerState s) => CleanBot().choose(s, pack, SimRng(1));
 
     test('covers the bill', () {
-      // Of the four, only fuel and everyone raise 5.
+      // Of the four, only fuel and everyone raise 4.
       final s = shortWeek(const {});
       for (final id in ['wealthy', 'fuel_rebate']) {
         final bill = s.currentBill!.copyWith(funderId: id);
@@ -465,7 +468,7 @@ void main() {
       isNot(PlayerAction.meet(council[0].id)),
     );
     // With fuel taxed (and needed), one is not.
-    final taxed = funded('fuel').copyWith(pot: 4);
+    final taxed = funded('fuel').copyWith(pot: 5);
     expect(
       CleanBot().choose(taxed, pack, SimRng(1)),
       PlayerAction.meet(council[0].id),

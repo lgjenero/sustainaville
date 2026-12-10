@@ -1074,15 +1074,14 @@ void main() {
       }
     });
 
-    // Every bill as it comes to the floor in 300 clean-bot careers, before
+    // Every bill as it comes to the floor in 2,000 clean-bot careers, before
     // anyone edits it: how many per tier, and their sited clauses. The
     // guaranteed week-4 bill counts; week 1 of a career never has one.
     final bills = {1: 0, 2: 0, 3: 0};
     late final drawn = () {
       final out = {1: <String, int>{}, 2: <String, int>{}, 3: <String, int>{}};
-      for (var seed = 0; seed < 300; seed++) {
-        // No public pot: how bills are drawn has nothing to do with paying.
-        var s = generateCareer(content: p, seed: seed).copyWith(pot: null);
+      for (var seed = 0; seed < 2000; seed++) {
+        var s = generateCareer(content: p, seed: seed);
         final bot = CleanBot();
         final rng = SimRng(seed ^ 0x5DEECE66D);
         while (s.phase != WeekPhase.ended) {
@@ -1180,7 +1179,7 @@ void main() {
         'fuel_rebate',
         'everyone',
       ]);
-      expect(p.funders.map((f) => f.raises), [4, 6, 4, 6]);
+      expect(p.funders.map((f) => f.raises), [3, 4, 3, 6]);
       expect(p.funder('wealthy').mood, {Wealth.wealthy: -20});
       expect(p.funder('fuel').mood, {Wealth.poor: -15, Wealth.middling: -8});
       expect(p.funder('fuel_rebate').mood, {
@@ -1219,7 +1218,7 @@ void main() {
       expect(p.tunables.potMax, 12);
       expect(p.tunables.donorCut, closeTo(1 / 3, 1e-9));
       expect(p.tunables.dealSeverity, 2);
-      expect(p.tunables.dealHeat, 10);
+      expect(p.tunables.dealHeat, 3);
       expect(validateContent(p), isEmpty);
       expect(unknownTags(p), isEmpty);
     });

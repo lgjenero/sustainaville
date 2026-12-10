@@ -45,10 +45,10 @@
   "electionNoise": 3,
   "endorsementTrust": 30,
   "startMoney": 5,
-  "startOpinion": 36,
+  "startOpinion": 37,
   "incorruptibleRefusalTrust": -30,
   "moneyLargeLean": 10,
-  "brokenDonorPromiseOpinion": -3,
+  "brokenDonorPromiseOpinion": -2,
   "dirtyDonationHeat": 10,
   "scandalIncorruptibleTrust": -15,
   "dirtyDonationSeverity": 2,
@@ -140,5 +140,5 @@
   "potMax": 12,
   "donorCut": 0.3333333333333333,
   "dealSeverity": 2,
-  "dealHeat": 10
+  "dealHeat": 3
 }

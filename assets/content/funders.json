@@ -2,7 +2,7 @@
   {
     "id": "wealthy",
     "title": "Tax the wealthy",
-    "raises": 4,
+    "raises": 3,
     "effects": {
       "jobs": -1
     },
@@ -19,7 +19,7 @@
   {
     "id": "fuel",
     "title": "Tax fuel",
-    "raises": 6,
+    "raises": 4,
     "effects": {
       "emissions": -2,
       "costOfLiving": 2
@@ -39,7 +39,7 @@
   {
     "id": "fuel_rebate",
     "title": "Tax fuel, with a rebate",
-    "raises": 4,
+    "raises": 3,
     "effects": {
       "emissions": -2
     },
