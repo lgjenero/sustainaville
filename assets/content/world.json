@@ -41,9 +41,9 @@
         "costOfLiving": 56
       },
       "target": {
-        "emissions": 18,
-        "airWater": 92,
-        "nature": 88,
+        "emissions": 8,
+        "airWater": 99,
+        "nature": 97,
         "jobs": 58,
         "costOfLiving": 56
       }

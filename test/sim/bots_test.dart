@@ -267,10 +267,10 @@ void main() {
   });
 
   // 400 careers per bot (seeds 1000..1399), tier 1 only. Margins at the
-  // M3 tuning (task 13): clean promoted 55.3% (band 30-60), clean score
-  // 32.5 < dirty 40.1, dirty disgraced 16.8% (>= 10), random promoted 20.5%
-  // (< 25), clean goPublic 30.6% of actions (< 40), quiet clean promoted
-  // 42.5% (>= 15).
+  // places tuning: clean promoted 47.5% (band 30-60), clean score 22.3 <
+  // dirty 26.9, dirty disgraced 15.8% (>= 10), random promoted 12.5%
+  // (< 25), clean goPublic 16.1% of actions (< 40), quiet clean promoted
+  // 51.2% (>= 15).
   test('sweep of 400 careers per bot is within M1 bands', () {
     const n = 400;
     SweepReport sweep(Bot Function() bot) =>

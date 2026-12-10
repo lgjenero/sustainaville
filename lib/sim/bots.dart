@@ -120,7 +120,7 @@ class OpportunistBot extends _SkilledBot {
 /// The tier-1 exemption is live, not dead: it keeps the tier-1 bots the M1
 /// bots, whose balance bands (spec §6, M1) were tuned with a dirty bot that
 /// never watches its heat. Without it the tier-1 sweep moves (2,000 careers:
-/// dirty disgraced 15.3% -> 14.3%, promoted 75.0% -> 75.4%).
+/// dirty disgraced 18.6% -> 18.1%, promoted 59.0% -> 59.3%).
 bool _coolEnough(CareerState s) =>
     s.tier == 1 || heatBandOf(s.resources.heat) == HeatBand.cool;
 

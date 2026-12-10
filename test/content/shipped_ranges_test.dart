@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sustainaville/sim/bots.dart';
@@ -149,6 +150,19 @@ void main() {
   //   lawyer        3.6% / 35.6% / 31.7% / 0.4%, kingmaker 4
   //   businessHeir  3.9% / 34.9% / 29.8% / 0.4%, kingmaker 1
   //   journalist    4.5% / 42.8% / 30.3% / 1.3%, kingmaker 6
+  //
+  // Places and terms of 5/6/7 weeks (tier-3 targets 18/92/88 -> 8/99/97,
+  // startOpinion 37 -> 36, heatDecayPerWeek 7 -> 8, organiseChance 0.15 ->
+  // 0.12): clean won / dirty completed / dirty disgraced / random
+  // completed, dirty careers where a place organised:
+  //   activist      5.7% / 35.4% / 34.0% / 0.7%, organised 21.3%
+  //   lawyer        4.8% / 39.7% / 28.1% / 0.4%, organised 24.1%
+  //   businessHeir  5.9% / 32.9% / 31.3% / 0.3%, organised 19.6%
+  //   journalist    5.6% / 44.5% / 29.3% / 1.3%, organised 22.1%
+  // Tier 1, activist: clean promoted 49.3%, clean score 22.3 < dirty 26.0,
+  // dirty disgraced 18.6%, random promoted 12.3%. Dumping on the weakest
+  // (dirty) against sparing the burdened (dirty-fair): promoted 59.0% vs
+  // 56.5%, score 25.99 vs 26.28.
   group('shipped balance', () {
     const n = 2000;
     const extra = 500;
@@ -165,6 +179,8 @@ void main() {
     // background -> bot -> report, every tier.
     final full = <String, Map<String, SweepReport>>{};
     final tier1 = <String, SweepReport>{};
+    // The dirty bot at tier 1, siting pollution where it does least harm.
+    late SweepReport fair;
 
     setUpAll(() async {
       final ids = [for (final b in c.backgrounds) b.id];
@@ -181,6 +197,16 @@ void main() {
             ),
         },
       );
+      final fairTier1 = Isolate.run(
+        () => runSweep(
+          c,
+          () => DirtyBot(site: SitePolicy.leastHarm),
+          n,
+          seedBase,
+          maxTier: 1,
+          backgroundId: 'activist',
+        ),
+      );
       final byBackground = await Future.wait([
         for (final bg in ids)
           Isolate.run(
@@ -196,6 +222,7 @@ void main() {
         full[ids[i]] = byBackground[i];
       }
       tier1.addAll(await activistTier1);
+      fair = await fairTier1;
     });
 
     String table(Map<String, SweepReport> reports) => [
@@ -262,6 +289,49 @@ void main() {
         reason: why,
       );
       expect(tier1['random']!.promotionRate, lessThan(0.25), reason: why);
+    });
+
+    // Places spec §7. The two bots play the same seeds and differ only in
+    // where pollution goes, so they are compared career by career: most
+    // careers are identical and cancel out, and what is left must be at
+    // least two standard errors from chance.
+    slowTest('dumping on the weakest wins elections and costs the score', () {
+      final dirty = tier1['dirty']!;
+      final why = table({'dirty': dirty, 'dirty-fair': fair});
+      expect(dirty.promotionRate, greaterThan(fair.promotionRate), reason: why);
+      expect(dirty.meanScore, lessThan(fair.meanScore), reason: why);
+
+      // Standard errors from zero of the mean of [xs].
+      double errors(List<double> xs) {
+        final mean = xs.reduce((a, b) => a + b) / xs.length;
+        final variance =
+            xs.fold<double>(0, (a, x) => a + (x - mean) * (x - mean)) /
+            (xs.length - 1);
+        return mean / sqrt(variance / xs.length);
+      }
+
+      double win(SweepReport r, int i) =>
+          r.careerEndings[i] == Ending.promoted ? 1 : 0;
+      expect(
+        errors([for (var i = 0; i < n; i++) win(dirty, i) - win(fair, i)]),
+        greaterThan(2),
+        reason: why,
+      );
+      expect(
+        errors([for (var i = 0; i < n; i++) dirty.scores[i] - fair.scores[i]]),
+        lessThan(-2),
+        reason: why,
+      );
+    });
+
+    slowTest('a place organises in 10 to 30% of dumping careers', () {
+      for (final bg in backgroundIds) {
+        expect(
+          full[bg]!['dirty']!.organisedRate,
+          inInclusiveRange(0.10, 0.30),
+          reason: '$bg\n${table(full[bg]!)}',
+        );
+      }
     });
 
     // Ruling L: every Codex entry is reachable by some bot under some
