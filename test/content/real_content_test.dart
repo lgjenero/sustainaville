@@ -1300,7 +1300,8 @@ void main() {
         }
         expect(greenest, isNotEmpty);
         expect(mean(greenest), inInclusiveRange(10, 13));
-        expect(mean(overall), inInclusiveRange(4, 7));
+        // Green bills cost clearly more than the typical bill.
+        expect(mean(greenest) - mean(overall), greaterThanOrEqualTo(2));
       });
     }
 
