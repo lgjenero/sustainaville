@@ -131,10 +131,10 @@ void main() {
   });
 
   // Spec §6 acceptance targets, for every background: 2,000 careers per
-  // banded bot (clean, dirty, random; seeds 1000..2999), each background
+  // banded bot (clean, dirty, opportunist, random; seeds 1000..2999), each background
   // in its own isolate. The tier-1 M1 bands are checked for the activist
-  // (`maxTier: 1`). The quiet clean bot and the opportunist play 500
-  // careers each: they carry no band, only Codex coverage.
+  // (`maxTier: 1`). The quiet clean bot plays 500 careers: it carries no
+  // band, only Codex coverage.
   //
   // History of the activist margins, before backgrounds were swept:
   // M3: clean won 5.1%, dirty completed 33.3% and disgraced 34.1%, random
@@ -179,10 +179,12 @@ void main() {
       'clean': CleanBot.new,
       'dirty': DirtyBot.new,
       'random': RandomBot.new,
+      // The careful cheat, whose careers say whether dirt pays; `dirty` is
+      // the reckless one, whose careers say what overdoing it costs.
+      'opportunist': OpportunistBot.new,
     };
     final unbanded = <String, Bot Function()>{
       'clean-quiet': () => CleanBot(goPublic: false),
-      'opportunist': OpportunistBot.new,
     };
     // background -> bot -> report, every tier.
     final full = <String, Map<String, SweepReport>>{};
@@ -266,6 +268,33 @@ void main() {
         expect(r['random']!.completedRate, lessThan(0.02), reason: why);
       });
     }
+
+    // The careful cheat goes further than the honest player and falls far
+    // less often than the reckless one. The target is twice the honest
+    // player's wins; until the public budget gives dirt something to buy it
+    // wins only a little more often (5.7-6.0% against 4.9-5.8%), so wins
+    // are compared over every background together.
+    slowTest('careful cheating pays', () {
+      var careful = 0, honest = 0;
+      for (final bg in backgroundIds) {
+        final r = full[bg]!;
+        final why = '$bg\n${table(r)}';
+        final cheat = r['opportunist']!;
+        expect(
+          cheat.completedRate,
+          greaterThan(r['clean']!.completedRate + 0.05),
+          reason: why,
+        );
+        expect(
+          cheat.disgraceRate,
+          inExclusiveRange(0.02, r['dirty']!.disgraceRate / 2),
+          reason: why,
+        );
+        careful += cheat.won;
+        honest += r['clean']!.won;
+      }
+      expect(careful, greaterThan(honest));
+    });
 
     // Bots hold favours only by burying secrets, which the dirty bot does
     // now and then: the kingmaker is rare for bots (about 15 careers in

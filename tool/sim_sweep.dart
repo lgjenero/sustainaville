@@ -11,6 +11,9 @@
 // `--max-tier 1` stops each career at its first promotion: the M1 tier-1
 // sweep.
 //
+// `dirty` cheats recklessly; `opportunist` cheats only when one vote short,
+// and is the one that shows whether dirt pays.
+//
 // `dirty-fair` is the dirty bot siting pollution where it does least harm:
 // the same seeds as `dirty`, so the two differ only in where things go.
 import 'dart:io';
