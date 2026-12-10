@@ -4,6 +4,7 @@ import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/draft.dart';
+import '../../sim/rules/places.dart';
 import 'greybox.dart';
 import 'hub_view.dart';
 
@@ -56,14 +57,25 @@ class _DraftSheetState extends State<DraftSheet> {
             key: ValueKey('draft-$id'),
             value: _chosen.contains(id),
             title: Text(c.clause(id).title),
-            subtitle: Text(effectsText(c.clause(id).effects)),
-            onChanged: (on) => setState(() {
-              if (on ?? false) {
-                _chosen.add(id);
-              } else {
-                _chosen.remove(id);
-              }
-            }),
+            subtitle: Text(
+              effectsText(c.clause(id).effects) +
+                  (!_chosen.contains(id) &&
+                          !allowsOneSite(s, c, [..._chosen, id])
+                      ? ' · A bill can send only one thing to a place'
+                      : ''),
+            ),
+            // At most one sited clause: a second is greyed out until the
+            // first is cut.
+            onChanged:
+                !_chosen.contains(id) && !allowsOneSite(s, c, [..._chosen, id])
+                ? null
+                : (on) => setState(() {
+                    if (on ?? false) {
+                      _chosen.add(id);
+                    } else {
+                      _chosen.remove(id);
+                    }
+                  }),
           ),
         Section(
           title: 'Projected impact if passed',

@@ -10,6 +10,7 @@ import '../../sim/rules/lean.dart' show whipFor;
 import 'bill_sheet.dart';
 import 'greybox.dart';
 import 'hub_view.dart';
+import 'site_picker.dart';
 
 /// The player's vote on the current bill, with any favour being called in.
 class VoteView extends StatelessWidget {
@@ -56,6 +57,7 @@ class VoteView extends StatelessWidget {
                 ),
               ),
             ),
+          SitePicker(state: s, content: content),
           Section(
             title: 'Where the chamber stands',
             children: [VoteBoard(state: s, content: content)],

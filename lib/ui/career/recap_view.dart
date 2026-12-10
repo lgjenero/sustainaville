@@ -6,6 +6,7 @@ import '../../sim/engine.dart' show closingWeekEntries, termWeeks;
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/actions.dart' show hostileBaronCount;
+import '../../sim/rules/places.dart';
 import '../../sim/rules/score.dart';
 import 'greybox.dart';
 
@@ -46,7 +47,9 @@ class RecapView extends StatelessWidget {
         if (e.tier == s.tier &&
             e.week == s.week &&
             !(e.billId == bill?.id &&
-                (e.kind == LogKind.billPassed || e.kind == LogKind.billFailed)))
+                (e.kind == LogKind.billPassed ||
+                    e.kind == LogKind.billFailed ||
+                    e.kind == LogKind.sited)))
           e,
     ];
     // Weekly drift and the rival's digging land as a week closes, after its
@@ -61,6 +64,11 @@ class RecapView extends StatelessWidget {
         if (e.kind == LogKind.rivalDug) e,
     ];
     happened.insertAll(0, rivalDug);
+    final sited = passed
+        ? s.log
+              .where((e) => e.billId == bill.id && e.kind == LogKind.sited)
+              .lastOrNull
+        : null;
     final hostile = hostileBaronCount(s, c);
     final eventId = s.currentEventId;
     final news = eventId == null ? null : c.event(eventId);
@@ -98,6 +106,7 @@ class RecapView extends StatelessWidget {
                   ),
               ],
             ),
+          if (sited != null) _WhereItWent(entry: sited, state: s, content: c),
           Section(
             title: 'This week',
             children: [
@@ -153,6 +162,39 @@ class RecapView extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Where a passed bill's sited clause went and what it did there.
+class _WhereItWent extends StatelessWidget {
+  const _WhereItWent({
+    required this.entry,
+    required this.state,
+    required this.content,
+  });
+
+  final LogEntry entry;
+  final CareerState state;
+  final ContentPack content;
+
+  @override
+  Widget build(BuildContext context) {
+    final place = entry.data['placeId'] as String;
+    final name = content.place(place).name;
+    final mood = state.places[place]?.mood;
+    final air = sitedAirCost(state, content, entry);
+    final opinion = entry.data['opinionDelta'];
+    return Section(
+      title: 'Where it went',
+      children: [
+        LogLine(entry: entry, state: state, content: content, prefix: ''),
+        if (mood != null) Text('Mood at $name: ${signed(mood)}'),
+        if (entry.data['kind'] == SiteKind.pollution.name)
+          Text('Air ${air == 0 ? '0' : '\u2212${air.toStringAsFixed(1)}'}'),
+        if (opinion is int && opinion != 0)
+          Text('The Courier: ${opinionText(opinion)}'),
+      ],
     );
   }
 }

@@ -5,6 +5,7 @@ import '../../game/unlocks.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
 import '../../sim/model/world.dart';
+import '../../sim/rules/places.dart';
 import '../../sim/rules/promotion.dart';
 import 'greybox.dart';
 
@@ -45,6 +46,7 @@ class PromotionView extends StatelessWidget {
       for (final i in s.ious)
         if (!i.calledIn) i,
     ];
+    final burdens = whoLivesWithIt(s, tier: s.tier);
     final open = [
       for (final e in s.evidence)
         if (!e.published && !e.buried) e,
@@ -116,6 +118,11 @@ class PromotionView extends StatelessWidget {
               ),
             ],
           ),
+          if (burdens.isNotEmpty)
+            Section(
+              title: 'What follows you',
+              children: [for (final e in burdens) Text(livesWithText(e, c))],
+            ),
           Section(
             title: 'Your new seat: ${seatName(next.tier)}',
             children: [

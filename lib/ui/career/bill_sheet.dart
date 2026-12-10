@@ -1,16 +1,26 @@
 import 'package:flutter/material.dart';
 
 import '../../sim/content/content.dart';
+import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import 'greybox.dart';
 import 'hub_view.dart';
+import 'site_picker.dart';
 
 /// The current bill: clause cards, riders, projected impact and votes.
 class BillSheet extends StatelessWidget {
-  const BillSheet({required this.state, required this.content, super.key});
+  const BillSheet({
+    required this.state,
+    required this.content,
+    this.onAction,
+    super.key,
+  });
 
   final CareerState state;
   final ContentPack content;
+
+  /// Where a chosen site goes; null makes the sheet read-only.
+  final ValueChanged<PlayerAction>? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +44,7 @@ class BillSheet extends StatelessWidget {
         for (final id in bill.clauseIds) ClauseCard(clause: content.clause(id)),
         for (final id in bill.riderClauseIds)
           ClauseCard(clause: content.clause(id), rider: true),
+        SitePicker(state: state, content: content, onAction: onAction),
         Section(
           title: 'Projected impact if passed',
           children: [

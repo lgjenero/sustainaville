@@ -5,6 +5,7 @@ import '../../game/unlocks.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/ending.dart';
+import '../../sim/rules/places.dart';
 import '../gallery/endings_gallery_screen.dart';
 import 'greybox.dart';
 
@@ -64,6 +65,7 @@ class EndingView extends StatelessWidget {
       for (final e in s.log)
         if (e.kind == LogKind.scandalPublished) e,
     ];
+    final livesWith = whoLivesWithIt(s);
     final title = careerEndingTitle(s, c);
     final before = profileBefore;
     final after = profileAfter;
@@ -146,6 +148,11 @@ class EndingView extends StatelessWidget {
               for (final b in s.passedBills) Text('• ${b.title}'),
             ],
           ),
+          if (livesWith.isNotEmpty)
+            Section(
+              title: 'Who lives with it',
+              children: [for (final e in livesWith) Text(livesWithText(e, c))],
+            ),
           Section(
             title: 'Deals that mattered',
             children: [

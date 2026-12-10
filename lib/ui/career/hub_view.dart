@@ -62,7 +62,7 @@ class HubView extends StatelessWidget {
     final left = <Widget>[
       _SeatHeader(state: s, content: c),
       _NewsCard(state: s, content: c, dialogue: dialogue),
-      _BillCard(state: s, content: c),
+      _BillCard(state: s, content: c, onAction: onAction),
       _DigResults(state: s, content: c),
       _WorldCard(state: s),
       _ResourcesCard(state: s, content: c),
@@ -214,6 +214,12 @@ class VoteBoard extends StatelessWidget {
                   children: [
                     Text(nameWithRole(s, ch)),
                     Text(content.archetype(ch.archetypeId).title, style: small),
+                    if (placeName(content, ch) case final place?)
+                      Text(
+                        place,
+                        key: ValueKey('place-${ch.id}'),
+                        style: small,
+                      ),
                     if (party != null || whip != null)
                       Text(
                         [?party, ?whip].join(' · '),
@@ -386,13 +392,45 @@ class _NewsCard extends StatelessWidget {
   }
 }
 
-class _BillCard extends StatelessWidget {
-  const _BillCard({required this.state, required this.content});
+class _BillCard extends StatefulWidget {
+  const _BillCard({
+    required this.state,
+    required this.content,
+    required this.onAction,
+  });
   final CareerState state;
   final ContentPack content;
+  final ValueChanged<PlayerAction> onAction;
+
+  @override
+  State<_BillCard> createState() => _BillCardState();
+}
+
+class _BillCardState extends State<_BillCard> {
+  /// The state the open bill sheet shows. A modal route is not rebuilt by
+  /// its opener, so it listens to this instead, and choosing a site updates
+  /// it in place.
+  late final ValueNotifier<CareerState> _live = ValueNotifier(widget.state);
+
+  @override
+  void didUpdateWidget(_BillCard old) {
+    super.didUpdateWidget(old);
+    // Not now: this is the build phase and the sheet is listening.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _live.value = widget.state;
+    });
+  }
+
+  @override
+  void dispose() {
+    _live.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final state = widget.state;
+    final content = widget.content;
     final bill = state.currentBill;
     if (bill == null) return const SizedBox.shrink();
     return Section(
@@ -411,7 +449,14 @@ class _BillCard extends StatelessWidget {
           child: TextButton(
             onPressed: () => showGreyboxSheet<void>(
               context,
-              (_) => BillSheet(state: state, content: content),
+              (_) => ValueListenableBuilder<CareerState>(
+                valueListenable: _live,
+                builder: (_, s, _) => BillSheet(
+                  state: s,
+                  content: content,
+                  onAction: widget.onAction,
+                ),
+              ),
             ),
             child: const Text('Read the bill'),
           ),

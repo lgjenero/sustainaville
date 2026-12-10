@@ -120,6 +120,22 @@ double siteVotes(
   return votes;
 }
 
+/// The air and water a pollution of [size] costs a place that already holds
+/// [burden]: the worse the place, the worse the harm.
+double siteHarm(Tunables t, int size, int burden) =>
+    size * burden * t.siteHarmFactor;
+
+/// What [clause] would cost the world's air and water if it went to
+/// [placeId] now: 0 unless it is pollution.
+double siteAirCost(
+  CareerState s,
+  ContentPack c,
+  ClauseDef clause,
+  String placeId,
+) => clause.site!.kind == SiteKind.pollution
+    ? siteHarm(c.tunables, clause.site!.size, s.places[placeId]?.burden ?? 0)
+    : 0;
+
 bool _burden(ClauseDef clause) => clause.site!.kind != SiteKind.benefit;
 
 /// The weakest of [candidates] for [clause]: the most votes (a benefit's
@@ -244,9 +260,7 @@ CareerState applySite(
 
   var world = s.world;
   if (pollution) {
-    world = world.apply({
-      Stat.airWater: -site.size * place.burden * t.siteHarmFactor,
-    });
+    world = world.apply({Stat.airWater: -siteHarm(t, site.size, place.burden)});
   }
 
   var resources = s.resources;
@@ -357,13 +371,42 @@ double placesTerm(CareerState s, ContentPack c) {
   return sum;
 }
 
+/// The air and water the pollution logged in [entry] cost: its size times
+/// the place's burden just before it, replayed from the term's start (the
+/// burden stops at 5, so it cannot be read back from the place itself).
+double sitedAirCost(CareerState s, ContentPack c, LogEntry entry) {
+  final placeId = entry.data['placeId'];
+  if (entry.kind != LogKind.sited ||
+      placeId is! String ||
+      entry.data['kind'] != SiteKind.pollution.name) {
+    return 0;
+  }
+  var burden = c.place(placeId).burden;
+  for (final e in s.log) {
+    if (e.kind != LogKind.sited ||
+        e.tier != entry.tier ||
+        e.data['placeId'] != placeId ||
+        e.data['kind'] != SiteKind.pollution.name) {
+      continue;
+    }
+    final size = (e.data['size'] as int?) ?? 0;
+    if (identical(e, entry)) {
+      return siteHarm(c.tunables, size, burden);
+    }
+    burden = (burden + size).clamp(0, 5);
+  }
+  return 0;
+}
+
 /// Up to three `sited` log entries for the ending: the pollution and
 /// eyesores that passed, blamed or not, from every tier. Pollution first,
-/// then the larger, then the latest. Benefits never appear.
-List<LogEntry> whoLivesWithIt(CareerState s) {
+/// then the larger, then the latest. Benefits never appear. With [tier],
+/// only that tier's.
+List<LogEntry> whoLivesWithIt(CareerState s, {int? tier}) {
   final burdens = [
     for (var i = 0; i < s.log.length; i++)
       if (s.log[i].kind == LogKind.sited &&
+          (tier == null || s.log[i].tier == tier) &&
           s.log[i].data['kind'] != SiteKind.benefit.name)
         (i, s.log[i]),
   ];

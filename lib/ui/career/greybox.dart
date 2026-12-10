@@ -310,6 +310,24 @@ List<SimCharacter> council(CareerState s) => [
 String nameWithRole(CareerState s, SimCharacter ch) =>
     ch.id == s.rivalId ? '${ch.name} (rival)' : ch.name;
 
+/// The name of the place [ch] speaks for, or null (no places, or no place).
+String? placeName(ContentPack c, SimCharacter ch) => ch.placeId == null
+    ? null
+    : c.places.where((p) => p.id == ch.placeId).firstOrNull?.name;
+
+/// "Riverside flats: the incinerator" for a `sited` log entry.
+String livesWithText(LogEntry e, ContentPack c) {
+  final place = e.data['placeId'];
+  final clause = e.data['clauseId'];
+  final name = place is String
+      ? c.places.where((p) => p.id == place).firstOrNull?.name
+      : null;
+  final noun = clause is String
+      ? c.clauses.where((x) => x.id == clause).firstOrNull?.site?.noun
+      : null;
+  return '${name ?? 'A place'}: the ${noun ?? 'thing built there'}';
+}
+
 /// "public opinion +4", or "public opinion unchanged" for 0.
 String opinionText(int delta) =>
     delta == 0 ? 'public opinion unchanged' : 'public opinion ${signed(delta)}';

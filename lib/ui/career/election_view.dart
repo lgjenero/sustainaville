@@ -146,7 +146,7 @@ class _ElectionResultViewState extends State<ElectionResultView> {
     'populist' => 'Populist challenger',
     'party' => 'Your party',
     'debate' => 'The debate',
-    'places' => 'The places you changed',
+    'places' => 'Places',
     'noise' => 'Luck on the night',
     _ => key,
   };
@@ -177,7 +177,9 @@ class _ElectionResultViewState extends State<ElectionResultView> {
             ),
             const SizedBox(height: 12),
             for (final e in _result.breakdown.entries)
-              if (e.value != 0 || e.key == 'base')
+              if (e.value != 0 ||
+                  e.key == 'base' ||
+                  (e.key == 'places' && widget.before.places.isNotEmpty))
                 Text(
                   '${_term(e.key, e.value)}: '
                   '${e.key == 'base' ? e.value.toStringAsFixed(0) : signed(double.parse(e.value.toStringAsFixed(1)))}',

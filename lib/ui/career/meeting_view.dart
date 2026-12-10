@@ -472,6 +472,12 @@ class _Header extends StatelessWidget {
             '${content.archetype(ch.archetypeId).title}. $bio',
             style: tt.bodySmall,
           ),
+          if (placeName(content, ch) case final place?)
+            Text(
+              'Speaks for $place',
+              key: const ValueKey('meeting-place'),
+              style: tt.bodySmall,
+            ),
           const SizedBox(height: 4),
           Wrap(
             spacing: 16,
