@@ -1,17 +1,17 @@
 # Places outcome: where does it go?
 
-Spec: `docs/superpowers/specs/2026-12-10-places-design.md`. Branch `feat/places`, cut from the M4 branch at f3fda9f.
+Spec: `docs/superpowers/specs/2026-12-10-places-design.md`. Branch `feat/places`, cut from `main` at 99b087b (f3fda9f is its first commit).
 
-The work was done as 8 tasks, each reviewed (sim model, siting rules, effects, longer terms, content, bots and balance, screens, and this playthrough). Nobody has played this on a device by hand: every claim below comes from the automated tests, the bot sweeps and one scripted macOS run.
+The work was done as 8 tasks (sim model, siting rules, effects, longer terms, content, bots and balance, screens, and this playthrough). Tasks 1 to 7 were each reviewed. Nobody has played this on a device by hand: every claim below comes from the automated tests, the bot sweeps and one scripted macOS run.
 
 ## Results against spec section 7
 
 | Line | Result |
 |---|---|
 | Balance bands of the M4 outcome hold for all four backgrounds, tier-1 bands for the activist | Met on seeds 1000-2999 and on a second range, 50000-51999, that was not tuned to. Table below. Margins are thin in two places. |
-| 30-45% of bills in each tier have a sited clause | Met. Over four blocks of 300 careers: tier 1 36-39%, tier 2 40-43%, tier 3 32-35%. Tier 2 is near the ceiling. A test holds the band. |
+| 30-45% of bills in each tier have a sited clause | Met. Over four blocks of 300 careers: tier 1 35.1-37.9%, tier 2 39.7-40.8%, tier 3 31.8-35.2%. A test holds the band. |
 | Dumping bot wins more tier-1 elections and ends with a lower world score than the least-harm bot | Met, but small. 59.0% against 56.5% of tier-1 elections won, and world score 25.99 against 26.28 (difference -0.30, standard error 0.05). Compared career by career on the same 2,000 seeds the result is clear (70 careers only the dumper won, 20 only the sparer). Compared as two unrelated samples a 2.5 point gap would not be conclusive. A second range gives 58.6 against 55.5. |
-| A place organises in 10-30% of the dumping bot's careers | Met: 19.6-24.1% across the four backgrounds on both ranges. |
+| A place organises in 10-30% of the dumping bot's careers | Met: 18.9-24.1% across the four backgrounds on both ranges. |
 | An M4 save loads and finishes | Met by a test on a save fixture (tier 1, week 3, no places, 4-slot schedule). |
 | A macOS playthrough picks a site and sees it in the recap and ending | Met, once: see below. |
 
@@ -19,7 +19,7 @@ The work was done as 8 tasks, each reviewed (sim model, siting rules, effects, l
 `integration_test/career_device_test.dart`, run with `-d macos`. It passed. The scripted journalist career, seed 71, plays all three tiers through the real app:
 - From week 4 of tier 1, at "Go to the vote", the test opens "Read the bill", checks the picker title, and taps a place's row (`site-hillcrest`, not the chief's suggestion). It then checks that the bill's `sitePlaceId` is that place and closes the sheet.
 - On each recap after a sited bill passed it checks "Where it went" and the "Mood at ..." line; on other recaps it checks the section is absent. 7 recaps showed it, rival and crisis bills included.
-- At the ending it checks "Who lives with it" and its three lines: Hollow Moor and Ashby Bridge: the gas plant; Hillcrest estate: the food-waste digester; The uplands: the pylon line.
+- At the ending it checks "Who lives with it" and every line under it: Hollow Moor and Ashby Bridge: the gas plant; Hillcrest estate: the food-waste digester; The uplands: the pylon line.
 - Nothing is seeded by hand. The seed search plays careers through the reducer with the same moves (choose a site once from tier-1 week 4, vote yes, one debate answer) and takes the first seed where the career completes and a burden passes at a place the script chose. The test's existing set-up is unchanged: in-memory saves, the profile injected to unlock the journalist, and `newCareer(seed:)` to pin the seed after the picker.
 - The sited bill passed with the script's choice, so no bill had to be forced.
 
@@ -45,7 +45,7 @@ Thin margins to know about:
 ## Owner finding: honest play beats dirty play
 Against the redesign's intent, the clean bot wins more often than the dirty bot, and this predates the branch. On 1,000 careers each: before this branch (M4, 99b087b) clean won 4.1% against 0.9% for dirty; now it is 4.6% against 1.8%. Dirty play was meant to be the winning tool and clean play the long shot. This branch did not touch it because it is outside this design. Suggestion: take it up in the public budget work, where taxes, subsidies and who pays give dirty play more to buy.
 
-Related: once past tier 1, the clean bot almost never loses again (48.9% fails before, 48.2% now), so later tiers add little pressure on honest play.
+Related: of 1,000 clean careers now, 48.9% reach tier 2, 48.2% reach tier 3 and 48.2% complete. Tiers 2 and 3 almost never stop an honest player.
 
 ## What the places do to the game
 The dump-versus-spare effect is small: 59.0% against 56.5% of tier-1 elections. Pollution reaches the player's own tier-1 bills through only two templates (`zero_waste`, `dump_fire_response`), and only 18-21% of careers differ between the two bots at all. The effect is real but it is not the strong temptation the spec describes. Raising it means more tier-1 pollution templates, or a larger place-vote term, which would also move every band above.
@@ -53,7 +53,7 @@ The dump-versus-spare effect is small: 59.0% against 56.5% of tier-1 elections. 
 ## What changed from the plan, and why
 - **Organise chance 15% to 12%.** With the other changes and 15%, the dirty lawyer completed 28.2% (floor 30). Spec 4.5 now says 12% (tuned from 15%).
 - **Balance numbers moved (Task 6).** Tier-3 target emissions 18 to 8, airWater 92 to 99, nature 88 to 97 (the tier is 7 weeks, not 6, so clean wins were too common); `heatDecayPerWeek` 7 to 8; `startOpinion` 37 to 36. Votes, lean and harm tunables were not touched.
-- **Content numbers were a legitimate lever** (carried from M4), but the places clauses lost their fixed locations: clauses that fit every place, events and bill titles that named a site were reworded so no text contradicts the player's choice.
+- **Clause, event and bill texts lost their fixed locations (Task 5 fix round).** Clauses that fit every place, events and bill titles that named a site were reworded so no text contradicts the player's choice. Two Codex entries were added.
 - **Shared maths (Ruling A).** The votes shown in the picker and the election's places term use one helper, so they cannot drift.
 - **Random bot ignores sites (Ruling F).** A free, endless action would skew its baseline.
 - **No mid-term replacement of a place's councillor (Ruling D).** The chamber is fixed within a tier, so the spec's "a councillor who replaces another takes over their place" has no code.
@@ -64,15 +64,12 @@ The dump-versus-spare effect is small: 59.0% against 56.5% of tier-1 elections. 
 - **A saved M4 career keeps playing as it was:** empty places mean the feature is off, including at promotion.
 
 ## Deferred
-- Tier-2 sited share (43.4% at its highest) and the quarter rule for `ash_lagoon_cleanup` (24.2-26.9%) are close to their limits.
-- Tier-3 crisis sites are rare (a few in 300 careers).
-- `street_trees` is about a third of tier-1 sitings, so tier 1 leans to benefits.
+- The quarter rule (no clause over a quarter of a tier's sited bills) is tight at tier 2: `ash_lagoon_cleanup` is 24.2%, and 26.9% on seeds 300-599.
+- Tier-3 crisis sites are rare.
 - Picker rows are tall: four rows need scrolling on a small screen.
 - A benefit at an already-angry place can show "may organise" (true, but odd).
-- A stale bill sheet could dispatch an illegal `ChooseSite` (unreachable); stale `sitePlaceId` reuse (Ruling G) untested.
-- The event "A van maker picks the Carrow coast" and bills such as "Kingsford Growth Corridor" can still sit beside a site chosen elsewhere.
-- Playthrough: the career is re-created with `newCareer(seed)` after the picker, so the picker career's background is asserted and then discarded.
-- Small items from each task are in `.superpowers/sdd/2026-12-10-places/progress.md`.
+- A stale bill sheet could dispatch an illegal `ChooseSite` (unreachable); stale `sitePlaceId` reuse (Ruling G) is untested.
+- The playthrough re-creates the career with `newCareer(seed)` after the picker, so the picker career's background is asserted and then discarded.
 
 ## Owner to-do
 - **Review the two Codex entries** (`warren_county`, `ontario_turbines`; both `reviewed: false`) and the rewritten clause texts, which lost their fixed locations.

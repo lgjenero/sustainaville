@@ -238,6 +238,7 @@ void main() {
           // Close the sheet by tapping the barrier above it.
           await tester.tapAt(const Offset(10, 10));
           await pumpFor(tester, const Duration(milliseconds: 800));
+          expect(find.byKey(ValueKey('site-$pick')), findsNothing);
           expect(find.text('Go to the vote'), findsOneWidget);
         }
         await tap(tester, find.text('Go to the vote'));
@@ -257,10 +258,13 @@ void main() {
         );
         if (sited.isNotEmpty) {
           wherePasses++;
-          final at = pack.place(sited.last.data['placeId'] as String).name;
+          final placeId = sited.last.data['placeId'] as String;
+          if (picked.isNotEmpty && s.currentBill!.sitePlaceId == picked.last) {
+            expect(placeId, picked.last);
+          }
+          final at = pack.place(placeId).name;
           expect(find.text('Where it went'), findsOneWidget);
           expect(find.textContaining('Mood at $at: '), findsOneWidget);
-          expect(find.textContaining(at), findsWidgets);
           await shot(tester, 'recap-where');
         } else {
           expect(find.text('Where it went'), findsNothing);
