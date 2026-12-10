@@ -89,7 +89,6 @@
       "free_parking",
       "council_tax_freeze",
       "meadow_estate",
-      "street_trees",
       "bus_lanes"
     ],
     "minClauses": 2,
@@ -265,7 +264,8 @@
       "rain_gardens",
       "property_flood_grants",
       "river_dredging",
-      "river_buffers"
+      "river_buffers",
+      "flood_wall"
     ],
     "minClauses": 3,
     "maxClauses": 4,
@@ -407,8 +407,7 @@
       "ash_lagoon_cleanup",
       "electric_buses",
       "basin_restoration_crews",
-      "coal_yard_homes",
-      "gas_peaker_plant"
+      "coal_yard_homes"
     ],
     "minClauses": 3,
     "maxClauses": 4,
@@ -475,7 +474,7 @@
   },
   {
     "id": "kingsford_growth_corridor",
-    "title": "Kingsford Growth Corridor",
+    "title": "Regional Growth Act",
     "sponsor": "rival",
     "tiers": [
       2
@@ -605,8 +604,7 @@
       "corn_exchange_market",
       "back_road_repairs",
       "village_bus_routes",
-      "second_homes_levy",
-      "ambulance_stations"
+      "second_homes_levy"
     ],
     "minClauses": 3,
     "maxClauses": 4,
@@ -712,7 +710,7 @@
   },
   {
     "id": "saltmouth_energy_gateway",
-    "title": "Saltmouth Energy Gateway",
+    "title": "Ports and Power Act",
     "sponsor": "rival",
     "tiers": [
       2
@@ -1133,8 +1131,7 @@
       "catchment_farm_grants",
       "chalk_stream_protection",
       "sewage_sludge_power",
-      "river_wardens",
-      "asthma_clinics"
+      "river_wardens"
     ],
     "minClauses": 3,
     "maxClauses": 4,

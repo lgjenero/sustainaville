@@ -415,7 +415,7 @@
   {
     "id": "flood_wall",
     "title": "Concrete flood wall",
-    "text": "A two-metre wall to keep the Wend out of one neighbourhood.",
+    "text": "A two-metre wall to keep floodwater out of one neighbourhood.",
     "effects": {
       "nature": -2,
       "jobs": 2,
@@ -1985,7 +1985,7 @@
   {
     "id": "moorside_new_town",
     "title": "A new town",
-    "text": "Six thousand homes on what are now green fields.",
+    "text": "Six thousand homes on land that is a nature reserve now.",
     "tiers": [
       2
     ],
@@ -2987,7 +2987,7 @@
   {
     "id": "turbine_factory",
     "title": "Bring in a turbine factory",
-    "text": "Grants and a free green field for a turbine maker, on a promise of six hundred jobs it may not keep.",
+    "text": "Grants and a free site for a turbine maker, on a promise of six hundred jobs it may not keep. The site is a nature reserve now.",
     "tiers": [
       2
     ],
@@ -4819,7 +4819,7 @@
   {
     "id": "battery_gigafactory",
     "title": "A battery gigafactory",
-    "text": "Half a billion in state aid to bring in a battery maker, with a green field paved over for the site.",
+    "text": "Half a billion in state aid to bring in a battery maker, with a nature reserve paved over for the site.",
     "tiers": [
       3
     ],
@@ -5791,7 +5791,7 @@
   {
     "id": "new_reservoir",
     "title": "Build a new reservoir",
-    "text": "Flood a valley for the first new reservoir in thirty years. Four farms and a village go under.",
+    "text": "The first new reservoir in thirty years. Two hundred homes and a nature reserve go under, and farms downstream get less water.",
     "tiers": [
       3
     ],

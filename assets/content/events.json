@@ -660,8 +660,8 @@
   },
   {
     "id": "turbine_factory_bid",
-    "title": "Turbine maker eyes the old pit site",
-    "text": "A wind turbine firm wants a site with a port road, a skilled workforce and clean power.",
+    "title": "Turbine maker tours the region",
+    "text": "A wind turbine firm wants a site with good roads, a skilled workforce and clean power.",
     "tiers": [
       2
     ],
@@ -1398,8 +1398,8 @@
   },
   {
     "id": "gigafactory_won",
-    "title": "A battery maker picks the Carrow coast",
-    "text": "A carmaker's battery arm will build its plant on the old shipyard land. The town hasn't hired this many in forty years.",
+    "title": "A van maker picks the Carrow coast",
+    "text": "A carmaker will build electric vans on the old shipyard land. The town hasn't hired this many in forty years.",
     "tiers": [
       3
     ],
@@ -1417,8 +1417,8 @@
   },
   {
     "id": "gigafactory_lost",
-    "title": "The battery plant goes abroad",
-    "text": "The carmaker picks a site across the water, blaming energy prices here. The Carrow coast hears the news on the radio.",
+    "title": "A carmaker goes abroad",
+    "text": "An electric car plant goes to a site across the water, and the firm blames energy prices here. Three towns had the welcome banners printed.",
     "tiers": [
       3
     ],

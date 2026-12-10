@@ -1073,10 +1073,12 @@ void main() {
       }
     });
 
-    // The guaranteed week-4 bill counts; week 1 of a career never has one.
-    test('30 to 45% of bills have a sited clause at every tier', () {
-      final bills = {1: 0, 2: 0, 3: 0};
-      final withSite = {1: 0, 2: 0, 3: 0};
+    // Every bill as it comes to the floor in 300 clean-bot careers, before
+    // anyone edits it: how many per tier, and their sited clauses. The
+    // guaranteed week-4 bill counts; week 1 of a career never has one.
+    final bills = {1: 0, 2: 0, 3: 0};
+    late final drawn = () {
+      final out = {1: <String, int>{}, 2: <String, int>{}, 3: <String, int>{}};
       for (var seed = 0; seed < 300; seed++) {
         var s = generateCareer(content: p, seed: seed);
         final bot = CleanBot();
@@ -1084,22 +1086,51 @@ void main() {
         while (s.phase != WeekPhase.ended) {
           final a = bot.choose(s, p, rng);
           s = reduce(s, p, a);
-          // Each bill as it comes to the floor, before anyone edits it.
           if (a is! StartWeek) continue;
           bills[s.tier] = bills[s.tier]! + 1;
-          if (s.currentBill!.clauseIds.any((id) => p.clause(id).site != null)) {
-            withSite[s.tier] = withSite[s.tier]! + 1;
+          for (final id in s.currentBill!.clauseIds) {
+            if (p.clause(id).site == null) continue;
+            out[s.tier]![id] = (out[s.tier]![id] ?? 0) + 1;
           }
         }
       }
-      final shares = {for (final t in bills.keys) t: withSite[t]! / bills[t]!};
-      for (final MapEntry(key: tier, value: share) in shares.entries) {
+      return out;
+    }();
+    // A bill has at most one sited clause, so clauses count bills.
+    int sitedBills(int tier) =>
+        drawn[tier]!.values.fold<int>(0, (a, n) => a + n);
+
+    test('30 to 45% of bills have a sited clause at every tier', () {
+      for (var tier = 1; tier <= 3; tier++) {
+        final n = sitedBills(tier);
         expect(
-          share,
+          n / bills[tier]!,
           inInclusiveRange(0.30, 0.45),
-          reason: 'tier $tier: shares $shares, sited $withSite of $bills',
+          reason: 'tier $tier: $n of ${bills[tier]}, ${drawn[tier]}',
         );
       }
+    });
+
+    test('no clause is over a quarter of its tier\'s sited bills', () {
+      for (var tier = 1; tier <= 3; tier++) {
+        final n = sitedBills(tier);
+        expect(n, greaterThan(0));
+        for (final MapEntry(key: id, value: k) in drawn[tier]!.entries) {
+          expect(
+            k / n,
+            lessThanOrEqualTo(0.25),
+            reason: 'tier $tier $id: $k of $n',
+          );
+        }
+      }
+    });
+
+    test('at least half of tier 1 sited bills are burdens', () {
+      final burdens = [
+        for (final e in drawn[1]!.entries)
+          if (p.clause(e.key).site!.kind != SiteKind.benefit) e.value,
+      ].fold<int>(0, (a, n) => a + n);
+      expect(burdens / sitedBills(1), greaterThanOrEqualTo(0.5));
     });
   });
 }
