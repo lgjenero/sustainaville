@@ -37,6 +37,7 @@ const outcomeKeys = [
   'public_campaign',
   'scandal_headline',
   'scandal_headline_sited',
+  'scandal_headline_deal',
   'event_news',
   'threaten_works',
   'threaten_backfires',
@@ -133,6 +134,7 @@ const logKindNames = [
   'debateHeld',
   'sited',
   'placeOrganised',
+  'taxed',
   'corporateDeal',
 ];
 
@@ -172,7 +174,8 @@ const codexTriggerHints = <String, String>{
   'debateHeld': 'Face your rival in the televised debate',
   'sited': 'Decide where something goes',
   'placeOrganised': 'See a place organise against you',
-  'corporateDeal': 'Let a donor pay for one of your bills',
+  'taxed': 'Make somebody pay for a bill',
+  'corporateDeal': 'Let a company pay for your bill',
 };
 
 /// The prefix of a Codex trigger that names an ending title instead of a

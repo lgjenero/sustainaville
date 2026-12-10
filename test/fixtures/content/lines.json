@@ -112,6 +112,10 @@
       "scandal_headline_sited: {name} put {clause} at {place}.",
       "scandal_headline_sited alt: {place}."
     ],
+    "scandal_headline_deal": [
+      "scandal_headline_deal: {donor} paid for {name}.",
+      "scandal_headline_deal alt: {donor}."
+    ],
     "event_news": [
       "event_news: {name} on {clause} ({amount}).",
       "event_news alt: {name}."

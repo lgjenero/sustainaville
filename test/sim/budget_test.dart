@@ -9,11 +9,14 @@ import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
+import 'package:sustainaville/sim/model/world.dart';
 import 'package:sustainaville/sim/rng.dart';
+import 'package:sustainaville/sim/rules/actions.dart';
 import 'package:sustainaville/sim/rules/budget.dart';
 import 'package:sustainaville/sim/rules/lean.dart';
 import 'package:sustainaville/sim/rules/places.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
+import 'package:sustainaville/ui/career/greybox.dart' show logText;
 
 import 'fixture.dart';
 
@@ -85,6 +88,43 @@ CareerState withDonors(CareerState s, List<String> ids) {
   return out;
 }
 
+/// [s]'s bill put to a vote every councillor answers the same way, with the
+/// player voting [player].
+CareerState voted(CareerState s, {bool pass = true, bool? player}) {
+  final lean = pass ? 1000 : -1000;
+  s = s.copyWith(
+    currentBill: s.currentBill!.copyWith(
+      leanShift: {for (final ch in s.characters) ch.id: lean},
+    ),
+  );
+  s = reduce(s, pack, const PlayerAction.toVote());
+  return reduce(s, pack, PlayerAction.castVote(player ?? pass));
+}
+
+/// What paying for [s]'s bill with [funder] leaves, nothing else applied.
+CareerState paid(CareerState s, [String? funder]) {
+  final bill = s.currentBill!.copyWith(funderId: funder);
+  return payForBill(
+    s.copyWith(currentBill: bill, passedBills: [...s.passedBills, bill]),
+    pack,
+    bill,
+  );
+}
+
+Map<String, int> moods(CareerState s) => {
+  for (final e in s.places.entries) e.key: e.value.mood,
+};
+
+Map<Stat, double> moved(CareerState before, CareerState after) => {
+  for (final x in Stat.values)
+    if (after.world[x] != before.world[x]) x: after.world[x] - before.world[x],
+};
+
+List<LogEntry> logged(CareerState s, LogKind kind) => [
+  for (final e in s.log)
+    if (e.kind == kind) e,
+];
+
 /// [bot] from [s] to the ending.
 CareerState play(CareerState s, Bot bot, {int seed = 5}) {
   final rng = SimRng(seed);
@@ -106,7 +146,7 @@ void main() {
         // Nothing is spent: every bill is made one that costs nothing.
         WeekPhase.actions => reduce(
           s.copyWith(
-            currentBill: s.currentBill!.copyWith(clauseIds: ['clean_air_zone']),
+            currentBill: s.currentBill!.copyWith(clauseIds: ['pay_as_you_throw']),
           ),
           pack,
           const PlayerAction.toVote(),
@@ -114,14 +154,7 @@ void main() {
         WeekPhase.vote => reduce(s, pack, const PlayerAction.castVote(false)),
         _ => reduce(s, pack, const PlayerAction.nextWeek()),
       };
-      if (s.phase == WeekPhase.actions) {
-        // Whatever a vote does to the pot, this test spends nothing.
-        pots.add(s.pot);
-        expect(s.currentBill, isNotNull);
-      }
-      if (s.phase == WeekPhase.recap && s.pot != null) {
-        s = s.copyWith(pot: pots.last);
-      }
+      if (s.phase == WeekPhase.actions) pots.add(s.pot);
     }
     expect(pots, [4, 8, 12, 12, 12]);
 
@@ -480,6 +513,318 @@ void main() {
     );
     expect(funderVotes(s, pack, 'wealthy'), closeTo(-0.9, 0.05));
     expect(funderVotes(s, pack, 'deal:kessler_homes'), 0);
+  });
+
+  group('paying', () {
+    test('a passed bill is charged', () {
+      final s = voted(choose(floor(), 'fuel'));
+      expect(s.passedBills, hasLength(1));
+      expect(s.pot, 1);
+      expect(logged(s, LogKind.taxed), hasLength(1));
+      // Nobody needed: the pot pays.
+      expect(voted(floor(pot: 12)).pot, 3);
+
+      // A bill that raises money fills the pot, as far as it goes.
+      final levy = ['empty_homes_tax'];
+      expect(voted(floor(clauses: levy)).pot, 6);
+      expect(voted(floor(clauses: levy, pot: 11)).pot, 12);
+      // So does what a tax has left over.
+      expect(voted(floor(clauses: levy, funder: 'everyone')).pot, 12);
+
+      // Voted against, and passed all the same.
+      final against = voted(choose(floor(), 'fuel'), player: false);
+      expect(against.passedBills, hasLength(1));
+      expect(against.pot, 1);
+      expect(logged(against, LogKind.taxed), hasLength(1));
+    });
+
+    test('a failed bill costs nothing', () {
+      final plain = voted(floor(pot: 12), pass: false);
+      for (final id in ['fuel', 'everyone', 'deal:kessler_homes']) {
+        final s = voted(
+          withDonors(floor(pot: 12, funder: id), ['kessler_homes']),
+          pass: false,
+        );
+        expect(s.failedBills, hasLength(1));
+        expect(s.pot, 12);
+        expect(s.world, plain.world);
+        expect(s.resources, plain.resources);
+        expect(s.places, plain.places);
+        expect(s.evidence, isEmpty);
+        expect(s.ious, isEmpty);
+        expect(s.log, plain.log);
+      }
+    });
+
+    test('nothing is charged without a pot, or for another\'s bill', () {
+      for (final s in [
+        floor(pot: null, funder: 'fuel'),
+        floor(sponsor: 'rival', funder: 'fuel'),
+        floor(sponsor: 'crisis', funder: 'everyone'),
+      ]) {
+        expect(payForBill(s, pack, s.currentBill!), s);
+        final done = voted(s);
+        expect(done.passedBills, hasLength(1));
+        expect(done.pot, s.pot);
+        expect(logged(done, LogKind.taxed), isEmpty);
+      }
+      // A choice that means nothing is nobody: only the bill is charged.
+      for (final id in ['gone', 'deal:gone']) {
+        final s = floor(pot: 12);
+        final done = paid(s, id);
+        expect(done.pot, 3);
+        expect(done.log, s.log);
+        expect(done.evidence, isEmpty);
+        expect(done.ious, isEmpty);
+      }
+    });
+
+    test('paying draws nothing', () {
+      final s = withDonors(floor(), ['kessler_homes']);
+      for (final id in [null, ...funderChoices(s, pack)]) {
+        expect(paid(s, id).rngState, s.rngState, reason: id);
+      }
+    });
+
+    test('the wealthy notice', () {
+      final s = floor();
+      var after = paid(s, 'wealthy');
+      expect(moods(after), {
+        for (final id in s.places.keys) id: id == 'sutton' ? -20 : 0,
+      });
+      expect(moved(s, after), {Stat.jobs: -1});
+      expect(after.resources, s.resources);
+      expect(logged(after, LogKind.taxed).single.data, {
+        'funderId': 'wealthy',
+        'raised': 4,
+        'opinionDelta': 0,
+      });
+      expect(logged(after, LogKind.taxed).single.billId, 'b');
+
+      void gives(CareerState s, String id, int amount) =>
+          expect(donationAmount(s, pack, pack.donor(id)), amount, reason: id);
+      for (final d in pack.donors) {
+        gives(s, d.id, d.amount);
+        gives(after, d.id, d.amount * 2 ~/ 3);
+        // The other taxes leave donors alone.
+        gives(paid(s, 'everyone'), d.id, d.amount);
+      }
+      // Not again by a second wealth tax.
+      after = paid(after.copyWith(week: 2), 'wealthy');
+      expect(logged(after, LogKind.taxed), hasLength(2));
+      gives(after, 'kessler_homes', 8);
+      // What fundraising brings in is what was quoted.
+      final rich = fundraise(
+        withDonors(after, ['kessler_homes']),
+        pack,
+        'kessler_homes',
+      );
+      expect(rich.resources.money, after.resources.money + 8);
+      // Full after promotion.
+      gives(after.copyWith(tier: 2), 'kessler_homes', 12);
+    });
+
+    test('fuel tax falls hardest on the poor', () {
+      final s = floor();
+      final plain = paid(s, 'fuel');
+      expect(moved(s, plain), {Stat.emissions: -2, Stat.costOfLiving: 2});
+      expect(moods(plain), {
+        'riverside': -15,
+        'hillcrest': -15,
+        'market_row': -8,
+        'sutton': 0,
+      });
+      final rebate = paid(s, 'fuel_rebate');
+      expect(moved(s, rebate), {Stat.emissions: -2});
+      expect(moods(rebate), {
+        'riverside': -5,
+        'hillcrest': -5,
+        'market_row': -8,
+        'sutton': 0,
+      });
+    });
+
+    test('everyone pays', () {
+      final s = floor();
+      final after = paid(s, 'everyone');
+      expect(moods(after).values.toSet(), {-8});
+      expect(moved(s, after), {Stat.costOfLiving: 1});
+      expect(
+        after.resources,
+        s.resources.copyWith(publicOpinion: s.resources.publicOpinion - 2),
+      );
+      expect(logged(after, LogKind.taxed).single.data['opinionDelta'], -2);
+      // What the floor left of it, not what was asked for.
+      final low = paid(
+        s.copyWith(resources: s.resources.copyWith(publicOpinion: 1)),
+        'everyone',
+      );
+      expect(low.resources.publicOpinion, 0);
+      expect(logged(low, LogKind.taxed).single.data['opinionDelta'], -1);
+    });
+
+    test('a tax adds to what a site did', () {
+      final s = floor(clauses: ['incinerator'], pot: 12, funder: 'fuel');
+      final built = voted(
+        s.copyWith(
+          currentBill: s.currentBill!.copyWith(sitePlaceId: 'riverside'),
+        ),
+      );
+      expect(moods(built), {
+        'riverside': -60,
+        'hillcrest': -15,
+        'market_row': -8,
+        'sutton': 0,
+      });
+      expect(
+        [
+          for (final e in built.places.entries)
+            if (e.value.burdened) e.key,
+        ],
+        ['riverside'],
+      );
+
+      // Taxed to the floor, and nothing built: no place organises.
+      final always = pack.copyWith(
+        tunables: pack.tunables.copyWith(organiseChance: 1),
+      );
+      var taxed = floor();
+      for (var i = 0; i < 15; i++) {
+        taxed = paid(taxed, 'everyone');
+      }
+      expect(moods(taxed).values.toSet(), {-100});
+      expect(taxed.places.values.any((x) => x.burdened), isFalse);
+      expect(organiseRoll(taxed, always), taxed);
+    });
+
+    test('a deal leaves a trail', () {
+      final s = withDonors(floor(), ['kessler_homes']);
+      final donor = s.characters.firstWhere(
+        (x) => x.donorId == 'kessler_homes',
+      );
+      final after = paid(s, 'deal:kessler_homes');
+      expect(after.pot, 0);
+      expect(
+        after.evidence.single,
+        Evidence(
+          id: after.evidence.single.id,
+          kind: LogKind.corporateDeal.name,
+          characterId: donor.id,
+          severity: 2,
+          week: s.week,
+        ),
+      );
+      expect(after.resources, s.resources.copyWith(heat: 10));
+      expect(after.donorsTapped, s.donorsTapped);
+      expect(
+        after.ious.single,
+        Iou(
+          id: after.ious.single.id,
+          creditorId: donor.id,
+          debtorId: 'player',
+          demandTag: 'growth',
+        ),
+      );
+      expect(after.places, s.places);
+      expect(after.world, s.world);
+      expect(after.characters, s.characters);
+      final e = after.log.last;
+      expect(e.kind, LogKind.corporateDeal);
+      expect(e.characterId, donor.id);
+      expect(e.billId, 'b');
+      expect(e.data, {'donorId': 'kessler_homes', 'raised': 5});
+      expect(after.log, hasLength(s.log.length + 1));
+
+      // One bill a term, and another after a promotion if still serving.
+      const deal = 'deal:kessler_homes';
+      expect(funderChoices(after, pack), isNot(contains(deal)));
+      final climbs = pack.copyWith(
+        donors: [
+          for (final d in pack.donors)
+            d.id == 'kessler_homes' ? d.copyWith(tiers: [1, 2]) : d,
+        ],
+      );
+      expect(funderChoices(after.copyWith(tier: 2), climbs), contains(deal));
+
+      // Heat stops at the top.
+      final hot = s.copyWith(resources: s.resources.copyWith(heat: 95));
+      expect(paid(hot, deal).resources.heat, 100);
+    });
+
+    test('a deal the bill did not need still happens', () {
+      final s = withDonors(floor(pot: 12), ['kessler_homes']);
+      final after = paid(s, 'deal:kessler_homes');
+      expect(after.pot, 3);
+      expect(after.evidence, hasLength(1));
+      expect(after.ious, hasLength(1));
+      expect(after.resources.heat, 10);
+      expect(after.log.last.data, {'donorId': 'kessler_homes', 'raised': 0});
+    });
+
+    test('the debt is for a later bill', () {
+      // The bypass is just what Kessler wants; voting no would break faith.
+      final s = withDonors(
+        floor(clauses: ['northern_bypass'], pot: 0),
+        ['kessler_homes'],
+      );
+      final done = voted(choose(s, 'deal:kessler_homes'), player: false);
+      expect(done.pot, 0);
+      expect(done.ious.single.calledIn, isFalse);
+      expect(logged(done, LogKind.favourBroken), isEmpty);
+      final next = done.copyWith(
+        currentBill: s.currentBill!.copyWith(id: 'next'),
+      );
+      expect(demandForBill(next, pack)?.id, done.ious.single.id);
+      final broken = resolvePlayerVote(next, pack, false);
+      expect(logged(broken, LogKind.favourBroken), hasLength(1));
+    });
+
+    test('who paid for it', () {
+      LogEntry entry(LogKind kind, int raised, {int tier = 1, int week = 1}) =>
+          LogEntry(
+            kind: kind,
+            week: week,
+            tier: tier,
+            data: {'raised': raised},
+          );
+      final small = entry(LogKind.taxed, 4);
+      final deal = entry(LogKind.corporateDeal, 9, tier: 2);
+      final early = entry(LogKind.taxed, 6, week: 2);
+      final late = entry(LogKind.taxed, 6, tier: 3);
+      final s = floor().copyWith(
+        tier: 3,
+        log: [
+          small,
+          early,
+          entry(LogKind.sited, 99),
+          deal,
+          late,
+        ],
+      );
+      expect(whoPaidForIt(s), [deal, late, early]);
+      expect(whoPaidForIt(s.copyWith(log: [small])), [small]);
+      expect(whoPaidForIt(s.copyWith(pot: null)), isEmpty);
+      expect(whoPaidForIt(floor()), isEmpty);
+    });
+
+    test('the log says who paid', () {
+      final s = withDonors(floor(), ['kessler_homes']);
+      String said(String id) {
+        final after = paid(s, id);
+        return logText(after.log.last, after, pack);
+      }
+
+      expect(said('wealthy'), 'To pay for Clean air, you chose to tax the '
+          'wealthy.');
+      expect(said('fuel_rebate'), 'To pay for Clean air, you chose to tax '
+          'fuel, with a rebate.');
+      expect(said('everyone'), 'To pay for Clean air, you chose to tax '
+          'everyone — public opinion −2.');
+      final name = s.characters
+          .firstWhere((x) => x.donorId == 'kessler_homes')
+          .name;
+      expect(said('deal:kessler_homes'), 'You let $name pay for Clean air.');
+    });
   });
 
   test('the budget and the choice survive json', () {

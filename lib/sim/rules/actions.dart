@@ -18,7 +18,7 @@ List<String> careerDonorIds(CareerState s, ContentPack c) => [
 
 /// The serving donor character for [donorId]. A donor def that spans tiers
 /// gets a fresh character each tier; the earlier one is retired.
-SimCharacter _donorCharacter(CareerState s, String donorId) =>
+SimCharacter donorCharacter(CareerState s, String donorId) =>
     s.characters.firstWhere((c) => c.donorId == donorId && c.role == 'donor');
 
 /// [s] with [by] trust added toward the player for every non-retired
@@ -35,6 +35,19 @@ CareerState _factionTrust(CareerState s, String? factionId, int by) {
   );
 }
 
+/// What [d] would give now, in k: their amount, or a share less once the
+/// player has had bills paid for this tier by a tax that puts donors off.
+/// However many did, the cut is the same.
+int donationAmount(CareerState s, ContentPack c, DonorDef d) {
+  final cut = s.log.any(
+    (e) =>
+        e.kind == LogKind.taxed &&
+        e.tier == s.tier &&
+        c.funders.any((f) => f.id == e.data['funderId'] && f.cutsDonors),
+  );
+  return cut ? (d.amount * (1 - c.tunables.donorCut)).floor() : d.amount;
+}
+
 /// Takes the donor's money. Strings add an IOU owed to the donor; dirty money
 /// adds heat and evidence. Does not charge an action.
 CareerState fundraise(CareerState s, ContentPack c, String donorId) {
@@ -43,8 +56,9 @@ CareerState fundraise(CareerState s, ContentPack c, String donorId) {
     throw ArgumentError.value(donorId, 'donorId', 'unknown donor');
   }
   final d = matches.first;
-  final ch = _donorCharacter(s, donorId);
+  final ch = donorCharacter(s, donorId);
   final t = c.tunables;
+  final amount = donationAmount(s, c, d);
   var heat = s.resources.heat;
   final log = <LogEntry>[];
   var ious = s.ious;
@@ -88,7 +102,7 @@ CareerState fundraise(CareerState s, ContentPack c, String donorId) {
         week: s.week,
         tier: s.tier,
         characterId: ch.id,
-        data: {'donorId': donorId},
+        data: {'donorId': donorId, 'amount': amount},
       ),
     );
   }
@@ -96,7 +110,7 @@ CareerState fundraise(CareerState s, ContentPack c, String donorId) {
   final funded = _factionTrust(s, ch.factionId, t.factionFundTrust);
   return funded.copyWith(
     resources: s.resources.copyWith(
-      money: s.resources.money + d.amount,
+      money: s.resources.money + amount,
       heat: heat,
     ),
     ious: ious,

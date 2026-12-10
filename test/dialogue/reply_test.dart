@@ -463,6 +463,56 @@ void main() {
       });
     });
 
+    test('nobody mentions a deal', () {
+      const donor = 'kessler_homes';
+      final id = s.characters.firstWhere((x) => x.role == 'donor').id;
+      CareerState funded(String? funder) => s.copyWith(
+        pot: 4,
+        characters: [
+          for (final x in s.characters)
+            x.id == id
+                ? x.copyWith(donorId: donor, name: 'Quillon Zephyrine')
+                : x,
+        ],
+        currentBill: s.currentBill!.copyWith(funderId: funder),
+        knowledge: {
+          ch.id: const Knowledge(priceKnown: true, fearKnown: true),
+        },
+      );
+      final kessler = pack.donor(donor);
+      final company = pack.archetype(kessler.archetypeId).title;
+      for (final m in const [
+        Move.rapport(),
+        Move.probe(),
+        Move.cutClause('bus_lanes'),
+        Move.addClause('air_monitors'),
+        Move.offerMoney('small'),
+      ]) {
+        final quiet = _facts(funded(null), pack, m).facts;
+        final f = _facts(funded('deal:$donor'), pack, m).facts;
+        // Word for word what they would be with nobody paying.
+        expect(f.outcome, quiet.outcome);
+        expect(f.gist, quiet.gist);
+        expect(f.cleared, quiet.cleared);
+        expect(f.allowedNames, quiet.allowedNames);
+        expect(f.allowedNumbers, quiet.allowedNumbers);
+        final said = [f.outcome, ...f.cleared].join(' ').toLowerCase();
+        expect(
+          said,
+          isNot(matches(RegExp(r'\b(deal|donor|donation|pays? for)\b'))),
+        );
+        for (final n in ['quillon', 'zephyrine', ...nameWords(company)]) {
+          expect(said, isNot(contains(n)));
+        }
+        expect(f.allowedNames, isNot(contains('zephyrine')));
+        // A taxed bill may name the tax, never by its id.
+        expect(
+          _facts(funded('fuel_rebate'), pack, m).facts.cleared.join(),
+          isNot(contains('fuel_rebate')),
+        );
+      }
+    });
+
     test('a big swing is never called a little difference', () {
       final r = applyMove(s, pack, const Move.cutClause('bus_lanes'));
       for (final key in ['add_neutral', 'cut_neutral']) {

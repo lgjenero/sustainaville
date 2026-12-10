@@ -296,6 +296,7 @@ const _$LogKindEnumMap = {
   LogKind.debateHeld: 'debateHeld',
   LogKind.sited: 'sited',
   LogKind.placeOrganised: 'placeOrganised',
+  LogKind.taxed: 'taxed',
   LogKind.corporateDeal: 'corporateDeal',
 };
 

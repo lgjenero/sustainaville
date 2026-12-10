@@ -138,6 +138,8 @@ const Map<String, String> outcomeSentences = {
   'scandal_headline_sited':
       'A story about something built on the Councillor\'s watch has made the '
       'news.',
+  'scandal_headline_deal': 'Another story about the Councillor has made the '
+      'news.',
   'event_news':
       'Something has happened in town that everyone is talking about.',
   'threaten_works':

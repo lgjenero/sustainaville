@@ -349,6 +349,7 @@ String scandalText(LogEntry e, CareerState s, ContentPack c) {
   final deal = switch (ev.kind) {
     'moneyOffered' => 'the $sum you gave $name',
     'moneyRefused' => 'the $sum you offered $name, who turned it down',
+    'corporateDeal' => 'the bill you let $name pay for',
     'dirtyDonation' => 'the dirty money ($sum) you took from $name',
     'sited' => () {
       final place = scandalDealEntry(s, ev)?.data['placeId'];
@@ -468,6 +469,17 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
           : '${noun[0].toUpperCase()}${noun.substring(1)}';
       return '$what: ${e.data['kind'] == 'benefit' ? 'given to' : 'built at'} '
           '${name ?? 'a place'}.';
+    }(),
+    LogKind.taxed => () {
+      final title = c.funders
+          .where((f) => f.id == e.data['funderId'])
+          .firstOrNull
+          ?.title;
+      final chose = title == null
+          ? 'raise a tax'
+          : '${title[0].toLowerCase()}${title.substring(1)}';
+      return 'To pay for ${bill()}, you chose to $chose'
+          '${opinion == 0 ? '' : opinionPart}.';
     }(),
     LogKind.corporateDeal => 'You let ${who()} pay for ${bill()}.',
     LogKind.placeOrganised => () {

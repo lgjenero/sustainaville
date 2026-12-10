@@ -6,6 +6,8 @@ import 'actions.dart';
 import 'lean.dart';
 import 'places.dart';
 
+export 'actions.dart' show donationAmount;
+
 /// Marks a `Bill.funderId` as a corporate deal: what follows is the id of
 /// the donor who pays.
 const dealPrefix = 'deal:';
@@ -107,4 +109,133 @@ double funderVotes(CareerState s, ContentPack c, String funderId) {
         placeElectionPoints(t, place, clout, state.mood);
   }
   return votes;
+}
+
+// --------------------------------------------------------------- effects
+
+/// What passing [bill] does to the public purse and to whoever paid: the pot
+/// is charged, and the player's funder has its effect. Changes nothing for a
+/// bill the pot does not pay for. Call once, after the bill passes. Draws
+/// nothing.
+CareerState payForBill(CareerState s, ContentPack c, Bill bill) {
+  final pot = s.pot;
+  if (pot == null || !_usesPot(s, bill)) return s;
+  // Before the deal is logged: from then on its donor counts as used.
+  final raised = raisedBy(s, c, bill);
+  final out = s.copyWith(
+    pot: (pot + raised - billCost(c, bill)).clamp(0, c.tunables.potMax),
+  );
+  final tax = _tax(c, bill.funderId);
+  if (tax != null) return _applyTax(out, c, bill, tax, raised);
+  final donor = dealDonorId(bill.funderId);
+  // A deal no longer on offer is nobody's.
+  return donor != null && _dealDonors(s, c).contains(donor)
+      ? _applyDeal(out, c, bill, donor, raised)
+      : out;
+}
+
+/// [tax] takes effect: on the world, on public opinion and on how this
+/// term's places feel. It is no burden, so no place organises over it.
+CareerState _applyTax(
+  CareerState s,
+  ContentPack c,
+  Bill bill,
+  FunderDef tax,
+  int raised,
+) {
+  final before = s.resources.publicOpinion;
+  final opinion = (before + tax.opinion).clamp(0, 100);
+  return s.copyWith(
+    world: s.world.apply(tax.effects),
+    resources: s.resources.copyWith(publicOpinion: opinion),
+    places: {
+      for (final MapEntry(key: id, value: state) in s.places.entries)
+        id: state.copyWith(
+          mood: (state.mood + (tax.mood[c.place(id).wealth] ?? 0)).clamp(
+            -100,
+            100,
+          ),
+        ),
+    },
+    log: [
+      ...s.log,
+      LogEntry(
+        kind: LogKind.taxed,
+        week: s.week,
+        tier: s.tier,
+        billId: bill.id,
+        data: {
+          'funderId': tax.id,
+          'raised': raised,
+          'opinionDelta': opinion - before,
+        },
+      ),
+    ],
+  );
+}
+
+/// [donorId] pays: nobody is taxed, and the player has evidence, heat and a
+/// debt to show for it.
+CareerState _applyDeal(
+  CareerState s,
+  ContentPack c,
+  Bill bill,
+  String donorId,
+  int raised,
+) {
+  final t = c.tunables;
+  final donor = donorCharacter(s, donorId);
+  return s.copyWith(
+    resources: s.resources.copyWith(
+      heat: (s.resources.heat + t.dealHeat).clamp(0, 100),
+    ),
+    ious: [
+      ...s.ious,
+      Iou(
+        id: 'iou${s.ious.length}',
+        creditorId: donor.id,
+        debtorId: 'player',
+        demandTag: c.donor(donorId).demandTag,
+      ),
+    ],
+    evidence: [
+      ...s.evidence,
+      Evidence(
+        id: 'ev${s.evidence.length}',
+        kind: LogKind.corporateDeal.name,
+        characterId: donor.id,
+        severity: t.dealSeverity,
+        week: s.week,
+        tier: s.tier,
+      ),
+    ],
+    log: [
+      ...s.log,
+      LogEntry(
+        kind: LogKind.corporateDeal,
+        week: s.week,
+        tier: s.tier,
+        characterId: donor.id,
+        billId: bill.id,
+        data: {'donorId': donorId, 'raised': raised},
+      ),
+    ],
+  );
+}
+
+/// Up to three log entries for the ending: the taxes and deals that paid for
+/// bills, from every tier. The largest raised first, then the latest. Empty
+/// when the career has no pot.
+List<LogEntry> whoPaidForIt(CareerState s) {
+  if (s.pot == null) return const [];
+  final paid = [
+    for (final (i, e) in s.log.indexed)
+      if (e.kind == LogKind.taxed || e.kind == LogKind.corporateDeal) (i, e),
+  ];
+  int raised(LogEntry e) => (e.data['raised'] as int?) ?? 0;
+  paid.sort((a, b) {
+    final r = raised(b.$2).compareTo(raised(a.$2));
+    return r != 0 ? r : b.$1.compareTo(a.$1);
+  });
+  return [for (final p in paid.take(3)) p.$2];
 }

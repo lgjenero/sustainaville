@@ -139,8 +139,10 @@ LogEntry? scandalDealEntry(CareerState s, Evidence ev) => s.log
     .firstOrNull;
 
 /// Money (in k) behind the deal that left [ev]: the money offered, the
-/// donation taken or the rider's budget cost. Null when unknown.
+/// donation taken or the rider's budget cost. Null when unknown, and for a
+/// bill a donor paid for: what that came to is never told.
 int? scandalDealAmount(CareerState s, ContentPack c, Evidence ev) {
+  if (ev.kind == LogKind.corporateDeal.name) return null;
   final deal = scandalDealEntry(s, ev);
   if (deal == null) return null;
   final amount = deal.data['amount'];
@@ -160,7 +162,8 @@ int? scandalDealAmount(CareerState s, ContentPack c, Evidence ev) {
 /// `scandal_headline` lines (journalist's overrides first). `{name}` is the
 /// player, in capitals; `{amount}` and `{clause}` come from the deal. A
 /// story about a site has its own lines, where `{place}` is where it went
-/// and `{clause}` what was built there, not the clause's title. The pick is
+/// and `{clause}` what was built there, not the clause's title. So has one
+/// about a bill a donor paid for, where `{donor}` is who paid. The pick is
 /// seeded from the career seed and the evidence, so it is stable.
 String scandalHeadline(CareerState s, ContentPack c, LogEntry e) {
   final ev = scandalEvidence(s, e);
@@ -184,13 +187,19 @@ String scandalHeadline(CareerState s, ContentPack c, LogEntry e) {
   final place = siteId is String
       ? c.places.where((p) => p.id == siteId).firstOrNull
       : null;
+  final donor = ev?.kind == LogKind.corporateDeal.name
+      ? s.characters.where((x) => x.id == ev!.characterId).firstOrNull
+      : null;
   return renderLine(
     c.lines,
     journalist?.archetypeId ?? '',
     ev?.kind == LogKind.sited.name
         ? 'scandal_headline_sited'
+        : donor != null
+        ? 'scandal_headline_deal'
         : 'scandal_headline',
     {
+      if (donor != null) 'donor': donor.name.toUpperCase(),
       if (place != null) 'place': place.name.toUpperCase(),
       'name': player.name.toUpperCase(),
       'title': seatTitle(s.tier),

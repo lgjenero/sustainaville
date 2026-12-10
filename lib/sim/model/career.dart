@@ -59,6 +59,7 @@ enum LogKind {
   debateHeld,
   sited,
   placeOrganised,
+  taxed,
   corporateDeal,
 }
 

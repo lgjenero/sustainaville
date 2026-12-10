@@ -8,8 +8,11 @@ import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rng.dart';
+import 'package:sustainaville/sim/rules/actions.dart';
+import 'package:sustainaville/sim/rules/budget.dart';
 import 'package:sustainaville/sim/rules/journalist.dart';
 import 'package:sustainaville/sim/rules/seats.dart';
+import 'package:sustainaville/ui/career/greybox.dart' show scandalText;
 
 import 'fixture.dart';
 import 'lean_helpers.dart';
@@ -349,6 +352,99 @@ void main() {
         expect(h, isNot(contains('{')), reason: line);
         expect(h, isNot(contains('  ')), reason: line);
       }
+    });
+
+    test('a deal breaks as its own story', () {
+      final shipped = parseContent({
+        for (final f in contentFileNames)
+          '$f.json': File('assets/content/$f.json').readAsStringSync(),
+      }).lines.lines['scandal_headline_deal']!;
+      expect(shipped, hasLength(3));
+      final s0 = neutralState(sure);
+      final donor = s0.characters.firstWhere(
+        (x) => x.donorId == 'developer_dirty',
+      );
+      final bill = s0.currentBill!.copyWith(funderId: 'deal:developer_dirty');
+      final story = journalistRoll(
+        payForBill(
+          s0.copyWith(
+            pot: 0,
+            currentBill: bill,
+            passedBills: [bill],
+            resources: s0.resources.copyWith(heat: 50),
+          ),
+          sure,
+          bill,
+        ),
+        sure,
+      );
+      final e = story.log.last;
+      expect(e.kind, LogKind.scandalPublished);
+      expect(e.characterId, donor.id);
+      final ev = scandalEvidence(story, e)!;
+      expect(ev.kind, LogKind.corporateDeal.name);
+      expect(scandalDealAmount(story, sure, ev), isNull);
+      final retired = editChar(
+        story,
+        donor.id,
+        (x) => x.copyWith(role: 'retired'),
+      ).copyWith(tier: 2);
+      final player = s0.characters.firstWhere((x) => x.id == s0.playerId);
+      for (final s in [story, retired]) {
+        for (final line in shipped) {
+          final pack = sure.copyWith(
+            lines: sure.lines.copyWith(
+              lines: {
+                ...sure.lines.lines,
+                'scandal_headline_deal': [line],
+              },
+            ),
+          );
+          final h = scandalHeadline(s, pack, e);
+          expect(h, contains(player.name.toUpperCase()), reason: line);
+          expect(h, contains(donor.name.toUpperCase()), reason: line);
+          expect(h, isNot(matches(RegExp(r'[{}$\d]|  '))), reason: line);
+        }
+        expect(
+          scandalText(e, s, sure),
+          'The Courier ran a story on the bill you let ${donor.name} pay for.',
+        );
+      }
+      // It never says how much.
+      for (final line in shipped) {
+        expect(line, isNot(contains('{amount}')));
+      }
+    });
+
+    test('a story about a donation says what was given', () {
+      final taxed = sure.copyWith(
+        funders: const [
+          FunderDef(
+            id: 'wealthy',
+            title: 'Tax the wealthy',
+            raises: 4,
+            cutsDonors: true,
+          ),
+        ],
+      );
+      final s0 = neutralState(taxed);
+      final bill = s0.currentBill!.copyWith(funderId: 'wealthy');
+      final given = fundraise(
+        payForBill(s0.copyWith(pot: 4), taxed, bill),
+        taxed,
+        'developer_dirty',
+      );
+      expect(given.resources.money, s0.resources.money + 10);
+      expect(scandalDealAmount(given, taxed, given.evidence.single), 10);
+      // Still so after a promotion, when donors give in full again.
+      expect(
+        scandalDealAmount(
+          given.copyWith(tier: 2),
+          taxed,
+          given.evidence.single,
+        ),
+        10,
+      );
     });
 
     test('the published evidence resolves to its deal', () {

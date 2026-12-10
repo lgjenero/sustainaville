@@ -293,6 +293,7 @@ CareerState _castVote(CareerState s, ContentPack c, bool yes) {
   );
   if (tally.passed) {
     out = applySite(out, c, bill, playerYes: yes);
+    out = payForBill(out, c, bill);
   }
   out = journalistRoll(out, c);
   return out.phase == WeekPhase.ended ? _endCareer(out, c) : out;

@@ -165,6 +165,11 @@
       "RESIDENTS BLAME {name} FOR THE {clause} AT {place}",
       "THE {clause} AT {place}: {name} UNDER FIRE"
     ],
+    "scandal_headline_deal": [
+      "WHO PAID? {donor} PICKED UP THE BILL FOR {name}",
+      "{name} LET {donor} PAY FOR A BILL",
+      "{name}'S BILL, {donor}'S MONEY"
+    ],
     "event_news": [
       "WEND VALLEY COURIER: Breaking news from across the valley.",
       "FRONT PAGE: The chamber wakes up to the news.",
