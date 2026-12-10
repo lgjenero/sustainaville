@@ -621,7 +621,14 @@ abstract class ContentPack with _$ContentPack {
     @Default([]) List<String> loadProblems,
   }) = _ContentPack;
 
-  ClauseDef clause(String id) => clauses.firstWhere((c) => c.id == id);
+  /// Each pack's clauses by id: bots look clauses up millions of times.
+  static final _clausesById = Expando<Map<String, ClauseDef>>();
+
+  ClauseDef clause(String id) {
+    final byId = _clausesById[this] ??= {for (final c in clauses) c.id: c};
+    return byId[id] ?? (throw StateError('no clause $id'));
+  }
+
   Archetype archetype(String id) => archetypes.firstWhere((a) => a.id == id);
   BillTemplate bill(String id) => bills.firstWhere((b) => b.id == id);
   EventDef event(String id) => events.firstWhere((e) => e.id == id);
