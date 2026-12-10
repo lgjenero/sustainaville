@@ -866,9 +866,125 @@ void effectTests() {
       'kind': 'pollution',
       'size': 3,
       'blamed': true,
+      'airDelta': -4.5,
     });
     expect(e.billId, 'b');
     expect(out.places['riverside']!.mood, -45);
+  });
+
+  test('the log records the air change after the clamp', () {
+    var s = billAt('incinerator', 'riverside');
+    s = s.copyWith(world: s.world.apply({Stat.airWater: 2 - s.world.airWater}));
+    expect(s.world.airWater, 2);
+    final out = site(s);
+    expect(out.world.airWater, 0);
+    final e = out.log.singleWhere((e) => e.kind == LogKind.sited);
+    expect(e.data['airDelta'], -2.0);
+  });
+
+  test('two sitings on one place log what each did', () {
+    var s = billAt('incinerator', 'riverside');
+    s = site(s);
+    s = s.copyWith(
+      currentBill: s.currentBill!.copyWith(id: 'b2'),
+      log: s.log,
+    );
+    s = site(s);
+    final deltas = [
+      for (final e in s.log.where((e) => e.kind == LogKind.sited))
+        e.data['airDelta'],
+    ];
+    // Burden 3 then 5 (it stops there): 3 x 3 x 0.5, then 3 x 5 x 0.5.
+    expect(deltas, [-4.5, -7.5]);
+  });
+
+  test('benefits and eyesores log no air change', () {
+    final s = site(billAt('clinic', 'riverside'));
+    expect(
+      s.log
+          .singleWhere((e) => e.kind == LogKind.sited)
+          .data
+          .containsKey('airDelta'),
+      isFalse,
+    );
+  });
+
+  test('evidence and organising conditions are shared with the picker', () {
+    final t = sited.tunables;
+    expect(
+      siteLeavesEvidence(
+        t,
+        SiteKind.pollution,
+        blamed: true,
+        clout: 1,
+        burden: t.siteEvidenceBurden,
+      ),
+      isTrue,
+    );
+    expect(
+      siteLeavesEvidence(
+        t,
+        SiteKind.pollution,
+        blamed: false,
+        clout: 1,
+        burden: 5,
+      ),
+      isFalse,
+    );
+    expect(
+      siteLeavesEvidence(
+        t,
+        SiteKind.eyesore,
+        blamed: true,
+        clout: 1,
+        burden: 5,
+      ),
+      isFalse,
+    );
+    expect(
+      siteLeavesEvidence(
+        t,
+        SiteKind.pollution,
+        blamed: true,
+        clout: 2,
+        burden: 5,
+      ),
+      isFalse,
+    );
+    expect(
+      canOrganise(
+        t,
+        PlaceState(
+          burden: t.organiseBurden,
+          mood: t.organiseMood,
+          burdened: true,
+        ),
+      ),
+      isTrue,
+    );
+    expect(
+      canOrganise(
+        t,
+        PlaceState(
+          burden: t.organiseBurden,
+          mood: t.organiseMood + 1,
+          burdened: true,
+        ),
+      ),
+      isFalse,
+    );
+    expect(
+      canOrganise(
+        t,
+        PlaceState(
+          burden: t.organiseBurden,
+          mood: -100,
+          burdened: true,
+          organised: true,
+        ),
+      ),
+      isFalse,
+    );
   });
 
   test('an unchosen site is resolved before anything changes', () {

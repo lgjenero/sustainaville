@@ -136,6 +136,54 @@ double siteAirCost(
     ? siteHarm(c.tunables, clause.site!.size, s.places[placeId]?.burden ?? 0)
     : 0;
 
+/// Whether a [kind] of siting leaves evidence: pollution the player is
+/// [blamed] for, at a place of effective [clout] 1 that already held
+/// [burden] of `siteEvidenceBurden` or more.
+bool siteLeavesEvidence(
+  Tunables t,
+  SiteKind kind, {
+  required bool blamed,
+  required int clout,
+  required int burden,
+}) =>
+    blamed &&
+    kind == SiteKind.pollution &&
+    clout == 1 &&
+    burden >= t.siteEvidenceBurden;
+
+/// Whether [place] can organise at week-end: given a burden this term, not
+/// yet organised, with burden and anger enough.
+bool canOrganise(Tunables t, PlaceState place) =>
+    place.burdened &&
+    !place.organised &&
+    place.burden >= t.organiseBurden &&
+    place.mood <= t.organiseMood;
+
+/// [placeId] as it would stand after [clause] went there. Blame moves the
+/// mood; a burden always lands, and pollution adds its size to the burden.
+PlaceState placeAfterSite(
+  CareerState s,
+  ContentPack c,
+  ClauseDef clause,
+  String placeId, {
+  required bool blamed,
+}) {
+  final site = clause.site!;
+  final place = s.places[placeId]!;
+  final burden = site.kind != SiteKind.benefit;
+  final shift = site.size * c.tunables.siteMoodPerSize;
+  final mood = !blamed
+      ? place.mood
+      : (burden ? place.mood - shift : place.mood + shift).clamp(-100, 100);
+  return place.copyWith(
+    mood: mood,
+    burden: site.kind == SiteKind.pollution
+        ? (place.burden + site.size).clamp(0, 5)
+        : place.burden,
+    burdened: place.burdened || burden,
+  );
+}
+
 bool _burden(ClauseDef clause) => clause.site!.kind != SiteKind.benefit;
 
 /// The weakest of [candidates] for [clause]: the most votes (a benefit's
@@ -248,19 +296,14 @@ CareerState applySite(
   final burden = site.kind != SiteKind.benefit;
   final pollution = site.kind == SiteKind.pollution;
 
-  final shift = site.size * t.siteMoodPerSize;
-  final mood = !blamed
-      ? place.mood
-      : (burden ? place.mood - shift : place.mood + shift).clamp(-100, 100);
-  final next = place.copyWith(
-    mood: mood,
-    burden: pollution ? (place.burden + site.size).clamp(0, 5) : place.burden,
-    burdened: place.burdened || burden,
-  );
+  final next = placeAfterSite(s, c, clause, placeId, blamed: blamed);
 
   var world = s.world;
+  double? airDelta;
   if (pollution) {
     world = world.apply({Stat.airWater: -siteHarm(t, site.size, place.burden)});
+    // What the clamp left of the harm, not what was asked for.
+    airDelta = world.airWater - s.world.airWater;
   }
 
   var resources = s.resources;
@@ -273,10 +316,13 @@ CareerState applySite(
   }
 
   final evidence = [...s.evidence];
-  if (blamed &&
-      pollution &&
-      clout == 1 &&
-      place.burden >= t.siteEvidenceBurden) {
+  if (siteLeavesEvidence(
+    t,
+    site.kind,
+    blamed: blamed,
+    clout: clout,
+    burden: place.burden,
+  )) {
     evidence.add(
       Evidence(
         id: 'ev${evidence.length}',
@@ -310,6 +356,7 @@ CareerState applySite(
           'size': site.size,
           'blamed': blamed,
           'opinionDelta': ?opinionDelta,
+          'airDelta': ?airDelta,
         },
       ),
     ],
@@ -324,11 +371,7 @@ CareerState organiseRoll(CareerState s, ContentPack c) {
   final t = c.tunables;
   final eligible = [
     for (final e in s.places.entries)
-      if (e.value.burdened &&
-          !e.value.organised &&
-          e.value.burden >= t.organiseBurden &&
-          e.value.mood <= t.organiseMood)
-        e.key,
+      if (canOrganise(t, e.value)) e.key,
   ];
   if (eligible.isEmpty) return s;
   final rng = SimRng(s.rngState);
@@ -369,33 +412,6 @@ double placesTerm(CareerState s, ContentPack c) {
     );
   }
   return sum;
-}
-
-/// The air and water the pollution logged in [entry] cost: its size times
-/// the place's burden just before it, replayed from the term's start (the
-/// burden stops at 5, so it cannot be read back from the place itself).
-double sitedAirCost(CareerState s, ContentPack c, LogEntry entry) {
-  final placeId = entry.data['placeId'];
-  if (entry.kind != LogKind.sited ||
-      placeId is! String ||
-      entry.data['kind'] != SiteKind.pollution.name) {
-    return 0;
-  }
-  var burden = c.place(placeId).burden;
-  for (final e in s.log) {
-    if (e.kind != LogKind.sited ||
-        e.tier != entry.tier ||
-        e.data['placeId'] != placeId ||
-        e.data['kind'] != SiteKind.pollution.name) {
-      continue;
-    }
-    final size = (e.data['size'] as int?) ?? 0;
-    if (identical(e, entry)) {
-      return siteHarm(c.tunables, size, burden);
-    }
-    burden = (burden + size).clamp(0, 5);
-  }
-  return 0;
 }
 
 /// Up to three `sited` log entries for the ending: the pollution and

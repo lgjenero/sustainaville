@@ -6,7 +6,6 @@ import '../../sim/engine.dart' show closingWeekEntries, termWeeks;
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/actions.dart' show hostileBaronCount;
-import '../../sim/rules/places.dart';
 import '../../sim/rules/score.dart';
 import 'greybox.dart';
 
@@ -183,15 +182,15 @@ class _WhereItWent extends StatelessWidget {
     final place = entry.data['placeId'] as String;
     final name = content.place(place).name;
     final mood = state.places[place]?.mood;
-    final air = sitedAirCost(state, content, entry);
+    final air = entry.data['airDelta'];
     final opinion = entry.data['opinionDelta'];
     return Section(
       title: 'Where it went',
       children: [
         LogLine(entry: entry, state: state, content: content, prefix: ''),
         if (mood != null) Text('Mood at $name: ${signed(mood)}'),
-        if (entry.data['kind'] == SiteKind.pollution.name)
-          Text('Air ${air == 0 ? '0' : '\u2212${air.toStringAsFixed(1)}'}'),
+        if (air is num)
+          Text('Air ${air == 0 ? '0' : '\u2212${(-air).toStringAsFixed(1)}'}'),
         if (opinion is int && opinion != 0)
           Text('The Courier: ${opinionText(opinion)}'),
       ],

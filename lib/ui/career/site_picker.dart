@@ -44,6 +44,7 @@ class SitePicker extends StatelessWidget {
             clause: clause,
             place: p,
             chosen: p.id == at,
+            rival: bill.sponsor == 'rival',
             interactive: choose,
             onTap: choose && p.id != at
                 ? () => onAction!(PlayerAction.chooseSite(p.id))
@@ -92,6 +93,7 @@ class _SiteRow extends StatelessWidget {
     required this.clause,
     required this.place,
     required this.chosen,
+    required this.rival,
     required this.interactive,
     required this.onTap,
     super.key,
@@ -102,6 +104,9 @@ class _SiteRow extends StatelessWidget {
   final ClauseDef clause;
   final PlaceDef place;
   final bool chosen;
+
+  /// A rival's bill: the player answers for it only by voting yes.
+  final bool rival;
 
   /// Whether the picker is open: the row is a button, tapped or not.
   final bool interactive;
@@ -116,7 +121,22 @@ class _SiteRow extends StatelessWidget {
     final small = tt.bodySmall;
     final burden = s.places[place.id]!.burden;
     final clout = effectiveClout(s, c, place.id);
-    final votes = 'Votes ${_points(siteVotes(s, c, clause, place.id))}';
+    final ifYes = rival ? ' if you vote yes' : '';
+    final votes = 'Votes ${_points(siteVotes(s, c, clause, place.id))}$ifYes';
+    final t = c.tunables;
+    // Costs that follow the player's blame: spelt out before they commit.
+    final after = placeAfterSite(s, c, clause, place.id, blamed: true);
+    final risks = [
+      if (siteLeavesEvidence(
+        t,
+        kind,
+        blamed: true,
+        clout: clout,
+        burden: burden,
+      ))
+        'The Courier may look into it$ifYes',
+      if (canOrganise(t, after)) 'People there may organise$ifYes',
+    ];
     final air = kind == SiteKind.pollution
         ? siteAirCost(s, c, clause, place.id)
         : null;
@@ -138,6 +158,7 @@ class _SiteRow extends StatelessWidget {
       _burdenText(burden),
       votes,
       ?airText,
+      ...risks,
       if (holder != null) '${holder.name}, lean $lean',
       if (chosen) 'chosen',
     ].join('. ');
@@ -192,6 +213,7 @@ class _SiteRow extends StatelessWidget {
                           if (airText != null) Text(airText),
                         ],
                       ),
+                      for (final r in risks) Text(r, style: small),
                       if (holder != null)
                         Wrap(
                           spacing: 8,

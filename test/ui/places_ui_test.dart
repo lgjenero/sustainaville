@@ -257,6 +257,85 @@ void main() {
       expect(rows, findsOneWidget);
     });
 
+    testWidgets('evidence and organising risks are spelt out', (t) async {
+      final s = _incinerator();
+      await t.pumpWidget(
+        _app(SitePicker(state: s, content: shipped, onAction: (_) {})),
+      );
+      const look = 'The Courier may look into it';
+      const organise = 'People there may organise';
+      // Clout 1 with burden 3: evidence. Burden 5 after, mood -45: organise.
+      expect(_in('riverside', find.text(look)), findsOneWidget);
+      expect(_in('riverside', find.text(organise)), findsOneWidget);
+      // Burden 1 is under the evidence line; 4 after is enough to organise.
+      expect(_in('hillcrest', find.text(look)), findsNothing);
+      expect(_in('hillcrest', find.text(organise)), findsOneWidget);
+      // Clout 3: no evidence.
+      expect(_in('market_row', find.text(look)), findsNothing);
+    });
+
+    testWidgets('eyesores and benefits show the risks that fit them', (
+      t,
+    ) async {
+      final eyesore = _billOf(['moor_wind_farm', 'bin_contract_extension']);
+      await t.pumpWidget(
+        _app(SitePicker(state: eyesore, content: shipped, onAction: (_) {})),
+      );
+      expect(find.text('The Courier may look into it'), findsNothing);
+      // Burden stays 0 at Sutton, so nobody organises; Riverside's is 3.
+      expect(
+        _in('sutton', find.text('People there may organise')),
+        findsNothing,
+      );
+      expect(
+        _in('riverside', find.text('People there may organise')),
+        findsOneWidget,
+      );
+      final benefit = _billOf(['urban_parks', 'bin_contract_extension']);
+      await t.pumpWidget(
+        _app(SitePicker(state: benefit, content: shipped, onAction: (_) {})),
+      );
+      expect(find.textContaining('Courier'), findsNothing);
+      expect(find.textContaining('organise'), findsNothing);
+    });
+
+    testWidgets('an organised place shows no organising risk', (t) async {
+      final s = _incinerator();
+      final organised = s.copyWith(
+        places: {
+          ...s.places,
+          'riverside': s.places['riverside']!.copyWith(organised: true),
+        },
+      );
+      await t.pumpWidget(
+        _app(SitePicker(state: organised, content: shipped, onAction: (_) {})),
+      );
+      expect(
+        _in('riverside', find.text('People there may organise')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('a rival bill ties its costs to a yes vote', (t) async {
+      final s = _billOf([
+        'incinerator',
+        'bin_contract_extension',
+      ], sponsor: 'rival');
+      final at = siteOf(s, shipped, s.currentBill!)!;
+      await t.pumpWidget(
+        _app(SitePicker(state: s, content: shipped, onAction: (_) {})),
+      );
+      expect(_in(at, find.textContaining(' if you vote yes')), findsWidgets);
+      final votes = _in(at, find.textContaining('Votes '));
+      expect(t.widget<Text>(votes).data, endsWith(' if you vote yes'));
+      // The player's own bill carries no such words.
+      final own = _incinerator();
+      await t.pumpWidget(
+        _app(SitePicker(state: own, content: shipped, onAction: (_) {})),
+      );
+      expect(find.textContaining('if you vote yes'), findsNothing);
+    });
+
     testWidgets('null onAction is read-only', (t) async {
       await t.pumpWidget(
         _app(SitePicker(state: _incinerator(), content: shipped)),
