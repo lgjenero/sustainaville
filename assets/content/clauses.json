@@ -332,7 +332,7 @@
   {
     "id": "street_trees",
     "title": "A thousand street trees",
-    "text": "Shade trees on every treeless street, starting with the Riverside flats. Each one takes a parking space.",
+    "text": "Shade trees down every street in one neighbourhood. Each one takes a parking space.",
     "effects": {
       "nature": 3,
       "airWater": 2
@@ -344,7 +344,12 @@
     },
     "budgetCost": 2,
     "isRider": false,
-    "crisisTag": "heatwave"
+    "crisisTag": "heatwave",
+    "site": {
+      "kind": "benefit",
+      "size": 2,
+      "noun": "tree planting"
+    }
   },
   {
     "id": "kerbside_recycling",
@@ -384,8 +389,8 @@
   },
   {
     "id": "station_homes",
-    "title": "Homes by the station",
-    "text": "Four hundred flats on the old goods yard, a short walk from the trains.",
+    "title": "Four hundred flats",
+    "text": "One tall block, with a bus stop outside and very few parking spaces.",
     "effects": {
       "emissions": -2,
       "costOfLiving": -3,
@@ -400,12 +405,17 @@
     },
     "budgetCost": 1,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "eyesore",
+      "size": 2,
+      "noun": "tower block"
+    }
   },
   {
     "id": "flood_wall",
     "title": "Concrete flood wall",
-    "text": "A two-metre wall along the town reach of the Wend.",
+    "text": "A two-metre wall to keep the Wend out of one neighbourhood.",
     "effects": {
       "nature": -2,
       "jobs": 2,
@@ -419,12 +429,17 @@
     },
     "budgetCost": 3,
     "isRider": false,
-    "crisisTag": "flood"
+    "crisisTag": "flood",
+    "site": {
+      "kind": "benefit",
+      "size": 2,
+      "noun": "flood wall"
+    }
   },
   {
     "id": "cooling_centres",
-    "title": "Cooling centres",
-    "text": "Open the library and leisure centre as cool rooms during heatwaves.",
+    "title": "A cooling centre",
+    "text": "A public cool room, open to anyone during heatwaves.",
     "effects": {
       "costOfLiving": -1
     },
@@ -434,7 +449,12 @@
     },
     "budgetCost": 1,
     "isRider": false,
-    "crisisTag": "heatwave"
+    "crisisTag": "heatwave",
+    "site": {
+      "kind": "benefit",
+      "size": 1,
+      "noun": "cooling centre"
+    }
   },
   {
     "id": "northern_bypass",
@@ -895,7 +915,7 @@
   {
     "id": "council_homes",
     "title": "Sixty council homes",
-    "text": "Build sixty council homes on the old bus depot yard.",
+    "text": "One new estate, built and let by the council.",
     "effects": {
       "costOfLiving": -3,
       "jobs": 2,
@@ -909,7 +929,12 @@
     },
     "budgetCost": 3,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "eyesore",
+      "size": 2,
+      "noun": "housing estate"
+    }
   },
   {
     "id": "empty_homes_tax",
@@ -1016,7 +1041,7 @@
   {
     "id": "anaerobic_digester",
     "title": "Food-waste digester",
-    "text": "A digester at the dump turning food waste into fuel for the bin lorries. It smells on a warm day.",
+    "text": "A digester turning food waste into fuel for the bin lorries. It smells on a warm day.",
     "effects": {
       "emissions": -3,
       "jobs": 1,
@@ -1030,7 +1055,12 @@
     },
     "budgetCost": 3,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "pollution",
+      "size": 1,
+      "noun": "food-waste digester"
+    }
   },
   {
     "id": "bottle_deposit",
@@ -1140,8 +1170,8 @@
   },
   {
     "id": "incinerator",
-    "title": "Incinerator at the old dump",
-    "text": "Burn the town's rubbish for electricity, from a stack upwind of the Riverside flats.",
+    "title": "A rubbish incinerator",
+    "text": "Burn the town's rubbish for electricity.",
     "effects": {
       "emissions": 4,
       "airWater": -4,
@@ -1156,12 +1186,17 @@
     },
     "budgetCost": 1,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "pollution",
+      "size": 3,
+      "noun": "incinerator"
+    }
   },
   {
     "id": "landfill_extension",
-    "title": "Extend the landfill",
-    "text": "Open a new cell at the dump for another fifteen years of rubbish.",
+    "title": "A new landfill",
+    "text": "A hole big enough for another fifteen years of rubbish.",
     "effects": {
       "airWater": -3,
       "nature": -3,
@@ -1174,7 +1209,12 @@
     },
     "budgetCost": 0,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "pollution",
+      "size": 3,
+      "noun": "landfill"
+    }
   },
   {
     "id": "bin_contract_extension",
@@ -1196,7 +1236,7 @@
   {
     "id": "multi_storey",
     "title": "Multi-storey car park",
-    "text": "Five floors of parking on the old cattle market behind Market Row.",
+    "text": "Five floors of parking, lit all night.",
     "effects": {
       "emissions": 2,
       "jobs": 2,
@@ -1210,7 +1250,12 @@
     },
     "budgetCost": 3,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "eyesore",
+      "size": 2,
+      "noun": "multi-storey car park"
+    }
   },
   {
     "id": "pothole_blitz",
@@ -1675,7 +1720,7 @@
   {
     "id": "ash_lagoon_cleanup",
     "title": "Drain the ash lagoons",
-    "text": "Empty and line the grey lagoons of coal ash beside the river, paid for with a levy on every water bill.",
+    "text": "Empty the grey lagoons of coal ash beside the river into a new lined dump, paid for with a levy on every water bill.",
     "tiers": [
       2
     ],
@@ -1692,7 +1737,12 @@
     },
     "budgetCost": 2,
     "isRider": false,
-    "crisisTag": "ash"
+    "crisisTag": "ash",
+    "site": {
+      "kind": "pollution",
+      "size": 3,
+      "noun": "ash dump"
+    }
   },
   {
     "id": "peat_rewetting",
@@ -1934,8 +1984,8 @@
   },
   {
     "id": "moorside_new_town",
-    "title": "A new town on the moor",
-    "text": "Six thousand homes on the drained moor above Ashby Bridge.",
+    "title": "A new town",
+    "text": "Six thousand homes on what are now green fields.",
     "tiers": [
       2
     ],
@@ -1952,7 +2002,12 @@
     },
     "budgetCost": 1,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "eyesore",
+      "size": 3,
+      "noun": "new town"
+    }
   },
   {
     "id": "basin_restoration_crews",
@@ -2311,8 +2366,8 @@
   },
   {
     "id": "hospital_bus",
-    "title": "Free hospital buses from the villages",
-    "text": "A free bus from every basin village to Kingsford General, paid for by laying off a road repair crew.",
+    "title": "A free hospital bus",
+    "text": "An hourly free bus to the hospital from one part of the region, paid for by laying off a road repair crew.",
     "tiers": [
       2
     ],
@@ -2327,7 +2382,12 @@
     },
     "budgetCost": 2,
     "isRider": false,
-    "crisisTag": "hospital"
+    "crisisTag": "hospital",
+    "site": {
+      "kind": "benefit",
+      "size": 1,
+      "noun": "hospital bus"
+    }
   },
   {
     "id": "hospital_sell_off",
@@ -2372,8 +2432,8 @@
   },
   {
     "id": "ambulance_stations",
-    "title": "Ambulance stations for the moor",
-    "text": "Three new ambulance stations, so a call from the moor is answered in twenty minutes, not an hour.",
+    "title": "A new ambulance station",
+    "text": "Crews based close by, so a call is answered in twenty minutes, not an hour.",
     "tiers": [
       2
     ],
@@ -2388,7 +2448,12 @@
     },
     "budgetCost": 3,
     "isRider": false,
-    "crisisTag": "hospital"
+    "crisisTag": "hospital",
+    "site": {
+      "kind": "benefit",
+      "size": 2,
+      "noun": "ambulance station"
+    }
   },
   {
     "id": "private_beds_deal",
@@ -2701,8 +2766,8 @@
   },
   {
     "id": "moor_wind_farm",
-    "title": "A wind farm on Hollow Moor top",
-    "text": "Forty turbines on the open moor above the station, with a new road over the peat to build them.",
+    "title": "A forty-turbine wind farm",
+    "text": "Forty turbines on the skyline, with a new road to get them there.",
     "tiers": [
       2
     ],
@@ -2719,7 +2784,12 @@
     },
     "budgetCost": 2,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "eyesore",
+      "size": 3,
+      "noun": "wind farm"
+    }
   },
   {
     "id": "pylon_line",
@@ -2745,7 +2815,7 @@
   {
     "id": "gas_peaker_plant",
     "title": "A gas plant for still days",
-    "text": "A small gas station at Hollow Moor that runs when the wind drops, kept on standby for twenty years.",
+    "text": "A small gas power station that runs when the wind drops, kept on standby for twenty years.",
     "tiers": [
       2
     ],
@@ -2761,7 +2831,12 @@
     },
     "budgetCost": 2,
     "isRider": false,
-    "crisisTag": "blackout"
+    "crisisTag": "blackout",
+    "site": {
+      "kind": "pollution",
+      "size": 2,
+      "noun": "gas plant"
+    }
   },
   {
     "id": "valley_heat_pump_grants",
@@ -2826,7 +2901,7 @@
   },
   {
     "id": "grid_battery",
-    "title": "A battery store at Hollow Moor substation",
+    "title": "A battery store",
     "text": "A battery park to keep the lights on when the wind drops, paid for on every electricity bill.",
     "tiers": [
       2
@@ -2843,7 +2918,12 @@
     },
     "budgetCost": 2,
     "isRider": false,
-    "crisisTag": "blackout"
+    "crisisTag": "blackout",
+    "site": {
+      "kind": "eyesore",
+      "size": 1,
+      "noun": "battery store"
+    }
   },
   {
     "id": "power_price_cap",
@@ -2906,8 +2986,8 @@
   },
   {
     "id": "turbine_factory",
-    "title": "Bring the turbine factory to the pit site",
-    "text": "Grants and a free site for a turbine maker, on a promise of six hundred jobs it may not keep. The site is a nature reserve now.",
+    "title": "Bring in a turbine factory",
+    "text": "Grants and a free green field for a turbine maker, on a promise of six hundred jobs it may not keep.",
     "tiers": [
       2
     ],
@@ -2924,7 +3004,12 @@
     },
     "budgetCost": 3,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "benefit",
+      "size": 3,
+      "noun": "turbine factory"
+    }
   },
   {
     "id": "ashby_bypass",
@@ -3197,8 +3282,8 @@
   },
   {
     "id": "corn_exchange_market",
-    "title": "A food hall in the Kingsford corn exchange",
-    "text": "A covered market in the old corn exchange where basin farms sell direct.",
+    "title": "A farm food hall",
+    "text": "A covered market where basin farms sell direct.",
     "tiers": [
       2
     ],
@@ -3213,7 +3298,12 @@
     },
     "budgetCost": 2,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "benefit",
+      "size": 1,
+      "noun": "food hall"
+    }
   },
   {
     "id": "end_acreage_subsidy",
@@ -3296,8 +3386,8 @@
   },
   {
     "id": "low_rent_homes",
-    "title": "Low-rent homes in every town",
-    "text": "Two thousand homes for low rent, paid for with a levy on every developer's profit in the region.",
+    "title": "Two thousand low-rent homes",
+    "text": "One big estate, paid for with a levy on every developer's profit in the region.",
     "tiers": [
       2
     ],
@@ -3313,7 +3403,12 @@
     },
     "budgetCost": 3,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "eyesore",
+      "size": 2,
+      "noun": "low-rent estate"
+    }
   },
   {
     "id": "second_homes_levy",
@@ -3914,8 +4009,8 @@
   },
   {
     "id": "pylon_fast_track",
-    "title": "Fast-track the pylon routes",
-    "text": "Cut the planning inquiry for new power lines from seven years to two.",
+    "title": "A fast-tracked pylon line",
+    "text": "Build a new power line after a two-year planning inquiry, instead of the usual seven.",
     "tiers": [
       3
     ],
@@ -3931,7 +4026,12 @@
     },
     "budgetCost": 0,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "eyesore",
+      "size": 2,
+      "noun": "pylon line"
+    }
   },
   {
     "id": "undersea_cables",
@@ -4339,8 +4439,8 @@
   },
   {
     "id": "asthma_clinics",
-    "title": "Asthma clinics in the worst-hit towns",
-    "text": "Nurse-led clinics for children in the towns with the dirtiest air, paid for out of the hospital building budget.",
+    "title": "A children's asthma clinic",
+    "text": "A nurse-led clinic for children with asthma, paid for out of the hospital building budget.",
     "tiers": [
       3
     ],
@@ -4354,7 +4454,12 @@
     },
     "budgetCost": 2,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "benefit",
+      "size": 2,
+      "noun": "asthma clinic"
+    }
   },
   {
     "id": "farm_ammonia_rules",
@@ -4687,8 +4792,8 @@
   },
   {
     "id": "urban_parks",
-    "title": "A park within ten minutes of every home",
-    "text": "Turn spare city land into parks, on plots the housebuilders wanted for flats, and the building work on them goes too.",
+    "title": "A big new park",
+    "text": "Turn spare land into a public park, on plots the housebuilders wanted for flats. The building work goes too.",
     "tiers": [
       3
     ],
@@ -4704,12 +4809,17 @@
     },
     "budgetCost": 2,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "benefit",
+      "size": 2,
+      "noun": "park"
+    }
   },
   {
     "id": "battery_gigafactory",
-    "title": "A battery gigafactory at Carrow",
-    "text": "Half a billion in state aid to bring a battery maker to the old Carrow shipyard, and to dredge the estuary mudflats for its jetty.",
+    "title": "A battery gigafactory",
+    "text": "Half a billion in state aid to bring in a battery maker, with a green field paved over for the site.",
     "tiers": [
       3
     ],
@@ -4725,7 +4835,12 @@
     },
     "budgetCost": 3,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "benefit",
+      "size": 3,
+      "noun": "battery factory"
+    }
   },
   {
     "id": "green_steel_furnaces",
@@ -5033,8 +5148,8 @@
   },
   {
     "id": "sewage_sludge_power",
-    "title": "Sewage works run on their own gas",
-    "text": "Turn sewage sludge into gas to power the treatment works, with the building cost added to water bills.",
+    "title": "A sewage gas plant",
+    "text": "Truck in sewage sludge and turn it into gas to power the treatment works, with the building cost added to water bills.",
     "tiers": [
       3
     ],
@@ -5049,7 +5164,12 @@
     },
     "budgetCost": 2,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "pollution",
+      "size": 2,
+      "noun": "sewage gas plant"
+    }
   },
   {
     "id": "river_wardens",
@@ -5326,8 +5446,8 @@
   },
   {
     "id": "shale_gas_licences",
-    "title": "Licence shale gas drilling",
-    "text": "Let firms frack for shale gas, with a cash payment to every village that hosts a well.",
+    "title": "Licence a shale gas field",
+    "text": "Let firms frack for shale gas, with a cash payment to every household nearby.",
     "tiers": [
       3
     ],
@@ -5345,7 +5465,12 @@
     },
     "budgetCost": 0,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "pollution",
+      "size": 3,
+      "noun": "shale gas field"
+    }
   },
   {
     "id": "red_tape_review",
@@ -5389,8 +5514,8 @@
   },
   {
     "id": "new_nuclear_fleet",
-    "title": "Six new nuclear reactors",
-    "text": "Six reactors on the coast, paid for by a charge on every electricity bill for forty years.",
+    "title": "A new nuclear plant",
+    "text": "Six reactors on one site, paid for by a charge on every electricity bill for forty years.",
     "tiers": [
       3
     ],
@@ -5409,7 +5534,12 @@
     },
     "budgetCost": 3,
     "isRider": false,
-    "crisisTag": null
+    "crisisTag": null,
+    "site": {
+      "kind": "eyesore",
+      "size": 3,
+      "noun": "nuclear plant"
+    }
   },
   {
     "id": "gas_plant_closures",
@@ -5456,7 +5586,7 @@
   {
     "id": "emergency_gas_turbines",
     "title": "Emergency generators on standby",
-    "text": "Hire forty diesel and gas generators to stand by all winter, and burn fuel whenever the grid calls.",
+    "text": "Park forty diesel and gas generators on one site all winter, and burn fuel whenever the grid calls.",
     "tiers": [
       3
     ],
@@ -5471,7 +5601,12 @@
     },
     "budgetCost": 2,
     "isRider": false,
-    "crisisTag": "blackout"
+    "crisisTag": "blackout",
+    "site": {
+      "kind": "pollution",
+      "size": 2,
+      "noun": "generator yard"
+    }
   },
   {
     "id": "coal_plant_reprieve",
@@ -5656,7 +5791,7 @@
   {
     "id": "new_reservoir",
     "title": "Build a new reservoir",
-    "text": "Flood a western valley for the first new reservoir in thirty years. Four farms and a village go under.",
+    "text": "Flood a valley for the first new reservoir in thirty years. Four farms and a village go under.",
     "tiers": [
       3
     ],
@@ -5672,7 +5807,12 @@
     },
     "budgetCost": 3,
     "isRider": false,
-    "crisisTag": "drought"
+    "crisisTag": "drought",
+    "site": {
+      "kind": "eyesore",
+      "size": 3,
+      "noun": "reservoir"
+    }
   },
   {
     "id": "irrigation_limits",

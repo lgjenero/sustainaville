@@ -2,11 +2,15 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/sim/bots.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/content/validate.dart';
+import 'package:sustainaville/sim/engine.dart';
+import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/world.dart';
+import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/lean.dart';
 import 'package:sustainaville/sim/rules/meeting.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
@@ -955,5 +959,147 @@ void main() {
         expect(gendered.hasMatch(bio), isFalse, reason: '${a.id}: $bio');
       }
     }
+  });
+
+  group('places', () {
+    final p = _shipped();
+    List<ClauseDef> sited(int tier) => [
+      for (final c in p.clausesFor(tier))
+        if (c.site != null) c,
+    ];
+
+    for (var tier = 1; tier <= 3; tier++) {
+      test('tier $tier has burdens and benefits to site', () {
+        final burdens = [
+          for (final c in sited(tier))
+            if (c.site!.kind != SiteKind.benefit) c,
+        ];
+        final benefits = [
+          for (final c in sited(tier))
+            if (c.site!.kind == SiteKind.benefit) c,
+        ];
+        expect(burdens.length, inInclusiveRange(5, 6));
+        expect(benefits.length, inInclusiveRange(3, 4));
+        // Green projects meet local anger too, and not only green ones.
+        double emissions(ClauseDef c) => c.effects[Stat.emissions] ?? 0;
+        expect(
+          burdens.where(
+            (c) => c.site!.kind == SiteKind.eyesore && emissions(c) < 0,
+          ),
+          isNotEmpty,
+        );
+        expect(burdens.where((c) => emissions(c) > 0), isNotEmpty);
+        expect(
+          burdens.where((c) => c.site!.kind == SiteKind.pollution),
+          isNotEmpty,
+        );
+      });
+
+      test('tier $tier templates of every sponsor can draw a site', () {
+        int pooling(String sponsor) => p
+            .billsFor(tier)
+            .where(
+              (b) =>
+                  b.sponsor == sponsor &&
+                  b.clausePool.any((id) => p.clause(id).site != null),
+            )
+            .length;
+        expect(pooling('player'), greaterThanOrEqualTo(3));
+        expect(pooling('rival'), greaterThanOrEqualTo(2));
+        expect(pooling('crisis'), greaterThanOrEqualTo(2));
+      });
+
+      test('tier $tier sited clauses name none of its places', () {
+        expect(sited(tier), isNotEmpty);
+        // "Sutton and the Upper Wend" is both "Sutton" and "Upper Wend", and
+        // "Riverside flats" is "Riverside" too.
+        final names = {
+          for (final pl in p.placesFor(tier))
+            for (final part in pl.name.split(' and '))
+              part
+                  .replaceFirst(RegExp('^(the|its) ', caseSensitive: false), '')
+                  .replaceFirst(RegExp(r' (flats|estate)$'), '')
+                  .toLowerCase(),
+        };
+        for (final c in sited(tier)) {
+          final shown = '${c.title} ${c.text}'.toLowerCase();
+          for (final n in names) {
+            expect(shown, isNot(contains(n)), reason: '${c.id}: $n');
+          }
+        }
+      });
+
+      test('every tier $tier place is home to somebody', () {
+        for (final pl in p.placesFor(tier)) {
+          expect(
+            p
+                .archetypesFor(tier)
+                .where(
+                  (a) => a.role == 'councillor' && a.places.contains(pl.id),
+                ),
+            isNotEmpty,
+            reason: pl.id,
+          );
+        }
+      });
+    }
+
+    test('no archetype has more than two homes', () {
+      for (final a in p.archetypes) {
+        expect(a.places.length, lessThanOrEqualTo(2), reason: a.id);
+        for (final id in a.places) {
+          expect(a.tiers, contains(p.place(id).tier), reason: '${a.id}: $id');
+        }
+      }
+    });
+
+    test('a site noun reads well after "the"', () {
+      for (final c in p.clauses) {
+        final noun = c.site?.noun;
+        if (noun == null) continue;
+        expect(noun, noun.toLowerCase(), reason: c.id);
+        expect(noun, isNot(matches(RegExp('^(a|an|the) '))), reason: c.id);
+        expect(noun, isNot(matches(RegExp(r'[^su]s$'))), reason: c.id);
+      }
+    });
+
+    test('the Codex covers siting and a place organising', () {
+      for (final trigger in ['sited', 'placeOrganised']) {
+        expect(
+          p.codex.where((e) => e.trigger == trigger),
+          isNotEmpty,
+          reason: trigger,
+        );
+      }
+    });
+
+    // The guaranteed week-4 bill counts; week 1 of a career never has one.
+    test('30 to 45% of bills have a sited clause at every tier', () {
+      final bills = {1: 0, 2: 0, 3: 0};
+      final withSite = {1: 0, 2: 0, 3: 0};
+      for (var seed = 0; seed < 300; seed++) {
+        var s = generateCareer(content: p, seed: seed);
+        final bot = CleanBot();
+        final rng = SimRng(seed ^ 0x5DEECE66D);
+        while (s.phase != WeekPhase.ended) {
+          final a = bot.choose(s, p, rng);
+          s = reduce(s, p, a);
+          // Each bill as it comes to the floor, before anyone edits it.
+          if (a is! StartWeek) continue;
+          bills[s.tier] = bills[s.tier]! + 1;
+          if (s.currentBill!.clauseIds.any((id) => p.clause(id).site != null)) {
+            withSite[s.tier] = withSite[s.tier]! + 1;
+          }
+        }
+      }
+      final shares = {for (final t in bills.keys) t: withSite[t]! / bills[t]!};
+      for (final MapEntry(key: tier, value: share) in shares.entries) {
+        expect(
+          share,
+          inInclusiveRange(0.30, 0.45),
+          reason: 'tier $tier: shares $shares, sited $withSite of $bills',
+        );
+      }
+    });
   });
 }

@@ -179,7 +179,8 @@
       "dump_capping",
       "methane_capture",
       "air_monitors",
-      "kerbside_recycling"
+      "kerbside_recycling",
+      "landfill_extension"
     ],
     "minClauses": 2,
     "maxClauses": 3,
@@ -247,7 +248,8 @@
       "anaerobic_digester",
       "bottle_deposit",
       "kerbside_recycling",
-      "methane_capture"
+      "methane_capture",
+      "incinerator"
     ],
     "minClauses": 3,
     "maxClauses": 4,
@@ -302,7 +304,7 @@
   },
   {
     "id": "sutton_ward_growth",
-    "title": "Homes and Shops for Sutton Ward",
+    "title": "Homes and Shops Act",
     "sponsor": "rival",
     "clausePool": [
       "sell_allotments",
@@ -405,7 +407,8 @@
       "ash_lagoon_cleanup",
       "electric_buses",
       "basin_restoration_crews",
-      "coal_yard_homes"
+      "coal_yard_homes",
+      "gas_peaker_plant"
     ],
     "minClauses": 3,
     "maxClauses": 4,

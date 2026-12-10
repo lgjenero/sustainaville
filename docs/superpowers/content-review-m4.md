@@ -4,7 +4,7 @@ Tick a Codex box once the entry and its sources are checked, then set its `revie
 
 ## Codex
 
-30 entries, 0 reviewed.
+32 entries, 0 reviewed.
 
 ### Trigger: `billPassed`
 
@@ -302,6 +302,29 @@ Tick a Codex box once the entry and its sources are checked, then set its `revie
   - <https://en.wikipedia.org/wiki/1960_United_States_presidential_debates>
   - <https://www.nationalgeographic.com/history/article/behind-scenes-first-televised-presidential-debates-nixon-jfk-1960>
   - <https://theconversation.com/what-people-say-today-about-the-first-televised-presidential-debate-between-nixon-and-jfk-doesnt-match-first-reactions-in-1960-231765>
+
+### Trigger: `sited`
+
+- [ ] **Warren County and the landfill** (`warren_county`)
+
+  In 1978 liquid laced with PCBs, a toxic waste, was dumped at night along 240 miles of North Carolina roads. To bury the soil, the state bought cheap farmland at Afton, in Warren County. The county was one of the poorest in the state and had its highest share of African American residents. Opponents said there were better sites, and that places like theirs lacked the power to say no. In September 1982 around 500 people were arrested trying to stop the trucks. The landfill went ahead. The governor promised to clean it up once the technology existed; that was finished in 2004. The protest is widely credited with starting the environmental justice movement in America.
+
+  Sources:
+
+  - <https://www.dncr.nc.gov/blog/2023/12/13/pcb-protests-e-121>
+  - <https://en.wikipedia.org/wiki/North_Carolina_PCB_Protest,_1982>
+
+### Trigger: `placeOrganised`
+
+- [ ] **Ontario and the wind turbines** (`ontario_turbines`)
+
+  In 2009 the Canadian province of Ontario adopted a clean energy policy that did not let communities refuse wind projects. The political scientist Leah Stokes later compared election results over time, in places with turbines and places without. She estimated that the governing party lost between 4% and 10% of its vote share where there were turbines. The losses were larger where turbines had been built than where they were only proposed, and reached people living up to three kilometres away. The provincial government, which made the policy, lost votes this way; the federal one did not. Stokes noted that climate policy has broad public support, while the opposition is concentrated where the costs fall.
+
+  Sources:
+
+  - <https://blogs.lse.ac.uk/usappblog/2015/11/18/governments-who-push-popular-climate-policies-can-be-punished-at-the-ballot-box-by-local-and-vocal-minorities>
+  - <https://ajps.org/2015/11/13/electoral-backlash-against-climate-policy-a-natural-experiment-on-retrospective-voting-and-local-resistance-to-public-policy/>
+  - <https://ideas.repec.org/a/wly/amposc/v60y2016i4p958-974.html>
 
 ### Trigger: `ending:cleanWin`
 
