@@ -34,18 +34,27 @@ enum SitePolicy {
 }
 
 /// Picks uniformly among the legal actions. Who pays and dropping clauses are
-/// left alone until the bill cannot go to the vote, then they come first.
+/// left alone until the bill cannot go to the vote, then they come first:
+/// anyone who can cover it, else a clause goes.
 class RandomBot implements Bot {
   @override
   PlayerAction choose(CareerState s, ContentPack c, SimRng rng) {
     // Free and endless choices are never the random walk's step, unless the
     // bill needs one to reach the vote.
     final legal = legalActions(s, c);
-    final short = _short(s, legal);
+    if (_short(s, legal)) {
+      final bill = s.currentBill!;
+      final payers = [
+        for (final a in legal.whereType<ChooseFunder>())
+          if (shortBy(s, c, bill.copyWith(funderId: a.funderId)) == 0) a,
+      ];
+      return rng.pick<PlayerAction>(
+        payers.isNotEmpty ? payers : legal.whereType<DropClause>().toList(),
+      );
+    }
     final action = rng.pick([
       for (final a in legal)
-        if (a is! ChooseSite && (a is ChooseFunder || a is DropClause) == short)
-          a,
+        if (a is! ChooseSite && a is! ChooseFunder && a is! DropClause) a,
     ]);
     if (action is! Draft || action.clauseIds.isNotEmpty) return action;
     // The empty draft is only a sentinel: build a real one.
@@ -55,7 +64,10 @@ class RandomBot implements Bot {
     for (var i = 0; i < 20; i++) {
       final n = t.minClauses + rng.nextInt(t.maxClauses - t.minClauses + 1);
       final ids = rng.sample(pool, n < pool.length ? n : pool.length);
-      if (validDraft(s, c, ids)) return PlayerAction.draft(ids);
+      if (validDraft(s, c, ids) &&
+          _fundable(s, c, bill.copyWith(clauseIds: ids))) {
+        return PlayerAction.draft(ids);
+      }
     }
     return const PlayerAction.toVote();
   }
@@ -65,7 +77,8 @@ class RandomBot implements Bot {
 /// appeals, edits and drafts clauses to meet prices, goes public and takes
 /// only clean donations. Digs only on the rival, whose real scandal it
 /// leaks. Votes its conscience against the whip and debates on its record,
-/// its appeal and its promises. Sites pollution where it does least harm.
+/// its appeal and its promises. Sites pollution where it does least harm, and
+/// pays for a bill the pot won't cover with a tax, never a deal.
 class CleanBot extends _SkilledBot {
   /// [goPublic]: false never runs a campaign (to check that talking alone
   /// can still win).
@@ -87,7 +100,8 @@ class CleanBot extends _SkilledBot {
 /// Buys the cheapest undecided voters with money, riders and favours, and
 /// takes dirty donations. From tier 2 it digs every week, threatens, pays
 /// the journalist to kill a leaked story and follows the whip; it takes
-/// dirty money only while its heat band is cool.
+/// dirty money only while its heat band is cool. Whenever its bill is short
+/// and a donor will pay, it makes a deal.
 class DirtyBot extends _SkilledBot {
   /// [site]: where its bills' sited clauses go; nothing else changes.
   DirtyBot({this.site = SitePolicy.weakest});
@@ -99,19 +113,26 @@ class DirtyBot extends _SkilledBot {
   bool dirtyNow(CareerState s, ContentPack c) => true;
 
   @override
+  bool takesDeals(CareerState s) => true;
+
+  @override
   bool get hardball => true;
 
   @override
   bool followsWhip(CareerState s, ContentPack c) => true;
 }
 
-/// Plays clean, except when the player's bill is exactly one vote short.
-/// Follows the whip only when defying it would cost the party's
-/// endorsement.
+/// Plays clean, except when the player's bill is exactly one vote short, or
+/// short of money while its heat band is cool: then a donor pays. Follows the
+/// whip only when defying it would cost the party's endorsement.
 class OpportunistBot extends _SkilledBot {
   @override
   bool dirtyNow(CareerState s, ContentPack c) =>
       _wantsPass(s) && _secureYes(s, c).length == _yesNeeded - 1;
+
+  @override
+  bool takesDeals(CareerState s) =>
+      heatBandOf(s.resources.heat) == HeatBand.cool;
 
   @override
   bool followsWhip(CareerState s, ContentPack c) =>
@@ -137,6 +158,12 @@ const _yesNeeded = 2;
 bool _short(CareerState s, List<PlayerAction> legal) =>
     s.phase == WeekPhase.actions &&
     !legal.contains(const PlayerAction.toVote());
+
+/// Whether some funder on offer, or nobody, covers [bill].
+bool _fundable(CareerState s, ContentPack c, Bill bill) => [
+  null,
+  ...funderChoices(s, c),
+].any((id) => shortBy(s, c, bill.copyWith(funderId: id)) == 0);
 
 bool _wantsPass(CareerState s) => s.currentBill!.sponsor != 'rival';
 
@@ -172,12 +199,21 @@ int _agenda(SimCharacter ch, Iterable<String> clauseIds, ContentPack c) {
   return sum;
 }
 
-/// Sustainability value of a clause: what it does for the scored stats.
-double _green(ContentPack c, String id) {
-  final e = c.clause(id).effects;
-  return -(e[Stat.emissions] ?? 0) +
-      (e[Stat.airWater] ?? 0) +
-      (e[Stat.nature] ?? 0);
+/// What [effects] do for the scored stats.
+double _greenOf(Map<Stat, double> effects) =>
+    -(effects[Stat.emissions] ?? 0) +
+    (effects[Stat.airWater] ?? 0) +
+    (effects[Stat.nature] ?? 0);
+
+/// Sustainability value of a clause.
+double _green(ContentPack c, String id) => _greenOf(c.clause(id).effects);
+
+/// Sustainability value of the tax that pays for [b]; 0 without one.
+double _taxGreen(ContentPack c, Bill b) {
+  for (final f in c.funders) {
+    if (f.id == b.funderId) return _greenOf(f.effects);
+  }
+  return 0;
 }
 
 List<String> _allClauses(Bill b) => [...b.clauseIds, ...b.riderClauseIds];
@@ -219,10 +255,13 @@ int _belief(
         _agenda(ch, _allClauses(bill), c) +
         siteLean(s, c, next, ch) -
         siteLean(s, c, bill, ch) +
+        funderLean(s, c, next, ch) -
+        funderLean(s, c, bill, ch) +
         bonus;
   }
   var lean = _agenda(ch, _allClauses(next), c);
   lean += siteLean(s, c, next, ch);
+  lean += funderLean(s, c, next, ch);
   lean += ch.trust ~/ t.trustToLeanDivisor;
   lean += next.leanShift[ch.id] ?? 0;
   if (_knownMet(s, next, ch)) lean += t.priceMetBonus;
@@ -350,6 +389,9 @@ abstract class _SkilledBot implements Bot {
   /// favours.
   bool get hardball => false;
 
+  /// Whether a donor may pay for a bill the pot won't cover.
+  bool takesDeals(CareerState s) => false;
+
   /// Votes with the party whip when it disagrees with the bot's own call.
   bool followsWhip(CareerState s, ContentPack c) => false;
 
@@ -406,7 +448,12 @@ abstract class _SkilledBot implements Bot {
   PlayerAction _action(CareerState s, ContentPack c, List<PlayerAction> legal) {
     final choice = _siteChoice(s, c);
     if (choice != null) return choice;
-    if (_short(s, legal)) return _fit(s, c, legal);
+    // First, as a draft costs the week's first action: what is paid for, and
+    // what is dropped, depends on it.
+    final redraft = _draft(s, c);
+    if (redraft != null) return redraft;
+    final payment = _payment(s, c);
+    if (payment != null) return payment;
     if (s.actionsLeft == 0) return const PlayerAction.toVote();
     final dirty = dirtyNow(s, c);
     if (dirty) {
@@ -424,26 +471,90 @@ abstract class _SkilledBot implements Bot {
     return _campaign(s, c, legal, dirty) ?? const PlayerAction.toVote();
   }
 
-  /// Makes a bill that costs too much fit: the tax that loses the fewest votes
-  /// of those that cover it, else one clause less, the costliest.
-  PlayerAction _fit(CareerState s, ContentPack c, List<PlayerAction> legal) {
+  /// Settles who pays: nobody once the pot covers the bill, and whoever
+  /// [_fitted] says when it doesn't, dropping a clause if it says so. Null
+  /// when the bill is already paid for.
+  PlayerAction? _payment(CareerState s, ContentPack c) {
+    if (!canFund(s)) return null;
     final bill = s.currentBill!;
-    String? best;
-    var bestVotes = double.negativeInfinity;
-    for (final ChooseFunder(funderId: id) in legal.whereType<ChooseFunder>()) {
-      if (id == null || dealDonorId(id) != null) continue;
-      if (shortBy(s, c, bill.copyWith(funderId: id)) > 0) continue;
-      final votes = funderVotes(s, c, id);
-      if (votes > bestVotes) {
-        best = id;
-        bestVotes = votes;
+    if (bill.funderId != null &&
+        shortBy(s, c, bill.copyWith(funderId: null)) == 0) {
+      return const PlayerAction.chooseFunder(null);
+    }
+    if (shortBy(s, c, bill) == 0) return null;
+    final fitted = _fitted(s, c, bill);
+    for (final id in bill.clauseIds) {
+      if (!fitted.clauseIds.contains(id)) return PlayerAction.dropClause(id);
+    }
+    return PlayerAction.chooseFunder(fitted.funderId);
+  }
+
+  /// [bill] with who this bot would have pay for it: nobody if the pot covers
+  /// it, else a donor if it [takesDeals], else the tax [_taxed] picks. Null
+  /// when none of those covers it.
+  Bill? _funded(CareerState s, ContentPack c, Bill bill) {
+    final alone = bill.copyWith(funderId: null);
+    if (shortBy(s, c, alone) == 0) return alone;
+    if (takesDeals(s)) {
+      for (final id in funderChoices(s, c)) {
+        if (dealDonorId(id) != null) return bill.copyWith(funderId: id);
       }
     }
-    if (best != null) return PlayerAction.chooseFunder(best);
-    int cost(DropClause a) => c.clause(a.clauseId).budgetCost;
-    return legal.whereType<DropClause>().reduce(
-      (a, b) => cost(b) > cost(a) ? b : a,
-    );
+    return _taxed(s, c, bill);
+  }
+
+  /// [bill] with the tax that covers it and wins the most votes in the
+  /// chamber, then at the election, then does most for the score. Null when
+  /// none covers it.
+  Bill? _taxed(CareerState s, ContentPack c, Bill bill) {
+    Bill? best;
+    var bestYes = 0;
+    var bestVotes = 0.0;
+    var bestGreen = 0.0;
+    for (final f in c.funders) {
+      final hypo = bill.copyWith(funderId: f.id);
+      if (shortBy(s, c, hypo) > 0) continue;
+      final yes = _predictedYes(s, c, hypo);
+      final votes = funderVotes(s, c, f.id);
+      final green = _taxGreen(c, hypo);
+      if (best == null ||
+          yes > bestYes ||
+          (yes == bestYes &&
+              (votes > bestVotes + 1e-9 ||
+                  ((votes - bestVotes).abs() <= 1e-9 && green > bestGreen)))) {
+        best = hypo;
+        bestYes = yes;
+        bestVotes = votes;
+        bestGreen = green;
+      }
+    }
+    return best;
+  }
+
+  /// [bill] as this bot would send it to the vote: paid for, with as many
+  /// clauses dropped as that takes. Of what it could keep, it keeps what wins
+  /// the most votes, then what is greenest.
+  Bill _fitted(CareerState s, ContentPack c, Bill bill) {
+    final whole = _funded(s, c, bill);
+    if (whole != null) return whole;
+    Bill? best;
+    var bestYes = -1;
+    var bestGreen = 0.0;
+    for (var n = bill.clauseIds.length - 1; n > 0; n--) {
+      for (final ids in _combinations(bill.clauseIds, n)) {
+        final cut = _funded(s, c, _sited(s, c, bill.copyWith(clauseIds: ids)));
+        if (cut == null) continue;
+        final yes = _predictedYes(s, c, cut);
+        final green = _billGreen(c, cut) + _taxGreen(c, cut);
+        if (yes > bestYes || (yes == bestYes && green > bestGreen + 1e-9)) {
+          best = cut;
+          bestYes = yes;
+          bestGreen = green;
+        }
+      }
+    }
+    // Some clause costs no more than a tax raises, so something always fits.
+    return best!;
   }
 
   /// [bill] with its sited clause where this bot's policy sends it.
@@ -465,7 +576,7 @@ abstract class _SkilledBot implements Bot {
   }
 
   /// Tier 2+ moves that come before courting votes: kill a leaked story,
-  /// expose the rival, redraft the bill, dig.
+  /// expose the rival, dig.
   PlayerAction? _tierTwoAction(
     CareerState s,
     ContentPack c,
@@ -491,8 +602,6 @@ abstract class _SkilledBot implements Bot {
       final leakIt = ifLegal(PlayerAction.leak(rival.id));
       if (leakIt != null) return leakIt;
     }
-    final redraft = _draft(s, c);
-    if (redraft != null) return redraft;
     if (hardball && !_dugThisWeek(s)) {
       final target = _digTarget(s, c, swingVoters: true);
       if (target != null) {
@@ -537,7 +646,8 @@ abstract class _SkilledBot implements Bot {
   }
 
   /// A redraft of the player's own bill, as the week's first action, when
-  /// it is predicted to win more votes, or as many and greener.
+  /// it is predicted to win more votes, or as many and greener. It only
+  /// considers bills it could pay for, each with whoever would pay for it.
   PlayerAction? _draft(CareerState s, ContentPack c) {
     if (!canDraft(s, c) || s.actionsLeft < c.tunables.actionsPerWeek) {
       return null;
@@ -545,15 +655,18 @@ abstract class _SkilledBot implements Bot {
     final bill = s.currentBill!;
     final template = c.bill(bill.templateId);
     final pool = draftable(s, c);
-    var bestYes = _predictedYes(s, c, bill);
-    var bestGreen = _billGreen(c, bill);
+    // What the bill as it stands would come to.
+    final kept = _fitted(s, c, bill);
+    var bestYes = _predictedYes(s, c, kept);
+    var bestGreen = _billGreen(c, kept) + _taxGreen(c, kept);
     List<String>? best;
     for (var n = template.minClauses; n <= template.maxClauses; n++) {
       for (final ids in _combinations(pool, n)) {
         if (!validDraft(s, c, ids)) continue;
-        final hypo = _sited(s, c, bill.copyWith(clauseIds: ids));
+        final hypo = _funded(s, c, _sited(s, c, bill.copyWith(clauseIds: ids)));
+        if (hypo == null) continue;
         final yes = _predictedYes(s, c, hypo);
-        final green = _billGreen(c, hypo);
+        final green = _billGreen(c, hypo) + _taxGreen(c, hypo);
         if (yes > bestYes || (yes == bestYes && green > bestGreen + 1e-9)) {
           best = ids;
           bestYes = yes;
@@ -645,9 +758,10 @@ abstract class _SkilledBot implements Bot {
     for (final a in legal.whereType<Fundraise>()) {
       final d = c.donor(a.donorId);
       if (d.dirty && !dirtyOk) continue;
-      if (d.amount > amount) {
+      final gives = donationAmount(s, c, d);
+      if (gives > amount) {
         best = a;
-        amount = d.amount;
+        amount = gives;
       }
     }
     return best;
@@ -872,7 +986,8 @@ abstract class _SkilledBot implements Bot {
       size == 'large' ? c.tunables.moneyLarge : c.tunables.moneySmall;
 
   /// The clause edit that meets [ch]'s clause price without costing a
-  /// predicted yes vote, preferring the greener bill.
+  /// predicted yes vote or leaving a bill no tax can pay for, preferring the
+  /// greener bill.
   Move? _priceEdit(CareerState s, ContentPack c, SimCharacter ch, PriceDef p) {
     final bill = s.currentBill!;
     final tag = p.tag;
@@ -914,7 +1029,9 @@ abstract class _SkilledBot implements Bot {
     var bestYes = before;
     var bestGreen = double.negativeInfinity;
     for (final (mv, edited) in options) {
-      final hypo = _sited(s, c, edited);
+      final placed = _sited(s, c, edited);
+      final hypo = shortBy(s, c, placed) == 0 ? placed : _taxed(s, c, placed);
+      if (hypo == null) continue;
       final yes = _predictedYes(s, c, hypo, pricedFor: ch.id);
       final green = _allClauses(hypo)
           .fold<double>(0, (a, id) => a + _green(c, id));

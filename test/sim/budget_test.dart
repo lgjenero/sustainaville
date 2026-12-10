@@ -605,10 +605,12 @@ void main() {
           expect(donationAmount(s, pack, pack.donor(id)), amount, reason: id);
       for (final d in pack.donors) {
         gives(s, d.id, d.amount);
-        gives(after, d.id, d.amount * 2 ~/ 3);
+        // A third less, rounded down, but never nothing.
+        gives(after, d.id, d.amount == 1 ? 1 : d.amount * 2 ~/ 3);
         // The other taxes leave donors alone.
         gives(paid(s, 'everyone'), d.id, d.amount);
       }
+      gives(after, 'silver_wend_club', 1);
       // Not again by a second wealth tax.
       after = paid(after.copyWith(week: 2), 'wealthy');
       expect(logged(after, LogKind.taxed), hasLength(2));

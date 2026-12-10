@@ -37,7 +37,7 @@ CareerState _factionTrust(CareerState s, String? factionId, int by) {
 
 /// What [d] would give now, in k: their amount, or a share less once the
 /// player has had bills paid for this tier by a tax that puts donors off.
-/// However many did, the cut is the same.
+/// However many did, the cut is the same, and it never leaves nothing.
 int donationAmount(CareerState s, ContentPack c, DonorDef d) {
   final cut = s.log.any(
     (e) =>
@@ -45,7 +45,9 @@ int donationAmount(CareerState s, ContentPack c, DonorDef d) {
         e.tier == s.tier &&
         c.funders.any((f) => f.id == e.data['funderId'] && f.cutsDonors),
   );
-  return cut ? (d.amount * (1 - c.tunables.donorCut)).floor() : d.amount;
+  return cut
+      ? max(min(d.amount, 1), (d.amount * (1 - c.tunables.donorCut)).floor())
+      : d.amount;
 }
 
 /// Takes the donor's money. Strings add an IOU owed to the donor; dirty money

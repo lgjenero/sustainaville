@@ -20,6 +20,7 @@ class SweepReport {
     required this.codexUnlocks,
     required this.organised,
     required this.careerEndings,
+    required this.funders,
   });
 
   final Map<Ending, int> endings;
@@ -54,6 +55,10 @@ class SweepReport {
   /// Careers by each Codex id they unlocked; ids no career unlocked are
   /// absent.
   final Map<String, int> codexUnlocks;
+
+  /// The player's passed bills by who paid for them: a tax's id, `deal` for
+  /// any donor, `nobody` for a bill the pot covered alone.
+  final Map<String, int> funders;
 
   /// Share of the action-spending choices that were goPublic.
   double get goPublicShare {
@@ -104,6 +109,15 @@ class SweepReport {
       '| ${_pct(disgraceRate)} | ${_pct(organisedRate)} '
       '| ${meanScore.toStringAsFixed(1)} |';
 
+  /// Each payer's share of the player's passed bills, the largest first.
+  String _paid() {
+    final total = funders.values.fold<int>(0, (a, b) => a + b);
+    final ids = funders.keys.toList()
+      ..sort((a, b) => funders[b]!.compareTo(funders[a]!));
+    return [for (final id in ids) '$id ${_pct(funders[id]! / total)}']
+        .join(', ');
+  }
+
   /// Everything, one item a line.
   String toTable(String name) {
     return [
@@ -118,6 +132,7 @@ class SweepReport {
           ' median ${medianScore.toStringAsFixed(1)}',
       '  organised ${_pct(organisedRate)}',
       '  goPublic  ${_pct(goPublicShare)} of actions',
+      '  paid      ${_paid()}',
     ].join('\n');
   }
 }
@@ -144,6 +159,7 @@ SweepReport runSweep(
   final disgraced = <int, int>{};
   final codex = <String, int>{};
   final careerEndings = <Ending>[];
+  final funders = <String, int>{};
   var won = 0;
   var organised = 0;
   for (var i = 0; i < careers; i++) {
@@ -184,6 +200,7 @@ SweepReport runSweep(
     for (final id in s.codexUnlocked) {
       codex[id] = (codex[id] ?? 0) + 1;
     }
+    _countFunders(s, funders);
     scores.add(s.finalScore!);
   }
   return SweepReport(
@@ -197,5 +214,25 @@ SweepReport runSweep(
     codexUnlocks: codex,
     organised: organised,
     careerEndings: careerEndings,
+    funders: funders,
   );
+}
+
+/// Adds who paid for each bill the player passed in [s] to [funders].
+void _countFunders(CareerState s, Map<String, int> funders) {
+  void count(String id) => funders[id] = (funders[id] ?? 0) + 1;
+  final paid = <String>{};
+  for (final e in s.log) {
+    if (e.kind == LogKind.taxed) {
+      count(e.data['funderId'] as String);
+    } else if (e.kind == LogKind.corporateDeal) {
+      count('deal');
+    } else {
+      continue;
+    }
+    paid.add(e.billId!);
+  }
+  for (final bill in s.passedBills) {
+    if (bill.sponsor == 'player' && !paid.contains(bill.id)) count('nobody');
+  }
 }
