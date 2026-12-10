@@ -46,7 +46,13 @@ void main() {
     expect(s.world, pack.worldStart(1));
     expect(s.worldStart, pack.worldStart(1));
     expect(s.worldTarget, pack.worldTarget(1));
-    expect(s.billSchedule, ['player', 'rival', 'crisisOrPlayer', 'player']);
+    expect(s.billSchedule, [
+      'player',
+      'rival',
+      'crisisOrPlayer',
+      'sited',
+      'rival',
+    ]);
     expect(s.billSchedule.length, t.weeksTier1);
     expect(s.currentBill, isNull);
     expect(s.schemaVersion, 1);

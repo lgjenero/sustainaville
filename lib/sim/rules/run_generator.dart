@@ -10,11 +10,18 @@ import 'places.dart';
 const _playerId = 'player';
 
 /// One bill slot per week of a [weeks]-week term: the rival's bill in week 2
-/// and every third week after, a crisis (or the player's bill) in week 3,
-/// the player's bill otherwise.
+/// and every third week after, a crisis (or the player's bill) in week 3, a
+/// player bill with a sited clause in week 4, the player's bill otherwise.
 List<String> billScheduleFor(int weeks) => [
   for (var w = 1; w <= weeks; w++)
-    if (w == 3) 'crisisOrPlayer' else if (w % 3 == 2) 'rival' else 'player',
+    if (w == 3)
+      'crisisOrPlayer'
+    else if (w == 4)
+      'sited'
+    else if (w % 3 == 2)
+      'rival'
+    else
+      'player',
 ];
 
 /// A price drawn from [a]'s, or none for an archetype without prices (a
@@ -69,9 +76,8 @@ CareerState generateCareer({
       donorPool,
       min(t.donorsPerTier, donorPool.length),
     ))
-      draw(
-        content.archetype(d.archetypeId),
-      ).copyWith(donorId: d.id, factionId: d.factionId),
+      draw(content.archetype(d.archetypeId))
+          .copyWith(donorId: d.id, factionId: d.factionId),
   ];
 
   const player = SimCharacter(

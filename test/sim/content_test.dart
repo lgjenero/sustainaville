@@ -678,7 +678,7 @@ void main() {
 
   test('weeksFor reads the per-tier weeks', () {
     final t = _pack().tunables;
-    expect([t.weeksFor(1), t.weeksFor(2), t.weeksFor(3)], [4, 5, 6]);
+    expect([t.weeksFor(1), t.weeksFor(2), t.weeksFor(3)], [5, 6, 7]);
   });
 
   test('validator requires faction and donor links to agree', () {

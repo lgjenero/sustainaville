@@ -1,6 +1,6 @@
 {
   "actionsPerWeek": 3,
-  "weeksTier1": 4,
+  "weeksTier1": 5,
   "maxExchanges": 6,
   "leanPerTagPoint": 6,
   "trustToLeanDivisor": 10,
@@ -56,8 +56,8 @@
   "billPassedOpinion": 4,
   "billFailedOpinion": 4,
   "campaignRepeatDecay": 0.5,
-  "weeksTier2": 5,
-  "weeksTier3": 6,
+  "weeksTier2": 6,
+  "weeksTier3": 7,
   "carryFactor": 0.25,
   "careerWinScore": 60,
   "cleanEvidenceMax": 2,

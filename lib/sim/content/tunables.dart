@@ -8,7 +8,7 @@ part 'tunables.g.dart';
 abstract class Tunables with _$Tunables {
   const factory Tunables({
     @Default(3) int actionsPerWeek,
-    @Default(4) int weeksTier1,
+    @Default(5) int weeksTier1,
     @Default(6) int maxExchanges,
     @Default(6) int leanPerTagPoint,
     @Default(10) int trustToLeanDivisor,
@@ -67,8 +67,8 @@ abstract class Tunables with _$Tunables {
     @Default(0.5) double campaignRepeatDecay,
 
     // Tiers and scoring.
-    @Default(5) int weeksTier2,
-    @Default(6) int weeksTier3,
+    @Default(6) int weeksTier2,
+    @Default(7) int weeksTier3,
     @Default(0.25) double carryFactor,
     @Default(60) int careerWinScore,
     @Default(2) int cleanEvidenceMax,

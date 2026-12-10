@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../game/dialogue_store.dart';
 import '../../sim/content/content.dart';
-import '../../sim/content/tunables.dart';
-import '../../sim/engine.dart' show closingWeekEntries;
+import '../../sim/engine.dart' show closingWeekEntries, termWeeks;
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/actions.dart' show hostileBaronCount;
@@ -35,7 +34,7 @@ class RecapView extends StatelessWidget {
     final c = content;
     final bill = s.currentBill;
     final passed = bill != null && s.passedBills.any((b) => b.id == bill.id);
-    final lastWeek = s.week >= c.tunables.weeksFor(s.tier);
+    final lastWeek = s.week >= termWeeks(s);
     final fixed = worldFixed(
       start: s.worldStart,
       now: s.world,

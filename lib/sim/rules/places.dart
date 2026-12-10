@@ -80,6 +80,20 @@ ClauseDef? sitedClause(CareerState s, ContentPack c, Bill bill) {
   return null;
 }
 
+/// The first of [template]'s pooled (non-rider) clauses that builds
+/// something somewhere, or null.
+String? firstSitedInPool(ContentPack c, BillTemplate template) {
+  for (final id in template.clausePool) {
+    final clause = c.clause(id);
+    if (!clause.isRider && clause.site != null) return id;
+  }
+  return null;
+}
+
+/// Whether [template] can draw a sited clause.
+bool poolsSite(ContentPack c, BillTemplate template) =>
+    firstSitedInPool(c, template) != null;
+
 /// Election points [clause] would change at [placeId] if it passed with the
 /// player to blame: the places term's change (mood clamped), less what a
 /// burden at a clout 3 place costs in public opinion. Negative costs votes.

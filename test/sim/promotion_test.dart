@@ -100,8 +100,9 @@ void main() {
         'player',
         'rival',
         'crisisOrPlayer',
-        'player',
+        'sited',
         'rival',
+        'player',
       ]);
 
       final councillors = withRole(s, 'councillor');

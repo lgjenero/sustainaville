@@ -10,7 +10,6 @@ import '../../game/profile.dart';
 import '../../game/providers.dart';
 import '../../listen/listen_provider.dart';
 import '../../sim/content/content.dart';
-import '../../sim/content/tunables.dart';
 import '../../sim/engine.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
@@ -119,7 +118,7 @@ class _CareerScreenState extends ConsumerState<CareerScreen> {
     } else if (s == null || c == null) {
       body = const Center(child: CircularProgressIndicator());
     } else {
-      title = weekLabel(s.tier, s.week, weeks: c.tunables.weeksFor(s.tier));
+      title = weekLabel(s.tier, s.week, weeks: termWeeks(s));
       body = _body(s, c);
     }
     return Greybox(

@@ -31,7 +31,7 @@ void main() {
 
     await tapVisible(tester, find.text('Start as Activist'));
 
-    expect(find.text('Sustainaville Town Council, week 1 of 4'), findsWidgets);
+    expect(find.text('Sustainaville Town Council, week 1 of 5'), findsWidgets);
     expect(find.text('Start week'), findsOneWidget);
     expect(store.files.containsKey('career.json'), isTrue);
   });
@@ -123,7 +123,7 @@ void main() {
     cont.onPressed!();
     await settle(tester);
 
-    expect(find.text('Sustainaville Town Council, week 1 of 4'), findsWidgets);
+    expect(find.text('Sustainaville Town Council, week 1 of 5'), findsWidgets);
     expect(find.text('Actions left: 3'), findsOneWidget);
     expect(find.byKey(ValueKey('meet-${meet.characterId}')), findsOneWidget);
     expect(find.text(s.currentBill!.title), findsWidgets);

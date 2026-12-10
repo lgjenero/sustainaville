@@ -1,7 +1,6 @@
 import 'dart:math' show max;
 
 import 'content/content.dart';
-import 'content/tunables.dart';
 import 'model/action.dart';
 import 'model/career.dart';
 import 'model/world.dart';
@@ -148,6 +147,10 @@ CareerState reduce(CareerState s, ContentPack c, PlayerAction a) {
   };
 }
 
+/// Weeks in [s]'s running term: the length of the schedule it was dealt, so a
+/// career saved under shorter terms finishes them.
+int termWeeks(CareerState s) => s.billSchedule.length;
+
 CareerState _spendAction(CareerState s) =>
     s.copyWith(actionsLeft: s.actionsLeft - 1);
 
@@ -163,12 +166,17 @@ CareerState _startWeek(CareerState s, ContentPack c) {
   final n =
       template.minClauses +
       rng.nextInt(template.maxClauses - template.minClauses + 1);
-  final clauseIds = _oneSite(
-    s,
-    c,
-    pool,
-    rng.sample(pool, n < pool.length ? n : pool.length),
-  );
+  final drawn = rng.sample(pool, n < pool.length ? n : pool.length);
+  final siteSlot = s.places.isNotEmpty && s.billSchedule[s.week - 1] == 'sited';
+  final sited = firstSitedInPool(c, template);
+  if (siteSlot &&
+      sited != null &&
+      drawn.isNotEmpty &&
+      !drawn.any((id) => c.clause(id).site != null)) {
+    // The draw missed every site: the last clause gives way to one.
+    drawn[drawn.length - 1] = sited;
+  }
+  final clauseIds = _oneSite(s, c, pool, drawn);
   out = out.copyWith(
     rngState: rng.state,
     currentBill: Bill(
@@ -286,7 +294,7 @@ CareerState _nextWeek(CareerState s, ContentPack c) {
   s = rivalDigRoll(s, c);
   s = _papersDrift(s, c);
   s = organiseRoll(s, c);
-  if (s.week >= c.tunables.weeksFor(s.tier)) {
+  if (s.week >= termWeeks(s)) {
     // Tier 3 debates the rival before the election.
     return s.tier == 3
         ? startDebate(s, c)

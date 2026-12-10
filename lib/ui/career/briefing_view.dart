@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../sim/content/content.dart';
-import '../../sim/content/tunables.dart';
 import '../../sim/engine.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
@@ -27,7 +26,7 @@ class BriefingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = state;
-    final weeks = content.tunables.weeksFor(s.tier);
+    final weeks = termWeeks(s);
     final slot = s.week - 1 < s.billSchedule.length
         ? s.billSchedule[s.week - 1]
         : null;
@@ -45,7 +44,8 @@ class BriefingView extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(switch (slot) {
-              'player' => 'This week the chamber takes up one of your bills.',
+              'player' ||
+              'sited' => 'This week the chamber takes up one of your bills.',
               'rival' => 'This week your rival brings a bill to the chamber.',
               'crisisOrPlayer' =>
                 'This week: your bill, unless the news '

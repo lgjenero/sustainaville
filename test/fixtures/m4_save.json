@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "seed": 7,
+  "rngState": -7588674450172194216,
+  "tier": 1,
+  "week": 3,
+  "phase": "actions",
+  "actionsLeft": 3,
+  "backgroundId": "activist",
+  "characters": [
+    {
+      "id": "player",
+      "archetypeId": "player",
+      "name": "You",
+      "bio": "",
+      "role": "player",
+      "agenda": {},
+      "price": {
+        "kind": "none",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": null,
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c0",
+      "archetypeId": "housing_campaigner",
+      "name": "Jerome Baptiste",
+      "bio": "Thinks every protected meadow is a waiting list with a hedge around it.",
+      "role": "councillor",
+      "agenda": {
+        "housing": 3,
+        "growth": 1,
+        "transit": 1,
+        "nature": -1
+      },
+      "price": {
+        "kind": "publicSupport",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": 55
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c1",
+      "archetypeId": "cycling_campaigner",
+      "name": "Fern Holtby",
+      "bio": "Has filmed every close pass on the ring road for six years, and posts them all with the plates showing.",
+      "role": "councillor",
+      "agenda": {
+        "transit": 3,
+        "health": 2,
+        "air": 1,
+        "business": -1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "transit",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "f",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c2",
+      "archetypeId": "union_steward",
+      "name": "Dennis Pyle",
+      "bio": "Will back anything green that comes with a payslip attached.",
+      "role": "councillor",
+      "agenda": {
+        "jobs": 3,
+        "health": 1,
+        "business": -1,
+        "air": -1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "jobs",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c3",
+      "archetypeId": "river_trust_director",
+      "name": "Hugo Brennan",
+      "bio": "Brilliant at grant applications. Some of the grants are from people you would rather not meet.",
+      "role": "councillor",
+      "agenda": {
+        "nature": 2,
+        "air": 1,
+        "tax": 1,
+        "housing": -1
+      },
+      "price": {
+        "kind": "rider",
+        "tag": null,
+        "riderClauseId": "rider_trust_visitor_centre",
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "donor",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c4",
+      "archetypeId": "chief_of_staff",
+      "name": "Ottilie Brandt",
+      "bio": "Has run three campaigns, lost two, and remembers why.",
+      "role": "chief",
+      "agenda": {
+        "growth": 1,
+        "jobs": 1
+      },
+      "price": {
+        "kind": "publicSupport",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": 50
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "f",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c5",
+      "archetypeId": "town_columnist",
+      "name": "Marcus Doyle",
+      "bio": "Knows every rumour in the valley, and has sold a few of them twice.",
+      "role": "journalist",
+      "agenda": {
+        "business": 1,
+        "housing": 1
+      },
+      "price": {
+        "kind": "none",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": 0,
+      "patienceMax": 3,
+      "donorId": null,
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c6",
+      "archetypeId": "donor_solar",
+      "name": "Zainab Hussain",
+      "bio": "A local installer that would very much like the council's roof contract, thank you.",
+      "role": "donor",
+      "agenda": {
+        "air": 2,
+        "jobs": 2,
+        "business": 1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "air",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": -20,
+      "patienceMax": 3,
+      "donorId": "wendlight_solar",
+      "voice": "f",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c7",
+      "archetypeId": "donor_brewery",
+      "name": "Hamish Corrigan",
+      "bio": "Brews the town's beer, sponsors the town's football team, and hosts very long lunches.",
+      "role": "donor",
+      "agenda": {
+        "business": 2,
+        "jobs": 2,
+        "tax": -1
+      },
+      "price": {
+        "kind": "cutClauseTag",
+        "tag": "tax",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": -20,
+      "patienceMax": 3,
+      "donorId": "old_mill_brewery",
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c8",
+      "archetypeId": "donor_green_trust",
+      "name": "Lady Beatrix Ormond",
+      "bio": "A green charity whose endowment quietly came from a waste-haulage fortune.",
+      "role": "donor",
+      "agenda": {
+        "nature": 3,
+        "farming": -1
+      },
+      "price": {
+        "kind": "money",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": 15,
+        "threshold": null
+      },
+      "fear": "secret",
+      "incorruptible": false,
+      "trust": -20,
+      "patienceMax": 3,
+      "donorId": "river_trust_endowment",
+      "voice": "f",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c9",
+      "archetypeId": "donor_farmers_club",
+      "name": "Gethin Prosser",
+      "bio": "Thirty farms, a fuel co-op and a long memory of every council that called them polluters.",
+      "role": "donor",
+      "agenda": {
+        "farming": 3,
+        "nature": -1,
+        "tax": -1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "farming",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": -20,
+      "patienceMax": 3,
+      "donorId": "upper_wend_farmers",
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c10",
+      "archetypeId": "donor_cycling_club",
+      "name": "Jonah Pilling",
+      "bio": "Three hundred members, all in Lycra, all of them at every consultation.",
+      "role": "donor",
+      "agenda": {
+        "transit": 2,
+        "health": 2,
+        "business": -1
+      },
+      "price": {
+        "kind": "addClauseTag",
+        "tag": "transit",
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": null
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": -20,
+      "patienceMax": 3,
+      "donorId": "wend_wheelers",
+      "voice": "m",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    },
+    {
+      "id": "c11",
+      "archetypeId": "donor_residents",
+      "name": "Doreen Fairley",
+      "bio": "A jam jar of fivers from the Riverside allotments and a very long thank-you list.",
+      "role": "donor",
+      "agenda": {
+        "health": 2,
+        "nature": 1
+      },
+      "price": {
+        "kind": "publicSupport",
+        "tag": null,
+        "riderClauseId": null,
+        "amount": null,
+        "threshold": 50
+      },
+      "fear": "voters",
+      "incorruptible": false,
+      "trust": -20,
+      "patienceMax": 3,
+      "donorId": "residents_fund",
+      "voice": "f",
+      "secretId": null,
+      "partyId": null,
+      "factionId": null
+    }
+  ],
+  "playerId": "player",
+  "rivalId": "c3",
+  "chiefId": "c4",
+  "journalistId": "c5",
+  "billSchedule": [
+    "player",
+    "rival",
+    "crisisOrPlayer",
+    "player"
+  ],
+  "currentBill": {
+    "id": "bill_w3",
+    "templateId": "drought_response",
+    "title": "Drought Measures",
+    "sponsor": "crisis",
+    "clauseIds": [
+      "hosepipe_ban",
+      "leak_repair_blitz"
+    ],
+    "riderClauseIds": [],
+    "publicSupport": 61,
+    "leanShift": {},
+    "priceMetFor": [],
+    "whip": null
+  },
+  "passedBills": [
+    {
+      "id": "bill_w1",
+      "templateId": "rivermill_transition",
+      "title": "Rivermill Transition Deal",
+      "sponsor": "player",
+      "clauseIds": [
+        "plant_phaseout",
+        "dump_capping",
+        "green_jobs_training",
+        "methane_capture"
+      ],
+      "riderClauseIds": [],
+      "publicSupport": 55,
+      "leanShift": {},
+      "priceMetFor": [],
+      "whip": null
+    }
+  ],
+  "failedBills": [
+    {
+      "id": "bill_w2",
+      "templateId": "drivers_charter",
+      "title": "Drivers' Charter",
+      "sponsor": "rival",
+      "clauseIds": [
+        "park_and_ride",
+        "speed_limit_raise",
+        "scrap_bus_lane"
+      ],
+      "riderClauseIds": [],
+      "publicSupport": 57,
+      "leanShift": {},
+      "priceMetFor": [],
+      "whip": null
+    }
+  ],
+  "worldStart": {
+    "emissions": 70.0,
+    "airWater": 40.0,
+    "nature": 35.0,
+    "jobs": 60.0,
+    "costOfLiving": 50.0
+  },
+  "world": {
+    "emissions": 55.0,
+    "airWater": 52.0,
+    "nature": 35.0,
+    "jobs": 59.0,
+    "costOfLiving": 53.0
+  },
+  "worldTarget": {
+    "emissions": 30.0,
+    "airWater": 80.0,
+    "nature": 75.0,
+    "jobs": 60.0,
+    "costOfLiving": 50.0
+  },
+  "resources": {
+    "money": 14,
+    "publicOpinion": 47,
+    "heat": 0
+  },
+  "ious": [
+    {
+      "id": "iou0",
+      "creditorId": "c6",
+      "debtorId": "player",
+      "demandTag": "air",
+      "calledIn": true
+    },
+    {
+      "id": "iou1",
+      "creditorId": "c10",
+      "debtorId": "player",
+      "demandTag": "transit",
+      "calledIn": true
+    },
+    {
+      "id": "iou2",
+      "creditorId": "c7",
+      "debtorId": "player",
+      "demandTag": "jobs",
+      "calledIn": false
+    }
+  ],
+  "evidence": [],
+  "scandals": [],
+  "endorsements": [],
+  "knowledge": {
+    "player": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c0": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c1": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c2": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c3": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c4": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c5": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c6": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c7": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c8": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c9": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c10": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    },
+    "c11": {
+      "priceKnown": false,
+      "fearKnown": false,
+      "leanKnownWeek": -1,
+      "secretKnown": false,
+      "secretBuried": false
+    }
+  },
+  "meeting": null,
+  "meetingsStarted": 0,
+  "lastMeeting": null,
+  "currentEventId": "drought",
+  "crisisTag": "drought",
+  "seenEventIds": [
+    "asthma_study",
+    "food_festival",
+    "drought"
+  ],
+  "playerVote": null,
+  "donorsTapped": [
+    "wendlight_solar",
+    "wend_wheelers",
+    "residents_fund",
+    "old_mill_brewery"
+  ],
+  "campaignUses": {
+    "op_ed": 1,
+    "town_hall": 1
+  },
+  "log": [
+    {
+      "kind": "wentPublic",
+      "week": 1,
+      "characterId": null,
+      "billId": "bill_w1",
+      "data": {
+        "campaignId": "op_ed",
+        "opinionDelta": 2
+      },
+      "tier": 1
+    },
+    {
+      "kind": "wentPublic",
+      "week": 1,
+      "characterId": null,
+      "billId": "bill_w1",
+      "data": {
+        "campaignId": "town_hall",
+        "opinionDelta": 3
+      },
+      "tier": 1
+    },
+    {
+      "kind": "donorStrings",
+      "week": 1,
+      "characterId": "c6",
+      "billId": null,
+      "data": {
+        "donorId": "wendlight_solar"
+      },
+      "tier": 1
+    },
+    {
+      "kind": "billPassed",
+      "week": 1,
+      "characterId": null,
+      "billId": "bill_w1",
+      "data": {
+        "opinionDelta": 4
+      },
+      "tier": 1
+    },
+    {
+      "kind": "donorStrings",
+      "week": 2,
+      "characterId": "c10",
+      "billId": null,
+      "data": {
+        "donorId": "wend_wheelers"
+      },
+      "tier": 1
+    },
+    {
+      "kind": "donorStrings",
+      "week": 2,
+      "characterId": "c7",
+      "billId": null,
+      "data": {
+        "donorId": "old_mill_brewery"
+      },
+      "tier": 1
+    },
+    {
+      "kind": "billFailed",
+      "week": 2,
+      "characterId": null,
+      "billId": "bill_w2",
+      "data": {},
+      "tier": 1
+    },
+    {
+      "kind": "crisis",
+      "week": 3,
+      "characterId": null,
+      "billId": null,
+      "data": {
+        "eventId": "drought",
+        "crisisTag": "drought"
+      },
+      "tier": 1
+    }
+  ],
+  "ending": null,
+  "finalScore": null,
+  "codexUnlocked": [],
+  "tierScores": [],
+  "partyLoyalty": 60,
+  "playerPartyId": null,
+  "partyEndorsed": false,
+  "rivalDestroyed": false,
+  "retiredIds": [],
+  "leakedCharacterIds": [],
+  "debate": null
+}

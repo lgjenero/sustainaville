@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'content/content.dart';
-import 'content/tunables.dart';
 import 'engine.dart';
 import 'model/action.dart';
 import 'model/career.dart';
@@ -618,8 +617,7 @@ abstract class _SkilledBot implements Bot {
   }
 
   int _actionsLeftInTerm(CareerState s, ContentPack c) =>
-      s.actionsLeft +
-      (c.tunables.weeksFor(s.tier) - s.week) * c.tunables.actionsPerWeek;
+      s.actionsLeft + (termWeeks(s) - s.week) * c.tunables.actionsPerWeek;
 
   /// The unendorsed voter with the most trust who can be brought to an
   /// endorsement within [maxMeetings] rapport meetings, or null.

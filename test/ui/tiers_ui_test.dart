@@ -86,7 +86,7 @@ void main() {
 
       expect(find.text(seatName(tier)), findsOneWidget);
       expect(find.text(mapLabel(tier)), findsOneWidget);
-      final weeks = [4, 5, 6][tier - 1];
+      final weeks = [5, 6, 7][tier - 1];
       expect(find.text('${seatName(tier)}, week 1 of $weeks'), findsOneWidget);
       final tierWord = RegExp(r'\btier\b', caseSensitive: false);
       expect(_texts(tester).where(tierWord.hasMatch), isEmpty);
@@ -311,7 +311,7 @@ void main() {
     expect(find.text('Start week'), findsNothing);
     await tapVisible(tester, find.text('Got it'));
     expect(find.text('Start week'), findsOneWidget);
-    expect(find.text('${seatName(2)}, week 1 of 5'), findsWidgets);
+    expect(find.text('${seatName(2)}, week 1 of 6'), findsWidgets);
     // Not repeated as a reminder straight after the card.
     expect(find.text(introReminderText(pack, 'dig')), findsNothing);
     final profile = await SaveRepository(store).loadProfile();

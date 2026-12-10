@@ -1,6 +1,7 @@
 import '../content/content.dart';
 import '../model/career.dart';
 import '../rng.dart';
+import 'places.dart';
 
 /// Draws this week's event (weighted, never repeating within a career) and
 /// applies it. Does not choose the week's bill; see [resolveWeekBillTemplate].
@@ -62,10 +63,18 @@ CareerState drawWeekEvent(CareerState s, ContentPack c) {
     if (id != null) return (templateId: id, rngState: s.rngState);
   }
   final sponsor = slot == 'rival' ? 'rival' : 'player';
-  final all = [
+  var all = [
     for (final b in c.billsFor(s.tier))
       if (b.sponsor == sponsor) b,
   ];
+  if (slot == 'sited' && s.places.isNotEmpty) {
+    // Only templates that can carry a site; any player template if none can.
+    final sited = [
+      for (final b in all)
+        if (poolsSite(c, b)) b,
+    ];
+    if (sited.isNotEmpty) all = sited;
+  }
   final used = {
     for (final b in [...s.passedBills, ...s.failedBills]) b.templateId,
   };
