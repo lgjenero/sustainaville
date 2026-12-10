@@ -23,6 +23,7 @@ const contentFileNames = [
   'parties',
   'debate',
   'backgrounds',
+  'places',
 ];
 
 /// Parses a content pack from raw JSON file contents keyed by file name
@@ -91,6 +92,7 @@ ContentPack parseContent(Map<String, String> filesByName) {
     factions: list('factions.json', FactionDef.fromJson),
     parties: list('parties.json', PartyDef.fromJson),
     debate: list('debate.json', DebateQuestion.fromJson),
+    places: list('places.json', PlaceDef.fromJson),
     backgrounds: [for (final b in rawBackgrounds) BackgroundDef.fromJson(b)],
     voices: VoiceCast.fromJson(read('voices.json') as Map<String, dynamic>),
     loadProblems: loadProblems,

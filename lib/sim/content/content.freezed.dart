@@ -14,6 +14,570 @@ part of 'content.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
+mixin _$SiteDef {
+
+ SiteKind get kind; int get size; String get noun;
+/// Create a copy of SiteDef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SiteDefCopyWith<SiteDef> get copyWith => _$SiteDefCopyWithImpl<SiteDef>(this as SiteDef, _$identity);
+
+  /// Serializes this SiteDef to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as SiteDef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SiteDef&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.size, _this.size) || other.size == _this.size)&&(identical(other.noun, _this.noun) || other.noun == _this.noun));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as SiteDef;
+  return Object.hash(runtimeType,_this.kind,_this.size,_this.noun);
+}
+
+@override
+String toString() {
+  final _this = this as SiteDef;
+  return 'SiteDef(kind: ${_this.kind}, size: ${_this.size}, noun: ${_this.noun})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SiteDefCopyWith<$Res>  {
+  factory $SiteDefCopyWith(SiteDef value, $Res Function(SiteDef) _then) = _$SiteDefCopyWithImpl;
+@useResult
+$Res call({
+ SiteKind kind, int size, String noun
+});
+
+
+
+
+}
+/// @nodoc
+class _$SiteDefCopyWithImpl<$Res>
+    implements $SiteDefCopyWith<$Res> {
+  _$SiteDefCopyWithImpl(this._self, this._then);
+
+  final SiteDef _self;
+  final $Res Function(SiteDef) _then;
+
+/// Create a copy of SiteDef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? kind = null,Object? size = null,Object? noun = null,}) {
+  return _then(SiteDef(
+kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as SiteKind,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
+as int,noun: null == noun ? _self.noun : noun // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [SiteDef].
+extension SiteDefPatterns on SiteDef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SiteDef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SiteDef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SiteDef value)  $default,){
+final _that = this;
+switch (_that) {
+case _SiteDef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SiteDef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SiteDef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SiteKind kind,  int size,  String noun)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SiteDef() when $default != null:
+return $default(_that.kind,_that.size,_that.noun);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SiteKind kind,  int size,  String noun)  $default,) {final _that = this;
+switch (_that) {
+case _SiteDef():
+return $default(_that.kind,_that.size,_that.noun);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SiteKind kind,  int size,  String noun)?  $default,) {final _that = this;
+switch (_that) {
+case _SiteDef() when $default != null:
+return $default(_that.kind,_that.size,_that.noun);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _SiteDef implements SiteDef {
+  const _SiteDef({required this.kind, required this.size, required this.noun});
+  factory _SiteDef.fromJson(Map<String, dynamic> json) => _$SiteDefFromJson(json);
+
+@override final  SiteKind kind;
+@override final  int size;
+@override final  String noun;
+
+/// Create a copy of SiteDef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SiteDefCopyWith<_SiteDef> get copyWith => __$SiteDefCopyWithImpl<_SiteDef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SiteDefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SiteDef&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.size, size) || other.size == size)&&(identical(other.noun, noun) || other.noun == noun));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,kind,size,noun);
+}
+
+@override
+String toString() {
+    return 'SiteDef(kind: $kind, size: $size, noun: $noun)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SiteDefCopyWith<$Res> implements $SiteDefCopyWith<$Res> {
+  factory _$SiteDefCopyWith(_SiteDef value, $Res Function(_SiteDef) _then) = __$SiteDefCopyWithImpl;
+@override @useResult
+$Res call({
+ SiteKind kind, int size, String noun
+});
+
+
+
+
+}
+/// @nodoc
+class __$SiteDefCopyWithImpl<$Res>
+    implements _$SiteDefCopyWith<$Res> {
+  __$SiteDefCopyWithImpl(this._self, this._then);
+
+  final _SiteDef _self;
+  final $Res Function(_SiteDef) _then;
+
+/// Create a copy of SiteDef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? kind = null,Object? size = null,Object? noun = null,}) {
+  return _then(_SiteDef(
+kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as SiteKind,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
+as int,noun: null == noun ? _self.noun : noun // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$PlaceDef {
+
+ String get id; int get tier; String get name; String get blurb; int get voters; int get clout; int get burden;
+/// Create a copy of PlaceDef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PlaceDefCopyWith<PlaceDef> get copyWith => _$PlaceDefCopyWithImpl<PlaceDef>(this as PlaceDef, _$identity);
+
+  /// Serializes this PlaceDef to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PlaceDef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlaceDef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.tier, _this.tier) || other.tier == _this.tier)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.blurb, _this.blurb) || other.blurb == _this.blurb)&&(identical(other.voters, _this.voters) || other.voters == _this.voters)&&(identical(other.clout, _this.clout) || other.clout == _this.clout)&&(identical(other.burden, _this.burden) || other.burden == _this.burden));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PlaceDef;
+  return Object.hash(runtimeType,_this.id,_this.tier,_this.name,_this.blurb,_this.voters,_this.clout,_this.burden);
+}
+
+@override
+String toString() {
+  final _this = this as PlaceDef;
+  return 'PlaceDef(id: ${_this.id}, tier: ${_this.tier}, name: ${_this.name}, blurb: ${_this.blurb}, voters: ${_this.voters}, clout: ${_this.clout}, burden: ${_this.burden})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PlaceDefCopyWith<$Res>  {
+  factory $PlaceDefCopyWith(PlaceDef value, $Res Function(PlaceDef) _then) = _$PlaceDefCopyWithImpl;
+@useResult
+$Res call({
+ String id, int tier, String name, String blurb, int voters, int clout, int burden
+});
+
+
+
+
+}
+/// @nodoc
+class _$PlaceDefCopyWithImpl<$Res>
+    implements $PlaceDefCopyWith<$Res> {
+  _$PlaceDefCopyWithImpl(this._self, this._then);
+
+  final PlaceDef _self;
+  final $Res Function(PlaceDef) _then;
+
+/// Create a copy of PlaceDef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tier = null,Object? name = null,Object? blurb = null,Object? voters = null,Object? clout = null,Object? burden = null,}) {
+  return _then(PlaceDef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,tier: null == tier ? _self.tier : tier // ignore: cast_nullable_to_non_nullable
+as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,blurb: null == blurb ? _self.blurb : blurb // ignore: cast_nullable_to_non_nullable
+as String,voters: null == voters ? _self.voters : voters // ignore: cast_nullable_to_non_nullable
+as int,clout: null == clout ? _self.clout : clout // ignore: cast_nullable_to_non_nullable
+as int,burden: null == burden ? _self.burden : burden // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PlaceDef].
+extension PlaceDefPatterns on PlaceDef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PlaceDef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PlaceDef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PlaceDef value)  $default,){
+final _that = this;
+switch (_that) {
+case _PlaceDef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PlaceDef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PlaceDef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int tier,  String name,  String blurb,  int voters,  int clout,  int burden)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PlaceDef() when $default != null:
+return $default(_that.id,_that.tier,_that.name,_that.blurb,_that.voters,_that.clout,_that.burden);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int tier,  String name,  String blurb,  int voters,  int clout,  int burden)  $default,) {final _that = this;
+switch (_that) {
+case _PlaceDef():
+return $default(_that.id,_that.tier,_that.name,_that.blurb,_that.voters,_that.clout,_that.burden);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int tier,  String name,  String blurb,  int voters,  int clout,  int burden)?  $default,) {final _that = this;
+switch (_that) {
+case _PlaceDef() when $default != null:
+return $default(_that.id,_that.tier,_that.name,_that.blurb,_that.voters,_that.clout,_that.burden);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _PlaceDef implements PlaceDef {
+  const _PlaceDef({required this.id, required this.tier, required this.name, required this.blurb, required this.voters, required this.clout, required this.burden});
+  factory _PlaceDef.fromJson(Map<String, dynamic> json) => _$PlaceDefFromJson(json);
+
+@override final  String id;
+@override final  int tier;
+@override final  String name;
+@override final  String blurb;
+@override final  int voters;
+@override final  int clout;
+@override final  int burden;
+
+/// Create a copy of PlaceDef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PlaceDefCopyWith<_PlaceDef> get copyWith => __$PlaceDefCopyWithImpl<_PlaceDef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PlaceDefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlaceDef&&(identical(other.id, id) || other.id == id)&&(identical(other.tier, tier) || other.tier == tier)&&(identical(other.name, name) || other.name == name)&&(identical(other.blurb, blurb) || other.blurb == blurb)&&(identical(other.voters, voters) || other.voters == voters)&&(identical(other.clout, clout) || other.clout == clout)&&(identical(other.burden, burden) || other.burden == burden));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,tier,name,blurb,voters,clout,burden);
+}
+
+@override
+String toString() {
+    return 'PlaceDef(id: $id, tier: $tier, name: $name, blurb: $blurb, voters: $voters, clout: $clout, burden: $burden)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PlaceDefCopyWith<$Res> implements $PlaceDefCopyWith<$Res> {
+  factory _$PlaceDefCopyWith(_PlaceDef value, $Res Function(_PlaceDef) _then) = __$PlaceDefCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, int tier, String name, String blurb, int voters, int clout, int burden
+});
+
+
+
+
+}
+/// @nodoc
+class __$PlaceDefCopyWithImpl<$Res>
+    implements _$PlaceDefCopyWith<$Res> {
+  __$PlaceDefCopyWithImpl(this._self, this._then);
+
+  final _PlaceDef _self;
+  final $Res Function(_PlaceDef) _then;
+
+/// Create a copy of PlaceDef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? tier = null,Object? name = null,Object? blurb = null,Object? voters = null,Object? clout = null,Object? burden = null,}) {
+  return _then(_PlaceDef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,tier: null == tier ? _self.tier : tier // ignore: cast_nullable_to_non_nullable
+as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,blurb: null == blurb ? _self.blurb : blurb // ignore: cast_nullable_to_non_nullable
+as String,voters: null == voters ? _self.voters : voters // ignore: cast_nullable_to_non_nullable
+as int,clout: null == clout ? _self.clout : clout // ignore: cast_nullable_to_non_nullable
+as int,burden: null == burden ? _self.burden : burden // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$PriceDef {
 
  String get kind; String? get tag; String? get riderClauseId; int? get amount; int? get threshold;
@@ -861,7 +1425,9 @@ mixin _$Archetype {
 /// warm, calls people 'love'". Absent means the title stands in.
  String? get voiceStyle;/// Chance (0..1) a character drawn from this carries a secret.
  double get secretChance;/// Party preference for a tier-3 seat; null means a random party.
- String? get partyId;
+ String? get partyId;/// Ids of the places that suit this bio; the generator seats them
+/// there first.
+ List<String> get places;
 /// Create a copy of Archetype
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -875,20 +1441,20 @@ $ArchetypeCopyWith<Archetype> get copyWith => _$ArchetypeCopyWithImpl<Archetype>
 @override
 bool operator ==(Object other) {
   final _this = this as Archetype;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Archetype&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.tiers, _this.tiers)&&const DeepCollectionEquality().equals(other.agenda, _this.agenda)&&const DeepCollectionEquality().equals(other.prices, _this.prices)&&const DeepCollectionEquality().equals(other.fears, _this.fears)&&(identical(other.incorruptible, _this.incorruptible) || other.incorruptible == _this.incorruptible)&&(identical(other.patience, _this.patience) || other.patience == _this.patience)&&const DeepCollectionEquality().equals(other.namePool, _this.namePool)&&const DeepCollectionEquality().equals(other.bioPool, _this.bioPool)&&(identical(other.voiceStyle, _this.voiceStyle) || other.voiceStyle == _this.voiceStyle)&&(identical(other.secretChance, _this.secretChance) || other.secretChance == _this.secretChance)&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Archetype&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.tiers, _this.tiers)&&const DeepCollectionEquality().equals(other.agenda, _this.agenda)&&const DeepCollectionEquality().equals(other.prices, _this.prices)&&const DeepCollectionEquality().equals(other.fears, _this.fears)&&(identical(other.incorruptible, _this.incorruptible) || other.incorruptible == _this.incorruptible)&&(identical(other.patience, _this.patience) || other.patience == _this.patience)&&const DeepCollectionEquality().equals(other.namePool, _this.namePool)&&const DeepCollectionEquality().equals(other.bioPool, _this.bioPool)&&(identical(other.voiceStyle, _this.voiceStyle) || other.voiceStyle == _this.voiceStyle)&&(identical(other.secretChance, _this.secretChance) || other.secretChance == _this.secretChance)&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&const DeepCollectionEquality().equals(other.places, _this.places));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Archetype;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.role,const DeepCollectionEquality().hash(_this.tiers),const DeepCollectionEquality().hash(_this.agenda),const DeepCollectionEquality().hash(_this.prices),const DeepCollectionEquality().hash(_this.fears),_this.incorruptible,_this.patience,const DeepCollectionEquality().hash(_this.namePool),const DeepCollectionEquality().hash(_this.bioPool),_this.voiceStyle,_this.secretChance,_this.partyId);
+  return Object.hash(runtimeType,_this.id,_this.title,_this.role,const DeepCollectionEquality().hash(_this.tiers),const DeepCollectionEquality().hash(_this.agenda),const DeepCollectionEquality().hash(_this.prices),const DeepCollectionEquality().hash(_this.fears),_this.incorruptible,_this.patience,const DeepCollectionEquality().hash(_this.namePool),const DeepCollectionEquality().hash(_this.bioPool),_this.voiceStyle,_this.secretChance,_this.partyId,const DeepCollectionEquality().hash(_this.places));
 }
 
 @override
 String toString() {
   final _this = this as Archetype;
-  return 'Archetype(id: ${_this.id}, title: ${_this.title}, role: ${_this.role}, tiers: ${_this.tiers}, agenda: ${_this.agenda}, prices: ${_this.prices}, fears: ${_this.fears}, incorruptible: ${_this.incorruptible}, patience: ${_this.patience}, namePool: ${_this.namePool}, bioPool: ${_this.bioPool}, voiceStyle: ${_this.voiceStyle}, secretChance: ${_this.secretChance}, partyId: ${_this.partyId})';
+  return 'Archetype(id: ${_this.id}, title: ${_this.title}, role: ${_this.role}, tiers: ${_this.tiers}, agenda: ${_this.agenda}, prices: ${_this.prices}, fears: ${_this.fears}, incorruptible: ${_this.incorruptible}, patience: ${_this.patience}, namePool: ${_this.namePool}, bioPool: ${_this.bioPool}, voiceStyle: ${_this.voiceStyle}, secretChance: ${_this.secretChance}, partyId: ${_this.partyId}, places: ${_this.places})';
 }
 
 
@@ -899,7 +1465,7 @@ abstract mixin class $ArchetypeCopyWith<$Res>  {
   factory $ArchetypeCopyWith(Archetype value, $Res Function(Archetype) _then) = _$ArchetypeCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String role, List<int> tiers, Map<String, int> agenda, List<PriceDef> prices, List<String> fears, bool incorruptible, int patience, List<NameEntry> namePool, List<String> bioPool, String? voiceStyle, double secretChance, String? partyId
+ String id, String title, String role, List<int> tiers, Map<String, int> agenda, List<PriceDef> prices, List<String> fears, bool incorruptible, int patience, List<NameEntry> namePool, List<String> bioPool, String? voiceStyle, double secretChance, String? partyId, List<String> places
 });
 
 
@@ -916,7 +1482,7 @@ class _$ArchetypeCopyWithImpl<$Res>
 
 /// Create a copy of Archetype
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? role = null,Object? tiers = null,Object? agenda = null,Object? prices = null,Object? fears = null,Object? incorruptible = null,Object? patience = null,Object? namePool = null,Object? bioPool = null,Object? voiceStyle = freezed,Object? secretChance = null,Object? partyId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? role = null,Object? tiers = null,Object? agenda = null,Object? prices = null,Object? fears = null,Object? incorruptible = null,Object? patience = null,Object? namePool = null,Object? bioPool = null,Object? voiceStyle = freezed,Object? secretChance = null,Object? partyId = freezed,Object? places = null,}) {
   return _then(Archetype(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -932,7 +1498,8 @@ as List<NameEntry>,bioPool: null == bioPool ? _self.bioPool : bioPool // ignore:
 as List<String>,voiceStyle: freezed == voiceStyle ? _self.voiceStyle : voiceStyle // ignore: cast_nullable_to_non_nullable
 as String?,secretChance: null == secretChance ? _self.secretChance : secretChance // ignore: cast_nullable_to_non_nullable
 as double,partyId: freezed == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,places: null == places ? _self.places : places // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -1017,10 +1584,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String role,  List<int> tiers,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<NameEntry> namePool,  List<String> bioPool,  String? voiceStyle,  double secretChance,  String? partyId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String role,  List<int> tiers,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<NameEntry> namePool,  List<String> bioPool,  String? voiceStyle,  double secretChance,  String? partyId,  List<String> places)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Archetype() when $default != null:
-return $default(_that.id,_that.title,_that.role,_that.tiers,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool,_that.voiceStyle,_that.secretChance,_that.partyId);case _:
+return $default(_that.id,_that.title,_that.role,_that.tiers,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool,_that.voiceStyle,_that.secretChance,_that.partyId,_that.places);case _:
   return orElse();
 
 }
@@ -1038,10 +1605,10 @@ return $default(_that.id,_that.title,_that.role,_that.tiers,_that.agenda,_that.p
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String role,  List<int> tiers,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<NameEntry> namePool,  List<String> bioPool,  String? voiceStyle,  double secretChance,  String? partyId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String role,  List<int> tiers,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<NameEntry> namePool,  List<String> bioPool,  String? voiceStyle,  double secretChance,  String? partyId,  List<String> places)  $default,) {final _that = this;
 switch (_that) {
 case _Archetype():
-return $default(_that.id,_that.title,_that.role,_that.tiers,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool,_that.voiceStyle,_that.secretChance,_that.partyId);case _:
+return $default(_that.id,_that.title,_that.role,_that.tiers,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool,_that.voiceStyle,_that.secretChance,_that.partyId,_that.places);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1058,10 +1625,10 @@ return $default(_that.id,_that.title,_that.role,_that.tiers,_that.agenda,_that.p
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String role,  List<int> tiers,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<NameEntry> namePool,  List<String> bioPool,  String? voiceStyle,  double secretChance,  String? partyId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String role,  List<int> tiers,  Map<String, int> agenda,  List<PriceDef> prices,  List<String> fears,  bool incorruptible,  int patience,  List<NameEntry> namePool,  List<String> bioPool,  String? voiceStyle,  double secretChance,  String? partyId,  List<String> places)?  $default,) {final _that = this;
 switch (_that) {
 case _Archetype() when $default != null:
-return $default(_that.id,_that.title,_that.role,_that.tiers,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool,_that.voiceStyle,_that.secretChance,_that.partyId);case _:
+return $default(_that.id,_that.title,_that.role,_that.tiers,_that.agenda,_that.prices,_that.fears,_that.incorruptible,_that.patience,_that.namePool,_that.bioPool,_that.voiceStyle,_that.secretChance,_that.partyId,_that.places);case _:
   return null;
 
 }
@@ -1073,7 +1640,7 @@ return $default(_that.id,_that.title,_that.role,_that.tiers,_that.agenda,_that.p
 @JsonSerializable()
 
 class _Archetype implements Archetype {
-  const _Archetype({required this.id, required this.title, required this.role,  List<int> tiers = const [1],  Map<String, int> agenda = const {},  List<PriceDef> prices = const [],  List<String> fears = const [], this.incorruptible = false, this.patience = 3,  List<NameEntry> namePool = const [],  List<String> bioPool = const [], this.voiceStyle, this.secretChance = 0.5, this.partyId}): _tiers = tiers,_agenda = agenda,_prices = prices,_fears = fears,_namePool = namePool,_bioPool = bioPool;
+  const _Archetype({required this.id, required this.title, required this.role,  List<int> tiers = const [1],  Map<String, int> agenda = const {},  List<PriceDef> prices = const [],  List<String> fears = const [], this.incorruptible = false, this.patience = 3,  List<NameEntry> namePool = const [],  List<String> bioPool = const [], this.voiceStyle, this.secretChance = 0.5, this.partyId,  List<String> places = const []}): _tiers = tiers,_agenda = agenda,_prices = prices,_fears = fears,_namePool = namePool,_bioPool = bioPool,_places = places;
   factory _Archetype.fromJson(Map<String, dynamic> json) => _$ArchetypeFromJson(json);
 
 @override final  String id;
@@ -1132,6 +1699,17 @@ class _Archetype implements Archetype {
 @override@JsonKey() final  double secretChance;
 /// Party preference for a tier-3 seat; null means a random party.
 @override final  String? partyId;
+/// Ids of the places that suit this bio; the generator seats them
+/// there first.
+ final  List<String> _places;
+/// Ids of the places that suit this bio; the generator seats them
+/// there first.
+@override@JsonKey() List<String> get places {
+  if (_places is EqualUnmodifiableListView) return _places;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_places);
+}
+
 
 /// Create a copy of Archetype
 /// with the given fields replaced by the non-null parameter values.
@@ -1146,18 +1724,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Archetype&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.tiers, _tiers)&&const DeepCollectionEquality().equals(other.agenda, _agenda)&&const DeepCollectionEquality().equals(other.prices, _prices)&&const DeepCollectionEquality().equals(other.fears, _fears)&&(identical(other.incorruptible, incorruptible) || other.incorruptible == incorruptible)&&(identical(other.patience, patience) || other.patience == patience)&&const DeepCollectionEquality().equals(other.namePool, _namePool)&&const DeepCollectionEquality().equals(other.bioPool, _bioPool)&&(identical(other.voiceStyle, voiceStyle) || other.voiceStyle == voiceStyle)&&(identical(other.secretChance, secretChance) || other.secretChance == secretChance)&&(identical(other.partyId, partyId) || other.partyId == partyId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Archetype&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.tiers, _tiers)&&const DeepCollectionEquality().equals(other.agenda, _agenda)&&const DeepCollectionEquality().equals(other.prices, _prices)&&const DeepCollectionEquality().equals(other.fears, _fears)&&(identical(other.incorruptible, incorruptible) || other.incorruptible == incorruptible)&&(identical(other.patience, patience) || other.patience == patience)&&const DeepCollectionEquality().equals(other.namePool, _namePool)&&const DeepCollectionEquality().equals(other.bioPool, _bioPool)&&(identical(other.voiceStyle, voiceStyle) || other.voiceStyle == voiceStyle)&&(identical(other.secretChance, secretChance) || other.secretChance == secretChance)&&(identical(other.partyId, partyId) || other.partyId == partyId)&&const DeepCollectionEquality().equals(other.places, _places));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,role,const DeepCollectionEquality().hash(_tiers),const DeepCollectionEquality().hash(_agenda),const DeepCollectionEquality().hash(_prices),const DeepCollectionEquality().hash(_fears),incorruptible,patience,const DeepCollectionEquality().hash(_namePool),const DeepCollectionEquality().hash(_bioPool),voiceStyle,secretChance,partyId);
+    return Object.hash(runtimeType,id,title,role,const DeepCollectionEquality().hash(_tiers),const DeepCollectionEquality().hash(_agenda),const DeepCollectionEquality().hash(_prices),const DeepCollectionEquality().hash(_fears),incorruptible,patience,const DeepCollectionEquality().hash(_namePool),const DeepCollectionEquality().hash(_bioPool),voiceStyle,secretChance,partyId,const DeepCollectionEquality().hash(_places));
 }
 
 @override
 String toString() {
-    return 'Archetype(id: $id, title: $title, role: $role, tiers: $tiers, agenda: $agenda, prices: $prices, fears: $fears, incorruptible: $incorruptible, patience: $patience, namePool: $namePool, bioPool: $bioPool, voiceStyle: $voiceStyle, secretChance: $secretChance, partyId: $partyId)';
+    return 'Archetype(id: $id, title: $title, role: $role, tiers: $tiers, agenda: $agenda, prices: $prices, fears: $fears, incorruptible: $incorruptible, patience: $patience, namePool: $namePool, bioPool: $bioPool, voiceStyle: $voiceStyle, secretChance: $secretChance, partyId: $partyId, places: $places)';
 }
 
 
@@ -1168,7 +1746,7 @@ abstract mixin class _$ArchetypeCopyWith<$Res> implements $ArchetypeCopyWith<$Re
   factory _$ArchetypeCopyWith(_Archetype value, $Res Function(_Archetype) _then) = __$ArchetypeCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String role, List<int> tiers, Map<String, int> agenda, List<PriceDef> prices, List<String> fears, bool incorruptible, int patience, List<NameEntry> namePool, List<String> bioPool, String? voiceStyle, double secretChance, String? partyId
+ String id, String title, String role, List<int> tiers, Map<String, int> agenda, List<PriceDef> prices, List<String> fears, bool incorruptible, int patience, List<NameEntry> namePool, List<String> bioPool, String? voiceStyle, double secretChance, String? partyId, List<String> places
 });
 
 
@@ -1185,7 +1763,7 @@ class __$ArchetypeCopyWithImpl<$Res>
 
 /// Create a copy of Archetype
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? role = null,Object? tiers = null,Object? agenda = null,Object? prices = null,Object? fears = null,Object? incorruptible = null,Object? patience = null,Object? namePool = null,Object? bioPool = null,Object? voiceStyle = freezed,Object? secretChance = null,Object? partyId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? role = null,Object? tiers = null,Object? agenda = null,Object? prices = null,Object? fears = null,Object? incorruptible = null,Object? patience = null,Object? namePool = null,Object? bioPool = null,Object? voiceStyle = freezed,Object? secretChance = null,Object? partyId = freezed,Object? places = null,}) {
   return _then(_Archetype(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -1201,7 +1779,8 @@ as List<NameEntry>,bioPool: null == bioPool ? _self._bioPool : bioPool // ignore
 as List<String>,voiceStyle: freezed == voiceStyle ? _self.voiceStyle : voiceStyle // ignore: cast_nullable_to_non_nullable
 as String?,secretChance: null == secretChance ? _self.secretChance : secretChance // ignore: cast_nullable_to_non_nullable
 as double,partyId: freezed == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,places: null == places ? _self._places : places // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -1212,7 +1791,8 @@ as String?,
 /// @nodoc
 mixin _$ClauseDef {
 
- String get id; String get title; String get text; List<int> get tiers; Map<Stat, double> get effects; Map<String, int> get tags; int get budgetCost; bool get isRider; String? get crisisTag;
+ String get id; String get title; String get text; List<int> get tiers; Map<Stat, double> get effects; Map<String, int> get tags; int get budgetCost; bool get isRider; String? get crisisTag;/// Set when the clause builds something somewhere (a site).
+ SiteDef? get site;
 /// Create a copy of ClauseDef
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1226,20 +1806,20 @@ $ClauseDefCopyWith<ClauseDef> get copyWith => _$ClauseDefCopyWithImpl<ClauseDef>
 @override
 bool operator ==(Object other) {
   final _this = this as ClauseDef;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClauseDef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.text, _this.text) || other.text == _this.text)&&const DeepCollectionEquality().equals(other.tiers, _this.tiers)&&const DeepCollectionEquality().equals(other.effects, _this.effects)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&(identical(other.budgetCost, _this.budgetCost) || other.budgetCost == _this.budgetCost)&&(identical(other.isRider, _this.isRider) || other.isRider == _this.isRider)&&(identical(other.crisisTag, _this.crisisTag) || other.crisisTag == _this.crisisTag));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClauseDef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.text, _this.text) || other.text == _this.text)&&const DeepCollectionEquality().equals(other.tiers, _this.tiers)&&const DeepCollectionEquality().equals(other.effects, _this.effects)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&(identical(other.budgetCost, _this.budgetCost) || other.budgetCost == _this.budgetCost)&&(identical(other.isRider, _this.isRider) || other.isRider == _this.isRider)&&(identical(other.crisisTag, _this.crisisTag) || other.crisisTag == _this.crisisTag)&&(identical(other.site, _this.site) || other.site == _this.site));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ClauseDef;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.text,const DeepCollectionEquality().hash(_this.tiers),const DeepCollectionEquality().hash(_this.effects),const DeepCollectionEquality().hash(_this.tags),_this.budgetCost,_this.isRider,_this.crisisTag);
+  return Object.hash(runtimeType,_this.id,_this.title,_this.text,const DeepCollectionEquality().hash(_this.tiers),const DeepCollectionEquality().hash(_this.effects),const DeepCollectionEquality().hash(_this.tags),_this.budgetCost,_this.isRider,_this.crisisTag,_this.site);
 }
 
 @override
 String toString() {
   final _this = this as ClauseDef;
-  return 'ClauseDef(id: ${_this.id}, title: ${_this.title}, text: ${_this.text}, tiers: ${_this.tiers}, effects: ${_this.effects}, tags: ${_this.tags}, budgetCost: ${_this.budgetCost}, isRider: ${_this.isRider}, crisisTag: ${_this.crisisTag})';
+  return 'ClauseDef(id: ${_this.id}, title: ${_this.title}, text: ${_this.text}, tiers: ${_this.tiers}, effects: ${_this.effects}, tags: ${_this.tags}, budgetCost: ${_this.budgetCost}, isRider: ${_this.isRider}, crisisTag: ${_this.crisisTag}, site: ${_this.site})';
 }
 
 
@@ -1250,11 +1830,11 @@ abstract mixin class $ClauseDefCopyWith<$Res>  {
   factory $ClauseDefCopyWith(ClauseDef value, $Res Function(ClauseDef) _then) = _$ClauseDefCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String text, List<int> tiers, Map<Stat, double> effects, Map<String, int> tags, int budgetCost, bool isRider, String? crisisTag
+ String id, String title, String text, List<int> tiers, Map<Stat, double> effects, Map<String, int> tags, int budgetCost, bool isRider, String? crisisTag, SiteDef? site
 });
 
 
-
+$SiteDefCopyWith<$Res>? get site;
 
 }
 /// @nodoc
@@ -1267,7 +1847,7 @@ class _$ClauseDefCopyWithImpl<$Res>
 
 /// Create a copy of ClauseDef
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? text = null,Object? tiers = null,Object? effects = null,Object? tags = null,Object? budgetCost = null,Object? isRider = null,Object? crisisTag = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? text = null,Object? tiers = null,Object? effects = null,Object? tags = null,Object? budgetCost = null,Object? isRider = null,Object? crisisTag = freezed,Object? site = freezed,}) {
   return _then(ClauseDef(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -1278,10 +1858,23 @@ as Map<Stat, double>,tags: null == tags ? _self.tags : tags // ignore: cast_null
 as Map<String, int>,budgetCost: null == budgetCost ? _self.budgetCost : budgetCost // ignore: cast_nullable_to_non_nullable
 as int,isRider: null == isRider ? _self.isRider : isRider // ignore: cast_nullable_to_non_nullable
 as bool,crisisTag: freezed == crisisTag ? _self.crisisTag : crisisTag // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,site: freezed == site ? _self.site : site // ignore: cast_nullable_to_non_nullable
+as SiteDef?,
   ));
 }
+/// Create a copy of ClauseDef
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SiteDefCopyWith<$Res>? get site {
+    if (_self.site == null) {
+    return null;
+  }
 
+  return $SiteDefCopyWith<$Res>(_self.site!, (value) {
+    return _then(_self.copyWith(site: value));
+  });
+}
 }
 
 
@@ -1363,10 +1956,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String text,  List<int> tiers,  Map<Stat, double> effects,  Map<String, int> tags,  int budgetCost,  bool isRider,  String? crisisTag)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String text,  List<int> tiers,  Map<Stat, double> effects,  Map<String, int> tags,  int budgetCost,  bool isRider,  String? crisisTag,  SiteDef? site)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ClauseDef() when $default != null:
-return $default(_that.id,_that.title,_that.text,_that.tiers,_that.effects,_that.tags,_that.budgetCost,_that.isRider,_that.crisisTag);case _:
+return $default(_that.id,_that.title,_that.text,_that.tiers,_that.effects,_that.tags,_that.budgetCost,_that.isRider,_that.crisisTag,_that.site);case _:
   return orElse();
 
 }
@@ -1384,10 +1977,10 @@ return $default(_that.id,_that.title,_that.text,_that.tiers,_that.effects,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String text,  List<int> tiers,  Map<Stat, double> effects,  Map<String, int> tags,  int budgetCost,  bool isRider,  String? crisisTag)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String text,  List<int> tiers,  Map<Stat, double> effects,  Map<String, int> tags,  int budgetCost,  bool isRider,  String? crisisTag,  SiteDef? site)  $default,) {final _that = this;
 switch (_that) {
 case _ClauseDef():
-return $default(_that.id,_that.title,_that.text,_that.tiers,_that.effects,_that.tags,_that.budgetCost,_that.isRider,_that.crisisTag);case _:
+return $default(_that.id,_that.title,_that.text,_that.tiers,_that.effects,_that.tags,_that.budgetCost,_that.isRider,_that.crisisTag,_that.site);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1404,10 +1997,10 @@ return $default(_that.id,_that.title,_that.text,_that.tiers,_that.effects,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String text,  List<int> tiers,  Map<Stat, double> effects,  Map<String, int> tags,  int budgetCost,  bool isRider,  String? crisisTag)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String text,  List<int> tiers,  Map<Stat, double> effects,  Map<String, int> tags,  int budgetCost,  bool isRider,  String? crisisTag,  SiteDef? site)?  $default,) {final _that = this;
 switch (_that) {
 case _ClauseDef() when $default != null:
-return $default(_that.id,_that.title,_that.text,_that.tiers,_that.effects,_that.tags,_that.budgetCost,_that.isRider,_that.crisisTag);case _:
+return $default(_that.id,_that.title,_that.text,_that.tiers,_that.effects,_that.tags,_that.budgetCost,_that.isRider,_that.crisisTag,_that.site);case _:
   return null;
 
 }
@@ -1419,7 +2012,7 @@ return $default(_that.id,_that.title,_that.text,_that.tiers,_that.effects,_that.
 @JsonSerializable()
 
 class _ClauseDef implements ClauseDef {
-  const _ClauseDef({required this.id, required this.title, required this.text,  List<int> tiers = const [1],  Map<Stat, double> effects = const {},  Map<String, int> tags = const {}, this.budgetCost = 0, this.isRider = false, this.crisisTag}): _tiers = tiers,_effects = effects,_tags = tags;
+  const _ClauseDef({required this.id, required this.title, required this.text,  List<int> tiers = const [1],  Map<Stat, double> effects = const {},  Map<String, int> tags = const {}, this.budgetCost = 0, this.isRider = false, this.crisisTag, this.site}): _tiers = tiers,_effects = effects,_tags = tags;
   factory _ClauseDef.fromJson(Map<String, dynamic> json) => _$ClauseDefFromJson(json);
 
 @override final  String id;
@@ -1449,6 +2042,8 @@ class _ClauseDef implements ClauseDef {
 @override@JsonKey() final  int budgetCost;
 @override@JsonKey() final  bool isRider;
 @override final  String? crisisTag;
+/// Set when the clause builds something somewhere (a site).
+@override final  SiteDef? site;
 
 /// Create a copy of ClauseDef
 /// with the given fields replaced by the non-null parameter values.
@@ -1463,18 +2058,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClauseDef&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other.tiers, _tiers)&&const DeepCollectionEquality().equals(other.effects, _effects)&&const DeepCollectionEquality().equals(other.tags, _tags)&&(identical(other.budgetCost, budgetCost) || other.budgetCost == budgetCost)&&(identical(other.isRider, isRider) || other.isRider == isRider)&&(identical(other.crisisTag, crisisTag) || other.crisisTag == crisisTag));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClauseDef&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other.tiers, _tiers)&&const DeepCollectionEquality().equals(other.effects, _effects)&&const DeepCollectionEquality().equals(other.tags, _tags)&&(identical(other.budgetCost, budgetCost) || other.budgetCost == budgetCost)&&(identical(other.isRider, isRider) || other.isRider == isRider)&&(identical(other.crisisTag, crisisTag) || other.crisisTag == crisisTag)&&(identical(other.site, site) || other.site == site));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,text,const DeepCollectionEquality().hash(_tiers),const DeepCollectionEquality().hash(_effects),const DeepCollectionEquality().hash(_tags),budgetCost,isRider,crisisTag);
+    return Object.hash(runtimeType,id,title,text,const DeepCollectionEquality().hash(_tiers),const DeepCollectionEquality().hash(_effects),const DeepCollectionEquality().hash(_tags),budgetCost,isRider,crisisTag,site);
 }
 
 @override
 String toString() {
-    return 'ClauseDef(id: $id, title: $title, text: $text, tiers: $tiers, effects: $effects, tags: $tags, budgetCost: $budgetCost, isRider: $isRider, crisisTag: $crisisTag)';
+    return 'ClauseDef(id: $id, title: $title, text: $text, tiers: $tiers, effects: $effects, tags: $tags, budgetCost: $budgetCost, isRider: $isRider, crisisTag: $crisisTag, site: $site)';
 }
 
 
@@ -1485,11 +2080,11 @@ abstract mixin class _$ClauseDefCopyWith<$Res> implements $ClauseDefCopyWith<$Re
   factory _$ClauseDefCopyWith(_ClauseDef value, $Res Function(_ClauseDef) _then) = __$ClauseDefCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String text, List<int> tiers, Map<Stat, double> effects, Map<String, int> tags, int budgetCost, bool isRider, String? crisisTag
+ String id, String title, String text, List<int> tiers, Map<Stat, double> effects, Map<String, int> tags, int budgetCost, bool isRider, String? crisisTag, SiteDef? site
 });
 
 
-
+@override $SiteDefCopyWith<$Res>? get site;
 
 }
 /// @nodoc
@@ -1502,7 +2097,7 @@ class __$ClauseDefCopyWithImpl<$Res>
 
 /// Create a copy of ClauseDef
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? text = null,Object? tiers = null,Object? effects = null,Object? tags = null,Object? budgetCost = null,Object? isRider = null,Object? crisisTag = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? text = null,Object? tiers = null,Object? effects = null,Object? tags = null,Object? budgetCost = null,Object? isRider = null,Object? crisisTag = freezed,Object? site = freezed,}) {
   return _then(_ClauseDef(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -1513,11 +2108,24 @@ as Map<Stat, double>,tags: null == tags ? _self._tags : tags // ignore: cast_nul
 as Map<String, int>,budgetCost: null == budgetCost ? _self.budgetCost : budgetCost // ignore: cast_nullable_to_non_nullable
 as int,isRider: null == isRider ? _self.isRider : isRider // ignore: cast_nullable_to_non_nullable
 as bool,crisisTag: freezed == crisisTag ? _self.crisisTag : crisisTag // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,site: freezed == site ? _self.site : site // ignore: cast_nullable_to_non_nullable
+as SiteDef?,
   ));
 }
 
+/// Create a copy of ClauseDef
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SiteDefCopyWith<$Res>? get site {
+    if (_self.site == null) {
+    return null;
+  }
 
+  return $SiteDefCopyWith<$Res>(_self.site!, (value) {
+    return _then(_self.copyWith(site: value));
+  });
+}
 }
 
 
@@ -5083,7 +5691,8 @@ as Map<String, Map<String, List<String>>>,
 mixin _$ContentPack {
 
  List<Archetype> get archetypes; List<ClauseDef> get clauses; List<BillTemplate> get bills; List<EventDef> get events; List<DonorDef> get donors; List<CampaignDef> get campaigns; List<CodexEntry> get codex; LineBank get lines; Tunables get tunables;/// Start and target world per tier (1..3).
- Map<int, ({WorldStats start, WorldStats target,})> get worlds; List<SecretDef> get secrets; List<FactionDef> get factions; List<PartyDef> get parties; List<DebateQuestion> get debate; List<BackgroundDef> get backgrounds;/// Speakers for character voices.
+ Map<int, ({WorldStats start, WorldStats target,})> get worlds; List<SecretDef> get secrets; List<FactionDef> get factions; List<PartyDef> get parties; List<DebateQuestion> get debate; List<BackgroundDef> get backgrounds;/// The places of every tier; empty switches the places feature off.
+ List<PlaceDef> get places;/// Speakers for character voices.
  VoiceCast get voices;/// Problems found while loading (unknown/missing tunables keys).
  List<String> get loadProblems;
 /// Create a copy of ContentPack
@@ -5097,20 +5706,20 @@ $ContentPackCopyWith<ContentPack> get copyWith => _$ContentPackCopyWithImpl<Cont
 @override
 bool operator ==(Object other) {
   final _this = this as ContentPack;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ContentPack&&const DeepCollectionEquality().equals(other.archetypes, _this.archetypes)&&const DeepCollectionEquality().equals(other.clauses, _this.clauses)&&const DeepCollectionEquality().equals(other.bills, _this.bills)&&const DeepCollectionEquality().equals(other.events, _this.events)&&const DeepCollectionEquality().equals(other.donors, _this.donors)&&const DeepCollectionEquality().equals(other.campaigns, _this.campaigns)&&const DeepCollectionEquality().equals(other.codex, _this.codex)&&(identical(other.lines, _this.lines) || other.lines == _this.lines)&&(identical(other.tunables, _this.tunables) || other.tunables == _this.tunables)&&const DeepCollectionEquality().equals(other.worlds, _this.worlds)&&const DeepCollectionEquality().equals(other.secrets, _this.secrets)&&const DeepCollectionEquality().equals(other.factions, _this.factions)&&const DeepCollectionEquality().equals(other.parties, _this.parties)&&const DeepCollectionEquality().equals(other.debate, _this.debate)&&const DeepCollectionEquality().equals(other.backgrounds, _this.backgrounds)&&(identical(other.voices, _this.voices) || other.voices == _this.voices)&&const DeepCollectionEquality().equals(other.loadProblems, _this.loadProblems));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ContentPack&&const DeepCollectionEquality().equals(other.archetypes, _this.archetypes)&&const DeepCollectionEquality().equals(other.clauses, _this.clauses)&&const DeepCollectionEquality().equals(other.bills, _this.bills)&&const DeepCollectionEquality().equals(other.events, _this.events)&&const DeepCollectionEquality().equals(other.donors, _this.donors)&&const DeepCollectionEquality().equals(other.campaigns, _this.campaigns)&&const DeepCollectionEquality().equals(other.codex, _this.codex)&&(identical(other.lines, _this.lines) || other.lines == _this.lines)&&(identical(other.tunables, _this.tunables) || other.tunables == _this.tunables)&&const DeepCollectionEquality().equals(other.worlds, _this.worlds)&&const DeepCollectionEquality().equals(other.secrets, _this.secrets)&&const DeepCollectionEquality().equals(other.factions, _this.factions)&&const DeepCollectionEquality().equals(other.parties, _this.parties)&&const DeepCollectionEquality().equals(other.debate, _this.debate)&&const DeepCollectionEquality().equals(other.backgrounds, _this.backgrounds)&&const DeepCollectionEquality().equals(other.places, _this.places)&&(identical(other.voices, _this.voices) || other.voices == _this.voices)&&const DeepCollectionEquality().equals(other.loadProblems, _this.loadProblems));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ContentPack;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.archetypes),const DeepCollectionEquality().hash(_this.clauses),const DeepCollectionEquality().hash(_this.bills),const DeepCollectionEquality().hash(_this.events),const DeepCollectionEquality().hash(_this.donors),const DeepCollectionEquality().hash(_this.campaigns),const DeepCollectionEquality().hash(_this.codex),_this.lines,_this.tunables,const DeepCollectionEquality().hash(_this.worlds),const DeepCollectionEquality().hash(_this.secrets),const DeepCollectionEquality().hash(_this.factions),const DeepCollectionEquality().hash(_this.parties),const DeepCollectionEquality().hash(_this.debate),const DeepCollectionEquality().hash(_this.backgrounds),_this.voices,const DeepCollectionEquality().hash(_this.loadProblems));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.archetypes),const DeepCollectionEquality().hash(_this.clauses),const DeepCollectionEquality().hash(_this.bills),const DeepCollectionEquality().hash(_this.events),const DeepCollectionEquality().hash(_this.donors),const DeepCollectionEquality().hash(_this.campaigns),const DeepCollectionEquality().hash(_this.codex),_this.lines,_this.tunables,const DeepCollectionEquality().hash(_this.worlds),const DeepCollectionEquality().hash(_this.secrets),const DeepCollectionEquality().hash(_this.factions),const DeepCollectionEquality().hash(_this.parties),const DeepCollectionEquality().hash(_this.debate),const DeepCollectionEquality().hash(_this.backgrounds),const DeepCollectionEquality().hash(_this.places),_this.voices,const DeepCollectionEquality().hash(_this.loadProblems));
 }
 
 @override
 String toString() {
   final _this = this as ContentPack;
-  return 'ContentPack(archetypes: ${_this.archetypes}, clauses: ${_this.clauses}, bills: ${_this.bills}, events: ${_this.events}, donors: ${_this.donors}, campaigns: ${_this.campaigns}, codex: ${_this.codex}, lines: ${_this.lines}, tunables: ${_this.tunables}, worlds: ${_this.worlds}, secrets: ${_this.secrets}, factions: ${_this.factions}, parties: ${_this.parties}, debate: ${_this.debate}, backgrounds: ${_this.backgrounds}, voices: ${_this.voices}, loadProblems: ${_this.loadProblems})';
+  return 'ContentPack(archetypes: ${_this.archetypes}, clauses: ${_this.clauses}, bills: ${_this.bills}, events: ${_this.events}, donors: ${_this.donors}, campaigns: ${_this.campaigns}, codex: ${_this.codex}, lines: ${_this.lines}, tunables: ${_this.tunables}, worlds: ${_this.worlds}, secrets: ${_this.secrets}, factions: ${_this.factions}, parties: ${_this.parties}, debate: ${_this.debate}, backgrounds: ${_this.backgrounds}, places: ${_this.places}, voices: ${_this.voices}, loadProblems: ${_this.loadProblems})';
 }
 
 
@@ -5121,7 +5730,7 @@ abstract mixin class $ContentPackCopyWith<$Res>  {
   factory $ContentPackCopyWith(ContentPack value, $Res Function(ContentPack) _then) = _$ContentPackCopyWithImpl;
 @useResult
 $Res call({
- List<Archetype> archetypes, List<ClauseDef> clauses, List<BillTemplate> bills, List<EventDef> events, List<DonorDef> donors, List<CampaignDef> campaigns, List<CodexEntry> codex, LineBank lines, Tunables tunables, Map<int, ({WorldStats start, WorldStats target,})> worlds, List<SecretDef> secrets, List<FactionDef> factions, List<PartyDef> parties, List<DebateQuestion> debate, List<BackgroundDef> backgrounds, VoiceCast voices, List<String> loadProblems
+ List<Archetype> archetypes, List<ClauseDef> clauses, List<BillTemplate> bills, List<EventDef> events, List<DonorDef> donors, List<CampaignDef> campaigns, List<CodexEntry> codex, LineBank lines, Tunables tunables, Map<int, ({WorldStats start, WorldStats target,})> worlds, List<SecretDef> secrets, List<FactionDef> factions, List<PartyDef> parties, List<DebateQuestion> debate, List<BackgroundDef> backgrounds, List<PlaceDef> places, VoiceCast voices, List<String> loadProblems
 });
 
 
@@ -5138,7 +5747,7 @@ class _$ContentPackCopyWithImpl<$Res>
 
 /// Create a copy of ContentPack
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? archetypes = null,Object? clauses = null,Object? bills = null,Object? events = null,Object? donors = null,Object? campaigns = null,Object? codex = null,Object? lines = null,Object? tunables = null,Object? worlds = null,Object? secrets = null,Object? factions = null,Object? parties = null,Object? debate = null,Object? backgrounds = null,Object? voices = null,Object? loadProblems = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? archetypes = null,Object? clauses = null,Object? bills = null,Object? events = null,Object? donors = null,Object? campaigns = null,Object? codex = null,Object? lines = null,Object? tunables = null,Object? worlds = null,Object? secrets = null,Object? factions = null,Object? parties = null,Object? debate = null,Object? backgrounds = null,Object? places = null,Object? voices = null,Object? loadProblems = null,}) {
   return _then(ContentPack(
 archetypes: null == archetypes ? _self.archetypes : archetypes // ignore: cast_nullable_to_non_nullable
 as List<Archetype>,clauses: null == clauses ? _self.clauses : clauses // ignore: cast_nullable_to_non_nullable
@@ -5155,7 +5764,8 @@ as List<SecretDef>,factions: null == factions ? _self.factions : factions // ign
 as List<FactionDef>,parties: null == parties ? _self.parties : parties // ignore: cast_nullable_to_non_nullable
 as List<PartyDef>,debate: null == debate ? _self.debate : debate // ignore: cast_nullable_to_non_nullable
 as List<DebateQuestion>,backgrounds: null == backgrounds ? _self.backgrounds : backgrounds // ignore: cast_nullable_to_non_nullable
-as List<BackgroundDef>,voices: null == voices ? _self.voices : voices // ignore: cast_nullable_to_non_nullable
+as List<BackgroundDef>,places: null == places ? _self.places : places // ignore: cast_nullable_to_non_nullable
+as List<PlaceDef>,voices: null == voices ? _self.voices : voices // ignore: cast_nullable_to_non_nullable
 as VoiceCast,loadProblems: null == loadProblems ? _self.loadProblems : loadProblems // ignore: cast_nullable_to_non_nullable
 as List<String>,
   ));
@@ -5269,10 +5879,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Archetype> archetypes,  List<ClauseDef> clauses,  List<BillTemplate> bills,  List<EventDef> events,  List<DonorDef> donors,  List<CampaignDef> campaigns,  List<CodexEntry> codex,  LineBank lines,  Tunables tunables,  Map<int, ({WorldStats start, WorldStats target,})> worlds,  List<SecretDef> secrets,  List<FactionDef> factions,  List<PartyDef> parties,  List<DebateQuestion> debate,  List<BackgroundDef> backgrounds,  VoiceCast voices,  List<String> loadProblems)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Archetype> archetypes,  List<ClauseDef> clauses,  List<BillTemplate> bills,  List<EventDef> events,  List<DonorDef> donors,  List<CampaignDef> campaigns,  List<CodexEntry> codex,  LineBank lines,  Tunables tunables,  Map<int, ({WorldStats start, WorldStats target,})> worlds,  List<SecretDef> secrets,  List<FactionDef> factions,  List<PartyDef> parties,  List<DebateQuestion> debate,  List<BackgroundDef> backgrounds,  List<PlaceDef> places,  VoiceCast voices,  List<String> loadProblems)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ContentPack() when $default != null:
-return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.donors,_that.campaigns,_that.codex,_that.lines,_that.tunables,_that.worlds,_that.secrets,_that.factions,_that.parties,_that.debate,_that.backgrounds,_that.voices,_that.loadProblems);case _:
+return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.donors,_that.campaigns,_that.codex,_that.lines,_that.tunables,_that.worlds,_that.secrets,_that.factions,_that.parties,_that.debate,_that.backgrounds,_that.places,_that.voices,_that.loadProblems);case _:
   return orElse();
 
 }
@@ -5290,10 +5900,10 @@ return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.do
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Archetype> archetypes,  List<ClauseDef> clauses,  List<BillTemplate> bills,  List<EventDef> events,  List<DonorDef> donors,  List<CampaignDef> campaigns,  List<CodexEntry> codex,  LineBank lines,  Tunables tunables,  Map<int, ({WorldStats start, WorldStats target,})> worlds,  List<SecretDef> secrets,  List<FactionDef> factions,  List<PartyDef> parties,  List<DebateQuestion> debate,  List<BackgroundDef> backgrounds,  VoiceCast voices,  List<String> loadProblems)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Archetype> archetypes,  List<ClauseDef> clauses,  List<BillTemplate> bills,  List<EventDef> events,  List<DonorDef> donors,  List<CampaignDef> campaigns,  List<CodexEntry> codex,  LineBank lines,  Tunables tunables,  Map<int, ({WorldStats start, WorldStats target,})> worlds,  List<SecretDef> secrets,  List<FactionDef> factions,  List<PartyDef> parties,  List<DebateQuestion> debate,  List<BackgroundDef> backgrounds,  List<PlaceDef> places,  VoiceCast voices,  List<String> loadProblems)  $default,) {final _that = this;
 switch (_that) {
 case _ContentPack():
-return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.donors,_that.campaigns,_that.codex,_that.lines,_that.tunables,_that.worlds,_that.secrets,_that.factions,_that.parties,_that.debate,_that.backgrounds,_that.voices,_that.loadProblems);case _:
+return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.donors,_that.campaigns,_that.codex,_that.lines,_that.tunables,_that.worlds,_that.secrets,_that.factions,_that.parties,_that.debate,_that.backgrounds,_that.places,_that.voices,_that.loadProblems);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -5310,10 +5920,10 @@ return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.do
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Archetype> archetypes,  List<ClauseDef> clauses,  List<BillTemplate> bills,  List<EventDef> events,  List<DonorDef> donors,  List<CampaignDef> campaigns,  List<CodexEntry> codex,  LineBank lines,  Tunables tunables,  Map<int, ({WorldStats start, WorldStats target,})> worlds,  List<SecretDef> secrets,  List<FactionDef> factions,  List<PartyDef> parties,  List<DebateQuestion> debate,  List<BackgroundDef> backgrounds,  VoiceCast voices,  List<String> loadProblems)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Archetype> archetypes,  List<ClauseDef> clauses,  List<BillTemplate> bills,  List<EventDef> events,  List<DonorDef> donors,  List<CampaignDef> campaigns,  List<CodexEntry> codex,  LineBank lines,  Tunables tunables,  Map<int, ({WorldStats start, WorldStats target,})> worlds,  List<SecretDef> secrets,  List<FactionDef> factions,  List<PartyDef> parties,  List<DebateQuestion> debate,  List<BackgroundDef> backgrounds,  List<PlaceDef> places,  VoiceCast voices,  List<String> loadProblems)?  $default,) {final _that = this;
 switch (_that) {
 case _ContentPack() when $default != null:
-return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.donors,_that.campaigns,_that.codex,_that.lines,_that.tunables,_that.worlds,_that.secrets,_that.factions,_that.parties,_that.debate,_that.backgrounds,_that.voices,_that.loadProblems);case _:
+return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.donors,_that.campaigns,_that.codex,_that.lines,_that.tunables,_that.worlds,_that.secrets,_that.factions,_that.parties,_that.debate,_that.backgrounds,_that.places,_that.voices,_that.loadProblems);case _:
   return null;
 
 }
@@ -5325,7 +5935,7 @@ return $default(_that.archetypes,_that.clauses,_that.bills,_that.events,_that.do
 
 
 class _ContentPack extends ContentPack {
-  const _ContentPack({required  List<Archetype> archetypes, required  List<ClauseDef> clauses, required  List<BillTemplate> bills, required  List<EventDef> events, required  List<DonorDef> donors, required  List<CampaignDef> campaigns, required  List<CodexEntry> codex, required this.lines, required this.tunables, required  Map<int, ({WorldStats start, WorldStats target,})> worlds,  List<SecretDef> secrets = const [],  List<FactionDef> factions = const [],  List<PartyDef> parties = const [],  List<DebateQuestion> debate = const [],  List<BackgroundDef> backgrounds = const [], this.voices = const VoiceCast(),  List<String> loadProblems = const []}): _archetypes = archetypes,_clauses = clauses,_bills = bills,_events = events,_donors = donors,_campaigns = campaigns,_codex = codex,_worlds = worlds,_secrets = secrets,_factions = factions,_parties = parties,_debate = debate,_backgrounds = backgrounds,_loadProblems = loadProblems,super._();
+  const _ContentPack({required  List<Archetype> archetypes, required  List<ClauseDef> clauses, required  List<BillTemplate> bills, required  List<EventDef> events, required  List<DonorDef> donors, required  List<CampaignDef> campaigns, required  List<CodexEntry> codex, required this.lines, required this.tunables, required  Map<int, ({WorldStats start, WorldStats target,})> worlds,  List<SecretDef> secrets = const [],  List<FactionDef> factions = const [],  List<PartyDef> parties = const [],  List<DebateQuestion> debate = const [],  List<BackgroundDef> backgrounds = const [],  List<PlaceDef> places = const [], this.voices = const VoiceCast(),  List<String> loadProblems = const []}): _archetypes = archetypes,_clauses = clauses,_bills = bills,_events = events,_donors = donors,_campaigns = campaigns,_codex = codex,_worlds = worlds,_secrets = secrets,_factions = factions,_parties = parties,_debate = debate,_backgrounds = backgrounds,_places = places,_loadProblems = loadProblems,super._();
   
 
  final  List<Archetype> _archetypes;
@@ -5423,6 +6033,15 @@ class _ContentPack extends ContentPack {
   return EqualUnmodifiableListView(_backgrounds);
 }
 
+/// The places of every tier; empty switches the places feature off.
+ final  List<PlaceDef> _places;
+/// The places of every tier; empty switches the places feature off.
+@override@JsonKey() List<PlaceDef> get places {
+  if (_places is EqualUnmodifiableListView) return _places;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_places);
+}
+
 /// Speakers for character voices.
 @override@JsonKey() final  VoiceCast voices;
 /// Problems found while loading (unknown/missing tunables keys).
@@ -5445,18 +6064,18 @@ _$ContentPackCopyWith<_ContentPack> get copyWith => __$ContentPackCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ContentPack&&const DeepCollectionEquality().equals(other.archetypes, _archetypes)&&const DeepCollectionEquality().equals(other.clauses, _clauses)&&const DeepCollectionEquality().equals(other.bills, _bills)&&const DeepCollectionEquality().equals(other.events, _events)&&const DeepCollectionEquality().equals(other.donors, _donors)&&const DeepCollectionEquality().equals(other.campaigns, _campaigns)&&const DeepCollectionEquality().equals(other.codex, _codex)&&(identical(other.lines, lines) || other.lines == lines)&&(identical(other.tunables, tunables) || other.tunables == tunables)&&const DeepCollectionEquality().equals(other.worlds, _worlds)&&const DeepCollectionEquality().equals(other.secrets, _secrets)&&const DeepCollectionEquality().equals(other.factions, _factions)&&const DeepCollectionEquality().equals(other.parties, _parties)&&const DeepCollectionEquality().equals(other.debate, _debate)&&const DeepCollectionEquality().equals(other.backgrounds, _backgrounds)&&(identical(other.voices, voices) || other.voices == voices)&&const DeepCollectionEquality().equals(other.loadProblems, _loadProblems));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ContentPack&&const DeepCollectionEquality().equals(other.archetypes, _archetypes)&&const DeepCollectionEquality().equals(other.clauses, _clauses)&&const DeepCollectionEquality().equals(other.bills, _bills)&&const DeepCollectionEquality().equals(other.events, _events)&&const DeepCollectionEquality().equals(other.donors, _donors)&&const DeepCollectionEquality().equals(other.campaigns, _campaigns)&&const DeepCollectionEquality().equals(other.codex, _codex)&&(identical(other.lines, lines) || other.lines == lines)&&(identical(other.tunables, tunables) || other.tunables == tunables)&&const DeepCollectionEquality().equals(other.worlds, _worlds)&&const DeepCollectionEquality().equals(other.secrets, _secrets)&&const DeepCollectionEquality().equals(other.factions, _factions)&&const DeepCollectionEquality().equals(other.parties, _parties)&&const DeepCollectionEquality().equals(other.debate, _debate)&&const DeepCollectionEquality().equals(other.backgrounds, _backgrounds)&&const DeepCollectionEquality().equals(other.places, _places)&&(identical(other.voices, voices) || other.voices == voices)&&const DeepCollectionEquality().equals(other.loadProblems, _loadProblems));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_archetypes),const DeepCollectionEquality().hash(_clauses),const DeepCollectionEquality().hash(_bills),const DeepCollectionEquality().hash(_events),const DeepCollectionEquality().hash(_donors),const DeepCollectionEquality().hash(_campaigns),const DeepCollectionEquality().hash(_codex),lines,tunables,const DeepCollectionEquality().hash(_worlds),const DeepCollectionEquality().hash(_secrets),const DeepCollectionEquality().hash(_factions),const DeepCollectionEquality().hash(_parties),const DeepCollectionEquality().hash(_debate),const DeepCollectionEquality().hash(_backgrounds),voices,const DeepCollectionEquality().hash(_loadProblems));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_archetypes),const DeepCollectionEquality().hash(_clauses),const DeepCollectionEquality().hash(_bills),const DeepCollectionEquality().hash(_events),const DeepCollectionEquality().hash(_donors),const DeepCollectionEquality().hash(_campaigns),const DeepCollectionEquality().hash(_codex),lines,tunables,const DeepCollectionEquality().hash(_worlds),const DeepCollectionEquality().hash(_secrets),const DeepCollectionEquality().hash(_factions),const DeepCollectionEquality().hash(_parties),const DeepCollectionEquality().hash(_debate),const DeepCollectionEquality().hash(_backgrounds),const DeepCollectionEquality().hash(_places),voices,const DeepCollectionEquality().hash(_loadProblems));
 }
 
 @override
 String toString() {
-    return 'ContentPack(archetypes: $archetypes, clauses: $clauses, bills: $bills, events: $events, donors: $donors, campaigns: $campaigns, codex: $codex, lines: $lines, tunables: $tunables, worlds: $worlds, secrets: $secrets, factions: $factions, parties: $parties, debate: $debate, backgrounds: $backgrounds, voices: $voices, loadProblems: $loadProblems)';
+    return 'ContentPack(archetypes: $archetypes, clauses: $clauses, bills: $bills, events: $events, donors: $donors, campaigns: $campaigns, codex: $codex, lines: $lines, tunables: $tunables, worlds: $worlds, secrets: $secrets, factions: $factions, parties: $parties, debate: $debate, backgrounds: $backgrounds, places: $places, voices: $voices, loadProblems: $loadProblems)';
 }
 
 
@@ -5467,7 +6086,7 @@ abstract mixin class _$ContentPackCopyWith<$Res> implements $ContentPackCopyWith
   factory _$ContentPackCopyWith(_ContentPack value, $Res Function(_ContentPack) _then) = __$ContentPackCopyWithImpl;
 @override @useResult
 $Res call({
- List<Archetype> archetypes, List<ClauseDef> clauses, List<BillTemplate> bills, List<EventDef> events, List<DonorDef> donors, List<CampaignDef> campaigns, List<CodexEntry> codex, LineBank lines, Tunables tunables, Map<int, ({WorldStats start, WorldStats target,})> worlds, List<SecretDef> secrets, List<FactionDef> factions, List<PartyDef> parties, List<DebateQuestion> debate, List<BackgroundDef> backgrounds, VoiceCast voices, List<String> loadProblems
+ List<Archetype> archetypes, List<ClauseDef> clauses, List<BillTemplate> bills, List<EventDef> events, List<DonorDef> donors, List<CampaignDef> campaigns, List<CodexEntry> codex, LineBank lines, Tunables tunables, Map<int, ({WorldStats start, WorldStats target,})> worlds, List<SecretDef> secrets, List<FactionDef> factions, List<PartyDef> parties, List<DebateQuestion> debate, List<BackgroundDef> backgrounds, List<PlaceDef> places, VoiceCast voices, List<String> loadProblems
 });
 
 
@@ -5484,7 +6103,7 @@ class __$ContentPackCopyWithImpl<$Res>
 
 /// Create a copy of ContentPack
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? archetypes = null,Object? clauses = null,Object? bills = null,Object? events = null,Object? donors = null,Object? campaigns = null,Object? codex = null,Object? lines = null,Object? tunables = null,Object? worlds = null,Object? secrets = null,Object? factions = null,Object? parties = null,Object? debate = null,Object? backgrounds = null,Object? voices = null,Object? loadProblems = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? archetypes = null,Object? clauses = null,Object? bills = null,Object? events = null,Object? donors = null,Object? campaigns = null,Object? codex = null,Object? lines = null,Object? tunables = null,Object? worlds = null,Object? secrets = null,Object? factions = null,Object? parties = null,Object? debate = null,Object? backgrounds = null,Object? places = null,Object? voices = null,Object? loadProblems = null,}) {
   return _then(_ContentPack(
 archetypes: null == archetypes ? _self._archetypes : archetypes // ignore: cast_nullable_to_non_nullable
 as List<Archetype>,clauses: null == clauses ? _self._clauses : clauses // ignore: cast_nullable_to_non_nullable
@@ -5501,7 +6120,8 @@ as List<SecretDef>,factions: null == factions ? _self._factions : factions // ig
 as List<FactionDef>,parties: null == parties ? _self._parties : parties // ignore: cast_nullable_to_non_nullable
 as List<PartyDef>,debate: null == debate ? _self._debate : debate // ignore: cast_nullable_to_non_nullable
 as List<DebateQuestion>,backgrounds: null == backgrounds ? _self._backgrounds : backgrounds // ignore: cast_nullable_to_non_nullable
-as List<BackgroundDef>,voices: null == voices ? _self.voices : voices // ignore: cast_nullable_to_non_nullable
+as List<BackgroundDef>,places: null == places ? _self._places : places // ignore: cast_nullable_to_non_nullable
+as List<PlaceDef>,voices: null == voices ? _self.voices : voices // ignore: cast_nullable_to_non_nullable
 as VoiceCast,loadProblems: null == loadProblems ? _self._loadProblems : loadProblems // ignore: cast_nullable_to_non_nullable
 as List<String>,
   ));

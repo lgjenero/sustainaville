@@ -332,6 +332,7 @@
     "id": "shopkeeper",
     "title": "High Street Shopkeeper",
     "role": "councillor",
+    "places": ["market_row"],
     "agenda": {
       "business": 3,
       "tax": -2,
@@ -435,6 +436,7 @@
     "id": "housing_campaigner",
     "title": "Housing Campaigner",
     "role": "councillor",
+    "places": ["riverside"],
     "agenda": {
       "housing": 3,
       "growth": 1,
@@ -1327,6 +1329,7 @@
     "id": "landlord_member",
     "title": "Private Landlord",
     "role": "councillor",
+    "places": ["sutton"],
     "agenda": {
       "tax": -2,
       "business": 2,
@@ -1858,6 +1861,7 @@
     "id": "coal_town_member",
     "title": "Coal-Town Member",
     "role": "councillor",
+    "places": ["hollow_moor"],
     "tiers": [
       2
     ],
@@ -2212,6 +2216,7 @@
     "id": "former_mayor",
     "title": "Former Mayor",
     "role": "councillor",
+    "places": ["kingsford"],
     "tiers": [
       2
     ],
@@ -2321,6 +2326,7 @@
     "id": "port_commissioner",
     "title": "Saltmouth Port Member",
     "role": "councillor",
+    "places": ["saltmouth"],
     "tiers": [
       2
     ],
@@ -2439,6 +2445,7 @@
     "id": "moorland_villages_member",
     "title": "Moorland Villages Member",
     "role": "councillor",
+    "places": ["moor_villages"],
     "tiers": [
       2
     ],

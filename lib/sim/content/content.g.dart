@@ -6,6 +6,44 @@ part of 'content.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+_SiteDef _$SiteDefFromJson(Map<String, dynamic> json) => _SiteDef(
+  kind: $enumDecode(_$SiteKindEnumMap, json['kind']),
+  size: (json['size'] as num).toInt(),
+  noun: json['noun'] as String,
+);
+
+Map<String, dynamic> _$SiteDefToJson(_SiteDef instance) => <String, dynamic>{
+  'kind': _$SiteKindEnumMap[instance.kind]!,
+  'size': instance.size,
+  'noun': instance.noun,
+};
+
+const _$SiteKindEnumMap = {
+  SiteKind.pollution: 'pollution',
+  SiteKind.eyesore: 'eyesore',
+  SiteKind.benefit: 'benefit',
+};
+
+_PlaceDef _$PlaceDefFromJson(Map<String, dynamic> json) => _PlaceDef(
+  id: json['id'] as String,
+  tier: (json['tier'] as num).toInt(),
+  name: json['name'] as String,
+  blurb: json['blurb'] as String,
+  voters: (json['voters'] as num).toInt(),
+  clout: (json['clout'] as num).toInt(),
+  burden: (json['burden'] as num).toInt(),
+);
+
+Map<String, dynamic> _$PlaceDefToJson(_PlaceDef instance) => <String, dynamic>{
+  'id': instance.id,
+  'tier': instance.tier,
+  'name': instance.name,
+  'blurb': instance.blurb,
+  'voters': instance.voters,
+  'clout': instance.clout,
+  'burden': instance.burden,
+};
+
 _PriceDef _$PriceDefFromJson(Map<String, dynamic> json) => _PriceDef(
   kind: json['kind'] as String,
   tag: json['tag'] as String?,
@@ -75,6 +113,9 @@ _Archetype _$ArchetypeFromJson(Map<String, dynamic> json) => _Archetype(
   voiceStyle: json['voiceStyle'] as String?,
   secretChance: (json['secretChance'] as num?)?.toDouble() ?? 0.5,
   partyId: json['partyId'] as String?,
+  places:
+      (json['places'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$ArchetypeToJson(_Archetype instance) =>
@@ -93,6 +134,7 @@ Map<String, dynamic> _$ArchetypeToJson(_Archetype instance) =>
       'voiceStyle': instance.voiceStyle,
       'secretChance': instance.secretChance,
       'partyId': instance.partyId,
+      'places': instance.places,
     };
 
 _ClauseDef _$ClauseDefFromJson(Map<String, dynamic> json) => _ClauseDef(
@@ -118,6 +160,9 @@ _ClauseDef _$ClauseDefFromJson(Map<String, dynamic> json) => _ClauseDef(
   budgetCost: (json['budgetCost'] as num?)?.toInt() ?? 0,
   isRider: json['isRider'] as bool? ?? false,
   crisisTag: json['crisisTag'] as String?,
+  site: json['site'] == null
+      ? null
+      : SiteDef.fromJson(json['site'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$ClauseDefToJson(_ClauseDef instance) =>
@@ -131,6 +176,7 @@ Map<String, dynamic> _$ClauseDefToJson(_ClauseDef instance) =>
       'budgetCost': instance.budgetCost,
       'isRider': instance.isRider,
       'crisisTag': instance.crisisTag,
+      'site': instance.site?.toJson(),
     };
 
 const _$StatEnumMap = {

@@ -271,6 +271,7 @@ List<String> validateContent(ContentPack p) {
   }
 
   _validateBackgrounds(p, problems);
+  _validatePlaces(p, problems);
 
   for (final f in p.factions) {
     range('Faction "${f.id}" agenda', f.agenda);
@@ -653,4 +654,51 @@ bool _isHttpUrl(String s) {
       (u.scheme == 'http' || u.scheme == 'https') &&
       u.host.isNotEmpty &&
       !s.contains(' ');
+}
+
+/// Places: four to a tier, voters totalling 100; sites well formed.
+void _validatePlaces(ContentPack p, List<String> problems) {
+  final seen = <String>{};
+  for (final pl in p.places) {
+    if (!seen.add(pl.id)) problems.add('Duplicate place id "${pl.id}"');
+    if (pl.tier < 1 || pl.tier > 3) {
+      problems.add('Place "${pl.id}" tier ${pl.tier} is outside 1..3');
+    }
+    if (pl.clout < 1 || pl.clout > 3) {
+      problems.add('Place "${pl.id}" clout ${pl.clout} is outside 1..3');
+    }
+    if (pl.burden < 0 || pl.burden > 5) {
+      problems.add('Place "${pl.id}" burden ${pl.burden} is outside 0..5');
+    }
+  }
+  for (var tier = 1; tier <= 3; tier++) {
+    final here = p.placesFor(tier);
+    if (here.isEmpty) continue;
+    if (here.length != 4) {
+      problems.add('Tier $tier needs exactly 4 places (found ${here.length})');
+    }
+    final voters = here.fold<int>(0, (a, pl) => a + pl.voters);
+    if (voters != 100) {
+      problems.add('Tier $tier place voters total $voters; must be 100');
+    }
+  }
+  for (final c in p.clauses) {
+    final site = c.site;
+    if (site == null) continue;
+    if (site.size < 1 || site.size > 3) {
+      problems.add('Clause "${c.id}" site size ${site.size} is outside 1..3');
+    }
+    if (site.noun.trim().isEmpty) {
+      problems.add('Clause "${c.id}" site has an empty noun');
+    }
+    if (c.isRider) problems.add('Clause "${c.id}" is a rider and has a site');
+  }
+  final placeIds = p.places.map((pl) => pl.id).toSet();
+  for (final a in p.archetypes) {
+    for (final id in a.places) {
+      if (!placeIds.contains(id)) {
+        problems.add('Archetype "${a.id}" lists unknown place "$id"');
+      }
+    }
+  }
 }

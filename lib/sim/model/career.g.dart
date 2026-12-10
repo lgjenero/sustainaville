@@ -28,6 +28,7 @@ _SimCharacter _$SimCharacterFromJson(Map<String, dynamic> json) =>
       secretId: json['secretId'] as String?,
       partyId: json['partyId'] as String?,
       factionId: json['factionId'] as String?,
+      placeId: json['placeId'] as String?,
     );
 
 Map<String, dynamic> _$SimCharacterToJson(_SimCharacter instance) =>
@@ -48,6 +49,7 @@ Map<String, dynamic> _$SimCharacterToJson(_SimCharacter instance) =>
       'secretId': instance.secretId,
       'partyId': instance.partyId,
       'factionId': instance.factionId,
+      'placeId': instance.placeId,
     };
 
 _Bill _$BillFromJson(Map<String, dynamic> json) => _Bill(
@@ -157,6 +159,21 @@ Map<String, dynamic> _$ResourcesToJson(_Resources instance) =>
       'money': instance.money,
       'publicOpinion': instance.publicOpinion,
       'heat': instance.heat,
+    };
+
+_PlaceState _$PlaceStateFromJson(Map<String, dynamic> json) => _PlaceState(
+  burden: (json['burden'] as num?)?.toInt() ?? 0,
+  mood: (json['mood'] as num?)?.toInt() ?? 0,
+  organised: json['organised'] as bool? ?? false,
+  burdened: json['burdened'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$PlaceStateToJson(_PlaceState instance) =>
+    <String, dynamic>{
+      'burden': instance.burden,
+      'mood': instance.mood,
+      'organised': instance.organised,
+      'burdened': instance.burdened,
     };
 
 _Knowledge _$KnowledgeFromJson(Map<String, dynamic> json) => _Knowledge(
@@ -406,6 +423,11 @@ _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
         (k, e) => MapEntry(k, Knowledge.fromJson(e as Map<String, dynamic>)),
       ) ??
       const {},
+  places:
+      (json['places'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, PlaceState.fromJson(e as Map<String, dynamic>)),
+      ) ??
+      const {},
   meeting: json['meeting'] == null
       ? null
       : MeetingState.fromJson(json['meeting'] as Map<String, dynamic>),
@@ -497,6 +519,7 @@ Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
       'scandals': instance.scandals.map((e) => e.toJson()).toList(),
       'endorsements': instance.endorsements.toList(),
       'knowledge': instance.knowledge.map((k, e) => MapEntry(k, e.toJson())),
+      'places': instance.places.map((k, e) => MapEntry(k, e.toJson())),
       'meeting': instance.meeting?.toJson(),
       'meetingsStarted': instance.meetingsStarted,
       'lastMeeting': instance.lastMeeting?.toJson(),

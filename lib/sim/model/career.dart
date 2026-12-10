@@ -89,6 +89,10 @@ abstract class SimCharacter with _$SimCharacter {
 
     /// The `FactionDef` id they are tied to (donors and tier-2+ councillors).
     String? factionId,
+
+    /// The `PlaceDef` id a councillor represents (null for everyone else,
+    /// and when the career has no places).
+    String? placeId,
   }) = _SimCharacter;
 
   factory SimCharacter.fromJson(Map<String, dynamic> json) =>
@@ -191,6 +195,26 @@ abstract class Resources with _$Resources {
 
   factory Resources.fromJson(Map<String, dynamic> json) =>
       _$ResourcesFromJson(json);
+}
+
+/// What a place has had done to it this tier, and how it feels about the
+/// player.
+@freezed
+abstract class PlaceState with _$PlaceState {
+  const factory PlaceState({
+    /// What has been dumped there, 0..5.
+    @Default(0) int burden,
+
+    /// How the place feels toward the player, -100..100.
+    @Default(0) int mood,
+    @Default(false) bool organised,
+
+    /// Given pollution or an eyesore this term.
+    @Default(false) bool burdened,
+  }) = _PlaceState;
+
+  factory PlaceState.fromJson(Map<String, dynamic> json) =>
+      _$PlaceStateFromJson(json);
 }
 
 @freezed
@@ -360,6 +384,10 @@ abstract class CareerState with _$CareerState {
     @Default([]) List<Scandal> scandals,
     @Default({}) Set<String> endorsements,
     @Default({}) Map<String, Knowledge> knowledge,
+
+    /// Place id -> state, this tier's places only. Empty means the places
+    /// feature is off for the career.
+    @Default({}) Map<String, PlaceState> places,
     MeetingState? meeting,
 
     /// Meetings opened so far this career; the next meeting's ordinal.

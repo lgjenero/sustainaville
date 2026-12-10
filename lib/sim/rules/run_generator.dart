@@ -5,6 +5,7 @@ import '../content/tunables.dart';
 import '../model/career.dart';
 import '../rng.dart';
 import 'background.dart';
+import 'places.dart';
 
 const _playerId = 'player';
 
@@ -68,8 +69,9 @@ CareerState generateCareer({
       donorPool,
       min(t.donorsPerTier, donorPool.length),
     ))
-      draw(content.archetype(d.archetypeId))
-          .copyWith(donorId: d.id, factionId: d.factionId),
+      draw(
+        content.archetype(d.archetypeId),
+      ).copyWith(donorId: d.id, factionId: d.factionId),
   ];
 
   const player = SimCharacter(
@@ -82,7 +84,23 @@ CareerState generateCareer({
     fear: 'voters',
   );
 
-  final characters = [player, ...councillors, chief, journalist, ...donors];
+  // Seated last, from their own stream, so nothing else a seed draws moves.
+  final seated = {
+    for (final ch in assignPlaces(
+      councillors,
+      content,
+      1,
+      SimRng(seed ^ placesSalt ^ 1),
+    ))
+      ch.id: ch,
+  };
+  final characters = [
+    player,
+    for (final ch in councillors) seated[ch.id]!,
+    chief,
+    journalist,
+    ...donors,
+  ];
 
   final state = CareerState(
     seed: seed,
@@ -102,6 +120,7 @@ CareerState generateCareer({
     worldTarget: content.worldTarget(1),
     resources: Resources(money: t.startMoney, publicOpinion: t.startOpinion),
     knowledge: {for (final c in characters) c.id: const Knowledge()},
+    places: startPlaces(content, 1),
   );
   return applyBackground(state, backgroundOr(content, backgroundId));
 }

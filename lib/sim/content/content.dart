@@ -202,6 +202,42 @@ const agendaTags = {
   'cost_of_living',
 };
 
+/// What a sited clause does to the place it is built in: [pollution] harms
+/// health and is resented, an [eyesore] is resented, a [benefit] is welcomed.
+enum SiteKind { pollution, eyesore, benefit }
+
+/// A clause's site: its [kind], [size] (1..3) and the [noun] the screens
+/// use for it ("incinerator").
+@freezed
+abstract class SiteDef with _$SiteDef {
+  const factory SiteDef({
+    required SiteKind kind,
+    required int size,
+    required String noun,
+  }) = _SiteDef;
+
+  factory SiteDef.fromJson(Map<String, dynamic> json) =>
+      _$SiteDefFromJson(json);
+}
+
+/// A place a tier's councillors represent. [voters] (the tier's four total
+/// 100), [clout] (1..3) and the starting [burden] (0..5) are fixed traits.
+@freezed
+abstract class PlaceDef with _$PlaceDef {
+  const factory PlaceDef({
+    required String id,
+    required int tier,
+    required String name,
+    required String blurb,
+    required int voters,
+    required int clout,
+    required int burden,
+  }) = _PlaceDef;
+
+  factory PlaceDef.fromJson(Map<String, dynamic> json) =>
+      _$PlaceDefFromJson(json);
+}
+
 @freezed
 abstract class PriceDef with _$PriceDef {
   /// [kind]: cutClauseTag | addClauseTag | rider | money | publicSupport.
@@ -274,6 +310,10 @@ abstract class Archetype with _$Archetype {
 
     /// Party preference for a tier-3 seat; null means a random party.
     String? partyId,
+
+    /// Ids of the places that suit this bio; the generator seats them
+    /// there first.
+    @Default([]) List<String> places,
   }) = _Archetype;
 
   factory Archetype.fromJson(Map<String, dynamic> json) =>
@@ -292,6 +332,9 @@ abstract class ClauseDef with _$ClauseDef {
     @Default(0) int budgetCost,
     @Default(false) bool isRider,
     String? crisisTag,
+
+    /// Set when the clause builds something somewhere (a site).
+    SiteDef? site,
   }) = _ClauseDef;
 
   factory ClauseDef.fromJson(Map<String, dynamic> json) =>
@@ -527,6 +570,9 @@ abstract class ContentPack with _$ContentPack {
     @Default([]) List<DebateQuestion> debate,
     @Default([]) List<BackgroundDef> backgrounds,
 
+    /// The places of every tier; empty switches the places feature off.
+    @Default([]) List<PlaceDef> places,
+
     /// Speakers for character voices.
     @Default(VoiceCast()) VoiceCast voices,
 
@@ -546,6 +592,8 @@ abstract class ContentPack with _$ContentPack {
   PartyDef party(String id) => parties.firstWhere((p) => p.id == id);
   BackgroundDef background(String id) =>
       backgrounds.firstWhere((b) => b.id == id);
+
+  PlaceDef place(String id) => places.firstWhere((p) => p.id == id);
 
   WorldStats worldStart(int tier) => worlds[tier]!.start;
   WorldStats worldTarget(int tier) => worlds[tier]!.target;
@@ -578,6 +626,10 @@ abstract class ContentPack with _$ContentPack {
   List<SecretDef> secretsFor(int tier) => [
     for (final s in secrets)
       if (s.tiers.contains(tier)) s,
+  ];
+  List<PlaceDef> placesFor(int tier) => [
+    for (final p in places)
+      if (p.tier == tier) p,
   ];
   List<DebateQuestion> debateFor(int tier) => [
     for (final q in debate)

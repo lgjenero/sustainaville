@@ -6,6 +6,7 @@ import '../model/career.dart';
 import '../model/world.dart';
 import '../rng.dart';
 import 'background.dart';
+import 'places.dart';
 import 'run_generator.dart';
 import 'score.dart';
 
@@ -140,7 +141,9 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
             incorruptible: a.incorruptible,
             patienceMax: a.patience,
           );
-    donors.add(ch.copyWith(donorId: d.id, factionId: d.factionId));
+    donors.add(
+      ch.copyWith(donorId: d.id, factionId: d.factionId, placeId: null),
+    );
   }
   final returningIds = {for (final ch in returning) ch.id};
 
@@ -175,6 +178,19 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
     ];
     playerPartyId = rng.pick(c.parties).id;
   }
+  // Places are dealt afresh from their own stream, to a career that has
+  // them; everyone outside the new chamber lets go of theirs.
+  final places = s.places.isEmpty
+      ? <String, PlaceState>{}
+      : startPlaces(c, tier);
+  if (s.places.isNotEmpty) {
+    seated = assignPlaces(
+      [for (final ch in seated) ch.copyWith(placeId: null)],
+      c,
+      tier,
+      SimRng(s.seed ^ placesSalt ^ tier),
+    );
+  }
   final byId = {
     for (final ch in [...seated, ...donors]) ch.id: ch,
   };
@@ -200,7 +216,9 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
   final cast = [
     for (final ch in characters)
       byId[ch.id] ??
-          (retiring.contains(ch.id) ? ch.copyWith(role: 'retired') : ch),
+          (retiring.contains(ch.id)
+              ? ch.copyWith(role: 'retired', placeId: null)
+              : ch),
     ...newcomers,
   ];
 
@@ -226,6 +244,7 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
     phase: WeekPhase.briefing,
     actionsLeft: t.actionsPerWeek,
     characters: cast,
+    places: places,
     rivalId: rivalId,
     // A fresh rival stands until destroyed in turn.
     rivalDestroyed: keepRival ? s.rivalDestroyed : false,

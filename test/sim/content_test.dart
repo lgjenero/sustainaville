@@ -17,6 +17,7 @@ ContentPack _pack() => parseContent(_load());
 
 void main() {
   _backgroundTests();
+  _placeTests();
 
   test('parses the fixture pack', () {
     final p = _pack();
@@ -99,8 +100,9 @@ void main() {
       const ['Card only.'],
       const ['Card.', 'Reminder.', 'One too many.'],
     ]) {
-      final problems = validateContent(p.copyWith(lines: withIntro(lines)))
-          .join('\n');
+      final problems = validateContent(
+        p.copyWith(lines: withIntro(lines)),
+      ).join('\n');
       expect(problems, contains('intro_dig'), reason: '$lines');
     }
     expect(
@@ -412,8 +414,11 @@ void main() {
       1,
     ]);
     expect(
-      DebateQuestion.fromJson({'id': 'q', 'text': 't', 'topicTag': 'jobs'})
-          .tiers,
+      DebateQuestion.fromJson({
+        'id': 'q',
+        'text': 't',
+        'topicTag': 'jobs',
+      }).tiers,
       [1],
     );
     // The fixture's original tier-1 content carries no tiers field.
@@ -1109,5 +1114,139 @@ void _backgroundTests() {
     for (final tier in [2, 3]) {
       expect(check(tier), isNot(contains('unlock tier')));
     }
+  });
+}
+
+/// The fixture pack with four well-formed places in each of tiers 1 and 2.
+ContentPack _placed() {
+  PlaceDef place(int tier, String id, int voters, int clout, int burden) =>
+      PlaceDef(
+        id: id,
+        tier: tier,
+        name: id,
+        blurb: id,
+        voters: voters,
+        clout: clout,
+        burden: burden,
+      );
+  return _pack().copyWith(
+    places: [
+      place(1, 'p1a', 30, 1, 3),
+      place(1, 'p1b', 30, 1, 1),
+      place(1, 'p1c', 25, 3, 1),
+      place(1, 'p1d', 15, 3, 0),
+      place(2, 'p2a', 20, 1, 4),
+      place(2, 'p2b', 20, 1, 2),
+      place(2, 'p2c', 45, 3, 1),
+      place(2, 'p2d', 15, 2, 0),
+    ],
+  );
+}
+
+void _placeTests() {
+  List<PlaceDef> edited(
+    ContentPack p,
+    String id,
+    PlaceDef Function(PlaceDef) f,
+  ) => [for (final x in p.places) x.id == id ? f(x) : x];
+
+  test('a pack with no places is valid, and one with places too', () {
+    expect(_pack().places, isEmpty);
+    expect(validateContent(_pack()), isEmpty);
+    expect(validateContent(_placed()), isEmpty);
+  });
+
+  test('validator needs exactly four places in a tier that has any', () {
+    final p = _placed();
+    final three = p.copyWith(places: p.places.skip(1).toList());
+    expect(
+      validateContent(three),
+      contains('Tier 1 needs exactly 4 places (found 3)'),
+    );
+  });
+
+  test('validator needs a tier\'s place voters to total 100', () {
+    final p = _placed();
+    final bad = p.copyWith(
+      places: edited(p, 'p2a', (x) => x.copyWith(voters: 21)),
+    );
+    expect(
+      validateContent(bad),
+      contains('Tier 2 place voters total 101; must be 100'),
+    );
+  });
+
+  test('validator keeps clout in 1..3 and burden in 0..5', () {
+    final p = _placed();
+    for (final clout in [0, 4]) {
+      final bad = p.copyWith(
+        places: edited(p, 'p1a', (x) => x.copyWith(clout: clout)),
+      );
+      expect(
+        validateContent(bad),
+        contains('Place "p1a" clout $clout is outside 1..3'),
+      );
+    }
+    for (final burden in [-1, 6]) {
+      final bad = p.copyWith(
+        places: edited(p, 'p1a', (x) => x.copyWith(burden: burden)),
+      );
+      expect(
+        validateContent(bad),
+        contains('Place "p1a" burden $burden is outside 0..5'),
+      );
+    }
+  });
+
+  test('validator checks a clause site', () {
+    final p = _pack();
+    final plain = p.clauses.firstWhere((c) => !c.isRider);
+    final rider = p.clauses.firstWhere((c) => c.isRider);
+    ContentPack sited(ClauseDef c, SiteDef site) => p.copyWith(
+      clauses: [
+        for (final x in p.clauses) x.id == c.id ? c.copyWith(site: site) : x,
+      ],
+    );
+    const ok = SiteDef(kind: SiteKind.pollution, size: 2, noun: 'incinerator');
+    expect(validateContent(sited(plain, ok)), isEmpty);
+    for (final size in [0, 4]) {
+      expect(
+        validateContent(sited(plain, ok.copyWith(size: size))),
+        contains('Clause "${plain.id}" site size $size is outside 1..3'),
+      );
+    }
+    expect(
+      validateContent(sited(plain, ok.copyWith(noun: ' '))),
+      contains('Clause "${plain.id}" site has an empty noun'),
+    );
+    expect(
+      validateContent(sited(rider, ok)),
+      contains('Clause "${rider.id}" is a rider and has a site'),
+    );
+  });
+
+  test('validator rejects an archetype place that does not exist', () {
+    final p = _placed();
+    final bad = p.copyWith(
+      archetypes: [
+        p.archetypes.first.copyWith(places: const ['nowhere']),
+        ...p.archetypes.skip(1),
+      ],
+    );
+    expect(
+      validateContent(bad),
+      contains(
+        'Archetype "${p.archetypes.first.id}" lists unknown place "nowhere"',
+      ),
+    );
+  });
+
+  test('a site and a place survive a round trip through json', () {
+    const site = SiteDef(kind: SiteKind.eyesore, size: 3, noun: 'pylon');
+    expect(SiteDef.fromJson(site.toJson()), site);
+    expect(
+      PlaceDef.fromJson(_placed().places.first.toJson()),
+      _placed().places.first,
+    );
   });
 }

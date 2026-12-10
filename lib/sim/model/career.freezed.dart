@@ -22,7 +22,9 @@ mixin _$SimCharacter {
  String? get voice;/// The `SecretDef` id of the dirt they carry, if any.
  String? get secretId;/// The `PartyDef` id of a tier-3 councillor.
  String? get partyId;/// The `FactionDef` id they are tied to (donors and tier-2+ councillors).
- String? get factionId;
+ String? get factionId;/// The `PlaceDef` id a councillor represents (null for everyone else,
+/// and when the career has no places).
+ String? get placeId;
 /// Create a copy of SimCharacter
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -36,20 +38,20 @@ $SimCharacterCopyWith<SimCharacter> get copyWith => _$SimCharacterCopyWithImpl<S
 @override
 bool operator ==(Object other) {
   final _this = this as SimCharacter;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SimCharacter&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.archetypeId, _this.archetypeId) || other.archetypeId == _this.archetypeId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.bio, _this.bio) || other.bio == _this.bio)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.agenda, _this.agenda)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.fear, _this.fear) || other.fear == _this.fear)&&(identical(other.incorruptible, _this.incorruptible) || other.incorruptible == _this.incorruptible)&&(identical(other.trust, _this.trust) || other.trust == _this.trust)&&(identical(other.patienceMax, _this.patienceMax) || other.patienceMax == _this.patienceMax)&&(identical(other.donorId, _this.donorId) || other.donorId == _this.donorId)&&(identical(other.voice, _this.voice) || other.voice == _this.voice)&&(identical(other.secretId, _this.secretId) || other.secretId == _this.secretId)&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&(identical(other.factionId, _this.factionId) || other.factionId == _this.factionId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SimCharacter&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.archetypeId, _this.archetypeId) || other.archetypeId == _this.archetypeId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.bio, _this.bio) || other.bio == _this.bio)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.agenda, _this.agenda)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.fear, _this.fear) || other.fear == _this.fear)&&(identical(other.incorruptible, _this.incorruptible) || other.incorruptible == _this.incorruptible)&&(identical(other.trust, _this.trust) || other.trust == _this.trust)&&(identical(other.patienceMax, _this.patienceMax) || other.patienceMax == _this.patienceMax)&&(identical(other.donorId, _this.donorId) || other.donorId == _this.donorId)&&(identical(other.voice, _this.voice) || other.voice == _this.voice)&&(identical(other.secretId, _this.secretId) || other.secretId == _this.secretId)&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&(identical(other.factionId, _this.factionId) || other.factionId == _this.factionId)&&(identical(other.placeId, _this.placeId) || other.placeId == _this.placeId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as SimCharacter;
-  return Object.hash(runtimeType,_this.id,_this.archetypeId,_this.name,_this.bio,_this.role,const DeepCollectionEquality().hash(_this.agenda),_this.price,_this.fear,_this.incorruptible,_this.trust,_this.patienceMax,_this.donorId,_this.voice,_this.secretId,_this.partyId,_this.factionId);
+  return Object.hash(runtimeType,_this.id,_this.archetypeId,_this.name,_this.bio,_this.role,const DeepCollectionEquality().hash(_this.agenda),_this.price,_this.fear,_this.incorruptible,_this.trust,_this.patienceMax,_this.donorId,_this.voice,_this.secretId,_this.partyId,_this.factionId,_this.placeId);
 }
 
 @override
 String toString() {
   final _this = this as SimCharacter;
-  return 'SimCharacter(id: ${_this.id}, archetypeId: ${_this.archetypeId}, name: ${_this.name}, bio: ${_this.bio}, role: ${_this.role}, agenda: ${_this.agenda}, price: ${_this.price}, fear: ${_this.fear}, incorruptible: ${_this.incorruptible}, trust: ${_this.trust}, patienceMax: ${_this.patienceMax}, donorId: ${_this.donorId}, voice: ${_this.voice}, secretId: ${_this.secretId}, partyId: ${_this.partyId}, factionId: ${_this.factionId})';
+  return 'SimCharacter(id: ${_this.id}, archetypeId: ${_this.archetypeId}, name: ${_this.name}, bio: ${_this.bio}, role: ${_this.role}, agenda: ${_this.agenda}, price: ${_this.price}, fear: ${_this.fear}, incorruptible: ${_this.incorruptible}, trust: ${_this.trust}, patienceMax: ${_this.patienceMax}, donorId: ${_this.donorId}, voice: ${_this.voice}, secretId: ${_this.secretId}, partyId: ${_this.partyId}, factionId: ${_this.factionId}, placeId: ${_this.placeId})';
 }
 
 
@@ -60,7 +62,7 @@ abstract mixin class $SimCharacterCopyWith<$Res>  {
   factory $SimCharacterCopyWith(SimCharacter value, $Res Function(SimCharacter) _then) = _$SimCharacterCopyWithImpl;
 @useResult
 $Res call({
- String id, String archetypeId, String name, String bio, String role, Map<String, int> agenda, PriceDef price, String fear, bool incorruptible, int trust, int patienceMax, String? donorId, String? voice, String? secretId, String? partyId, String? factionId
+ String id, String archetypeId, String name, String bio, String role, Map<String, int> agenda, PriceDef price, String fear, bool incorruptible, int trust, int patienceMax, String? donorId, String? voice, String? secretId, String? partyId, String? factionId, String? placeId
 });
 
 
@@ -77,7 +79,7 @@ class _$SimCharacterCopyWithImpl<$Res>
 
 /// Create a copy of SimCharacter
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? archetypeId = null,Object? name = null,Object? bio = null,Object? role = null,Object? agenda = null,Object? price = null,Object? fear = null,Object? incorruptible = null,Object? trust = null,Object? patienceMax = null,Object? donorId = freezed,Object? voice = freezed,Object? secretId = freezed,Object? partyId = freezed,Object? factionId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? archetypeId = null,Object? name = null,Object? bio = null,Object? role = null,Object? agenda = null,Object? price = null,Object? fear = null,Object? incorruptible = null,Object? trust = null,Object? patienceMax = null,Object? donorId = freezed,Object? voice = freezed,Object? secretId = freezed,Object? partyId = freezed,Object? factionId = freezed,Object? placeId = freezed,}) {
   return _then(SimCharacter(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,archetypeId: null == archetypeId ? _self.archetypeId : archetypeId // ignore: cast_nullable_to_non_nullable
@@ -95,6 +97,7 @@ as String?,voice: freezed == voice ? _self.voice : voice // ignore: cast_nullabl
 as String?,secretId: freezed == secretId ? _self.secretId : secretId // ignore: cast_nullable_to_non_nullable
 as String?,partyId: freezed == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
 as String?,factionId: freezed == factionId ? _self.factionId : factionId // ignore: cast_nullable_to_non_nullable
+as String?,placeId: freezed == placeId ? _self.placeId : placeId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -189,10 +192,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax,  String? donorId,  String? voice,  String? secretId,  String? partyId,  String? factionId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax,  String? donorId,  String? voice,  String? secretId,  String? partyId,  String? factionId,  String? placeId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SimCharacter() when $default != null:
-return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax,_that.donorId,_that.voice,_that.secretId,_that.partyId,_that.factionId);case _:
+return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax,_that.donorId,_that.voice,_that.secretId,_that.partyId,_that.factionId,_that.placeId);case _:
   return orElse();
 
 }
@@ -210,10 +213,10 @@ return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax,  String? donorId,  String? voice,  String? secretId,  String? partyId,  String? factionId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax,  String? donorId,  String? voice,  String? secretId,  String? partyId,  String? factionId,  String? placeId)  $default,) {final _that = this;
 switch (_that) {
 case _SimCharacter():
-return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax,_that.donorId,_that.voice,_that.secretId,_that.partyId,_that.factionId);case _:
+return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax,_that.donorId,_that.voice,_that.secretId,_that.partyId,_that.factionId,_that.placeId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -230,10 +233,10 @@ return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax,  String? donorId,  String? voice,  String? secretId,  String? partyId,  String? factionId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String archetypeId,  String name,  String bio,  String role,  Map<String, int> agenda,  PriceDef price,  String fear,  bool incorruptible,  int trust,  int patienceMax,  String? donorId,  String? voice,  String? secretId,  String? partyId,  String? factionId,  String? placeId)?  $default,) {final _that = this;
 switch (_that) {
 case _SimCharacter() when $default != null:
-return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax,_that.donorId,_that.voice,_that.secretId,_that.partyId,_that.factionId);case _:
+return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that.agenda,_that.price,_that.fear,_that.incorruptible,_that.trust,_that.patienceMax,_that.donorId,_that.voice,_that.secretId,_that.partyId,_that.factionId,_that.placeId);case _:
   return null;
 
 }
@@ -245,7 +248,7 @@ return $default(_that.id,_that.archetypeId,_that.name,_that.bio,_that.role,_that
 @JsonSerializable()
 
 class _SimCharacter implements SimCharacter {
-  const _SimCharacter({required this.id, required this.archetypeId, required this.name, required this.bio, required this.role,  Map<String, int> agenda = const {}, required this.price, required this.fear, this.incorruptible = false, this.trust = 0, this.patienceMax = 3, this.donorId, this.voice, this.secretId, this.partyId, this.factionId}): _agenda = agenda;
+  const _SimCharacter({required this.id, required this.archetypeId, required this.name, required this.bio, required this.role,  Map<String, int> agenda = const {}, required this.price, required this.fear, this.incorruptible = false, this.trust = 0, this.patienceMax = 3, this.donorId, this.voice, this.secretId, this.partyId, this.factionId, this.placeId}): _agenda = agenda;
   factory _SimCharacter.fromJson(Map<String, dynamic> json) => _$SimCharacterFromJson(json);
 
 @override final  String id;
@@ -276,6 +279,9 @@ class _SimCharacter implements SimCharacter {
 @override final  String? partyId;
 /// The `FactionDef` id they are tied to (donors and tier-2+ councillors).
 @override final  String? factionId;
+/// The `PlaceDef` id a councillor represents (null for everyone else,
+/// and when the career has no places).
+@override final  String? placeId;
 
 /// Create a copy of SimCharacter
 /// with the given fields replaced by the non-null parameter values.
@@ -290,18 +296,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SimCharacter&&(identical(other.id, id) || other.id == id)&&(identical(other.archetypeId, archetypeId) || other.archetypeId == archetypeId)&&(identical(other.name, name) || other.name == name)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.agenda, _agenda)&&(identical(other.price, price) || other.price == price)&&(identical(other.fear, fear) || other.fear == fear)&&(identical(other.incorruptible, incorruptible) || other.incorruptible == incorruptible)&&(identical(other.trust, trust) || other.trust == trust)&&(identical(other.patienceMax, patienceMax) || other.patienceMax == patienceMax)&&(identical(other.donorId, donorId) || other.donorId == donorId)&&(identical(other.voice, voice) || other.voice == voice)&&(identical(other.secretId, secretId) || other.secretId == secretId)&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.factionId, factionId) || other.factionId == factionId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SimCharacter&&(identical(other.id, id) || other.id == id)&&(identical(other.archetypeId, archetypeId) || other.archetypeId == archetypeId)&&(identical(other.name, name) || other.name == name)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.agenda, _agenda)&&(identical(other.price, price) || other.price == price)&&(identical(other.fear, fear) || other.fear == fear)&&(identical(other.incorruptible, incorruptible) || other.incorruptible == incorruptible)&&(identical(other.trust, trust) || other.trust == trust)&&(identical(other.patienceMax, patienceMax) || other.patienceMax == patienceMax)&&(identical(other.donorId, donorId) || other.donorId == donorId)&&(identical(other.voice, voice) || other.voice == voice)&&(identical(other.secretId, secretId) || other.secretId == secretId)&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.factionId, factionId) || other.factionId == factionId)&&(identical(other.placeId, placeId) || other.placeId == placeId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,archetypeId,name,bio,role,const DeepCollectionEquality().hash(_agenda),price,fear,incorruptible,trust,patienceMax,donorId,voice,secretId,partyId,factionId);
+    return Object.hash(runtimeType,id,archetypeId,name,bio,role,const DeepCollectionEquality().hash(_agenda),price,fear,incorruptible,trust,patienceMax,donorId,voice,secretId,partyId,factionId,placeId);
 }
 
 @override
 String toString() {
-    return 'SimCharacter(id: $id, archetypeId: $archetypeId, name: $name, bio: $bio, role: $role, agenda: $agenda, price: $price, fear: $fear, incorruptible: $incorruptible, trust: $trust, patienceMax: $patienceMax, donorId: $donorId, voice: $voice, secretId: $secretId, partyId: $partyId, factionId: $factionId)';
+    return 'SimCharacter(id: $id, archetypeId: $archetypeId, name: $name, bio: $bio, role: $role, agenda: $agenda, price: $price, fear: $fear, incorruptible: $incorruptible, trust: $trust, patienceMax: $patienceMax, donorId: $donorId, voice: $voice, secretId: $secretId, partyId: $partyId, factionId: $factionId, placeId: $placeId)';
 }
 
 
@@ -312,7 +318,7 @@ abstract mixin class _$SimCharacterCopyWith<$Res> implements $SimCharacterCopyWi
   factory _$SimCharacterCopyWith(_SimCharacter value, $Res Function(_SimCharacter) _then) = __$SimCharacterCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String archetypeId, String name, String bio, String role, Map<String, int> agenda, PriceDef price, String fear, bool incorruptible, int trust, int patienceMax, String? donorId, String? voice, String? secretId, String? partyId, String? factionId
+ String id, String archetypeId, String name, String bio, String role, Map<String, int> agenda, PriceDef price, String fear, bool incorruptible, int trust, int patienceMax, String? donorId, String? voice, String? secretId, String? partyId, String? factionId, String? placeId
 });
 
 
@@ -329,7 +335,7 @@ class __$SimCharacterCopyWithImpl<$Res>
 
 /// Create a copy of SimCharacter
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? archetypeId = null,Object? name = null,Object? bio = null,Object? role = null,Object? agenda = null,Object? price = null,Object? fear = null,Object? incorruptible = null,Object? trust = null,Object? patienceMax = null,Object? donorId = freezed,Object? voice = freezed,Object? secretId = freezed,Object? partyId = freezed,Object? factionId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? archetypeId = null,Object? name = null,Object? bio = null,Object? role = null,Object? agenda = null,Object? price = null,Object? fear = null,Object? incorruptible = null,Object? trust = null,Object? patienceMax = null,Object? donorId = freezed,Object? voice = freezed,Object? secretId = freezed,Object? partyId = freezed,Object? factionId = freezed,Object? placeId = freezed,}) {
   return _then(_SimCharacter(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,archetypeId: null == archetypeId ? _self.archetypeId : archetypeId // ignore: cast_nullable_to_non_nullable
@@ -347,6 +353,7 @@ as String?,voice: freezed == voice ? _self.voice : voice // ignore: cast_nullabl
 as String?,secretId: freezed == secretId ? _self.secretId : secretId // ignore: cast_nullable_to_non_nullable
 as String?,partyId: freezed == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
 as String?,factionId: freezed == factionId ? _self.factionId : factionId // ignore: cast_nullable_to_non_nullable
+as String?,placeId: freezed == placeId ? _self.placeId : placeId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -1839,6 +1846,291 @@ money: null == money ? _self.money : money // ignore: cast_nullable_to_non_nulla
 as int,publicOpinion: null == publicOpinion ? _self.publicOpinion : publicOpinion // ignore: cast_nullable_to_non_nullable
 as int,heat: null == heat ? _self.heat : heat // ignore: cast_nullable_to_non_nullable
 as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$PlaceState {
+
+/// What has been dumped there, 0..5.
+ int get burden;/// How the place feels toward the player, -100..100.
+ int get mood; bool get organised;/// Given pollution or an eyesore this term.
+ bool get burdened;
+/// Create a copy of PlaceState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PlaceStateCopyWith<PlaceState> get copyWith => _$PlaceStateCopyWithImpl<PlaceState>(this as PlaceState, _$identity);
+
+  /// Serializes this PlaceState to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PlaceState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlaceState&&(identical(other.burden, _this.burden) || other.burden == _this.burden)&&(identical(other.mood, _this.mood) || other.mood == _this.mood)&&(identical(other.organised, _this.organised) || other.organised == _this.organised)&&(identical(other.burdened, _this.burdened) || other.burdened == _this.burdened));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PlaceState;
+  return Object.hash(runtimeType,_this.burden,_this.mood,_this.organised,_this.burdened);
+}
+
+@override
+String toString() {
+  final _this = this as PlaceState;
+  return 'PlaceState(burden: ${_this.burden}, mood: ${_this.mood}, organised: ${_this.organised}, burdened: ${_this.burdened})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PlaceStateCopyWith<$Res>  {
+  factory $PlaceStateCopyWith(PlaceState value, $Res Function(PlaceState) _then) = _$PlaceStateCopyWithImpl;
+@useResult
+$Res call({
+ int burden, int mood, bool organised, bool burdened
+});
+
+
+
+
+}
+/// @nodoc
+class _$PlaceStateCopyWithImpl<$Res>
+    implements $PlaceStateCopyWith<$Res> {
+  _$PlaceStateCopyWithImpl(this._self, this._then);
+
+  final PlaceState _self;
+  final $Res Function(PlaceState) _then;
+
+/// Create a copy of PlaceState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? burden = null,Object? mood = null,Object? organised = null,Object? burdened = null,}) {
+  return _then(PlaceState(
+burden: null == burden ? _self.burden : burden // ignore: cast_nullable_to_non_nullable
+as int,mood: null == mood ? _self.mood : mood // ignore: cast_nullable_to_non_nullable
+as int,organised: null == organised ? _self.organised : organised // ignore: cast_nullable_to_non_nullable
+as bool,burdened: null == burdened ? _self.burdened : burdened // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PlaceState].
+extension PlaceStatePatterns on PlaceState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PlaceState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PlaceState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PlaceState value)  $default,){
+final _that = this;
+switch (_that) {
+case _PlaceState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PlaceState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PlaceState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int burden,  int mood,  bool organised,  bool burdened)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PlaceState() when $default != null:
+return $default(_that.burden,_that.mood,_that.organised,_that.burdened);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int burden,  int mood,  bool organised,  bool burdened)  $default,) {final _that = this;
+switch (_that) {
+case _PlaceState():
+return $default(_that.burden,_that.mood,_that.organised,_that.burdened);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int burden,  int mood,  bool organised,  bool burdened)?  $default,) {final _that = this;
+switch (_that) {
+case _PlaceState() when $default != null:
+return $default(_that.burden,_that.mood,_that.organised,_that.burdened);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _PlaceState implements PlaceState {
+  const _PlaceState({this.burden = 0, this.mood = 0, this.organised = false, this.burdened = false});
+  factory _PlaceState.fromJson(Map<String, dynamic> json) => _$PlaceStateFromJson(json);
+
+/// What has been dumped there, 0..5.
+@override@JsonKey() final  int burden;
+/// How the place feels toward the player, -100..100.
+@override@JsonKey() final  int mood;
+@override@JsonKey() final  bool organised;
+/// Given pollution or an eyesore this term.
+@override@JsonKey() final  bool burdened;
+
+/// Create a copy of PlaceState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PlaceStateCopyWith<_PlaceState> get copyWith => __$PlaceStateCopyWithImpl<_PlaceState>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PlaceStateToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlaceState&&(identical(other.burden, burden) || other.burden == burden)&&(identical(other.mood, mood) || other.mood == mood)&&(identical(other.organised, organised) || other.organised == organised)&&(identical(other.burdened, burdened) || other.burdened == burdened));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,burden,mood,organised,burdened);
+}
+
+@override
+String toString() {
+    return 'PlaceState(burden: $burden, mood: $mood, organised: $organised, burdened: $burdened)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PlaceStateCopyWith<$Res> implements $PlaceStateCopyWith<$Res> {
+  factory _$PlaceStateCopyWith(_PlaceState value, $Res Function(_PlaceState) _then) = __$PlaceStateCopyWithImpl;
+@override @useResult
+$Res call({
+ int burden, int mood, bool organised, bool burdened
+});
+
+
+
+
+}
+/// @nodoc
+class __$PlaceStateCopyWithImpl<$Res>
+    implements _$PlaceStateCopyWith<$Res> {
+  __$PlaceStateCopyWithImpl(this._self, this._then);
+
+  final _PlaceState _self;
+  final $Res Function(_PlaceState) _then;
+
+/// Create a copy of PlaceState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? burden = null,Object? mood = null,Object? organised = null,Object? burdened = null,}) {
+  return _then(_PlaceState(
+burden: null == burden ? _self.burden : burden // ignore: cast_nullable_to_non_nullable
+as int,mood: null == mood ? _self.mood : mood // ignore: cast_nullable_to_non_nullable
+as int,organised: null == organised ? _self.organised : organised // ignore: cast_nullable_to_non_nullable
+as bool,burdened: null == burdened ? _self.burdened : burdened // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -3906,7 +4198,9 @@ as double,
 mixin _$CareerState {
 
  int get schemaVersion; int get seed; int get rngState; int get tier; int get week; WeekPhase get phase; int get actionsLeft; String get backgroundId; List<SimCharacter> get characters; String get playerId; String get rivalId; String get chiefId; String get journalistId;/// One slot kind per week: 'player' | 'rival' | 'crisisOrPlayer'.
- List<String> get billSchedule; Bill? get currentBill; List<Bill> get passedBills; List<Bill> get failedBills; WorldStats get worldStart; WorldStats get world; WorldStats get worldTarget; Resources get resources; List<Iou> get ious; List<Evidence> get evidence; List<Scandal> get scandals; Set<String> get endorsements; Map<String, Knowledge> get knowledge; MeetingState? get meeting;/// Meetings opened so far this career; the next meeting's ordinal.
+ List<String> get billSchedule; Bill? get currentBill; List<Bill> get passedBills; List<Bill> get failedBills; WorldStats get worldStart; WorldStats get world; WorldStats get worldTarget; Resources get resources; List<Iou> get ious; List<Evidence> get evidence; List<Scandal> get scandals; Set<String> get endorsements; Map<String, Knowledge> get knowledge;/// Place id -> state, this tier's places only. Empty means the places
+/// feature is off for the career.
+ Map<String, PlaceState> get places; MeetingState? get meeting;/// Meetings opened so far this career; the next meeting's ordinal.
  int get meetingsStarted;/// The most recent meeting that ended, with its closing exchange.
  MeetingState? get lastMeeting; String? get currentEventId; String? get crisisTag;/// Events already drawn this career; never drawn again.
  List<String> get seenEventIds; Map<String, bool>? get playerVote;/// Donor ids already fundraised from; each donor gives once per career.
@@ -3935,20 +4229,20 @@ $CareerStateCopyWith<CareerState> get copyWith => _$CareerStateCopyWithImpl<Care
 @override
 bool operator ==(Object other) {
   final _this = this as CareerState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CareerState&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&(identical(other.seed, _this.seed) || other.seed == _this.seed)&&(identical(other.rngState, _this.rngState) || other.rngState == _this.rngState)&&(identical(other.tier, _this.tier) || other.tier == _this.tier)&&(identical(other.week, _this.week) || other.week == _this.week)&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.actionsLeft, _this.actionsLeft) || other.actionsLeft == _this.actionsLeft)&&(identical(other.backgroundId, _this.backgroundId) || other.backgroundId == _this.backgroundId)&&const DeepCollectionEquality().equals(other.characters, _this.characters)&&(identical(other.playerId, _this.playerId) || other.playerId == _this.playerId)&&(identical(other.rivalId, _this.rivalId) || other.rivalId == _this.rivalId)&&(identical(other.chiefId, _this.chiefId) || other.chiefId == _this.chiefId)&&(identical(other.journalistId, _this.journalistId) || other.journalistId == _this.journalistId)&&const DeepCollectionEquality().equals(other.billSchedule, _this.billSchedule)&&(identical(other.currentBill, _this.currentBill) || other.currentBill == _this.currentBill)&&const DeepCollectionEquality().equals(other.passedBills, _this.passedBills)&&const DeepCollectionEquality().equals(other.failedBills, _this.failedBills)&&(identical(other.worldStart, _this.worldStart) || other.worldStart == _this.worldStart)&&(identical(other.world, _this.world) || other.world == _this.world)&&(identical(other.worldTarget, _this.worldTarget) || other.worldTarget == _this.worldTarget)&&(identical(other.resources, _this.resources) || other.resources == _this.resources)&&const DeepCollectionEquality().equals(other.ious, _this.ious)&&const DeepCollectionEquality().equals(other.evidence, _this.evidence)&&const DeepCollectionEquality().equals(other.scandals, _this.scandals)&&const DeepCollectionEquality().equals(other.endorsements, _this.endorsements)&&const DeepCollectionEquality().equals(other.knowledge, _this.knowledge)&&(identical(other.meeting, _this.meeting) || other.meeting == _this.meeting)&&(identical(other.meetingsStarted, _this.meetingsStarted) || other.meetingsStarted == _this.meetingsStarted)&&(identical(other.lastMeeting, _this.lastMeeting) || other.lastMeeting == _this.lastMeeting)&&(identical(other.currentEventId, _this.currentEventId) || other.currentEventId == _this.currentEventId)&&(identical(other.crisisTag, _this.crisisTag) || other.crisisTag == _this.crisisTag)&&const DeepCollectionEquality().equals(other.seenEventIds, _this.seenEventIds)&&const DeepCollectionEquality().equals(other.playerVote, _this.playerVote)&&const DeepCollectionEquality().equals(other.donorsTapped, _this.donorsTapped)&&const DeepCollectionEquality().equals(other.campaignUses, _this.campaignUses)&&const DeepCollectionEquality().equals(other.log, _this.log)&&(identical(other.ending, _this.ending) || other.ending == _this.ending)&&(identical(other.finalScore, _this.finalScore) || other.finalScore == _this.finalScore)&&const DeepCollectionEquality().equals(other.codexUnlocked, _this.codexUnlocked)&&const DeepCollectionEquality().equals(other.tierScores, _this.tierScores)&&(identical(other.partyLoyalty, _this.partyLoyalty) || other.partyLoyalty == _this.partyLoyalty)&&(identical(other.playerPartyId, _this.playerPartyId) || other.playerPartyId == _this.playerPartyId)&&(identical(other.partyEndorsed, _this.partyEndorsed) || other.partyEndorsed == _this.partyEndorsed)&&(identical(other.rivalDestroyed, _this.rivalDestroyed) || other.rivalDestroyed == _this.rivalDestroyed)&&const DeepCollectionEquality().equals(other.retiredIds, _this.retiredIds)&&const DeepCollectionEquality().equals(other.leakedCharacterIds, _this.leakedCharacterIds)&&(identical(other.debate, _this.debate) || other.debate == _this.debate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CareerState&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&(identical(other.seed, _this.seed) || other.seed == _this.seed)&&(identical(other.rngState, _this.rngState) || other.rngState == _this.rngState)&&(identical(other.tier, _this.tier) || other.tier == _this.tier)&&(identical(other.week, _this.week) || other.week == _this.week)&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.actionsLeft, _this.actionsLeft) || other.actionsLeft == _this.actionsLeft)&&(identical(other.backgroundId, _this.backgroundId) || other.backgroundId == _this.backgroundId)&&const DeepCollectionEquality().equals(other.characters, _this.characters)&&(identical(other.playerId, _this.playerId) || other.playerId == _this.playerId)&&(identical(other.rivalId, _this.rivalId) || other.rivalId == _this.rivalId)&&(identical(other.chiefId, _this.chiefId) || other.chiefId == _this.chiefId)&&(identical(other.journalistId, _this.journalistId) || other.journalistId == _this.journalistId)&&const DeepCollectionEquality().equals(other.billSchedule, _this.billSchedule)&&(identical(other.currentBill, _this.currentBill) || other.currentBill == _this.currentBill)&&const DeepCollectionEquality().equals(other.passedBills, _this.passedBills)&&const DeepCollectionEquality().equals(other.failedBills, _this.failedBills)&&(identical(other.worldStart, _this.worldStart) || other.worldStart == _this.worldStart)&&(identical(other.world, _this.world) || other.world == _this.world)&&(identical(other.worldTarget, _this.worldTarget) || other.worldTarget == _this.worldTarget)&&(identical(other.resources, _this.resources) || other.resources == _this.resources)&&const DeepCollectionEquality().equals(other.ious, _this.ious)&&const DeepCollectionEquality().equals(other.evidence, _this.evidence)&&const DeepCollectionEquality().equals(other.scandals, _this.scandals)&&const DeepCollectionEquality().equals(other.endorsements, _this.endorsements)&&const DeepCollectionEquality().equals(other.knowledge, _this.knowledge)&&const DeepCollectionEquality().equals(other.places, _this.places)&&(identical(other.meeting, _this.meeting) || other.meeting == _this.meeting)&&(identical(other.meetingsStarted, _this.meetingsStarted) || other.meetingsStarted == _this.meetingsStarted)&&(identical(other.lastMeeting, _this.lastMeeting) || other.lastMeeting == _this.lastMeeting)&&(identical(other.currentEventId, _this.currentEventId) || other.currentEventId == _this.currentEventId)&&(identical(other.crisisTag, _this.crisisTag) || other.crisisTag == _this.crisisTag)&&const DeepCollectionEquality().equals(other.seenEventIds, _this.seenEventIds)&&const DeepCollectionEquality().equals(other.playerVote, _this.playerVote)&&const DeepCollectionEquality().equals(other.donorsTapped, _this.donorsTapped)&&const DeepCollectionEquality().equals(other.campaignUses, _this.campaignUses)&&const DeepCollectionEquality().equals(other.log, _this.log)&&(identical(other.ending, _this.ending) || other.ending == _this.ending)&&(identical(other.finalScore, _this.finalScore) || other.finalScore == _this.finalScore)&&const DeepCollectionEquality().equals(other.codexUnlocked, _this.codexUnlocked)&&const DeepCollectionEquality().equals(other.tierScores, _this.tierScores)&&(identical(other.partyLoyalty, _this.partyLoyalty) || other.partyLoyalty == _this.partyLoyalty)&&(identical(other.playerPartyId, _this.playerPartyId) || other.playerPartyId == _this.playerPartyId)&&(identical(other.partyEndorsed, _this.partyEndorsed) || other.partyEndorsed == _this.partyEndorsed)&&(identical(other.rivalDestroyed, _this.rivalDestroyed) || other.rivalDestroyed == _this.rivalDestroyed)&&const DeepCollectionEquality().equals(other.retiredIds, _this.retiredIds)&&const DeepCollectionEquality().equals(other.leakedCharacterIds, _this.leakedCharacterIds)&&(identical(other.debate, _this.debate) || other.debate == _this.debate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CareerState;
-  return Object.hashAll([runtimeType,_this.schemaVersion,_this.seed,_this.rngState,_this.tier,_this.week,_this.phase,_this.actionsLeft,_this.backgroundId,const DeepCollectionEquality().hash(_this.characters),_this.playerId,_this.rivalId,_this.chiefId,_this.journalistId,const DeepCollectionEquality().hash(_this.billSchedule),_this.currentBill,const DeepCollectionEquality().hash(_this.passedBills),const DeepCollectionEquality().hash(_this.failedBills),_this.worldStart,_this.world,_this.worldTarget,_this.resources,const DeepCollectionEquality().hash(_this.ious),const DeepCollectionEquality().hash(_this.evidence),const DeepCollectionEquality().hash(_this.scandals),const DeepCollectionEquality().hash(_this.endorsements),const DeepCollectionEquality().hash(_this.knowledge),_this.meeting,_this.meetingsStarted,_this.lastMeeting,_this.currentEventId,_this.crisisTag,const DeepCollectionEquality().hash(_this.seenEventIds),const DeepCollectionEquality().hash(_this.playerVote),const DeepCollectionEquality().hash(_this.donorsTapped),const DeepCollectionEquality().hash(_this.campaignUses),const DeepCollectionEquality().hash(_this.log),_this.ending,_this.finalScore,const DeepCollectionEquality().hash(_this.codexUnlocked),const DeepCollectionEquality().hash(_this.tierScores),_this.partyLoyalty,_this.playerPartyId,_this.partyEndorsed,_this.rivalDestroyed,const DeepCollectionEquality().hash(_this.retiredIds),const DeepCollectionEquality().hash(_this.leakedCharacterIds),_this.debate]);
+  return Object.hashAll([runtimeType,_this.schemaVersion,_this.seed,_this.rngState,_this.tier,_this.week,_this.phase,_this.actionsLeft,_this.backgroundId,const DeepCollectionEquality().hash(_this.characters),_this.playerId,_this.rivalId,_this.chiefId,_this.journalistId,const DeepCollectionEquality().hash(_this.billSchedule),_this.currentBill,const DeepCollectionEquality().hash(_this.passedBills),const DeepCollectionEquality().hash(_this.failedBills),_this.worldStart,_this.world,_this.worldTarget,_this.resources,const DeepCollectionEquality().hash(_this.ious),const DeepCollectionEquality().hash(_this.evidence),const DeepCollectionEquality().hash(_this.scandals),const DeepCollectionEquality().hash(_this.endorsements),const DeepCollectionEquality().hash(_this.knowledge),const DeepCollectionEquality().hash(_this.places),_this.meeting,_this.meetingsStarted,_this.lastMeeting,_this.currentEventId,_this.crisisTag,const DeepCollectionEquality().hash(_this.seenEventIds),const DeepCollectionEquality().hash(_this.playerVote),const DeepCollectionEquality().hash(_this.donorsTapped),const DeepCollectionEquality().hash(_this.campaignUses),const DeepCollectionEquality().hash(_this.log),_this.ending,_this.finalScore,const DeepCollectionEquality().hash(_this.codexUnlocked),const DeepCollectionEquality().hash(_this.tierScores),_this.partyLoyalty,_this.playerPartyId,_this.partyEndorsed,_this.rivalDestroyed,const DeepCollectionEquality().hash(_this.retiredIds),const DeepCollectionEquality().hash(_this.leakedCharacterIds),_this.debate]);
 }
 
 @override
 String toString() {
   final _this = this as CareerState;
-  return 'CareerState(schemaVersion: ${_this.schemaVersion}, seed: ${_this.seed}, rngState: ${_this.rngState}, tier: ${_this.tier}, week: ${_this.week}, phase: ${_this.phase}, actionsLeft: ${_this.actionsLeft}, backgroundId: ${_this.backgroundId}, characters: ${_this.characters}, playerId: ${_this.playerId}, rivalId: ${_this.rivalId}, chiefId: ${_this.chiefId}, journalistId: ${_this.journalistId}, billSchedule: ${_this.billSchedule}, currentBill: ${_this.currentBill}, passedBills: ${_this.passedBills}, failedBills: ${_this.failedBills}, worldStart: ${_this.worldStart}, world: ${_this.world}, worldTarget: ${_this.worldTarget}, resources: ${_this.resources}, ious: ${_this.ious}, evidence: ${_this.evidence}, scandals: ${_this.scandals}, endorsements: ${_this.endorsements}, knowledge: ${_this.knowledge}, meeting: ${_this.meeting}, meetingsStarted: ${_this.meetingsStarted}, lastMeeting: ${_this.lastMeeting}, currentEventId: ${_this.currentEventId}, crisisTag: ${_this.crisisTag}, seenEventIds: ${_this.seenEventIds}, playerVote: ${_this.playerVote}, donorsTapped: ${_this.donorsTapped}, campaignUses: ${_this.campaignUses}, log: ${_this.log}, ending: ${_this.ending}, finalScore: ${_this.finalScore}, codexUnlocked: ${_this.codexUnlocked}, tierScores: ${_this.tierScores}, partyLoyalty: ${_this.partyLoyalty}, playerPartyId: ${_this.playerPartyId}, partyEndorsed: ${_this.partyEndorsed}, rivalDestroyed: ${_this.rivalDestroyed}, retiredIds: ${_this.retiredIds}, leakedCharacterIds: ${_this.leakedCharacterIds}, debate: ${_this.debate})';
+  return 'CareerState(schemaVersion: ${_this.schemaVersion}, seed: ${_this.seed}, rngState: ${_this.rngState}, tier: ${_this.tier}, week: ${_this.week}, phase: ${_this.phase}, actionsLeft: ${_this.actionsLeft}, backgroundId: ${_this.backgroundId}, characters: ${_this.characters}, playerId: ${_this.playerId}, rivalId: ${_this.rivalId}, chiefId: ${_this.chiefId}, journalistId: ${_this.journalistId}, billSchedule: ${_this.billSchedule}, currentBill: ${_this.currentBill}, passedBills: ${_this.passedBills}, failedBills: ${_this.failedBills}, worldStart: ${_this.worldStart}, world: ${_this.world}, worldTarget: ${_this.worldTarget}, resources: ${_this.resources}, ious: ${_this.ious}, evidence: ${_this.evidence}, scandals: ${_this.scandals}, endorsements: ${_this.endorsements}, knowledge: ${_this.knowledge}, places: ${_this.places}, meeting: ${_this.meeting}, meetingsStarted: ${_this.meetingsStarted}, lastMeeting: ${_this.lastMeeting}, currentEventId: ${_this.currentEventId}, crisisTag: ${_this.crisisTag}, seenEventIds: ${_this.seenEventIds}, playerVote: ${_this.playerVote}, donorsTapped: ${_this.donorsTapped}, campaignUses: ${_this.campaignUses}, log: ${_this.log}, ending: ${_this.ending}, finalScore: ${_this.finalScore}, codexUnlocked: ${_this.codexUnlocked}, tierScores: ${_this.tierScores}, partyLoyalty: ${_this.partyLoyalty}, playerPartyId: ${_this.playerPartyId}, partyEndorsed: ${_this.partyEndorsed}, rivalDestroyed: ${_this.rivalDestroyed}, retiredIds: ${_this.retiredIds}, leakedCharacterIds: ${_this.leakedCharacterIds}, debate: ${_this.debate})';
 }
 
 
@@ -3959,7 +4253,7 @@ abstract mixin class $CareerStateCopyWith<$Res>  {
   factory $CareerStateCopyWith(CareerState value, $Res Function(CareerState) _then) = _$CareerStateCopyWithImpl;
 @useResult
 $Res call({
- int schemaVersion, int seed, int rngState, int tier, int week, WeekPhase phase, int actionsLeft, String backgroundId, List<SimCharacter> characters, String playerId, String rivalId, String chiefId, String journalistId, List<String> billSchedule, Bill? currentBill, List<Bill> passedBills, List<Bill> failedBills, WorldStats worldStart, WorldStats world, WorldStats worldTarget, Resources resources, List<Iou> ious, List<Evidence> evidence, List<Scandal> scandals, Set<String> endorsements, Map<String, Knowledge> knowledge, MeetingState? meeting, int meetingsStarted, MeetingState? lastMeeting, String? currentEventId, String? crisisTag, List<String> seenEventIds, Map<String, bool>? playerVote, Set<String> donorsTapped, Map<String, int> campaignUses, List<LogEntry> log, Ending? ending, double? finalScore, List<String> codexUnlocked, List<double> tierScores, int partyLoyalty, String? playerPartyId, bool partyEndorsed, bool rivalDestroyed, List<String> retiredIds, Set<String> leakedCharacterIds, DebateState? debate
+ int schemaVersion, int seed, int rngState, int tier, int week, WeekPhase phase, int actionsLeft, String backgroundId, List<SimCharacter> characters, String playerId, String rivalId, String chiefId, String journalistId, List<String> billSchedule, Bill? currentBill, List<Bill> passedBills, List<Bill> failedBills, WorldStats worldStart, WorldStats world, WorldStats worldTarget, Resources resources, List<Iou> ious, List<Evidence> evidence, List<Scandal> scandals, Set<String> endorsements, Map<String, Knowledge> knowledge, Map<String, PlaceState> places, MeetingState? meeting, int meetingsStarted, MeetingState? lastMeeting, String? currentEventId, String? crisisTag, List<String> seenEventIds, Map<String, bool>? playerVote, Set<String> donorsTapped, Map<String, int> campaignUses, List<LogEntry> log, Ending? ending, double? finalScore, List<String> codexUnlocked, List<double> tierScores, int partyLoyalty, String? playerPartyId, bool partyEndorsed, bool rivalDestroyed, List<String> retiredIds, Set<String> leakedCharacterIds, DebateState? debate
 });
 
 
@@ -3976,7 +4270,7 @@ class _$CareerStateCopyWithImpl<$Res>
 
 /// Create a copy of CareerState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? seed = null,Object? rngState = null,Object? tier = null,Object? week = null,Object? phase = null,Object? actionsLeft = null,Object? backgroundId = null,Object? characters = null,Object? playerId = null,Object? rivalId = null,Object? chiefId = null,Object? journalistId = null,Object? billSchedule = null,Object? currentBill = freezed,Object? passedBills = null,Object? failedBills = null,Object? worldStart = null,Object? world = null,Object? worldTarget = null,Object? resources = null,Object? ious = null,Object? evidence = null,Object? scandals = null,Object? endorsements = null,Object? knowledge = null,Object? meeting = freezed,Object? meetingsStarted = null,Object? lastMeeting = freezed,Object? currentEventId = freezed,Object? crisisTag = freezed,Object? seenEventIds = null,Object? playerVote = freezed,Object? donorsTapped = null,Object? campaignUses = null,Object? log = null,Object? ending = freezed,Object? finalScore = freezed,Object? codexUnlocked = null,Object? tierScores = null,Object? partyLoyalty = null,Object? playerPartyId = freezed,Object? partyEndorsed = null,Object? rivalDestroyed = null,Object? retiredIds = null,Object? leakedCharacterIds = null,Object? debate = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? seed = null,Object? rngState = null,Object? tier = null,Object? week = null,Object? phase = null,Object? actionsLeft = null,Object? backgroundId = null,Object? characters = null,Object? playerId = null,Object? rivalId = null,Object? chiefId = null,Object? journalistId = null,Object? billSchedule = null,Object? currentBill = freezed,Object? passedBills = null,Object? failedBills = null,Object? worldStart = null,Object? world = null,Object? worldTarget = null,Object? resources = null,Object? ious = null,Object? evidence = null,Object? scandals = null,Object? endorsements = null,Object? knowledge = null,Object? places = null,Object? meeting = freezed,Object? meetingsStarted = null,Object? lastMeeting = freezed,Object? currentEventId = freezed,Object? crisisTag = freezed,Object? seenEventIds = null,Object? playerVote = freezed,Object? donorsTapped = null,Object? campaignUses = null,Object? log = null,Object? ending = freezed,Object? finalScore = freezed,Object? codexUnlocked = null,Object? tierScores = null,Object? partyLoyalty = null,Object? playerPartyId = freezed,Object? partyEndorsed = null,Object? rivalDestroyed = null,Object? retiredIds = null,Object? leakedCharacterIds = null,Object? debate = freezed,}) {
   return _then(CareerState(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,seed: null == seed ? _self.seed : seed // ignore: cast_nullable_to_non_nullable
@@ -4004,7 +4298,8 @@ as List<Iou>,evidence: null == evidence ? _self.evidence : evidence // ignore: c
 as List<Evidence>,scandals: null == scandals ? _self.scandals : scandals // ignore: cast_nullable_to_non_nullable
 as List<Scandal>,endorsements: null == endorsements ? _self.endorsements : endorsements // ignore: cast_nullable_to_non_nullable
 as Set<String>,knowledge: null == knowledge ? _self.knowledge : knowledge // ignore: cast_nullable_to_non_nullable
-as Map<String, Knowledge>,meeting: freezed == meeting ? _self.meeting : meeting // ignore: cast_nullable_to_non_nullable
+as Map<String, Knowledge>,places: null == places ? _self.places : places // ignore: cast_nullable_to_non_nullable
+as Map<String, PlaceState>,meeting: freezed == meeting ? _self.meeting : meeting // ignore: cast_nullable_to_non_nullable
 as MeetingState?,meetingsStarted: null == meetingsStarted ? _self.meetingsStarted : meetingsStarted // ignore: cast_nullable_to_non_nullable
 as int,lastMeeting: freezed == lastMeeting ? _self.lastMeeting : lastMeeting // ignore: cast_nullable_to_non_nullable
 as MeetingState?,currentEventId: freezed == currentEventId ? _self.currentEventId : currentEventId // ignore: cast_nullable_to_non_nullable
@@ -4194,10 +4489,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  int seed,  int rngState,  int tier,  int week,  WeekPhase phase,  int actionsLeft,  String backgroundId,  List<SimCharacter> characters,  String playerId,  String rivalId,  String chiefId,  String journalistId,  List<String> billSchedule,  Bill? currentBill,  List<Bill> passedBills,  List<Bill> failedBills,  WorldStats worldStart,  WorldStats world,  WorldStats worldTarget,  Resources resources,  List<Iou> ious,  List<Evidence> evidence,  List<Scandal> scandals,  Set<String> endorsements,  Map<String, Knowledge> knowledge,  MeetingState? meeting,  int meetingsStarted,  MeetingState? lastMeeting,  String? currentEventId,  String? crisisTag,  List<String> seenEventIds,  Map<String, bool>? playerVote,  Set<String> donorsTapped,  Map<String, int> campaignUses,  List<LogEntry> log,  Ending? ending,  double? finalScore,  List<String> codexUnlocked,  List<double> tierScores,  int partyLoyalty,  String? playerPartyId,  bool partyEndorsed,  bool rivalDestroyed,  List<String> retiredIds,  Set<String> leakedCharacterIds,  DebateState? debate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  int seed,  int rngState,  int tier,  int week,  WeekPhase phase,  int actionsLeft,  String backgroundId,  List<SimCharacter> characters,  String playerId,  String rivalId,  String chiefId,  String journalistId,  List<String> billSchedule,  Bill? currentBill,  List<Bill> passedBills,  List<Bill> failedBills,  WorldStats worldStart,  WorldStats world,  WorldStats worldTarget,  Resources resources,  List<Iou> ious,  List<Evidence> evidence,  List<Scandal> scandals,  Set<String> endorsements,  Map<String, Knowledge> knowledge,  Map<String, PlaceState> places,  MeetingState? meeting,  int meetingsStarted,  MeetingState? lastMeeting,  String? currentEventId,  String? crisisTag,  List<String> seenEventIds,  Map<String, bool>? playerVote,  Set<String> donorsTapped,  Map<String, int> campaignUses,  List<LogEntry> log,  Ending? ending,  double? finalScore,  List<String> codexUnlocked,  List<double> tierScores,  int partyLoyalty,  String? playerPartyId,  bool partyEndorsed,  bool rivalDestroyed,  List<String> retiredIds,  Set<String> leakedCharacterIds,  DebateState? debate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CareerState() when $default != null:
-return $default(_that.schemaVersion,_that.seed,_that.rngState,_that.tier,_that.week,_that.phase,_that.actionsLeft,_that.backgroundId,_that.characters,_that.playerId,_that.rivalId,_that.chiefId,_that.journalistId,_that.billSchedule,_that.currentBill,_that.passedBills,_that.failedBills,_that.worldStart,_that.world,_that.worldTarget,_that.resources,_that.ious,_that.evidence,_that.scandals,_that.endorsements,_that.knowledge,_that.meeting,_that.meetingsStarted,_that.lastMeeting,_that.currentEventId,_that.crisisTag,_that.seenEventIds,_that.playerVote,_that.donorsTapped,_that.campaignUses,_that.log,_that.ending,_that.finalScore,_that.codexUnlocked,_that.tierScores,_that.partyLoyalty,_that.playerPartyId,_that.partyEndorsed,_that.rivalDestroyed,_that.retiredIds,_that.leakedCharacterIds,_that.debate);case _:
+return $default(_that.schemaVersion,_that.seed,_that.rngState,_that.tier,_that.week,_that.phase,_that.actionsLeft,_that.backgroundId,_that.characters,_that.playerId,_that.rivalId,_that.chiefId,_that.journalistId,_that.billSchedule,_that.currentBill,_that.passedBills,_that.failedBills,_that.worldStart,_that.world,_that.worldTarget,_that.resources,_that.ious,_that.evidence,_that.scandals,_that.endorsements,_that.knowledge,_that.places,_that.meeting,_that.meetingsStarted,_that.lastMeeting,_that.currentEventId,_that.crisisTag,_that.seenEventIds,_that.playerVote,_that.donorsTapped,_that.campaignUses,_that.log,_that.ending,_that.finalScore,_that.codexUnlocked,_that.tierScores,_that.partyLoyalty,_that.playerPartyId,_that.partyEndorsed,_that.rivalDestroyed,_that.retiredIds,_that.leakedCharacterIds,_that.debate);case _:
   return orElse();
 
 }
@@ -4215,10 +4510,10 @@ return $default(_that.schemaVersion,_that.seed,_that.rngState,_that.tier,_that.w
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  int seed,  int rngState,  int tier,  int week,  WeekPhase phase,  int actionsLeft,  String backgroundId,  List<SimCharacter> characters,  String playerId,  String rivalId,  String chiefId,  String journalistId,  List<String> billSchedule,  Bill? currentBill,  List<Bill> passedBills,  List<Bill> failedBills,  WorldStats worldStart,  WorldStats world,  WorldStats worldTarget,  Resources resources,  List<Iou> ious,  List<Evidence> evidence,  List<Scandal> scandals,  Set<String> endorsements,  Map<String, Knowledge> knowledge,  MeetingState? meeting,  int meetingsStarted,  MeetingState? lastMeeting,  String? currentEventId,  String? crisisTag,  List<String> seenEventIds,  Map<String, bool>? playerVote,  Set<String> donorsTapped,  Map<String, int> campaignUses,  List<LogEntry> log,  Ending? ending,  double? finalScore,  List<String> codexUnlocked,  List<double> tierScores,  int partyLoyalty,  String? playerPartyId,  bool partyEndorsed,  bool rivalDestroyed,  List<String> retiredIds,  Set<String> leakedCharacterIds,  DebateState? debate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  int seed,  int rngState,  int tier,  int week,  WeekPhase phase,  int actionsLeft,  String backgroundId,  List<SimCharacter> characters,  String playerId,  String rivalId,  String chiefId,  String journalistId,  List<String> billSchedule,  Bill? currentBill,  List<Bill> passedBills,  List<Bill> failedBills,  WorldStats worldStart,  WorldStats world,  WorldStats worldTarget,  Resources resources,  List<Iou> ious,  List<Evidence> evidence,  List<Scandal> scandals,  Set<String> endorsements,  Map<String, Knowledge> knowledge,  Map<String, PlaceState> places,  MeetingState? meeting,  int meetingsStarted,  MeetingState? lastMeeting,  String? currentEventId,  String? crisisTag,  List<String> seenEventIds,  Map<String, bool>? playerVote,  Set<String> donorsTapped,  Map<String, int> campaignUses,  List<LogEntry> log,  Ending? ending,  double? finalScore,  List<String> codexUnlocked,  List<double> tierScores,  int partyLoyalty,  String? playerPartyId,  bool partyEndorsed,  bool rivalDestroyed,  List<String> retiredIds,  Set<String> leakedCharacterIds,  DebateState? debate)  $default,) {final _that = this;
 switch (_that) {
 case _CareerState():
-return $default(_that.schemaVersion,_that.seed,_that.rngState,_that.tier,_that.week,_that.phase,_that.actionsLeft,_that.backgroundId,_that.characters,_that.playerId,_that.rivalId,_that.chiefId,_that.journalistId,_that.billSchedule,_that.currentBill,_that.passedBills,_that.failedBills,_that.worldStart,_that.world,_that.worldTarget,_that.resources,_that.ious,_that.evidence,_that.scandals,_that.endorsements,_that.knowledge,_that.meeting,_that.meetingsStarted,_that.lastMeeting,_that.currentEventId,_that.crisisTag,_that.seenEventIds,_that.playerVote,_that.donorsTapped,_that.campaignUses,_that.log,_that.ending,_that.finalScore,_that.codexUnlocked,_that.tierScores,_that.partyLoyalty,_that.playerPartyId,_that.partyEndorsed,_that.rivalDestroyed,_that.retiredIds,_that.leakedCharacterIds,_that.debate);case _:
+return $default(_that.schemaVersion,_that.seed,_that.rngState,_that.tier,_that.week,_that.phase,_that.actionsLeft,_that.backgroundId,_that.characters,_that.playerId,_that.rivalId,_that.chiefId,_that.journalistId,_that.billSchedule,_that.currentBill,_that.passedBills,_that.failedBills,_that.worldStart,_that.world,_that.worldTarget,_that.resources,_that.ious,_that.evidence,_that.scandals,_that.endorsements,_that.knowledge,_that.places,_that.meeting,_that.meetingsStarted,_that.lastMeeting,_that.currentEventId,_that.crisisTag,_that.seenEventIds,_that.playerVote,_that.donorsTapped,_that.campaignUses,_that.log,_that.ending,_that.finalScore,_that.codexUnlocked,_that.tierScores,_that.partyLoyalty,_that.playerPartyId,_that.partyEndorsed,_that.rivalDestroyed,_that.retiredIds,_that.leakedCharacterIds,_that.debate);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -4235,10 +4530,10 @@ return $default(_that.schemaVersion,_that.seed,_that.rngState,_that.tier,_that.w
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  int seed,  int rngState,  int tier,  int week,  WeekPhase phase,  int actionsLeft,  String backgroundId,  List<SimCharacter> characters,  String playerId,  String rivalId,  String chiefId,  String journalistId,  List<String> billSchedule,  Bill? currentBill,  List<Bill> passedBills,  List<Bill> failedBills,  WorldStats worldStart,  WorldStats world,  WorldStats worldTarget,  Resources resources,  List<Iou> ious,  List<Evidence> evidence,  List<Scandal> scandals,  Set<String> endorsements,  Map<String, Knowledge> knowledge,  MeetingState? meeting,  int meetingsStarted,  MeetingState? lastMeeting,  String? currentEventId,  String? crisisTag,  List<String> seenEventIds,  Map<String, bool>? playerVote,  Set<String> donorsTapped,  Map<String, int> campaignUses,  List<LogEntry> log,  Ending? ending,  double? finalScore,  List<String> codexUnlocked,  List<double> tierScores,  int partyLoyalty,  String? playerPartyId,  bool partyEndorsed,  bool rivalDestroyed,  List<String> retiredIds,  Set<String> leakedCharacterIds,  DebateState? debate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  int seed,  int rngState,  int tier,  int week,  WeekPhase phase,  int actionsLeft,  String backgroundId,  List<SimCharacter> characters,  String playerId,  String rivalId,  String chiefId,  String journalistId,  List<String> billSchedule,  Bill? currentBill,  List<Bill> passedBills,  List<Bill> failedBills,  WorldStats worldStart,  WorldStats world,  WorldStats worldTarget,  Resources resources,  List<Iou> ious,  List<Evidence> evidence,  List<Scandal> scandals,  Set<String> endorsements,  Map<String, Knowledge> knowledge,  Map<String, PlaceState> places,  MeetingState? meeting,  int meetingsStarted,  MeetingState? lastMeeting,  String? currentEventId,  String? crisisTag,  List<String> seenEventIds,  Map<String, bool>? playerVote,  Set<String> donorsTapped,  Map<String, int> campaignUses,  List<LogEntry> log,  Ending? ending,  double? finalScore,  List<String> codexUnlocked,  List<double> tierScores,  int partyLoyalty,  String? playerPartyId,  bool partyEndorsed,  bool rivalDestroyed,  List<String> retiredIds,  Set<String> leakedCharacterIds,  DebateState? debate)?  $default,) {final _that = this;
 switch (_that) {
 case _CareerState() when $default != null:
-return $default(_that.schemaVersion,_that.seed,_that.rngState,_that.tier,_that.week,_that.phase,_that.actionsLeft,_that.backgroundId,_that.characters,_that.playerId,_that.rivalId,_that.chiefId,_that.journalistId,_that.billSchedule,_that.currentBill,_that.passedBills,_that.failedBills,_that.worldStart,_that.world,_that.worldTarget,_that.resources,_that.ious,_that.evidence,_that.scandals,_that.endorsements,_that.knowledge,_that.meeting,_that.meetingsStarted,_that.lastMeeting,_that.currentEventId,_that.crisisTag,_that.seenEventIds,_that.playerVote,_that.donorsTapped,_that.campaignUses,_that.log,_that.ending,_that.finalScore,_that.codexUnlocked,_that.tierScores,_that.partyLoyalty,_that.playerPartyId,_that.partyEndorsed,_that.rivalDestroyed,_that.retiredIds,_that.leakedCharacterIds,_that.debate);case _:
+return $default(_that.schemaVersion,_that.seed,_that.rngState,_that.tier,_that.week,_that.phase,_that.actionsLeft,_that.backgroundId,_that.characters,_that.playerId,_that.rivalId,_that.chiefId,_that.journalistId,_that.billSchedule,_that.currentBill,_that.passedBills,_that.failedBills,_that.worldStart,_that.world,_that.worldTarget,_that.resources,_that.ious,_that.evidence,_that.scandals,_that.endorsements,_that.knowledge,_that.places,_that.meeting,_that.meetingsStarted,_that.lastMeeting,_that.currentEventId,_that.crisisTag,_that.seenEventIds,_that.playerVote,_that.donorsTapped,_that.campaignUses,_that.log,_that.ending,_that.finalScore,_that.codexUnlocked,_that.tierScores,_that.partyLoyalty,_that.playerPartyId,_that.partyEndorsed,_that.rivalDestroyed,_that.retiredIds,_that.leakedCharacterIds,_that.debate);case _:
   return null;
 
 }
@@ -4250,7 +4545,7 @@ return $default(_that.schemaVersion,_that.seed,_that.rngState,_that.tier,_that.w
 @JsonSerializable()
 
 class _CareerState implements CareerState {
-  const _CareerState({this.schemaVersion = 1, required this.seed, required this.rngState, this.tier = 1, required this.week, required this.phase, required this.actionsLeft, required this.backgroundId, required  List<SimCharacter> characters, required this.playerId, required this.rivalId, required this.chiefId, required this.journalistId, required  List<String> billSchedule, this.currentBill,  List<Bill> passedBills = const [],  List<Bill> failedBills = const [], required this.worldStart, required this.world, required this.worldTarget, required this.resources,  List<Iou> ious = const [],  List<Evidence> evidence = const [],  List<Scandal> scandals = const [],  Set<String> endorsements = const {},  Map<String, Knowledge> knowledge = const {}, this.meeting, this.meetingsStarted = 0, this.lastMeeting, this.currentEventId, this.crisisTag,  List<String> seenEventIds = const [],  Map<String, bool>? playerVote,  Set<String> donorsTapped = const {},  Map<String, int> campaignUses = const {},  List<LogEntry> log = const [], this.ending, this.finalScore,  List<String> codexUnlocked = const [],  List<double> tierScores = const [], this.partyLoyalty = 60, this.playerPartyId, this.partyEndorsed = false, this.rivalDestroyed = false,  List<String> retiredIds = const [],  Set<String> leakedCharacterIds = const {}, this.debate}): _characters = characters,_billSchedule = billSchedule,_passedBills = passedBills,_failedBills = failedBills,_ious = ious,_evidence = evidence,_scandals = scandals,_endorsements = endorsements,_knowledge = knowledge,_seenEventIds = seenEventIds,_playerVote = playerVote,_donorsTapped = donorsTapped,_campaignUses = campaignUses,_log = log,_codexUnlocked = codexUnlocked,_tierScores = tierScores,_retiredIds = retiredIds,_leakedCharacterIds = leakedCharacterIds;
+  const _CareerState({this.schemaVersion = 1, required this.seed, required this.rngState, this.tier = 1, required this.week, required this.phase, required this.actionsLeft, required this.backgroundId, required  List<SimCharacter> characters, required this.playerId, required this.rivalId, required this.chiefId, required this.journalistId, required  List<String> billSchedule, this.currentBill,  List<Bill> passedBills = const [],  List<Bill> failedBills = const [], required this.worldStart, required this.world, required this.worldTarget, required this.resources,  List<Iou> ious = const [],  List<Evidence> evidence = const [],  List<Scandal> scandals = const [],  Set<String> endorsements = const {},  Map<String, Knowledge> knowledge = const {},  Map<String, PlaceState> places = const {}, this.meeting, this.meetingsStarted = 0, this.lastMeeting, this.currentEventId, this.crisisTag,  List<String> seenEventIds = const [],  Map<String, bool>? playerVote,  Set<String> donorsTapped = const {},  Map<String, int> campaignUses = const {},  List<LogEntry> log = const [], this.ending, this.finalScore,  List<String> codexUnlocked = const [],  List<double> tierScores = const [], this.partyLoyalty = 60, this.playerPartyId, this.partyEndorsed = false, this.rivalDestroyed = false,  List<String> retiredIds = const [],  Set<String> leakedCharacterIds = const {}, this.debate}): _characters = characters,_billSchedule = billSchedule,_passedBills = passedBills,_failedBills = failedBills,_ious = ious,_evidence = evidence,_scandals = scandals,_endorsements = endorsements,_knowledge = knowledge,_places = places,_seenEventIds = seenEventIds,_playerVote = playerVote,_donorsTapped = donorsTapped,_campaignUses = campaignUses,_log = log,_codexUnlocked = codexUnlocked,_tierScores = tierScores,_retiredIds = retiredIds,_leakedCharacterIds = leakedCharacterIds;
   factory _CareerState.fromJson(Map<String, dynamic> json) => _$CareerStateFromJson(json);
 
 @override@JsonKey() final  int schemaVersion;
@@ -4333,6 +4628,17 @@ class _CareerState implements CareerState {
   if (_knowledge is EqualUnmodifiableMapView) return _knowledge;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableMapView(_knowledge);
+}
+
+/// Place id -> state, this tier's places only. Empty means the places
+/// feature is off for the career.
+ final  Map<String, PlaceState> _places;
+/// Place id -> state, this tier's places only. Empty means the places
+/// feature is off for the career.
+@override@JsonKey() Map<String, PlaceState> get places {
+  if (_places is EqualUnmodifiableMapView) return _places;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_places);
 }
 
 @override final  MeetingState? meeting;
@@ -4447,18 +4753,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CareerState&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.seed, seed) || other.seed == seed)&&(identical(other.rngState, rngState) || other.rngState == rngState)&&(identical(other.tier, tier) || other.tier == tier)&&(identical(other.week, week) || other.week == week)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.actionsLeft, actionsLeft) || other.actionsLeft == actionsLeft)&&(identical(other.backgroundId, backgroundId) || other.backgroundId == backgroundId)&&const DeepCollectionEquality().equals(other.characters, _characters)&&(identical(other.playerId, playerId) || other.playerId == playerId)&&(identical(other.rivalId, rivalId) || other.rivalId == rivalId)&&(identical(other.chiefId, chiefId) || other.chiefId == chiefId)&&(identical(other.journalistId, journalistId) || other.journalistId == journalistId)&&const DeepCollectionEquality().equals(other.billSchedule, _billSchedule)&&(identical(other.currentBill, currentBill) || other.currentBill == currentBill)&&const DeepCollectionEquality().equals(other.passedBills, _passedBills)&&const DeepCollectionEquality().equals(other.failedBills, _failedBills)&&(identical(other.worldStart, worldStart) || other.worldStart == worldStart)&&(identical(other.world, world) || other.world == world)&&(identical(other.worldTarget, worldTarget) || other.worldTarget == worldTarget)&&(identical(other.resources, resources) || other.resources == resources)&&const DeepCollectionEquality().equals(other.ious, _ious)&&const DeepCollectionEquality().equals(other.evidence, _evidence)&&const DeepCollectionEquality().equals(other.scandals, _scandals)&&const DeepCollectionEquality().equals(other.endorsements, _endorsements)&&const DeepCollectionEquality().equals(other.knowledge, _knowledge)&&(identical(other.meeting, meeting) || other.meeting == meeting)&&(identical(other.meetingsStarted, meetingsStarted) || other.meetingsStarted == meetingsStarted)&&(identical(other.lastMeeting, lastMeeting) || other.lastMeeting == lastMeeting)&&(identical(other.currentEventId, currentEventId) || other.currentEventId == currentEventId)&&(identical(other.crisisTag, crisisTag) || other.crisisTag == crisisTag)&&const DeepCollectionEquality().equals(other.seenEventIds, _seenEventIds)&&const DeepCollectionEquality().equals(other.playerVote, _playerVote)&&const DeepCollectionEquality().equals(other.donorsTapped, _donorsTapped)&&const DeepCollectionEquality().equals(other.campaignUses, _campaignUses)&&const DeepCollectionEquality().equals(other.log, _log)&&(identical(other.ending, ending) || other.ending == ending)&&(identical(other.finalScore, finalScore) || other.finalScore == finalScore)&&const DeepCollectionEquality().equals(other.codexUnlocked, _codexUnlocked)&&const DeepCollectionEquality().equals(other.tierScores, _tierScores)&&(identical(other.partyLoyalty, partyLoyalty) || other.partyLoyalty == partyLoyalty)&&(identical(other.playerPartyId, playerPartyId) || other.playerPartyId == playerPartyId)&&(identical(other.partyEndorsed, partyEndorsed) || other.partyEndorsed == partyEndorsed)&&(identical(other.rivalDestroyed, rivalDestroyed) || other.rivalDestroyed == rivalDestroyed)&&const DeepCollectionEquality().equals(other.retiredIds, _retiredIds)&&const DeepCollectionEquality().equals(other.leakedCharacterIds, _leakedCharacterIds)&&(identical(other.debate, debate) || other.debate == debate));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CareerState&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.seed, seed) || other.seed == seed)&&(identical(other.rngState, rngState) || other.rngState == rngState)&&(identical(other.tier, tier) || other.tier == tier)&&(identical(other.week, week) || other.week == week)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.actionsLeft, actionsLeft) || other.actionsLeft == actionsLeft)&&(identical(other.backgroundId, backgroundId) || other.backgroundId == backgroundId)&&const DeepCollectionEquality().equals(other.characters, _characters)&&(identical(other.playerId, playerId) || other.playerId == playerId)&&(identical(other.rivalId, rivalId) || other.rivalId == rivalId)&&(identical(other.chiefId, chiefId) || other.chiefId == chiefId)&&(identical(other.journalistId, journalistId) || other.journalistId == journalistId)&&const DeepCollectionEquality().equals(other.billSchedule, _billSchedule)&&(identical(other.currentBill, currentBill) || other.currentBill == currentBill)&&const DeepCollectionEquality().equals(other.passedBills, _passedBills)&&const DeepCollectionEquality().equals(other.failedBills, _failedBills)&&(identical(other.worldStart, worldStart) || other.worldStart == worldStart)&&(identical(other.world, world) || other.world == world)&&(identical(other.worldTarget, worldTarget) || other.worldTarget == worldTarget)&&(identical(other.resources, resources) || other.resources == resources)&&const DeepCollectionEquality().equals(other.ious, _ious)&&const DeepCollectionEquality().equals(other.evidence, _evidence)&&const DeepCollectionEquality().equals(other.scandals, _scandals)&&const DeepCollectionEquality().equals(other.endorsements, _endorsements)&&const DeepCollectionEquality().equals(other.knowledge, _knowledge)&&const DeepCollectionEquality().equals(other.places, _places)&&(identical(other.meeting, meeting) || other.meeting == meeting)&&(identical(other.meetingsStarted, meetingsStarted) || other.meetingsStarted == meetingsStarted)&&(identical(other.lastMeeting, lastMeeting) || other.lastMeeting == lastMeeting)&&(identical(other.currentEventId, currentEventId) || other.currentEventId == currentEventId)&&(identical(other.crisisTag, crisisTag) || other.crisisTag == crisisTag)&&const DeepCollectionEquality().equals(other.seenEventIds, _seenEventIds)&&const DeepCollectionEquality().equals(other.playerVote, _playerVote)&&const DeepCollectionEquality().equals(other.donorsTapped, _donorsTapped)&&const DeepCollectionEquality().equals(other.campaignUses, _campaignUses)&&const DeepCollectionEquality().equals(other.log, _log)&&(identical(other.ending, ending) || other.ending == ending)&&(identical(other.finalScore, finalScore) || other.finalScore == finalScore)&&const DeepCollectionEquality().equals(other.codexUnlocked, _codexUnlocked)&&const DeepCollectionEquality().equals(other.tierScores, _tierScores)&&(identical(other.partyLoyalty, partyLoyalty) || other.partyLoyalty == partyLoyalty)&&(identical(other.playerPartyId, playerPartyId) || other.playerPartyId == playerPartyId)&&(identical(other.partyEndorsed, partyEndorsed) || other.partyEndorsed == partyEndorsed)&&(identical(other.rivalDestroyed, rivalDestroyed) || other.rivalDestroyed == rivalDestroyed)&&const DeepCollectionEquality().equals(other.retiredIds, _retiredIds)&&const DeepCollectionEquality().equals(other.leakedCharacterIds, _leakedCharacterIds)&&(identical(other.debate, debate) || other.debate == debate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,schemaVersion,seed,rngState,tier,week,phase,actionsLeft,backgroundId,const DeepCollectionEquality().hash(_characters),playerId,rivalId,chiefId,journalistId,const DeepCollectionEquality().hash(_billSchedule),currentBill,const DeepCollectionEquality().hash(_passedBills),const DeepCollectionEquality().hash(_failedBills),worldStart,world,worldTarget,resources,const DeepCollectionEquality().hash(_ious),const DeepCollectionEquality().hash(_evidence),const DeepCollectionEquality().hash(_scandals),const DeepCollectionEquality().hash(_endorsements),const DeepCollectionEquality().hash(_knowledge),meeting,meetingsStarted,lastMeeting,currentEventId,crisisTag,const DeepCollectionEquality().hash(_seenEventIds),const DeepCollectionEquality().hash(_playerVote),const DeepCollectionEquality().hash(_donorsTapped),const DeepCollectionEquality().hash(_campaignUses),const DeepCollectionEquality().hash(_log),ending,finalScore,const DeepCollectionEquality().hash(_codexUnlocked),const DeepCollectionEquality().hash(_tierScores),partyLoyalty,playerPartyId,partyEndorsed,rivalDestroyed,const DeepCollectionEquality().hash(_retiredIds),const DeepCollectionEquality().hash(_leakedCharacterIds),debate]);
+    return Object.hashAll([runtimeType,schemaVersion,seed,rngState,tier,week,phase,actionsLeft,backgroundId,const DeepCollectionEquality().hash(_characters),playerId,rivalId,chiefId,journalistId,const DeepCollectionEquality().hash(_billSchedule),currentBill,const DeepCollectionEquality().hash(_passedBills),const DeepCollectionEquality().hash(_failedBills),worldStart,world,worldTarget,resources,const DeepCollectionEquality().hash(_ious),const DeepCollectionEquality().hash(_evidence),const DeepCollectionEquality().hash(_scandals),const DeepCollectionEquality().hash(_endorsements),const DeepCollectionEquality().hash(_knowledge),const DeepCollectionEquality().hash(_places),meeting,meetingsStarted,lastMeeting,currentEventId,crisisTag,const DeepCollectionEquality().hash(_seenEventIds),const DeepCollectionEquality().hash(_playerVote),const DeepCollectionEquality().hash(_donorsTapped),const DeepCollectionEquality().hash(_campaignUses),const DeepCollectionEquality().hash(_log),ending,finalScore,const DeepCollectionEquality().hash(_codexUnlocked),const DeepCollectionEquality().hash(_tierScores),partyLoyalty,playerPartyId,partyEndorsed,rivalDestroyed,const DeepCollectionEquality().hash(_retiredIds),const DeepCollectionEquality().hash(_leakedCharacterIds),debate]);
 }
 
 @override
 String toString() {
-    return 'CareerState(schemaVersion: $schemaVersion, seed: $seed, rngState: $rngState, tier: $tier, week: $week, phase: $phase, actionsLeft: $actionsLeft, backgroundId: $backgroundId, characters: $characters, playerId: $playerId, rivalId: $rivalId, chiefId: $chiefId, journalistId: $journalistId, billSchedule: $billSchedule, currentBill: $currentBill, passedBills: $passedBills, failedBills: $failedBills, worldStart: $worldStart, world: $world, worldTarget: $worldTarget, resources: $resources, ious: $ious, evidence: $evidence, scandals: $scandals, endorsements: $endorsements, knowledge: $knowledge, meeting: $meeting, meetingsStarted: $meetingsStarted, lastMeeting: $lastMeeting, currentEventId: $currentEventId, crisisTag: $crisisTag, seenEventIds: $seenEventIds, playerVote: $playerVote, donorsTapped: $donorsTapped, campaignUses: $campaignUses, log: $log, ending: $ending, finalScore: $finalScore, codexUnlocked: $codexUnlocked, tierScores: $tierScores, partyLoyalty: $partyLoyalty, playerPartyId: $playerPartyId, partyEndorsed: $partyEndorsed, rivalDestroyed: $rivalDestroyed, retiredIds: $retiredIds, leakedCharacterIds: $leakedCharacterIds, debate: $debate)';
+    return 'CareerState(schemaVersion: $schemaVersion, seed: $seed, rngState: $rngState, tier: $tier, week: $week, phase: $phase, actionsLeft: $actionsLeft, backgroundId: $backgroundId, characters: $characters, playerId: $playerId, rivalId: $rivalId, chiefId: $chiefId, journalistId: $journalistId, billSchedule: $billSchedule, currentBill: $currentBill, passedBills: $passedBills, failedBills: $failedBills, worldStart: $worldStart, world: $world, worldTarget: $worldTarget, resources: $resources, ious: $ious, evidence: $evidence, scandals: $scandals, endorsements: $endorsements, knowledge: $knowledge, places: $places, meeting: $meeting, meetingsStarted: $meetingsStarted, lastMeeting: $lastMeeting, currentEventId: $currentEventId, crisisTag: $crisisTag, seenEventIds: $seenEventIds, playerVote: $playerVote, donorsTapped: $donorsTapped, campaignUses: $campaignUses, log: $log, ending: $ending, finalScore: $finalScore, codexUnlocked: $codexUnlocked, tierScores: $tierScores, partyLoyalty: $partyLoyalty, playerPartyId: $playerPartyId, partyEndorsed: $partyEndorsed, rivalDestroyed: $rivalDestroyed, retiredIds: $retiredIds, leakedCharacterIds: $leakedCharacterIds, debate: $debate)';
 }
 
 
@@ -4469,7 +4775,7 @@ abstract mixin class _$CareerStateCopyWith<$Res> implements $CareerStateCopyWith
   factory _$CareerStateCopyWith(_CareerState value, $Res Function(_CareerState) _then) = __$CareerStateCopyWithImpl;
 @override @useResult
 $Res call({
- int schemaVersion, int seed, int rngState, int tier, int week, WeekPhase phase, int actionsLeft, String backgroundId, List<SimCharacter> characters, String playerId, String rivalId, String chiefId, String journalistId, List<String> billSchedule, Bill? currentBill, List<Bill> passedBills, List<Bill> failedBills, WorldStats worldStart, WorldStats world, WorldStats worldTarget, Resources resources, List<Iou> ious, List<Evidence> evidence, List<Scandal> scandals, Set<String> endorsements, Map<String, Knowledge> knowledge, MeetingState? meeting, int meetingsStarted, MeetingState? lastMeeting, String? currentEventId, String? crisisTag, List<String> seenEventIds, Map<String, bool>? playerVote, Set<String> donorsTapped, Map<String, int> campaignUses, List<LogEntry> log, Ending? ending, double? finalScore, List<String> codexUnlocked, List<double> tierScores, int partyLoyalty, String? playerPartyId, bool partyEndorsed, bool rivalDestroyed, List<String> retiredIds, Set<String> leakedCharacterIds, DebateState? debate
+ int schemaVersion, int seed, int rngState, int tier, int week, WeekPhase phase, int actionsLeft, String backgroundId, List<SimCharacter> characters, String playerId, String rivalId, String chiefId, String journalistId, List<String> billSchedule, Bill? currentBill, List<Bill> passedBills, List<Bill> failedBills, WorldStats worldStart, WorldStats world, WorldStats worldTarget, Resources resources, List<Iou> ious, List<Evidence> evidence, List<Scandal> scandals, Set<String> endorsements, Map<String, Knowledge> knowledge, Map<String, PlaceState> places, MeetingState? meeting, int meetingsStarted, MeetingState? lastMeeting, String? currentEventId, String? crisisTag, List<String> seenEventIds, Map<String, bool>? playerVote, Set<String> donorsTapped, Map<String, int> campaignUses, List<LogEntry> log, Ending? ending, double? finalScore, List<String> codexUnlocked, List<double> tierScores, int partyLoyalty, String? playerPartyId, bool partyEndorsed, bool rivalDestroyed, List<String> retiredIds, Set<String> leakedCharacterIds, DebateState? debate
 });
 
 
@@ -4486,7 +4792,7 @@ class __$CareerStateCopyWithImpl<$Res>
 
 /// Create a copy of CareerState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? seed = null,Object? rngState = null,Object? tier = null,Object? week = null,Object? phase = null,Object? actionsLeft = null,Object? backgroundId = null,Object? characters = null,Object? playerId = null,Object? rivalId = null,Object? chiefId = null,Object? journalistId = null,Object? billSchedule = null,Object? currentBill = freezed,Object? passedBills = null,Object? failedBills = null,Object? worldStart = null,Object? world = null,Object? worldTarget = null,Object? resources = null,Object? ious = null,Object? evidence = null,Object? scandals = null,Object? endorsements = null,Object? knowledge = null,Object? meeting = freezed,Object? meetingsStarted = null,Object? lastMeeting = freezed,Object? currentEventId = freezed,Object? crisisTag = freezed,Object? seenEventIds = null,Object? playerVote = freezed,Object? donorsTapped = null,Object? campaignUses = null,Object? log = null,Object? ending = freezed,Object? finalScore = freezed,Object? codexUnlocked = null,Object? tierScores = null,Object? partyLoyalty = null,Object? playerPartyId = freezed,Object? partyEndorsed = null,Object? rivalDestroyed = null,Object? retiredIds = null,Object? leakedCharacterIds = null,Object? debate = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? seed = null,Object? rngState = null,Object? tier = null,Object? week = null,Object? phase = null,Object? actionsLeft = null,Object? backgroundId = null,Object? characters = null,Object? playerId = null,Object? rivalId = null,Object? chiefId = null,Object? journalistId = null,Object? billSchedule = null,Object? currentBill = freezed,Object? passedBills = null,Object? failedBills = null,Object? worldStart = null,Object? world = null,Object? worldTarget = null,Object? resources = null,Object? ious = null,Object? evidence = null,Object? scandals = null,Object? endorsements = null,Object? knowledge = null,Object? places = null,Object? meeting = freezed,Object? meetingsStarted = null,Object? lastMeeting = freezed,Object? currentEventId = freezed,Object? crisisTag = freezed,Object? seenEventIds = null,Object? playerVote = freezed,Object? donorsTapped = null,Object? campaignUses = null,Object? log = null,Object? ending = freezed,Object? finalScore = freezed,Object? codexUnlocked = null,Object? tierScores = null,Object? partyLoyalty = null,Object? playerPartyId = freezed,Object? partyEndorsed = null,Object? rivalDestroyed = null,Object? retiredIds = null,Object? leakedCharacterIds = null,Object? debate = freezed,}) {
   return _then(_CareerState(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,seed: null == seed ? _self.seed : seed // ignore: cast_nullable_to_non_nullable
@@ -4514,7 +4820,8 @@ as List<Iou>,evidence: null == evidence ? _self._evidence : evidence // ignore: 
 as List<Evidence>,scandals: null == scandals ? _self._scandals : scandals // ignore: cast_nullable_to_non_nullable
 as List<Scandal>,endorsements: null == endorsements ? _self._endorsements : endorsements // ignore: cast_nullable_to_non_nullable
 as Set<String>,knowledge: null == knowledge ? _self._knowledge : knowledge // ignore: cast_nullable_to_non_nullable
-as Map<String, Knowledge>,meeting: freezed == meeting ? _self.meeting : meeting // ignore: cast_nullable_to_non_nullable
+as Map<String, Knowledge>,places: null == places ? _self._places : places // ignore: cast_nullable_to_non_nullable
+as Map<String, PlaceState>,meeting: freezed == meeting ? _self.meeting : meeting // ignore: cast_nullable_to_non_nullable
 as MeetingState?,meetingsStarted: null == meetingsStarted ? _self.meetingsStarted : meetingsStarted // ignore: cast_nullable_to_non_nullable
 as int,lastMeeting: freezed == lastMeeting ? _self.lastMeeting : lastMeeting // ignore: cast_nullable_to_non_nullable
 as MeetingState?,currentEventId: freezed == currentEventId ? _self.currentEventId : currentEventId // ignore: cast_nullable_to_non_nullable

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "riverside",
+    "tier": 1,
+    "name": "Riverside flats",
+    "blurb": "Rented flats, right by the plant",
+    "voters": 30,
+    "clout": 1,
+    "burden": 3
+  },
+  {
+    "id": "hillcrest",
+    "tier": 1,
+    "name": "Hillcrest estate",
+    "blurb": "Big, poor, end of the bus line",
+    "voters": 30,
+    "clout": 1,
+    "burden": 1
+  },
+  {
+    "id": "market_row",
+    "tier": 1,
+    "name": "Market Row",
+    "blurb": "Shops, well connected",
+    "voters": 25,
+    "clout": 3,
+    "burden": 1
+  },
+  {
+    "id": "sutton",
+    "tier": 1,
+    "name": "Sutton and the Upper Wend",
+    "blurb": "Small and wealthy",
+    "voters": 15,
+    "clout": 3,
+    "burden": 0
+  },
+  {
+    "id": "hollow_moor",
+    "tier": 2,
+    "name": "Hollow Moor and Ashby Bridge",
+    "blurb": "The coal towns",
+    "voters": 20,
+    "clout": 1,
+    "burden": 4
+  },
+  {
+    "id": "saltmouth",
+    "tier": 2,
+    "name": "Saltmouth",
+    "blurb": "The port",
+    "voters": 20,
+    "clout": 1,
+    "burden": 2
+  },
+  {
+    "id": "kingsford",
+    "tier": 2,
+    "name": "Kingsford",
+    "blurb": "The city",
+    "voters": 45,
+    "clout": 3,
+    "burden": 1
+  },
+  {
+    "id": "moor_villages",
+    "tier": 2,
+    "name": "The moor villages",
+    "blurb": "Scattered, some of them wealthy",
+    "voters": 15,
+    "clout": 2,
+    "burden": 0
+  },
+  {
+    "id": "carrow",
+    "tier": 3,
+    "name": "Carrow",
+    "blurb": "The steel coast",
+    "voters": 25,
+    "clout": 1,
+    "burden": 4
+  },
+  {
+    "id": "uplands",
+    "tier": 3,
+    "name": "The uplands",
+    "blurb": "Farms and hill towns",
+    "voters": 15,
+    "clout": 1,
+    "burden": 1
+  },
+  {
+    "id": "northern_cities",
+    "tier": 3,
+    "name": "The northern cities",
+    "blurb": "Big cities, hard times",
+    "voters": 30,
+    "clout": 2,
+    "burden": 2
+  },
+  {
+    "id": "capital_belt",
+    "tier": 3,
+    "name": "The capital and its commuter belt",
+    "blurb": "Rich, crowded, well connected",
+    "voters": 30,
+    "clout": 3,
+    "burden": 1
+  }
+]
