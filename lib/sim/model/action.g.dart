@@ -83,6 +83,18 @@ ChooseSite _$ChooseSiteFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$ChooseSiteToJson(ChooseSite instance) =>
     <String, dynamic>{'placeId': instance.placeId, 'type': instance.$type};
 
+ChooseFunder _$ChooseFunderFromJson(Map<String, dynamic> json) =>
+    ChooseFunder(json['funderId'] as String?, $type: json['type'] as String?);
+
+Map<String, dynamic> _$ChooseFunderToJson(ChooseFunder instance) =>
+    <String, dynamic>{'funderId': instance.funderId, 'type': instance.$type};
+
+DropClause _$DropClauseFromJson(Map<String, dynamic> json) =>
+    DropClause(json['clauseId'] as String, $type: json['type'] as String?);
+
+Map<String, dynamic> _$DropClauseToJson(DropClause instance) =>
+    <String, dynamic>{'clauseId': instance.clauseId, 'type': instance.$type};
+
 ToVote _$ToVoteFromJson(Map<String, dynamic> json) =>
     ToVote($type: json['type'] as String?);
 

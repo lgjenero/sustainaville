@@ -845,7 +845,8 @@ void main() {
       final weeks = termWeeks(_incinerator());
       for (final week in [2, weeks - 1, weeks]) {
         // Passed in [week]; the engine logs the organising as it closes.
-        var s = _passed(_incinerator().copyWith(week: week));
+        // No public pot: later bills go to the vote unpaid for.
+        var s = _passed(_incinerator().copyWith(week: week, pot: null));
         await t.pumpWidget(recap(s));
         expect(told, findsNothing, reason: 'week $week, before');
         s = on(s);

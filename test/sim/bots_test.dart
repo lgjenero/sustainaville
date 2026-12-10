@@ -225,6 +225,7 @@ void main() {
     final friend = council.firstWhere((ch) => ch.placeId != 'riverside');
     // Two sure votes but for the incinerator in one's ward; two lost ones.
     s = s.copyWith(
+      pot: null, // Nothing to pay for first.
       resources: s.resources.copyWith(money: 50),
       endorsements: {for (final ch in council) ch.id},
       characters: [

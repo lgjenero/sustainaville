@@ -1081,7 +1081,8 @@ void main() {
     late final drawn = () {
       final out = {1: <String, int>{}, 2: <String, int>{}, 3: <String, int>{}};
       for (var seed = 0; seed < 300; seed++) {
-        var s = generateCareer(content: p, seed: seed);
+        // No public pot: how bills are drawn has nothing to do with paying.
+        var s = generateCareer(content: p, seed: seed).copyWith(pot: null);
         final bot = CleanBot();
         final rng = SimRng(seed ^ 0x5DEECE66D);
         while (s.phase != WeekPhase.ended) {

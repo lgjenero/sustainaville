@@ -41,7 +41,14 @@ sealed class PlayerAction with _$PlayerAction {
   /// until the vote.
   const factory PlayerAction.chooseSite(String placeId) = ChooseSite;
 
-  /// actions -> vote, allowed with actions left.
+  /// Picks who pays for the player's own bill: a tax's id, `deal:` and a
+  /// donor's id, or null for nobody. Free, and changeable until the vote.
+  const factory PlayerAction.chooseFunder(String? funderId) = ChooseFunder;
+
+  /// Drops a clause from the player's own bill, down to one. Free.
+  const factory PlayerAction.dropClause(String clauseId) = DropClause;
+
+  /// actions -> vote, allowed with actions left, once the bill is paid for.
   const factory PlayerAction.toVote() = ToVote;
 
   /// vote -> recap.

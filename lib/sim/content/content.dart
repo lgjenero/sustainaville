@@ -133,6 +133,7 @@ const logKindNames = [
   'debateHeld',
   'sited',
   'placeOrganised',
+  'corporateDeal',
 ];
 
 /// What to do in play to set off each [logKindNames] trigger, as the Codex
@@ -171,6 +172,7 @@ const codexTriggerHints = <String, String>{
   'debateHeld': 'Face your rival in the televised debate',
   'sited': 'Decide where something goes',
   'placeOrganised': 'See a place organise against you',
+  'corporateDeal': 'Let a donor pay for one of your bills',
 };
 
 /// The prefix of a Codex trigger that names an ending title instead of a

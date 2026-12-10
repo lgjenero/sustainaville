@@ -42,10 +42,9 @@ bool validDraft(CareerState s, ContentPack c, List<String> clauseIds) {
       ids.containsAll(bill.clauseIds));
 }
 
-/// Rewrites the player's bill to [clauseIds]. Riders and lean shifts stay;
-/// a latched clause price is dropped only if this draft itself broke it. Costs `draftActionCost` actions.
-CareerState draft(CareerState s, ContentPack c, List<String> clauseIds) {
-  final bill = s.currentBill!;
+/// [bill] rewritten to [clauseIds]. Everything else stays, but a latched
+/// clause price that this rewrite itself broke is no longer met.
+Bill _rewrite(CareerState s, ContentPack c, Bill bill, List<String> clauseIds) {
   final next = bill.copyWith(clauseIds: List.of(clauseIds));
   final stale = <String>{
     for (final ch in s.characters)
@@ -54,9 +53,27 @@ CareerState draft(CareerState s, ContentPack c, List<String> clauseIds) {
           !priceMetByBill(next, ch, c))
         ch.id,
   };
+  return next.copyWith(priceMetFor: bill.priceMetFor.difference(stale));
+}
+
+/// Drops [clauseId] from the player's bill, which costs nothing.
+CareerState dropClause(CareerState s, ContentPack c, String clauseId) {
+  final bill = s.currentBill!;
+  return s.copyWith(
+    currentBill: _rewrite(s, c, bill, [
+      for (final id in bill.clauseIds)
+        if (id != clauseId) id,
+    ]),
+  );
+}
+
+/// Rewrites the player's bill to [clauseIds], as [_rewrite]. Costs
+/// `draftActionCost` actions.
+CareerState draft(CareerState s, ContentPack c, List<String> clauseIds) {
+  final bill = s.currentBill!;
   return s.copyWith(
     actionsLeft: s.actionsLeft - c.tunables.draftActionCost,
-    currentBill: next.copyWith(priceMetFor: bill.priceMetFor.difference(stale)),
+    currentBill: _rewrite(s, c, bill, clauseIds),
     log: [
       ...s.log,
       LogEntry(

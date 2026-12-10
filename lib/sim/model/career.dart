@@ -59,6 +59,7 @@ enum LogKind {
   debateHeld,
   sited,
   placeOrganised,
+  corporateDeal,
 }
 
 @freezed
@@ -123,6 +124,10 @@ abstract class Bill with _$Bill {
     /// The place the player chose for the bill's sited clause, if any. Stale
     /// when that clause has been cut: nothing reads it then.
     String? sitePlaceId,
+
+    /// Who the player chose to pay for the bill: a `FunderDef` id, or
+    /// `deal:` and a donor's id. Null for nobody.
+    String? funderId,
   }) = _Bill;
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
@@ -394,6 +399,10 @@ abstract class CareerState with _$CareerState {
     /// Place id -> state, this tier's places only. Empty means the places
     /// feature is off for the career.
     @Default({}) Map<String, PlaceState> places,
+
+    /// Public money the player's bills draw on. Null means the public
+    /// budget is off for the career.
+    int? pot,
     MeetingState? meeting,
 
     /// Meetings opened so far this career; the next meeting's ordinal.

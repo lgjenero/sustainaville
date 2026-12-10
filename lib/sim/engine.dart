@@ -1,4 +1,4 @@
-import 'dart:math' show max;
+import 'dart:math' show max, min;
 
 import 'content/content.dart';
 import 'model/action.dart';
@@ -6,6 +6,7 @@ import 'model/career.dart';
 import 'model/world.dart';
 import 'rng.dart';
 import 'rules/actions.dart' as actions;
+import 'rules/budget.dart';
 import 'rules/codex.dart';
 import 'rules/debate.dart';
 import 'rules/dig.dart';
@@ -19,6 +20,8 @@ import 'rules/places.dart';
 import 'rules/promotion.dart';
 import 'rules/score.dart';
 import 'rules/vote.dart';
+
+export 'rules/actions.dart' show careerDonorIds;
 
 /// Thrown by [reduce] for an action not in [legalActions].
 class IllegalAction implements Exception {
@@ -48,17 +51,6 @@ Iterable<SimCharacter> _digTargets(CareerState s) => s.characters.where(
   (c) => c.role != 'retired' && c.role != 'moderator' && c.id != s.playerId,
 );
 
-/// The donors in this career at its current tier: characters still in a
-/// donor's role whose donor belongs to the tier. A career draws only a sample
-/// of each tier's pool.
-List<String> careerDonorIds(CareerState s, ContentPack c) => [
-  for (final ch in s.characters)
-    if (ch.role == 'donor' &&
-        ch.donorId != null &&
-        c.donors.any((d) => d.id == ch.donorId && d.tiers.contains(s.tier)))
-      ch.donorId!,
-];
-
 /// Every action the player may take now. Empty iff the career has ended.
 List<PlayerAction> legalActions(CareerState s, ContentPack c) {
   switch (s.phase) {
@@ -68,7 +60,7 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
       return [
         if (s.actionsLeft > 0) ...[
           for (final ch in meetable(s)) PlayerAction.meet(ch.id),
-          for (final id in careerDonorIds(s, c))
+          for (final id in actions.careerDonorIds(s, c))
             if (!s.donorsTapped.contains(id)) PlayerAction.fundraise(id),
           for (final camp in c.campaignsFor(s.tier))
             if (s.resources.money >= camp.cost &&
@@ -87,7 +79,16 @@ List<PlayerAction> legalActions(CareerState s, ContentPack c) {
         if (canChooseSite(s, c))
           for (final id in s.places.keys)
             if (id != siteOf(s, c, s.currentBill!)) PlayerAction.chooseSite(id),
-        const PlayerAction.toVote(),
+        if (canFund(s)) ...[
+          for (final id in [null, ...funderChoices(s, c)])
+            if (id != s.currentBill!.funderId) PlayerAction.chooseFunder(id),
+          if (s.currentBill!.clauseIds.length > 1)
+            for (final id in s.currentBill!.clauseIds)
+              PlayerAction.dropClause(id),
+        ],
+        // The vote waits until the bill is paid for.
+        if (s.currentBill == null || shortBy(s, c, s.currentBill!) == 0)
+          const PlayerAction.toVote(),
       ];
     case WeekPhase.meeting:
       return [for (final m in legalMoves(s, c)) PlayerAction.move(m)];
@@ -142,6 +143,10 @@ CareerState reduce(CareerState s, ContentPack c, PlayerAction a) {
     ChooseSite(:final placeId) => s.copyWith(
       currentBill: s.currentBill!.copyWith(sitePlaceId: placeId),
     ),
+    ChooseFunder(:final funderId) => s.copyWith(
+      currentBill: s.currentBill!.copyWith(funderId: funderId),
+    ),
+    DropClause(:final clauseId) => dropClause(s, c, clauseId),
     Promote() => promoteCareer(s, c),
     DebateAnswer(:final move) => answerDebate(s, c, move),
   };
@@ -155,6 +160,8 @@ CareerState _spendAction(CareerState s) =>
     s.copyWith(actionsLeft: s.actionsLeft - 1);
 
 CareerState _startWeek(CareerState s, ContentPack c) {
+  final t = c.tunables;
+  final pot = s.pot;
   var out = drawWeekEvent(s, c);
   final resolved = resolveWeekBillTemplate(out, c);
   final template = c.bill(resolved.templateId);
@@ -190,7 +197,8 @@ CareerState _startWeek(CareerState s, ContentPack c) {
       whip: s.tier >= 3 ? template.whip : null,
     ),
     phase: WeekPhase.actions,
-    actionsLeft: c.tunables.actionsPerWeek,
+    actionsLeft: t.actionsPerWeek,
+    pot: pot == null ? null : min(pot + t.potPerWeek, t.potMax),
     lastMeeting: null,
     playerVote: null,
   );

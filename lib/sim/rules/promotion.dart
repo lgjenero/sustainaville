@@ -245,6 +245,8 @@ CareerState promoteCareer(CareerState s, ContentPack c) {
     actionsLeft: t.actionsPerWeek,
     characters: cast,
     places: places,
+    // Nothing carries over; a career without a pot stays without.
+    pot: s.pot == null ? null : 0,
     rivalId: rivalId,
     // A fresh rival stands until destroyed in turn.
     rivalDestroyed: keepRival ? s.rivalDestroyed : false,

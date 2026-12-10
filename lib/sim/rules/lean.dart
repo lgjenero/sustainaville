@@ -1,6 +1,7 @@
 import '../content/content.dart';
 import '../content/tunables.dart';
 import '../model/career.dart';
+import 'budget.dart';
 import 'places.dart';
 
 enum LeanStep { strongNo, leanNo, undecided, leanYes, strongYes }
@@ -19,8 +20,18 @@ List<ClauseDef> _billClauses(CareerState s, ContentPack c) {
   ];
 }
 
+/// The lean term an [agenda] (tag -> -3..3) gives one set of [tags]: agenda
+/// weight x tag x `leanPerTagPoint`, summed.
+int tagTerm(Map<String, int> agenda, Map<String, int> tags, Tunables t) {
+  var sum = 0;
+  for (final e in tags.entries) {
+    sum += (agenda[e.key] ?? 0) * e.value * t.leanPerTagPoint;
+  }
+  return sum;
+}
+
 /// The lean term an [agenda] (tag -> -3..3) gives a bill of [clauses]:
-/// agenda weight x clause tag x `leanPerTagPoint`, summed.
+/// each clause's [tagTerm], summed.
 int agendaTerm(
   Map<String, int> agenda,
   Iterable<ClauseDef> clauses,
@@ -28,9 +39,7 @@ int agendaTerm(
 ) {
   var sum = 0;
   for (final clause in clauses) {
-    for (final e in clause.tags.entries) {
-      sum += (agenda[e.key] ?? 0) * e.value * t.leanPerTagPoint;
-    }
+    sum += tagTerm(agenda, clause.tags, t);
   }
   return sum;
 }
@@ -84,6 +93,7 @@ int computeLean(CareerState s, ContentPack c, String characterId) {
   if (priceMet(bill!, ch)) lean += t.priceMetBonus;
   lean += bill.leanShift[characterId] ?? 0;
   lean += siteLean(s, c, bill, ch);
+  lean += funderLean(s, c, bill, ch);
   if (ch.fear == 'voters') {
     lean += ((bill.publicSupport - 50) * t.voterFearFactor).round();
   }
@@ -115,12 +125,13 @@ LeanStep? visibleStep(CareerState s, ContentPack c, String id) {
   return stepOf(computeLean(s, c, id), c.tunables);
 }
 
-/// Public-profile guess: only the agenda x clause term.
+/// Public-profile guess: the agenda x clause term, the site and the tax.
 LeanStep estimatedStep(CareerState s, ContentPack c, String id) {
   final ch = _character(s, id);
   final lean =
       (agendaTerm(ch.agenda, _billClauses(s, c), c.tunables) +
-              siteLean(s, c, s.currentBill!, ch))
+              siteLean(s, c, s.currentBill!, ch) +
+              funderLean(s, c, s.currentBill!, ch))
           .clamp(-100, 100);
   return stepOf(lean, c.tunables);
 }

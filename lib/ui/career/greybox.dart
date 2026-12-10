@@ -469,6 +469,7 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
       return '$what: ${e.data['kind'] == 'benefit' ? 'given to' : 'built at'} '
           '${name ?? 'a place'}.';
     }(),
+    LogKind.corporateDeal => 'You let ${who()} pay for ${bill()}.',
     LogKind.placeOrganised => () {
       final place = e.data['placeId'];
       final name = place is String

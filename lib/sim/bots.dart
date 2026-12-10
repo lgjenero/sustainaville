@@ -8,6 +8,7 @@ import 'model/move.dart';
 import 'model/world.dart';
 import 'rng.dart';
 import 'rules/actions.dart' show hasFriendlyBaron;
+import 'rules/budget.dart';
 import 'rules/debate.dart';
 import 'rules/dig.dart';
 import 'rules/draft.dart';
@@ -32,14 +33,19 @@ enum SitePolicy {
   leastHarm,
 }
 
-/// Picks uniformly among the legal actions.
+/// Picks uniformly among the legal actions. Who pays and dropping clauses are
+/// left alone until the bill cannot go to the vote, then they come first.
 class RandomBot implements Bot {
   @override
   PlayerAction choose(CareerState s, ContentPack c, SimRng rng) {
-    // Choosing a site is free and endless: never the random walk's step.
+    // Free and endless choices are never the random walk's step, unless the
+    // bill needs one to reach the vote.
+    final legal = legalActions(s, c);
+    final short = _short(s, legal);
     final action = rng.pick([
-      for (final a in legalActions(s, c))
-        if (a is! ChooseSite) a,
+      for (final a in legal)
+        if (a is! ChooseSite && (a is ChooseFunder || a is DropClause) == short)
+          a,
     ]);
     if (action is! Draft || action.clauseIds.isNotEmpty) return action;
     // The empty draft is only a sentinel: build a real one.
@@ -126,6 +132,11 @@ bool _coolEnough(CareerState s) =>
 
 /// Councillor yes votes a bill needs on top of the player's own.
 const _yesNeeded = 2;
+
+/// Whether the bill must be made to fit the public pot before the vote.
+bool _short(CareerState s, List<PlayerAction> legal) =>
+    s.phase == WeekPhase.actions &&
+    !legal.contains(const PlayerAction.toVote());
 
 bool _wantsPass(CareerState s) => s.currentBill!.sponsor != 'rival';
 
@@ -395,6 +406,7 @@ abstract class _SkilledBot implements Bot {
   PlayerAction _action(CareerState s, ContentPack c, List<PlayerAction> legal) {
     final choice = _siteChoice(s, c);
     if (choice != null) return choice;
+    if (_short(s, legal)) return _fit(s, c, legal);
     if (s.actionsLeft == 0) return const PlayerAction.toVote();
     final dirty = dirtyNow(s, c);
     if (dirty) {
@@ -410,6 +422,28 @@ abstract class _SkilledBot implements Bot {
     final target = _wantsPass(s) ? _passTarget(s, c, dirty) : _killTarget(s, c);
     if (target != null) return PlayerAction.meet(target.id);
     return _campaign(s, c, legal, dirty) ?? const PlayerAction.toVote();
+  }
+
+  /// Makes a bill that costs too much fit: the tax that loses the fewest votes
+  /// of those that cover it, else one clause less, the costliest.
+  PlayerAction _fit(CareerState s, ContentPack c, List<PlayerAction> legal) {
+    final bill = s.currentBill!;
+    String? best;
+    var bestVotes = double.negativeInfinity;
+    for (final ChooseFunder(funderId: id) in legal.whereType<ChooseFunder>()) {
+      if (id == null || dealDonorId(id) != null) continue;
+      if (shortBy(s, c, bill.copyWith(funderId: id)) > 0) continue;
+      final votes = funderVotes(s, c, id);
+      if (votes > bestVotes) {
+        best = id;
+        bestVotes = votes;
+      }
+    }
+    if (best != null) return PlayerAction.chooseFunder(best);
+    int cost(DropClause a) => c.clause(a.clauseId).budgetCost;
+    return legal.whereType<DropClause>().reduce(
+      (a, b) => cost(b) > cost(a) ? b : a,
+    );
   }
 
   /// [bill] with its sited clause where this bot's policy sends it.

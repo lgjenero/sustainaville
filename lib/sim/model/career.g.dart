@@ -78,6 +78,7 @@ _Bill _$BillFromJson(Map<String, dynamic> json) => _Bill(
       const {},
   whip: json['whip'] as String?,
   sitePlaceId: json['sitePlaceId'] as String?,
+  funderId: json['funderId'] as String?,
 );
 
 Map<String, dynamic> _$BillToJson(_Bill instance) => <String, dynamic>{
@@ -92,6 +93,7 @@ Map<String, dynamic> _$BillToJson(_Bill instance) => <String, dynamic>{
   'priceMetFor': instance.priceMetFor.toList(),
   'whip': instance.whip,
   'sitePlaceId': instance.sitePlaceId,
+  'funderId': instance.funderId,
 };
 
 _Iou _$IouFromJson(Map<String, dynamic> json) => _Iou(
@@ -294,6 +296,7 @@ const _$LogKindEnumMap = {
   LogKind.debateHeld: 'debateHeld',
   LogKind.sited: 'sited',
   LogKind.placeOrganised: 'placeOrganised',
+  LogKind.corporateDeal: 'corporateDeal',
 };
 
 _DebateTurn _$DebateTurnFromJson(Map<String, dynamic> json) => _DebateTurn(
@@ -432,6 +435,7 @@ _CareerState _$CareerStateFromJson(Map<String, dynamic> json) => _CareerState(
         (k, e) => MapEntry(k, PlaceState.fromJson(e as Map<String, dynamic>)),
       ) ??
       const {},
+  pot: (json['pot'] as num?)?.toInt(),
   meeting: json['meeting'] == null
       ? null
       : MeetingState.fromJson(json['meeting'] as Map<String, dynamic>),
@@ -524,6 +528,7 @@ Map<String, dynamic> _$CareerStateToJson(_CareerState instance) =>
       'endorsements': instance.endorsements.toList(),
       'knowledge': instance.knowledge.map((k, e) => MapEntry(k, e.toJson())),
       'places': instance.places.map((k, e) => MapEntry(k, e.toJson())),
+      'pot': instance.pot,
       'meeting': instance.meeting?.toJson(),
       'meetingsStarted': instance.meetingsStarted,
       'lastMeeting': instance.lastMeeting?.toJson(),

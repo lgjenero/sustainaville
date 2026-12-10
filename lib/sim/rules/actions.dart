@@ -5,6 +5,17 @@ import '../model/career.dart';
 import 'background.dart';
 import 'lean.dart';
 
+/// The donors in this career at its current tier: characters still in a
+/// donor's role whose donor belongs to the tier. A career draws only a sample
+/// of each tier's pool.
+List<String> careerDonorIds(CareerState s, ContentPack c) => [
+  for (final ch in s.characters)
+    if (ch.role == 'donor' &&
+        ch.donorId != null &&
+        c.donors.any((d) => d.id == ch.donorId && d.tiers.contains(s.tier)))
+      ch.donorId!,
+];
+
 /// The serving donor character for [donorId]. A donor def that spans tiers
 /// gets a fresh character each tier; the earlier one is retired.
 SimCharacter _donorCharacter(CareerState s, String donorId) =>

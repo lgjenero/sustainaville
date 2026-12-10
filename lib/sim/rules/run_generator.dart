@@ -127,6 +127,7 @@ CareerState generateCareer({
     resources: Resources(money: t.startMoney, publicOpinion: t.startOpinion),
     knowledge: {for (final c in characters) c.id: const Knowledge()},
     places: startPlaces(content, 1),
+    pot: content.funders.isEmpty ? null : 0,
   );
   return applyBackground(state, backgroundOr(content, backgroundId));
 }

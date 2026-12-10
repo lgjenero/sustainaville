@@ -145,7 +145,8 @@ void main() {
       for (final (name, c) in [('fixture', pack), ('shipped', shipped)]) {
         final drawnTiers = <int>{};
         for (var seed = 1; seed <= 40; seed++) {
-          var s = generateCareer(content: c, seed: seed);
+          // No public pot: bills go to the vote unpaid for.
+          var s = generateCareer(content: c, seed: seed).copyWith(pot: null);
           final why = '$name seed $seed';
           while (true) {
             final tier = s.tier;
