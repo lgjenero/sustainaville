@@ -17,8 +17,8 @@ The work was done as 8 tasks (sim model, siting rules, effects, longer terms, co
 
 ### The macOS playthrough
 `integration_test/career_device_test.dart`, run with `-d macos`. It passed. The scripted journalist career, seed 71, plays all three tiers through the real app:
-- From week 4 of tier 1, at "Go to the vote", the test opens "Read the bill", checks the picker title, and taps a place's row (`site-hillcrest`, not the chief's suggestion). It then checks that the bill's `sitePlaceId` is that place and closes the sheet.
-- On each recap after a sited bill passed it checks "Where it went" and the "Mood at ..." line; on other recaps it checks the section is absent. 7 recaps showed it, rival and crisis bills included.
+- From week 4 of tier 1, at "Go to the vote", the test opens "Read the bill", checks the picker title, and taps a place's row (`site-hillcrest`, not the chief's suggestion). It then checks that the bill's `sitePlaceId` is that place, closes the sheet and checks that the hub's bill card names the place.
+- On each recap after a sited bill passed it checks "Where it went" and the "Mood at ..." line; on other recaps it checks the section is absent. On the recap of the bill whose site it picked it checks that the screen names that place, and at the end that this happened at least once. 7 recaps showed it, rival and crisis bills included.
 - At the ending it checks "Who lives with it" and every line under it: Hollow Moor and Ashby Bridge: the gas plant; Hillcrest estate: the food-waste digester; The uplands: the pylon line.
 - Nothing is seeded by hand. The seed search plays careers through the reducer with the same moves (choose a site once from tier-1 week 4, vote yes, one debate answer) and takes the first seed where the career completes and a burden passes at a place the script chose. The test's existing set-up is unchanged: in-memory saves, the profile injected to unlock the journalist, and `newCareer(seed:)` to pin the seed after the picker.
 - The sited bill passed with the script's choice, so no bill had to be forced.

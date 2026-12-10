@@ -9,6 +9,7 @@ import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/meeting.dart';
+import 'package:sustainaville/sim/rules/places.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/sim/rules/seats.dart';
 
@@ -337,6 +338,153 @@ void main() {
       final named = nameWords(f.gist).toSet();
       expect(named, isNotEmpty);
       expect(f.allowedNames, containsAll(named));
+    });
+
+    group('a sited clause', () {
+      /// [s] over a bill of [clauses] with the incinerator and the digester
+      /// in its pool, anything sited going to [site].
+      CareerState waste(
+        List<String> clauses,
+        String? site, {
+        PriceDef price = const PriceDef(kind: 'money', amount: 15),
+      }) => _meeting(pack, price: price).copyWith(
+        currentBill: Bill(
+          id: 'b',
+          templateId: 'zero_waste',
+          title: 'Zero Waste',
+          sponsor: 'player',
+          clauseIds: clauses,
+          publicSupport: 50,
+          sitePlaceId: site,
+        ),
+      );
+      final home = ch.placeId!;
+      final away = s.places.keys.firstWhere((id) => id != home);
+      final ward = pack.place(home).name;
+      const add = Move.addClause('incinerator');
+      const cut = Move.cutClause('incinerator');
+
+      test('is not asked for when the bill already has one', () {
+        const price = PriceDef(kind: 'addClauseTag', tag: 'jobs');
+        String want(CareerState s, Move m) => _facts(
+          s,
+          pack,
+          m,
+        ).facts.cleared.firstWhere((x) => x.startsWith('What you want'));
+        final none = waste(['repair_cafe'], away, price: price);
+        expect(want(none, const Move.probe()), contains('Food-waste digester'));
+        expect(
+          want(none, const Move.probe()),
+          contains('A rubbish incinerator'),
+        );
+        final has = waste(['repair_cafe', 'incinerator'], away, price: price);
+        expect(
+          want(has, const Move.probe()),
+          isNot(contains('Food-waste digester')),
+        );
+        // The bill as the move left it: adding one closes the other, and
+        // cutting it opens both again.
+        CareerState known(CareerState s) =>
+            s.copyWith(knowledge: {ch.id: const Knowledge(priceKnown: true)});
+        expect(want(known(none), add), isNot(contains('Food-waste digester')));
+        expect(want(known(has), cut), contains('Food-waste digester'));
+        // A career with no places has no such rule.
+        expect(
+          want(has.copyWith(places: {}), const Move.probe()),
+          contains('Food-waste digester'),
+        );
+      });
+
+      test('added at their own place is said, and is no small thing', () {
+        final f = _facts(waste(['repair_cafe'], home), pack, add).facts;
+        expect(
+          f.cleared,
+          contains('The incinerator would go to $ward, which you speak for.'),
+        );
+        expect(f.outcome, isNot(contains('little difference')));
+        expect(f.outcome, startsWith('The Councillor added a clause'));
+        expect(f.outcome, contains('against the bill'));
+        // The guard lets the place be named; no number gets in.
+        expect(f.allowedNames, containsAll(nameWords(ward)));
+        expect(f.allowedNumbers, isEmpty);
+        // The chief's default counts as much as a place picked.
+        final s = waste(['repair_cafe'], null);
+        final after = applyMove(s, pack, add).state;
+        final at = siteOf(after, pack, after.currentBill!);
+        expect(
+          _facts(s, pack, add).facts.cleared.join().contains('speak for'),
+          at == home,
+        );
+      });
+
+      test('cut from their own place is said too', () {
+        final f = _facts(
+          waste(['repair_cafe', 'incinerator'], home),
+          pack,
+          cut,
+        ).facts;
+        expect(
+          f.cleared,
+          contains(
+            'The incinerator would have gone to $ward, which you speak for.',
+          ),
+        );
+        expect(f.outcome, isNot(contains('little difference')));
+      });
+
+      test('elsewhere says nothing about them or anyone\'s vote', () {
+        final f = _facts(waste(['repair_cafe'], away), pack, add).facts;
+        expect(f.cleared.join(' '), isNot(contains('speak for')));
+        final holder = s.characters.firstWhere((x) => x.placeId == away);
+        expect(
+          [f.outcome, ...f.cleared].join(' '),
+          isNot(contains(holder.name)),
+        );
+        // Other moves, and clauses with no site, say nothing either.
+        final t = waste(['repair_cafe', 'incinerator'], home);
+        for (final m in const [
+          Move.rapport(),
+          Move.addClause('bottle_deposit'),
+        ]) {
+          expect(
+            _facts(t, pack, m).facts.cleared.join(' '),
+            isNot(contains('speak for')),
+          );
+        }
+        // Nor do careers with no places.
+        expect(
+          _facts(
+            waste(['repair_cafe'], home).copyWith(places: {}),
+            pack,
+            add,
+          ).facts.cleared.join(' '),
+          isNot(contains('speak for')),
+        );
+      });
+    });
+
+    test('a big swing is never called a little difference', () {
+      final r = applyMove(s, pack, const Move.cutClause('bus_lanes'));
+      for (final key in ['add_neutral', 'cut_neutral']) {
+        for (final (lean, small) in [
+          (0, true),
+          (pack.tunables.leanStep - 1, true),
+          (-pack.tunables.leanStep, false),
+          (pack.tunables.leanStep, false),
+        ]) {
+          final f = buildReplyFacts(
+            s,
+            r.state,
+            pack,
+            r.exchanges.first.copyWith(outcomeKey: key, deltas: {'lean': lean}),
+          );
+          expect(
+            f.outcome.contains('little difference'),
+            small,
+            reason: '$key $lean',
+          );
+        }
+      }
     });
 
     test('offered money clears its amount', () {

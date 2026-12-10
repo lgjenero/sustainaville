@@ -158,8 +158,10 @@ int? scandalDealAmount(CareerState s, ContentPack c, Evidence ev) {
 
 /// The Courier's headline for a `scandalPublished` log entry [e], from the
 /// `scandal_headline` lines (journalist's overrides first). `{name}` is the
-/// player, in capitals; `{amount}` and `{clause}` come from the deal. The
-/// pick is seeded from the career seed and the evidence, so it is stable.
+/// player, in capitals; `{amount}` and `{clause}` come from the deal. A
+/// story about a site has its own lines, where `{place}` is where it went
+/// and `{clause}` what was built there, not the clause's title. The pick is
+/// seeded from the career seed and the evidence, so it is stable.
 String scandalHeadline(CareerState s, ContentPack c, LogEntry e) {
   final ev = scandalEvidence(s, e);
   final player = s.characters.firstWhere((x) => x.id == s.playerId);
@@ -193,7 +195,10 @@ String scandalHeadline(CareerState s, ContentPack c, LogEntry e) {
       'name': player.name.toUpperCase(),
       'title': seatTitle(s.tier),
       'amount': amount == null ? 'A' : formatMoney(amount),
-      if (clause != null) 'clause': clause.title.toUpperCase(),
+      if (clause != null)
+        'clause':
+            (place == null ? clause.title : clause.site?.noun ?? clause.title)
+                .toUpperCase(),
     },
     SimRng(s.seed ^ (0x5CA4D1 + index)),
   );

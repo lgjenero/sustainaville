@@ -355,7 +355,7 @@ String scandalText(LogEntry e, CareerState s, ContentPack c) {
       final name = place is String
           ? c.places.where((p) => p.id == place).firstOrNull?.name
           : null;
-      return 'what you put at ${name ?? 'a place'}';
+      return 'what was built at ${name ?? 'a place'}';
     }(),
     'riderAdded' =>
       rider == null

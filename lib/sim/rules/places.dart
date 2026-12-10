@@ -56,6 +56,10 @@ List<PlaceDef> _inPlay(CareerState s, ContentPack c) => [
     if (s.places.containsKey(p.id)) p,
 ];
 
+/// A place's [name] inside a sentence: "The uplands" becomes "the uplands".
+String placeInSentence(String name) =>
+    name.startsWith('The ') ? 't${name.substring(1)}' : name;
+
 /// [placeId]'s clout, 3 once it has organised.
 int effectiveClout(CareerState s, ContentPack c, String placeId) =>
     (s.places[placeId]?.organised ?? false) ? 3 : c.place(placeId).clout;
@@ -240,6 +244,14 @@ String? siteOf(CareerState s, ContentPack c, Bill bill) {
   return _weakest(s, c, clause, all);
 }
 
+/// Where the chief of staff suggests [bill]'s sited clause goes: the site it
+/// starts at, whatever the player has picked since. Null for a rival's bill,
+/// and when there is no sited clause.
+String? suggestedSite(CareerState s, ContentPack c, Bill bill) =>
+    bill.sponsor == 'rival'
+    ? null
+    : siteOf(s, c, bill.copyWith(sitePlaceId: null));
+
 /// Whether the player may pick a site now: the actions phase, a bill that is
 /// not the rival's, and a sited clause in it.
 bool canChooseSite(CareerState s, ContentPack c) {
@@ -417,12 +429,17 @@ double placesTerm(CareerState s, ContentPack c) {
 /// Up to three `sited` log entries for the ending: the pollution and
 /// eyesores that passed, blamed or not, from every tier. Pollution first,
 /// then the larger, then the latest. Benefits never appear. With [tier],
-/// only that tier's.
-List<LogEntry> whoLivesWithIt(CareerState s, {int? tier}) {
+/// only that tier's; with [blamedOnly], only those the player answers for.
+List<LogEntry> whoLivesWithIt(
+  CareerState s, {
+  int? tier,
+  bool blamedOnly = false,
+}) {
   final burdens = [
     for (var i = 0; i < s.log.length; i++)
       if (s.log[i].kind == LogKind.sited &&
           (tier == null || s.log[i].tier == tier) &&
+          (!blamedOnly || s.log[i].data['blamed'] == true) &&
           s.log[i].data['kind'] != SiteKind.benefit.name)
         (i, s.log[i]),
   ];

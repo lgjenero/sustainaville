@@ -311,8 +311,8 @@ CareerState _nextWeek(CareerState s, ContentPack c) {
 
 /// What happened as [week] of the current tier closed, after its recap:
 /// the papers' drift, the rival's digging and a place organising (logged by
-/// `nextWeek`), in log order. After the last week they come before the election (or the
-/// debate), so no recap shows them.
+/// `nextWeek`), in log order. The next week's recap shows them; after the
+/// last week, election night does.
 List<LogEntry> closingWeekEntries(CareerState s, int week) => [
   for (final e in s.log)
     if (e.tier == s.tier &&

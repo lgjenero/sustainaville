@@ -6,6 +6,7 @@ import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rules/money.dart';
+import 'package:sustainaville/sim/rules/places.dart';
 import 'package:sustainaville/sim/rules/seats.dart';
 
 /// Who is speaking.
@@ -135,7 +136,8 @@ const Map<String, String> outcomeSentences = {
   'public_campaign': 'The Councillor has taken their case to the public.',
   'scandal_headline': 'A scandal about the Councillor has made the news.',
   'scandal_headline_sited':
-      'A story about where the Councillor put something has made the news.',
+      'A story about something built on the Councillor\'s watch has made the '
+      'news.',
   'event_news':
       'Something has happened in town that everyone is talking about.',
   'threaten_works':
@@ -156,6 +158,12 @@ const Map<String, String> outcomeSentences = {
   'journalist_refuses':
       'The Councillor offered you money to drop a story, and you refuse it, '
       'and will remember it.',
+};
+
+/// The neutral outcomes when the clause did move the character.
+const Map<String, String> _neutralNoMore = {
+  'cut_neutral': 'The Councillor dropped a clause from the bill.',
+  'add_neutral': 'The Councillor added a clause to the bill.',
 };
 
 /// [deltas] (Exchange.deltas) as plain sentences: never numbers, and heat
@@ -185,10 +193,12 @@ String _clauseTitle(ContentPack c, String id) {
 }
 
 /// Titles of clauses carrying [tag]: those on [bill] when [onBill], else
-/// those its template could still add.
+/// those its template could still add. A second sited clause, which the bill
+/// as the move left it ([after]) would not allow, is left out.
 List<String> _taggedTitles(
   ContentPack c,
   Bill bill,
+  CareerState after,
   String? tag, {
   required bool onBill,
 }) {
@@ -199,7 +209,12 @@ List<String> _taggedTitles(
       : [
           if (template.isNotEmpty)
             for (final id in template.first.clausePool)
-              if (!bill.clauseIds.contains(id)) id,
+              if (!bill.clauseIds.contains(id) &&
+                  allowsOneSite(after, c, {
+                    ...?after.currentBill?.clauseIds,
+                    id,
+                  }))
+                id,
         ];
   return [
     for (final id in ids)
@@ -229,11 +244,12 @@ const Map<String, String> _tagWords = {
   'cost_of_living': 'the cost of living',
 };
 
-/// The price [p] in plain words, naming clauses rather than tags.
-String _priceFact(ContentPack c, Bill bill, PriceDef p) {
+/// The price [p] in plain words, naming clauses rather than tags. [bill] is
+/// the one the move was made on, [after] the career it left.
+String _priceFact(ContentPack c, Bill bill, CareerState after, PriceDef p) {
   switch (p.kind) {
     case 'cutClauseTag':
-      final titles = _taggedTitles(c, bill, p.tag, onBill: true);
+      final titles = _taggedTitles(c, bill, after, p.tag, onBill: true);
       final about = _tagWords[p.tag];
       return titles.isNotEmpty
           ? 'What you want: ${_orList(titles)} dropped from the bill.'
@@ -243,7 +259,7 @@ String _priceFact(ContentPack c, Bill bill, PriceDef p) {
           : 'What you want: a clause on this bill dropped that goes against '
                 'what you care about.';
     case 'addClauseTag':
-      final titles = _taggedTitles(c, bill, p.tag, onBill: false);
+      final titles = _taggedTitles(c, bill, after, p.tag, onBill: false);
       final about = _tagWords[p.tag];
       return titles.isNotEmpty
           ? 'What you want: ${_orList(titles)} added to the bill.'
@@ -288,6 +304,30 @@ Iterable<String> nameWords(String text) =>
 String normaliseNameWord(String word) {
   final w = word.toLowerCase().replaceAll('’', "'");
   return w.endsWith("'s") ? w.substring(0, w.length - 2) : w;
+}
+
+/// What [m] does to [ch]'s own ward: where the sited clause it adds to
+/// ([after]) or cuts from ([before]) the bill goes, when that is the place
+/// they speak for. Both are public, so this clears nothing about a vote.
+String? _wardFact(
+  CareerState before,
+  CareerState after,
+  ContentPack c,
+  SimCharacter ch,
+  Move m,
+) {
+  final (s, id, would) = switch (m) {
+    MoveAddClause(:final clauseId) => (after, clauseId, 'would go'),
+    MoveCutClause(:final clauseId) => (before, clauseId, 'would have gone'),
+    _ => (after, '', ''),
+  };
+  final bill = s.currentBill;
+  if (bill == null) return null;
+  final clause = sitedClause(s, c, bill);
+  final at = siteOf(s, c, bill);
+  if (clause?.id != id || at == null || at != ch.placeId) return null;
+  return 'The ${clause!.site!.noun} $would to '
+      '${placeInSentence(c.place(at).name)}, which you speak for.';
 }
 
 /// The facts for the reply to [ex], made in the meeting open in [before]
@@ -343,6 +383,8 @@ ReplyFacts buildReplyFacts(
     default:
       break;
   }
+  final ward = _wardFact(before, after, c, ch, ex.move);
+  if (ward != null) cleared.add(ward);
   final know = after.knowledge[ch.id];
   if (know?.priceKnown ?? false) {
     // The journalist's only price is whether money moves them.
@@ -351,15 +393,20 @@ ReplyFacts buildReplyFacts(
           ? ch.incorruptible
                 ? 'What you want: the story. No money will buy it off you.'
                 : 'What you want: the story, unless the money is good enough.'
-          : _priceFact(c, before.currentBill ?? bill, ch.price),
+          : _priceFact(c, before.currentBill ?? bill, after, ch.price),
     );
   }
   if (know?.fearKnown ?? false) cleared.add(_fearFact(ch.fear));
 
   // The fixed sentences say "Councillor"; the player may sit higher.
   final playerTitle = seatTitle(before.tier);
+  // Their own ward, or a step of lean, is no little difference. Which way it
+  // moved is cleared below, as ever; how far is not.
+  final moved =
+      ward != null || (ex.deltas['lean'] ?? 0).abs() >= c.tunables.leanStep;
   final outcome = [
-    outcomeSentences[ex.outcomeKey] ??
+    (moved ? _neutralNoMore[ex.outcomeKey] : null) ??
+        outcomeSentences[ex.outcomeKey] ??
         'The Councillor made a move, and you respond.',
     ..._deltaSentences(ex.deltas),
   ].join(' ').replaceAll('Councillor', playerTitle);

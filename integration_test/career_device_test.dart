@@ -27,7 +27,8 @@ import 'package:sustainaville/sim/rules/ending.dart';
 import 'package:sustainaville/sim/rules/places.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/ui/career/election_view.dart';
-import 'package:sustainaville/ui/career/greybox.dart' show livesWithText;
+import 'package:sustainaville/ui/career/greybox.dart'
+    show livesWithText, logText;
 import 'package:sustainaville/ui/career/vote_view.dart';
 import 'package:sustainaville/ui/gallery/endings_gallery_screen.dart';
 
@@ -209,7 +210,9 @@ void main() {
     var shotHub = false, shotPromotion = false, shotDebate = false;
     var promoted = 0, debated = 0, electionShown = false;
     final picked = <String>[];
-    var wherePasses = 0;
+    // The bills a site was picked for in the UI, and where.
+    final pickedSites = <String, String>{};
+    var wherePasses = 0, pickedRecaps = 0;
     for (var step = 0; step < 400 && !has('Back to the menu'); step++) {
       if (has('Got it')) {
         await tap(tester, find.text('Got it'));
@@ -234,12 +237,21 @@ void main() {
             pick,
           );
           picked.add(pick);
+          pickedSites[s.currentBill!.id] = pick;
           await shot(tester, 'picker-site-chosen');
           // Close the sheet by tapping the barrier above it.
           await tester.tapAt(const Offset(10, 10));
           await pumpFor(tester, const Duration(milliseconds: 800));
           expect(find.byKey(ValueKey('site-$pick')), findsNothing);
           expect(find.text('Go to the vote'), findsOneWidget);
+          // The hub's bill card names the place now chosen.
+          final noun = sitedClause(s, pack, s.currentBill!)!.site!.noun;
+          final line = find.text(
+            'The $noun goes to ${placeInSentence(pack.place(pick).name)}',
+          );
+          expect(line, findsOneWidget);
+          await tester.ensureVisible(line);
+          await shot(tester, 'hub-site-chosen');
         }
         await tap(tester, find.text('Go to the vote'));
       } else if (has('Vote yes')) {
@@ -259,8 +271,13 @@ void main() {
         if (sited.isNotEmpty) {
           wherePasses++;
           final placeId = sited.last.data['placeId'] as String;
-          if (picked.isNotEmpty && s.currentBill!.sitePlaceId == picked.last) {
-            expect(placeId, picked.last);
+          if (pickedSites[s.currentBill!.id] case final pick?) {
+            // On screen, in the recap's own words, at the place picked.
+            expect(placeId, pick);
+            final went = logText(sited.last, s, pack);
+            expect(went, contains(pack.place(pick).name));
+            expect(find.text(went), findsOneWidget);
+            pickedRecaps++;
           }
           final at = pack.place(placeId).name;
           expect(find.text('Where it went'), findsOneWidget);
@@ -305,6 +322,7 @@ void main() {
     expect(picked, picks);
     expect(picked, isNotEmpty);
     expect(wherePasses, greaterThan(0));
+    expect(pickedRecaps, greaterThan(0));
     final lives = whoLivesWithIt(ended);
     expect(lives, isNotEmpty);
     expect(find.text('Who lives with it'), findsOneWidget);
@@ -313,6 +331,7 @@ void main() {
     }
     debugPrint(
       'DEVICE_RESULT sites picked=$picked recapsWithWhereItWent=$wherePasses '
+      'recapsOfPickedSites=$pickedRecaps '
       'livesWith=${[for (final e in lives) livesWithText(e, pack)]}',
     );
     expect(promoted, 2);

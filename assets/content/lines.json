@@ -161,9 +161,9 @@
       "{name} FACES CALLS TO QUIT OVER BACKROOM DEAL"
     ],
     "scandal_headline_sited": [
-      "{place} ASKS: WHY US?",
-      "RESIDENTS SAY {name} PUT {clause} AT {place}",
-      "{clause} FOR {place}: {name} CHOSE THE SITE"
+      "'WHY US?' ASK RESIDENTS OF {place}",
+      "RESIDENTS BLAME {name} FOR THE {clause} AT {place}",
+      "THE {clause} AT {place}: {name} UNDER FIRE"
     ],
     "event_news": [
       "WEND VALLEY COURIER: Breaking news from across the valley.",

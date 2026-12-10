@@ -13,6 +13,7 @@ class BillSheet extends StatelessWidget {
     required this.state,
     required this.content,
     this.onAction,
+    this.atSite = false,
     super.key,
   });
 
@@ -22,11 +23,19 @@ class BillSheet extends StatelessWidget {
   /// Where a chosen site goes; null makes the sheet read-only.
   final ValueChanged<PlayerAction>? onAction;
 
+  /// Opens scrolled to the site picker instead of the top.
+  final bool atSite;
+
   @override
   Widget build(BuildContext context) {
     final bill = state.currentBill;
     final tt = Theme.of(context).textTheme;
     if (bill == null) return const Text('No bill on the table.');
+    final picker = SitePicker(
+      state: state,
+      content: content,
+      onAction: onAction,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -44,7 +53,7 @@ class BillSheet extends StatelessWidget {
         for (final id in bill.clauseIds) ClauseCard(clause: content.clause(id)),
         for (final id in bill.riderClauseIds)
           ClauseCard(clause: content.clause(id), rider: true),
-        SitePicker(state: state, content: content, onAction: onAction),
+        if (atSite) _ScrolledTo(child: picker) else picker,
         Section(
           title: 'Projected impact if passed',
           children: [
@@ -65,6 +74,29 @@ class BillSheet extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Scrolls its scroll view to [child] when first shown.
+class _ScrolledTo extends StatefulWidget {
+  const _ScrolledTo({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_ScrolledTo> createState() => _ScrolledToState();
+}
+
+class _ScrolledToState extends State<_ScrolledTo> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) Scrollable.ensureVisible(context);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// One clause: title, text, world effects and who it pleases or angers.

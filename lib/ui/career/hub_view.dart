@@ -7,6 +7,7 @@ import '../../sim/model/career.dart';
 import '../../sim/model/world.dart';
 import '../../sim/rules/dig.dart';
 import '../../sim/rules/lean.dart';
+import '../../sim/rules/places.dart';
 import '../../sim/rules/score.dart';
 import 'bill_sheet.dart';
 import 'dig_sheet.dart';
@@ -427,12 +428,28 @@ class _BillCardState extends State<_BillCard> {
     super.dispose();
   }
 
+  /// Opens the bill, [atSite] scrolled to the site picker.
+  void _read({bool atSite = false}) => showGreyboxSheet<void>(
+    context,
+    (_) => ValueListenableBuilder<CareerState>(
+      valueListenable: _live,
+      builder: (_, s, _) => BillSheet(
+        state: s,
+        content: widget.content,
+        onAction: widget.onAction,
+        atSite: atSite,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final state = widget.state;
     final content = widget.content;
     final bill = state.currentBill;
     if (bill == null) return const SizedBox.shrink();
+    final noun = sitedClause(state, content, bill)?.site?.noun;
+    final at = siteOf(state, content, bill);
     return Section(
       title: "This week's bill",
       children: [
@@ -444,20 +461,34 @@ class _BillCardState extends State<_BillCard> {
         Text(
           'Impact if passed: ${effectsText(sumEffects(content, [...bill.clauseIds, ...bill.riderClauseIds]))}',
         ),
+        if (noun != null && at != null)
+          Wrap(
+            spacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                'The $noun goes to ${placeInSentence(content.place(at).name)}',
+                key: const ValueKey('bill-site'),
+              ),
+              if (canChooseSite(state, content))
+                TextButton(
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(44, 44),
+                    // Desktop density would shrink it under 44.
+                    visualDensity: VisualDensity.standard,
+                  ),
+                  onPressed: () => _read(atSite: true),
+                  child: Text(
+                    'Change',
+                    semanticsLabel: 'Change where the $noun goes',
+                  ),
+                ),
+            ],
+          ),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(
-            onPressed: () => showGreyboxSheet<void>(
-              context,
-              (_) => ValueListenableBuilder<CareerState>(
-                valueListenable: _live,
-                builder: (_, s, _) => BillSheet(
-                  state: s,
-                  content: content,
-                  onAction: widget.onAction,
-                ),
-              ),
-            ),
+            onPressed: _read,
             child: const Text('Read the bill'),
           ),
         ),

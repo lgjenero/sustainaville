@@ -109,7 +109,7 @@ void main() {
       expect(row('riverside', '30% of voters'), findsOneWidget);
       expect(row('riverside', 'Few will fight it'), findsOneWidget);
       expect(row('riverside', 'Votes ${_minus}1.6'), findsOneWidget);
-      expect(row('riverside', 'Air ${_minus}4.5'), findsOneWidget);
+      expect(row('riverside', 'Extra air ${_minus}4.5'), findsOneWidget);
       expect(
         row('riverside', 'A lot already'),
         findsOneWidget,
@@ -122,12 +122,12 @@ void main() {
       );
 
       expect(row('hillcrest', 'Votes ${_minus}1.6'), findsOneWidget);
-      expect(row('hillcrest', 'Air ${_minus}1.5'), findsOneWidget);
+      expect(row('hillcrest', 'Extra air ${_minus}1.5'), findsOneWidget);
       expect(row('hillcrest', 'Some already'), findsOneWidget);
       expect(row('market_row', 'Will fight hard'), findsOneWidget);
       expect(row('market_row', 'Votes ${_minus}5.2'), findsOneWidget);
       expect(row('sutton', 'Votes ${_minus}3.8'), findsOneWidget);
-      expect(row('sutton', 'Air 0'), findsOneWidget);
+      expect(row('sutton', 'Extra air 0'), findsOneWidget);
       expect(row('sutton', 'Nothing dumped here'), findsOneWidget);
     });
 
@@ -159,7 +159,11 @@ void main() {
         await t.pumpWidget(
           _app(SitePicker(state: s, content: shipped, onAction: (_) {})),
         );
-        expect(find.textContaining('Air'), findsNothing, reason: clause);
+        expect(
+          find.textContaining(RegExp('air', caseSensitive: false)),
+          findsNothing,
+          reason: clause,
+        );
         expect(find.text(word), findsWidgets, reason: clause);
       }
       final s = _billOf(['urban_parks', 'bin_contract_extension']);
@@ -218,6 +222,49 @@ void main() {
         _in('sutton', find.byIcon(Icons.radio_button_unchecked)),
         findsOneWidget,
       );
+    });
+
+    testWidgets('the default is marked as the chief\'s, whatever is picked', (
+      t,
+    ) async {
+      const burden = 'Your chief of staff suggests here: fewest votes lost';
+      for (final site in [null, 'riverside', 'sutton']) {
+        final s = _incinerator(site: site);
+        await t.pumpWidget(
+          _app(SitePicker(state: s, content: shipped, onAction: (_) {})),
+        );
+        expect(find.text(burden), findsOneWidget, reason: '$site');
+        expect(_in('riverside', find.text(burden)), findsOneWidget);
+        expect(
+          _in(site ?? 'riverside', find.byIcon(Icons.radio_button_checked)),
+          findsOneWidget,
+        );
+      }
+      final handle = t.ensureSemantics();
+      await t.pumpAndSettle();
+      expect(
+        t.getSemantics(find.byKey(const ValueKey('site-riverside'))).label,
+        contains(burden),
+      );
+      handle.dispose();
+
+      final benefit = _billOf(['urban_parks', 'bin_contract_extension']);
+      await t.pumpWidget(
+        _app(SitePicker(state: benefit, content: shipped, onAction: (_) {})),
+      );
+      expect(
+        _in(
+          siteOf(benefit, shipped, benefit.currentBill!)!,
+          find.text('Your chief of staff suggests here: most votes won'),
+        ),
+        findsOneWidget,
+      );
+      // Nobody suggests anything where there is nothing to choose.
+      final rival = _billOf(['incinerator'], sponsor: 'rival');
+      await t.pumpWidget(
+        _app(SitePicker(state: rival, content: shipped, onAction: (_) {})),
+      );
+      expect(find.textContaining('chief of staff'), findsNothing);
     });
 
     testWidgets('rows are labelled for screen readers', (t) async {
@@ -457,6 +504,151 @@ void main() {
     });
   });
 
+  group('the bill card on the hub', () {
+    const line = ValueKey('bill-site');
+    final change = find.widgetWithText(TextButton, 'Change');
+
+    /// The hub over [start], playing what is tapped. Returns the live state.
+    Future<CareerState Function()> hub(
+      WidgetTester t,
+      CareerState start,
+    ) async {
+      var state = start;
+      await t.pumpWidget(
+        MaterialApp(
+          home: StatefulBuilder(
+            builder: (context, set) => Greybox(
+              child: Scaffold(
+                body: HubView(
+                  state: state,
+                  content: shipped,
+                  actions: legalActions(state, shipped),
+                  onAction: (a) => set(() => state = reduce(state, shipped, a)),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      return () => state;
+    }
+
+    void phone(WidgetTester t) {
+      t.view.physicalSize = const Size(375, 667);
+      t.view.devicePixelRatio = 1;
+      t.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(t.view.reset);
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    }
+
+    testWidgets(
+      'says where it goes, and Change opens the picker, at 375x667 '
+      'and text scale 1.5',
+      (t) async {
+        phone(t);
+        final live = await hub(t, _incinerator());
+        expect(
+          t.widget<Text>(find.byKey(line)).data,
+          'The incinerator goes to Riverside flats',
+        );
+        await t.ensureVisible(change);
+        await t.pumpAndSettle();
+        expect(t.takeException(), isNull);
+        final size = t.getSize(change);
+        expect(size.height, greaterThanOrEqualTo(44));
+        expect(size.width, greaterThanOrEqualTo(44));
+        final handle = t.ensureSemantics();
+        await t.pump();
+        expect(
+          find.bySemanticsLabel('Change where the incinerator goes'),
+          findsOneWidget,
+        );
+        handle.dispose();
+
+        await t.tap(change);
+        await t.pumpAndSettle();
+        expect(t.takeException(), isNull);
+        // The picker is on screen, not below the fold.
+        expect(
+          t.getTopLeft(find.text('Where does the incinerator go?')).dy,
+          inInclusiveRange(0, 560),
+        );
+        await t.ensureVisible(find.byKey(const ValueKey('site-sutton')));
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(const ValueKey('site-sutton')));
+        await t.pumpAndSettle();
+        expect(live().currentBill!.sitePlaceId, 'sutton');
+        expect(
+          t.widget<Text>(find.byKey(line)).data,
+          'The incinerator goes to Sutton and the Upper Wend',
+        );
+      },
+      variant: const TargetPlatformVariant({
+        TargetPlatform.android,
+        TargetPlatform.iOS,
+        TargetPlatform.macOS,
+      }),
+    );
+
+    testWidgets('Change is 44 px on every platform at text scale 1', (t) async {
+      await hub(t, _incinerator());
+      await t.ensureVisible(change);
+      await t.pumpAndSettle();
+      final size = t.getSize(change);
+      expect(size.height, greaterThanOrEqualTo(44));
+      expect(size.width, greaterThanOrEqualTo(44));
+    }, variant: TargetPlatformVariant.all());
+
+    testWidgets('a rival bill shows the place only', (t) async {
+      phone(t);
+      final s = _billOf(['incinerator'], sponsor: 'rival');
+      await hub(t, s);
+      final at = siteOf(s, shipped, s.currentBill!)!;
+      expect(
+        t.widget<Text>(find.byKey(line)).data,
+        'The incinerator goes to ${shipped.place(at).name}',
+      );
+      expect(change, findsNothing);
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('a place named with The reads as a sentence', (t) async {
+      final s = _billOf(['incinerator']);
+      await hub(
+        t,
+        s.copyWith(
+          tier: 3,
+          places: startPlaces(shipped, 3),
+          currentBill: s.currentBill!.copyWith(sitePlaceId: 'uplands'),
+        ),
+      );
+      expect(
+        t.widget<Text>(find.byKey(line)).data,
+        'The incinerator goes to the uplands',
+      );
+    });
+
+    testWidgets('no places, or nothing sited, shows nothing', (t) async {
+      for (final s in [
+        _incinerator().copyWith(places: {}),
+        _billOf(['bin_contract_extension']),
+      ]) {
+        await hub(t, s);
+        expect(find.byKey(line), findsNothing);
+        expect(change, findsNothing);
+      }
+    });
+
+    testWidgets('Read the bill still opens at the top', (t) async {
+      phone(t);
+      await hub(t, _incinerator());
+      await t.ensureVisible(find.text('Read the bill'));
+      await t.tap(find.text('Read the bill'));
+      await t.pumpAndSettle();
+      expect(find.text('The bill').hitTestable(), findsOneWidget);
+    });
+  });
+
   group('councillors and their places', () {
     testWidgets('the hub vote board names each councillor\'s place', (t) async {
       t.view.physicalSize = const Size(900, 3000);
@@ -608,6 +800,69 @@ void main() {
       expect(find.textContaining('built at Riverside flats'), findsOneWidget);
     });
 
+    testWidgets('a place organising is told once: in the next recap, or before '
+        'the election', (t) async {
+      t.view.physicalSize = const Size(900, 4000);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final sure = shipped.copyWith(
+        tunables: shipped.tunables.copyWith(organiseChance: 1),
+      );
+      final told = find.textContaining(
+        'Riverside flats has organised against you.',
+      );
+      Widget recap(CareerState s) => _app(
+        RecapView(
+          state: s,
+          content: sure,
+          actions: legalActions(s, sure),
+          onAction: (_) {},
+        ),
+      );
+      Widget election(CareerState s) => _app(
+        ElectionView(
+          state: s,
+          content: sure,
+          actions: legalActions(s, sure),
+          onHold: (_) {},
+        ),
+      );
+      // From one recap, on to the next one or the election.
+      CareerState on(CareerState s) {
+        s = reduce(s, sure, const PlayerAction.nextWeek());
+        while (s.phase != WeekPhase.recap && s.phase != WeekPhase.election) {
+          s = reduce(
+            s,
+            sure,
+            s.phase == WeekPhase.actions
+                ? const PlayerAction.toVote()
+                : legalActions(s, sure).first,
+          );
+        }
+        return s;
+      }
+
+      final weeks = termWeeks(_incinerator());
+      for (final week in [2, weeks - 1, weeks]) {
+        // Passed in [week]; the engine logs the organising as it closes.
+        var s = _passed(_incinerator().copyWith(week: week));
+        await t.pumpWidget(recap(s));
+        expect(told, findsNothing, reason: 'week $week, before');
+        s = on(s);
+        expect(s.places['riverside']!.organised, isTrue);
+        final last = week == weeks;
+        expect(s.phase, last ? WeekPhase.election : WeekPhase.recap);
+        await t.pumpWidget(last ? election(s) : recap(s));
+        expect(told, findsOneWidget, reason: 'week $week, after');
+        if (last) continue;
+        s = on(s);
+        await t.pumpWidget(
+          s.phase == WeekPhase.election ? election(s) : recap(s),
+        );
+        expect(told, findsNothing, reason: 'week $week, once only');
+      }
+    });
+
     testWidgets('the election result has a Places line', (t) async {
       final s = _incinerator();
       final before = s.copyWith(
@@ -667,6 +922,52 @@ void main() {
       );
       expect(find.text('What follows you'), findsOneWidget);
       expect(find.text('Riverside flats: the incinerator'), findsOneWidget);
+    });
+
+    testWidgets('promotion lists only what the player answers for', (t) async {
+      LogEntry sited(int week, String place, int size, bool blamed) => LogEntry(
+        kind: LogKind.sited,
+        week: week,
+        tier: 1,
+        data: {
+          'clauseId': 'incinerator',
+          'placeId': place,
+          'kind': 'pollution',
+          'size': size,
+          'blamed': blamed,
+        },
+      );
+      // Three bigger rival dumps voted against, and one of the player's own:
+      // the three must not crowd it out.
+      var s = _career();
+      s = s.copyWith(
+        phase: WeekPhase.election,
+        week: shipped.tunables.weeksFor(1),
+        resources: s.resources.copyWith(publicOpinion: 100),
+        log: [
+          sited(1, 'hillcrest', 3, false),
+          sited(2, 'market_row', 3, false),
+          sited(3, 'sutton', 3, false),
+          sited(4, 'riverside', 1, true),
+        ],
+      );
+      s = reduce(s, shipped, const PlayerAction.holdElection());
+      expect(s.phase, WeekPhase.promotion);
+      t.view.physicalSize = const Size(900, 3000);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(
+        _app(PromotionView(state: s, content: shipped, onPromote: () {})),
+      );
+      expect(find.text('What follows you'), findsOneWidget);
+      expect(find.textContaining(': the incinerator'), findsOneWidget);
+      expect(find.text('Riverside flats: the incinerator'), findsOneWidget);
+      // The ending still says who lives with it, whoever sent it there.
+      expect(whoLivesWithIt(s), hasLength(3));
+      expect(
+        whoLivesWithIt(s).map((e) => e.data['blamed']),
+        everyElement(false),
+      );
     });
 
     testWidgets('promotion shows nothing without burdens', (t) async {

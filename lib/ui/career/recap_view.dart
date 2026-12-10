@@ -51,18 +51,17 @@ class RecapView extends StatelessWidget {
                     e.kind == LogKind.sited)))
           e,
     ];
-    // Weekly drift and the rival's digging land as a week closes, after its
-    // recap: last week's show here.
+    // Weekly drift, the rival's digging and a place organising land as a week
+    // closes, after its recap: last week's show here.
     final closing = closingWeekEntries(s, s.week - 1);
     final papers = [
       for (final e in closing)
         if (e.kind == LogKind.papersDrift) e,
     ];
-    final rivalDug = [
+    happened.insertAll(0, [
       for (final e in closing)
-        if (e.kind == LogKind.rivalDug) e,
-    ];
-    happened.insertAll(0, rivalDug);
+        if (e.kind == LogKind.rivalDug || e.kind == LogKind.placeOrganised) e,
+    ]);
     final sited = passed
         ? s.log
               .where((e) => e.billId == bill.id && e.kind == LogKind.sited)

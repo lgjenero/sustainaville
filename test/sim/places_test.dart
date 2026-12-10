@@ -1093,6 +1093,26 @@ void effectTests() {
       scandalHeadline(story, pack, e),
       '${player.name.toUpperCase()} / INCINERATOR / RIVERSIDE',
     );
+    // The thing built, never the clause's title.
+    final retitled = pack.copyWith(
+      clauses: [
+        for (final x in pack.clauses)
+          x.id == 'incinerator'
+              ? x.copyWith(
+                  title: 'Drain the ash lagoons',
+                  site: x.site!.copyWith(noun: 'ash dump'),
+                )
+              : x,
+      ],
+    );
+    expect(
+      scandalHeadline(story, retitled, e),
+      '${player.name.toUpperCase()} / ASH DUMP / RIVERSIDE',
+    );
+    expect(
+      scandalText(e, story, sited),
+      'The Courier ran a story on what was built at riverside.',
+    );
     // Shipped lines mention no money.
     final shipped = _shipped().lines.lines['scandal_headline_sited']!;
     expect(shipped, hasLength(3));
@@ -1100,6 +1120,12 @@ void effectTests() {
       expect(line, isNot(contains('{amount}')));
       expect(line.toLowerCase(), isNot(contains('cash')));
       expect(line.toLowerCase(), isNot(contains('paid')));
+      // A rival's bill the player only voted for makes the story too.
+      expect(line, isNot(matches(RegExp(r'CHOSE|\{name\} PUT'))));
+      // The noun is a thing: it needs its article.
+      if (line.contains('{clause}')) expect(line, contains('THE {clause}'));
+      // Place names are singular and plural.
+      expect(line, isNot(contains('{place} ASKS')));
     }
   });
 
@@ -1258,6 +1284,21 @@ void effectTests() {
     expect(more.first.data['size'], 3);
     expect(whoLivesWithIt(career()), isEmpty);
     expect(whoLivesWithIt(s.copyWith(log: [log[1]])), isEmpty);
+  });
+
+  test('whoLivesWithIt can keep to what the player answers for', () {
+    LogEntry entry(int week, {required bool blamed}) => LogEntry(
+      kind: LogKind.sited,
+      week: week,
+      data: {'kind': 'pollution', 'size': 1, 'blamed': blamed},
+    );
+    final log = [
+      entry(1, blamed: true),
+      for (var w = 2; w < 6; w++) entry(w, blamed: false),
+    ];
+    final s = career().copyWith(log: log);
+    expect(whoLivesWithIt(s, blamedOnly: true), [log.first]);
+    expect(whoLivesWithIt(s), hasLength(3));
   });
 
   test('whoLivesWithIt survives promotion', () {

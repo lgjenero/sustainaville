@@ -46,7 +46,7 @@ class PromotionView extends StatelessWidget {
       for (final i in s.ious)
         if (!i.calledIn) i,
     ];
-    final burdens = whoLivesWithIt(s, tier: s.tier);
+    final burdens = whoLivesWithIt(s, tier: s.tier, blamedOnly: true);
     final open = [
       for (final e in s.evidence)
         if (!e.published && !e.buried) e,

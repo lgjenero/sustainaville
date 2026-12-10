@@ -34,6 +34,7 @@ class SitePicker extends StatelessWidget {
     final at = siteOf(s, c, bill);
     final choose = onAction != null && canChooseSite(s, c);
     final noun = clause.site!.noun;
+    final suggested = choose ? suggestedSite(s, c, bill) : null;
     final rows = [
       for (final p in c.placesFor(s.tier))
         if (s.places.containsKey(p.id) && (choose || p.id == at))
@@ -44,6 +45,7 @@ class SitePicker extends StatelessWidget {
             clause: clause,
             place: p,
             chosen: p.id == at,
+            suggested: p.id == suggested,
             rival: bill.sponsor == 'rival',
             interactive: choose,
             onTap: choose && p.id != at
@@ -93,6 +95,7 @@ class _SiteRow extends StatelessWidget {
     required this.clause,
     required this.place,
     required this.chosen,
+    required this.suggested,
     required this.rival,
     required this.interactive,
     required this.onTap,
@@ -104,6 +107,9 @@ class _SiteRow extends StatelessWidget {
   final ClauseDef clause;
   final PlaceDef place;
   final bool chosen;
+
+  /// The place the chief of staff suggests, whichever is chosen.
+  final bool suggested;
 
   /// A rival's bill: the player answers for it only by voting yes.
   final bool rival;
@@ -140,19 +146,26 @@ class _SiteRow extends StatelessWidget {
     final air = kind == SiteKind.pollution
         ? siteAirCost(s, c, clause, place.id)
         : null;
+    // Extra: the bill's projected impact does not count it.
     final airText = air == null
         ? null
         : air == 0
-        ? 'Air 0'
-        : 'Air −${air.toStringAsFixed(1)}';
+        ? 'Extra air 0'
+        : 'Extra air −${air.toStringAsFixed(1)}';
     final holder = council(s).where((ch) => ch.placeId == place.id).firstOrNull;
     final known = holder == null ? null : visibleStep(s, c, holder.id);
     final lean = known == null
         ? '?'
         : '${leanSymbol(known)} ${leanWords(known)}';
     final fight = _cloutText(kind, clout);
+    // Why, in votes: the suggestion is the cheap answer, not the right one.
+    final hint = !suggested
+        ? null
+        : 'Your chief of staff suggests here: '
+              '${kind == SiteKind.benefit ? 'most votes won' : 'fewest votes lost'}';
     final label = [
       place.name,
+      ?hint,
       '${place.voters}% of voters',
       fight,
       _burdenText(burden),
@@ -204,6 +217,7 @@ class _SiteRow extends StatelessWidget {
                         ],
                       ),
                       Text(place.blurb, style: small),
+                      if (hint != null) Text(hint, style: small),
                       Wrap(
                         spacing: 12,
                         children: [
