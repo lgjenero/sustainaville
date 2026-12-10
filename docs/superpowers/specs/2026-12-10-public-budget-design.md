@@ -25,12 +25,12 @@ It also fixes a measured fault. The game says dirty tools are what work and winn
 All numbers are starting tunables.
 
 ### 4.1 The pot
-Public money in points, separate from campaign money (`$k`) and never convertible. Each week the pot gains **4**; it holds at most **12**. It starts at 0 each term, so the first week has 4. Only the **player's own bills** draw on it. Crisis bills come from emergency funds, and rivals find their own money. Riders keep costing campaign money, as today.
+Public money in points, separate from campaign money (`$k`) and never convertible. Each week the pot gains **4**; it holds at most **12**. It starts at 0 each term (tier), so the first week has 4 and a later player bill usually finds 4–8. Nothing carries over a promotion. Only the **player's own bills** draw on it. Crisis bills come from emergency funds, and rivals find their own money. Riders keep costing campaign money, as today.
 
 A bill's **cost** is the sum of its clauses' costs. It is charged only if the bill passes; a failed bill costs nothing and nobody is taxed.
 
 ### 4.2 What clauses cost
-Today many of the greenest clauses are free, so prices would not bite. Clause costs are revised to 0–5, so that cost follows ambition: closing a plant means paying off its workers, and a rule needs enforcing. The greenest legal bill of a typical template should cost about 10–13, and a middling one 5–7. Clauses that are themselves taxes or charges (carbon levy, congestion charge, windfall tax and the like) have a **negative** cost and help pay for the rest; tax cuts cost money. Subsidies (heat pump grants, retrofits, the rail line) are simply clauses that cost money: a fuller pot buys a greener place.
+Today many of the greenest clauses are free, so prices would not bite. Clause costs are revised to 0–5, so that cost follows ambition: closing a plant means paying off its workers, and a rule needs enforcing. The greenest legal bill of a typical template should cost about 10–13, and a middling one 5–7. Clauses that are themselves taxes or charges (carbon levy, congestion charge, windfall tax and the like) have a **negative** cost and help pay for the rest; tax cuts cost money. If a bill's cost comes out below zero, the pot gains the difference, up to its maximum. Such a clause and a funder can be used together: that is simply more tax. Costs are set by a formula on what a clause does, then corrected by hand. Subsidies (heat pump grants, retrofits, new rail) are simply clauses that cost money: a fuller pot buys a greener place.
 
 ### 4.3 Who pays
 On their own bill the player may pick **one** funder, any time in the actions phase, free and changeable, as with a site. They may pick one even when the pot would cover the bill: whatever is left over stays in the pot.
@@ -44,16 +44,18 @@ On their own bill the player may pick **one** funder, any time in the actions ph
 | **Tax everyone** | 6 | Every place's mood −8. Public opinion −2, cost of living +1. |
 | **A corporate deal** | all of the shortfall | Severity 2 evidence of a new kind, heat +10, and a debt to the donor. Nobody is taxed. |
 
-- **Wealth** is a new fixed trait of a place: *wealthy* (Sutton, the moor villages, the capital), *poor* (Riverside, Hillcrest, Hollow Moor, Carrow), *middling* (the rest).
+- **Wealth** is a new fixed trait of a place: *wealthy* (Sutton, the moor villages, the capital), *poor* (Riverside, Hillcrest, Hollow Moor, Carrow), *middling* (Market Row, Saltmouth, Kingsford, the uplands, the northern cities).
+- **Moods** change only at this term's places, and add to whatever the bill's site does there. A tax is not a burden: it can't make a place organise unless something was also built there.
+- **Donors giving less** lasts until the term ends and does not stack.
 - **The rebate** costs 2 of the 6. Poor households get their money back but still half-believe they are paying, as in Canada, so some anger remains.
 - **Councillors** react to the tax as they would to a clause: each tax carries issue tags (tax, business, cost of living, emissions) and moves their lean by the same sum. This counts in estimates. The deal is secret, so it moves nobody: it buys an easier vote as well.
-- **The deal** needs a dirty donor of this tier; each can fund one bill a term. It gives no campaign money and does not use up their ordinary donation. The debt is the existing favour owed to a donor, and breaking it costs what it costs today. Like other evidence it can break into scandal, and it counts against a clean win.
+- **The deal** needs a dirty donor serving in this term, met or not; each can fund one bill a term. It gives no campaign money and does not use up their ordinary donation. The debt is the existing favour owed to a donor, and breaking it costs what it costs today. It leaves only its own evidence, and the Courier gets its own headlines for it. Like other evidence it can break into scandal, and it counts against a clean win.
 
 ### 4.4 When it doesn't fit
-The vote can't be called while the bill costs more than the pot plus the funder. The player can always **drop clauses** here, free, down to one. That needs no drafting power, so it works at tier 1. No clause costs more than 5 and taxing everyone raises 6, so a bill can always be made to fit.
+The vote can't be called while the bill costs more than the pot plus the funder. The player can always **drop clauses** here, free, down to one, as cutting in a meeting already allows. That needs no drafting power, so it works at tier 1. No clause costs more than 5 and taxing everyone raises 6, so a bill can always be made to fit. The choice of funder is kept when a meeting or a redraft changes the bill, and the fit is checked again at the vote.
 
 ### 4.5 Old saves
-A career saved before this has no pot and plays on as it was: nothing is charged and no funder is offered, through to its ending. Clause effects are not changed by this design, only costs.
+A career saved before this has no pot and plays on as it was: nothing is charged and no funder is offered, through to its ending. It shows no public costs. Clause effects are not changed by this design, only costs.
 
 ## 5. What the player sees
 On the bill, under the site picker:
