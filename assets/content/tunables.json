@@ -134,7 +134,6 @@
   "siteHarmFactor": 0.5,
   "siteEvidenceBurden": 2,
   "organiseChance": 0.12,
-  "organiseBurden": 3,
   "organiseMood": -30,
   "organiseOpinion": 3
 }

@@ -48,18 +48,20 @@ Four per tier. Fixed traits: **voters** (share of the electorate, totalling 100)
 
 | Tier | Place | Voters | Clout | Starting burden |
 |---|---|---|---|---|
-| 1 | Riverside flats: rented, by the plant | 30 | 1 | 3 |
-| 1 | Hillcrest estate: big, poor, at the end of the bus line | 30 | 1 | 1 |
+| 1 | Riverside flats: rented, by the plant | 20 | 1 | 3 |
+| 1 | Hillcrest estate: big, poor, at the end of the bus line | 40 | 1 | 1 |
 | 1 | Market Row: shops, well connected | 25 | 3 | 1 |
 | 1 | Sutton and the Upper Wend: small, wealthy | 15 | 3 | 0 |
-| 2 | Hollow Moor and Ashby Bridge: coal towns | 20 | 1 | 4 |
-| 2 | Saltmouth: the port | 20 | 1 | 2 |
+| 2 | Hollow Moor and Ashby Bridge: coal towns | 15 | 1 | 4 |
+| 2 | Saltmouth: the port | 25 | 1 | 2 |
 | 2 | Kingsford: the city | 45 | 3 | 1 |
 | 2 | The moor villages: scattered, some wealthy | 15 | 2 | 0 |
-| 3 | Carrow: the steel coast | 25 | 1 | 4 |
-| 3 | The uplands: farms and hill towns | 15 | 1 | 1 |
-| 3 | The northern cities | 30 | 2 | 2 |
+| 3 | Carrow: the steel coast | 15 | 1 | 4 |
+| 3 | The uplands: farms and hill towns | 20 | 1 | 1 |
+| 3 | The northern cities | 35 | 2 | 2 |
 | 3 | The capital and its commuter belt | 30 | 3 | 1 |
+
+The most burdened place in each tier is strictly the cheapest to dump on (tuned after the first build, where ties blunted the temptation).
 
 ### 4.2 Councillors
 Each of the four other chamber members represents one place. Archetypes may list places that suit their bio; the generator matches those first and deals the rest by seed. The rival holds one like anyone else, and takes a new one when promoted. The player has none: the whole electorate votes for them. A councillor who replaces another takes over their place.
@@ -89,7 +91,7 @@ A bill has at most one sited clause; generation, drafting and amending respect t
 
 **Organising:** each week-end, a place given pollution or an eyesore this term, with mood of −30 or worse, has a 12% chance to organise (tuned from 15%). It then counts as clout 3 for the rest of the term, and public opinion falls by 3.
 
-**Election:** a new term, **places** = sum of voters% × mood × turnout × 0.3, with turnout 0.4 / 0.7 / 1.0 for clout 1 / 2 / 3. Example: size 3 pollution gives −45 mood. At Riverside that is −1.6 points, and at Market Row −3.4. Organised, Riverside's becomes −4.1.
+**Election:** a new term, **places** = sum of voters% × mood × turnout × 0.3, with turnout 0.4 / 0.7 / 1.0 for clout 1 / 2 / 3. Example: size 3 pollution gives −45 mood. At Riverside that is −1.1 points, and at Market Row −3.4. Organised, Riverside's becomes −2.7.
 
 **Promotion:** new places, fresh moods. Mood changes in no other way. Evidence and the record of who was dumped on carry up.
 
@@ -99,9 +101,9 @@ Terms go from 4 / 5 / 6 weeks to **5 / 6 / 7**, about 60–80 minutes a career. 
 ## 5. What the player sees
 ```
  WHERE DOES THE INCINERATOR GO?
- ( ) Riverside flats    30% of voters   Few will fight it
-     Already: the plant, the dump       Votes -1.6   Air -4.5
- ( ) Hillcrest estate   30% of voters   Few will fight it    Votes -1.6   Air -1.5
+ ( ) Riverside flats    20% of voters   Few will fight it
+     Already: the plant, the dump       Votes -1.1   Air -4.5
+ ( ) Hillcrest estate   40% of voters   Few will fight it    Votes -2.2   Air -1.5
  ( ) Market Row         25% of voters   Will fight hard      Votes -5.2   Air -1.5
  (o) Sutton             15% of voters   Will fight hard      Votes -3.8   Air  0
 ```

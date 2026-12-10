@@ -156,11 +156,10 @@ bool siteLeavesEvidence(
     burden >= t.siteEvidenceBurden;
 
 /// Whether [place] can organise at week-end: given a burden this term, not
-/// yet organised, with burden and anger enough.
+/// yet organised, and angry enough.
 bool canOrganise(Tunables t, PlaceState place) =>
     place.burdened &&
     !place.organised &&
-    place.burden >= t.organiseBurden &&
     place.mood <= t.organiseMood;
 
 /// [placeId] as it would stand after [clause] went there. Blame moves the
@@ -376,7 +375,7 @@ CareerState applySite(
 }
 
 /// Week-end: each place given pollution or an eyesore this term, still
-/// unorganised, with burden and anger enough, organises with chance
+/// unorganised and angry enough, organises with chance
 /// `organiseChance`. It then counts as clout 3 and the player loses
 /// `organiseOpinion` public opinion. Draws only for eligible places.
 CareerState organiseRoll(CareerState s, ContentPack c) {

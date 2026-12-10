@@ -77,3 +77,6 @@ The dump-versus-spare effect is small: 59.0% against 56.5% of tier-1 elections. 
 - **Playtest the site choice.** Whether the picker reads clearly and whether the temptation is felt, given the small effect above.
 - **Decide on the finding** that honest play wins more than dirty play, probably in the public budget work.
 - **Still open from the M4 outcome:** review the 30 Codex entries and set `reviewed: true`; review the gallery, ending and background copy; playtest the journalist, the tier-3 populist penalty and the player-versus-rival green clauses; run the gates on an iPhone with 8 GB of RAM; check the Gemma licence; delete the root `env` file and rotate the key it held.
+
+## After the merge
+Two owner-approved changes: the most burdened place in each tier is now strictly the cheapest to dump on, and a place no longer needs a heavy burden to organise. All bands still hold without retuning. Dumping against sparing at tier 1: 60.4% v 57.0% of elections won. A place organises in 22.6-27.8% of the dumping bot's careers. The tables above are from before this.

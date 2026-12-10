@@ -106,9 +106,9 @@ void main() {
       Finder row(String id, String text) => _in(id, find.text(text));
 
       expect(row('riverside', 'Riverside flats'), findsOneWidget);
-      expect(row('riverside', '30% of voters'), findsOneWidget);
+      expect(row('riverside', '20% of voters'), findsOneWidget);
       expect(row('riverside', 'Few will fight it'), findsOneWidget);
-      expect(row('riverside', 'Votes ${_minus}1.6'), findsOneWidget);
+      expect(row('riverside', 'Votes ${_minus}1.1'), findsOneWidget);
       expect(row('riverside', 'Extra air ${_minus}4.5'), findsOneWidget);
       expect(
         row('riverside', 'A lot already'),
@@ -121,7 +121,7 @@ void main() {
         findsOneWidget,
       );
 
-      expect(row('hillcrest', 'Votes ${_minus}1.6'), findsOneWidget);
+      expect(row('hillcrest', 'Votes ${_minus}2.2'), findsOneWidget);
       expect(row('hillcrest', 'Extra air ${_minus}1.5'), findsOneWidget);
       expect(row('hillcrest', 'Some already'), findsOneWidget);
       expect(row('market_row', 'Will fight hard'), findsOneWidget);
@@ -311,10 +311,10 @@ void main() {
       );
       const look = 'The Courier may look into it';
       const organise = 'People there may organise';
-      // Clout 1 with burden 3: evidence. Burden 5 after, mood -45: organise.
+      // Clout 1 with burden 3: evidence. Mood -45: organise.
       expect(_in('riverside', find.text(look)), findsOneWidget);
       expect(_in('riverside', find.text(organise)), findsOneWidget);
-      // Burden 1 is under the evidence line; 4 after is enough to organise.
+      // Burden 1 is under the evidence line, but mood -45 can organise.
       expect(_in('hillcrest', find.text(look)), findsNothing);
       expect(_in('hillcrest', find.text(organise)), findsOneWidget);
       // Clout 3: no evidence.
@@ -329,10 +329,10 @@ void main() {
         _app(SitePicker(state: eyesore, content: shipped, onAction: (_) {})),
       );
       expect(find.text('The Courier may look into it'), findsNothing);
-      // Burden stays 0 at Sutton, so nobody organises; Riverside's is 3.
+      // Anger is enough, whatever was there before: Sutton had nothing.
       expect(
         _in('sutton', find.text('People there may organise')),
-        findsNothing,
+        findsOneWidget,
       );
       expect(
         _in('riverside', find.text('People there may organise')),

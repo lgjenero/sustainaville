@@ -4,7 +4,7 @@
     "tier": 1,
     "name": "Riverside flats",
     "blurb": "Rented flats, right by the plant",
-    "voters": 30,
+    "voters": 20,
     "clout": 1,
     "burden": 3
   },
@@ -13,7 +13,7 @@
     "tier": 1,
     "name": "Hillcrest estate",
     "blurb": "Big, poor, end of the bus line",
-    "voters": 30,
+    "voters": 40,
     "clout": 1,
     "burden": 1
   },
@@ -40,7 +40,7 @@
     "tier": 2,
     "name": "Hollow Moor and Ashby Bridge",
     "blurb": "The coal towns",
-    "voters": 20,
+    "voters": 15,
     "clout": 1,
     "burden": 4
   },
@@ -49,7 +49,7 @@
     "tier": 2,
     "name": "Saltmouth",
     "blurb": "The port",
-    "voters": 20,
+    "voters": 25,
     "clout": 1,
     "burden": 2
   },
@@ -76,7 +76,7 @@
     "tier": 3,
     "name": "Carrow",
     "blurb": "The steel coast",
-    "voters": 25,
+    "voters": 15,
     "clout": 1,
     "burden": 4
   },
@@ -85,7 +85,7 @@
     "tier": 3,
     "name": "The uplands",
     "blurb": "Farms and hill towns",
-    "voters": 15,
+    "voters": 20,
     "clout": 1,
     "burden": 1
   },
@@ -94,7 +94,7 @@
     "tier": 3,
     "name": "The northern cities",
     "blurb": "Big cities, hard times",
-    "voters": 30,
+    "voters": 35,
     "clout": 2,
     "burden": 2
   },

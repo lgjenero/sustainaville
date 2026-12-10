@@ -721,7 +721,6 @@ void effectTests() {
     expect(t.siteHarmFactor, 0.5);
     expect(t.siteEvidenceBurden, 2);
     expect(t.organiseChance, 0.15);
-    expect(t.organiseBurden, 3);
     expect(t.organiseMood, -30);
     expect(t.organiseOpinion, 3);
   });
@@ -955,7 +954,7 @@ void effectTests() {
       canOrganise(
         t,
         PlaceState(
-          burden: t.organiseBurden,
+          burden: 0,
           mood: t.organiseMood,
           burdened: true,
         ),
@@ -966,7 +965,7 @@ void effectTests() {
       canOrganise(
         t,
         PlaceState(
-          burden: t.organiseBurden,
+          burden: 0,
           mood: t.organiseMood + 1,
           burdened: true,
         ),
@@ -977,7 +976,7 @@ void effectTests() {
       canOrganise(
         t,
         PlaceState(
-          burden: t.organiseBurden,
+          burden: 0,
           mood: -100,
           burdened: true,
           organised: true,
@@ -1134,10 +1133,10 @@ void effectTests() {
       tunables: sited.tunables.copyWith(organiseChance: 1),
     );
 
-    CareerState angry({int burden = 3, int mood = -45}) => withPlace(
+    CareerState angry({int mood = -45}) => withPlace(
       career(),
       'riverside',
-      PlaceState(burden: burden, mood: mood, burdened: true),
+      PlaceState(burden: 3, mood: mood, burdened: true),
     );
 
     test('a place organises', () {
@@ -1160,10 +1159,9 @@ void effectTests() {
       expect(again.rngState, out.rngState);
     });
 
-    test('it takes enough anger, burden and a burden this term', () {
+    test('it takes enough anger and a burden this term', () {
       for (final s in [
         angry(mood: -29),
-        angry(burden: 2),
         withPlace(
           career(),
           'riverside',
@@ -1179,6 +1177,15 @@ void effectTests() {
         organiseRoll(angry(mood: -30), always).places['riverside']!.organised,
         isTrue,
       );
+    });
+
+    test('somewhere that was clean before can organise', () {
+      final s = withPlace(
+        career(),
+        'sutton',
+        const PlaceState(mood: -30, burdened: true),
+      );
+      expect(organiseRoll(s, always).places['sutton']!.organised, isTrue);
     });
 
     test('it follows the chance, and only draws for eligible places', () {

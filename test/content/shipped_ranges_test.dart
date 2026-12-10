@@ -163,6 +163,14 @@ void main() {
   // dirty disgraced 18.6%, random promoted 12.3%. Dumping on the weakest
   // (dirty) against sparing the burdened (dirty-fair): promoted 59.0% vs
   // 56.5%, score 25.99 vs 26.28.
+  //
+  // The most burdened place made strictly the cheapest to dump on, and no
+  // burden needed to organise; nothing else retuned:
+  //   activist      5.5% / 36.0% / 34.6% / 0.7%, organised 24.9%
+  //   lawyer        4.9% / 40.3% / 28.8% / 0.5%, organised 27.8%
+  //   businessHeir  5.8% / 34.2% / 31.6% / 0.3%, organised 22.6%
+  //   journalist    5.7% / 45.4% / 29.4% / 1.1%, organised 25.1%
+  // Dumping against sparing at tier 1: promoted 60.4% vs 57.0%.
   group('shipped balance', () {
     const n = 2000;
     const extra = 500;

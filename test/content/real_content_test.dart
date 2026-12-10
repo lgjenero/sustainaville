@@ -13,6 +13,7 @@ import 'package:sustainaville/sim/model/world.dart';
 import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/lean.dart';
 import 'package:sustainaville/sim/rules/meeting.dart';
+import 'package:sustainaville/sim/rules/places.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/sim/rules/seats.dart';
 
@@ -1132,5 +1133,39 @@ void main() {
       ].fold<int>(0, (a, n) => a + n);
       expect(burdens / sitedBills(1), greaterThanOrEqualTo(0.5));
     });
+  });
+
+  // The dump must be a real temptation: with nothing dumped yet, the place
+  // that already has the most is strictly the cheapest in votes.
+  test('the most burdened place costs the fewest votes', () {
+    final c = _shipped();
+    for (var tier = 1; tier <= 3; tier++) {
+      final places = c.placesFor(tier);
+      final s = generateCareer(content: c, seed: 1).copyWith(
+        tier: tier,
+        places: startPlaces(c, tier),
+      );
+      final worst = places.reduce((a, b) => b.burden > a.burden ? b : a);
+      final rest = places.where((p) => p.id != worst.id);
+      expect(rest.where((p) => p.burden == worst.burden), isEmpty);
+      final burdens = c.clauses.where(
+        (x) =>
+            x.site != null &&
+            x.site!.kind != SiteKind.benefit &&
+            x.tiers.contains(tier),
+      );
+      expect(burdens, isNotEmpty);
+      for (final clause in burdens) {
+        final least = siteVotes(s, c, clause, worst.id);
+        for (final p in rest) {
+          expect(
+            least,
+            greaterThan(siteVotes(s, c, clause, p.id)),
+            reason: 'tier $tier ${clause.id}: ${worst.id} against ${p.id}',
+          );
+        }
+      }
+      expect(places.fold<int>(0, (a, p) => a + p.voters), 100);
+    }
   });
 }
