@@ -36,6 +36,7 @@ const outcomeKeys = [
   'donation_taken',
   'public_campaign',
   'scandal_headline',
+  'scandal_headline_sited',
   'event_news',
   'threaten_works',
   'threaten_backfires',
@@ -130,6 +131,8 @@ const logKindNames = [
   'defiedWhip',
   'papersDrift',
   'debateHeld',
+  'sited',
+  'placeOrganised',
 ];
 
 /// What to do in play to set off each [logKindNames] trigger, as the Codex
@@ -166,6 +169,8 @@ const codexTriggerHints = <String, String>{
   'defiedWhip': 'Defy your party whip',
   'papersDrift': 'Have the papers turn against you',
   'debateHeld': 'Face your rival in the televised debate',
+  'sited': 'Decide where something goes',
+  'placeOrganised': 'See a place organise against you',
 };
 
 /// The prefix of a Codex trigger that names an ending title instead of a

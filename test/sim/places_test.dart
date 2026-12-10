@@ -11,11 +11,14 @@ import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/model/world.dart';
 import 'package:sustainaville/sim/rules/draft.dart';
+import 'package:sustainaville/sim/rules/election.dart';
+import 'package:sustainaville/sim/rules/journalist.dart';
 import 'package:sustainaville/sim/rules/lean.dart';
 import 'package:sustainaville/sim/rules/meeting.dart';
 import 'package:sustainaville/sim/rules/places.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/sim/rng.dart';
+import 'package:sustainaville/ui/career/greybox.dart';
 
 import 'fixture.dart';
 
@@ -73,6 +76,7 @@ CareerState _climb(
 
 void main() {
   sitingTests();
+  effectTests();
   final plain = loadFixturePack();
   final pack = withPlaces(plain);
 
@@ -664,5 +668,502 @@ void sitingTests() {
       validateContent(thin),
       contains(contains('Bill "siting" has 1 unsited')),
     );
+  });
+}
+
+// --------------------------------------------------------------- effects
+
+void effectTests() {
+  final sited = withSites(loadFixturePack());
+  final t = sited.tunables;
+
+  CareerState career({int seed = 1}) =>
+      generateCareer(content: sited, seed: seed);
+
+  /// A career on the vote phase holding a bill with [clause] at [place].
+  CareerState billAt(
+    String clause,
+    String place, {
+    String sponsor = 'player',
+    CareerState? from,
+  }) => _actions(
+    from ?? career(),
+    clauses: [clause, 'solar_grid'],
+    sponsor: sponsor,
+    site: place,
+  ).copyWith(phase: WeekPhase.vote);
+
+  /// Applies the site of [s]'s bill as if it had just passed.
+  CareerState site(CareerState s, {bool yes = true}) =>
+      applySite(s, sited, s.currentBill!, playerYes: yes);
+
+  /// Votes on [s]'s bill with every voter pushed to pass it (or not).
+  CareerState vote(CareerState s, {required bool yes, required bool passes}) {
+    final shift = passes ? 100 : -100;
+    s = s.copyWith(
+      currentBill: s.currentBill!.copyWith(
+        leanShift: {
+          for (final ch in s.characters)
+            if (ch.role == 'councillor' || ch.id == s.rivalId) ch.id: shift,
+        },
+      ),
+    );
+    return reduce(s, sited, PlayerAction.castVote(yes));
+  }
+
+  CareerState withPlace(CareerState s, String id, PlaceState p) =>
+      s.copyWith(places: {...s.places, id: p});
+
+  CareerState organise(CareerState s, String id) =>
+      withPlace(s, id, s.places[id]!.copyWith(organised: true));
+
+  test('the effect tunables are the spec values', () {
+    expect(t.siteHarmFactor, 0.5);
+    expect(t.siteEvidenceBurden, 2);
+    expect(t.organiseChance, 0.15);
+    expect(t.organiseBurden, 3);
+    expect(t.organiseMood, -30);
+    expect(t.organiseOpinion, 3);
+  });
+
+  test('pollution lands on the place', () {
+    final s = billAt('incinerator', 'riverside');
+    final out = site(s);
+    expect(
+      out.places['riverside'],
+      const PlaceState(burden: 5, mood: -45, burdened: true),
+    );
+    expect(out.world.airWater, closeTo(s.world.airWater - 4.5, 1e-9));
+    expect(out.resources.publicOpinion, s.resources.publicOpinion);
+    for (final id in ['hillcrest', 'market_row', 'sutton']) {
+      expect(out.places[id], s.places[id], reason: id);
+    }
+  });
+
+  test('a clean place takes no extra harm', () {
+    final s = billAt('incinerator', 'sutton');
+    final out = site(s);
+    expect(out.world.airWater, s.world.airWater);
+    expect(out.resources.publicOpinion, s.resources.publicOpinion - 3);
+    expect(out.places['sutton']!.burden, 3);
+    expect(out.places['sutton']!.mood, -45);
+  });
+
+  test('an eyesore is resented but does no harm', () {
+    final s = billAt('pylons', 'market_row');
+    final out = site(s);
+    // Size 1: -15, so use a bigger one through the clause table.
+    expect(out.places['market_row']!.mood, -15);
+    expect(out.places['market_row']!.burden, 1);
+    expect(out.places['market_row']!.burdened, isTrue);
+    expect(out.world.airWater, s.world.airWater);
+    expect(out.resources.publicOpinion, s.resources.publicOpinion - 3);
+  });
+
+  test('an eyesore of size 3 is -45', () {
+    final big = sited.copyWith(
+      clauses: [
+        for (final c in sited.clauses)
+          c.id == 'pylons'
+              ? c.copyWith(
+                  site: const SiteDef(
+                    kind: SiteKind.eyesore,
+                    size: 3,
+                    noun: 'pylons',
+                  ),
+                )
+              : c,
+      ],
+    );
+    final s = billAt(
+      'pylons',
+      'market_row',
+      from: generateCareer(content: big, seed: 1),
+    );
+    final out = applySite(s, big, s.currentBill!, playerYes: true);
+    expect(out.places['market_row']!.mood, -45);
+    expect(out.places['market_row']!.burden, 1);
+    expect(out.world.airWater, s.world.airWater);
+    expect(out.resources.publicOpinion, s.resources.publicOpinion - 3);
+  });
+
+  test('a benefit is welcomed', () {
+    final s = billAt('park', 'riverside');
+    final out = site(s);
+    expect(out.places['riverside']!.mood, 45);
+    expect(out.places['riverside']!.burden, 3);
+    expect(out.places['riverside']!.burdened, isFalse);
+    expect(out.world, s.world);
+    final clinic = site(billAt('clinic', 'hillcrest'));
+    expect(clinic.places['hillcrest']!.mood, 30);
+    expect(clinic.resources.publicOpinion, s.resources.publicOpinion);
+  });
+
+  test('blame', () {
+    // Own bill, voting no: blamed.
+    var out = site(billAt('incinerator', 'riverside'), yes: false);
+    expect(out.places['riverside']!.mood, -45);
+    // A crisis bill: blamed.
+    out = site(billAt('incinerator', 'riverside', sponsor: 'crisis'));
+    expect(out.places['riverside']!.mood, -45);
+    // A rival's bill voted for: blamed.
+    out = site(billAt('incinerator', 'riverside', sponsor: 'rival'));
+    expect(out.places['riverside']!.mood, -45);
+    // A rival's bill voted against: world and burden change, nothing else.
+    final s = billAt('incinerator', 'sutton', sponsor: 'rival');
+    // The rival's bill is never sited at the rival's own place.
+    final placeId = siteOf(s, sited, s.currentBill!)!;
+    out = site(s, yes: false);
+    final before = s.places[placeId]!;
+    final after = out.places[placeId]!;
+    expect(after.mood, 0);
+    expect(after.burden, (before.burden + 3).clamp(0, 5));
+    expect(
+      out.world.airWater,
+      closeTo(s.world.airWater - 3 * before.burden * 0.5, 1e-9),
+    );
+    expect(out.resources.publicOpinion, s.resources.publicOpinion);
+    expect(out.evidence, isEmpty);
+    expect(
+      out.log.where((e) => e.kind == LogKind.sited).single.data['blamed'],
+      false,
+    );
+  });
+
+  test('a failed bill does nothing', () {
+    final s = billAt('incinerator', 'riverside');
+    final out = vote(s, yes: true, passes: false);
+    expect(out.passedBills, isEmpty);
+    expect(out.places, s.places);
+    expect(out.log.where((e) => e.kind == LogKind.sited), isEmpty);
+  });
+
+  test('a cut clause does nothing', () {
+    final s = billAt('incinerator', 'riverside');
+    final cut = s.copyWith(
+      currentBill: s.currentBill!.copyWith(clauseIds: ['solar_grid']),
+    );
+    final out = vote(cut, yes: true, passes: true);
+    expect(out.passedBills, hasLength(1));
+    expect(out.places, s.places);
+    expect(out.log.where((e) => e.kind == LogKind.sited), isEmpty);
+    expect(
+      out.passedBills.single.sitePlaceId,
+      'riverside',
+    ); // the stored choice
+  });
+
+  test('a pass stores the site and logs it', () {
+    final s = billAt('incinerator', 'riverside');
+    final out = vote(s, yes: true, passes: true);
+    expect(out.phase, WeekPhase.recap);
+    expect(out.passedBills.single.sitePlaceId, 'riverside');
+    expect(out.currentBill!.sitePlaceId, 'riverside');
+    final e = out.log.singleWhere((e) => e.kind == LogKind.sited);
+    expect(e.data, {
+      'clauseId': 'incinerator',
+      'placeId': 'riverside',
+      'kind': 'pollution',
+      'size': 3,
+      'blamed': true,
+    });
+    expect(e.billId, 'b');
+    expect(out.places['riverside']!.mood, -45);
+  });
+
+  test('an unchosen site is resolved before anything changes', () {
+    // Nothing chosen: the weakest place at the time of passing, kept.
+    var s = billAt('incinerator', 'riverside').copyWith();
+    s = s.copyWith(currentBill: s.currentBill!.copyWith(sitePlaceId: null));
+    final expected = siteOf(s, sited, s.currentBill!)!;
+    final out = vote(s, yes: true, passes: true);
+    expect(out.passedBills.single.sitePlaceId, expected);
+    expect(out.currentBill!.sitePlaceId, expected);
+    expect(out.places[expected]!.mood, -45);
+  });
+
+  test('the Courier loss is logged on the site entry', () {
+    final s = billAt('incinerator', 'sutton');
+    final out = vote(s, yes: true, passes: true);
+    final e = out.log.singleWhere((e) => e.kind == LogKind.sited);
+    expect(e.data['opinionDelta'], -3);
+    final bill = out.log.singleWhere((e) => e.kind == LogKind.billPassed);
+    expect(bill.data['opinionDelta'], t.billPassedOpinion);
+    expect(
+      out.resources.publicOpinion,
+      s.resources.publicOpinion + t.billPassedOpinion - 3,
+    );
+  });
+
+  test('mood and burden stay in range', () {
+    var s = billAt('incinerator', 'riverside');
+    for (var i = 0; i < 3; i++) {
+      s = site(s);
+    }
+    expect(s.places['riverside']!.mood, -100);
+    expect(s.places['riverside']!.burden, 5);
+    var good = billAt('park', 'riverside');
+    for (var i = 0; i < 3; i++) {
+      good = site(good);
+    }
+    expect(good.places['riverside']!.mood, 100);
+  });
+
+  test('dumping on the weak leaves evidence', () {
+    final out = site(billAt('incinerator', 'riverside'));
+    expect(out.evidence, hasLength(1));
+    final ev = out.evidence.single;
+    expect(ev.kind, 'sited');
+    expect(ev.severity, 1);
+    expect(ev.characterId, isNull);
+    expect(ev.published, isFalse);
+    final entry = out.log.singleWhere((e) => e.kind == LogKind.sited);
+    expect(scandalDealEntry(out, ev), entry);
+    expect(site(billAt('incinerator', 'hillcrest')).evidence, isEmpty);
+    expect(site(billAt('incinerator', 'market_row')).evidence, isEmpty);
+    expect(site(billAt('incinerator', 'sutton')).evidence, isEmpty);
+    expect(site(billAt('pylons', 'riverside')).evidence, isEmpty);
+    // Not to blame: no evidence.
+    expect(
+      site(
+        billAt('incinerator', 'riverside', sponsor: 'rival'),
+        yes: false,
+      ).evidence,
+      isEmpty,
+    );
+    // An organised place is no longer a clout 1 place.
+    final s = organise(billAt('incinerator', 'riverside'), 'riverside');
+    expect(site(s).evidence, isEmpty);
+  });
+
+  test('evidence reads the burden before the size is added', () {
+    final s = withPlace(
+      billAt('incinerator', 'hillcrest'),
+      'hillcrest',
+      const PlaceState(burden: 2),
+    );
+    expect(site(s).evidence, hasLength(1));
+    final low = withPlace(
+      billAt('incinerator', 'hillcrest'),
+      'hillcrest',
+      const PlaceState(burden: 1),
+    );
+    // Burden 1 + size 3 would be 4 afterwards, yet it is not evidence.
+    expect(site(low).evidence, isEmpty);
+  });
+
+  test('a sited story reads right', () {
+    final s = site(billAt('incinerator', 'riverside'));
+    final pack = sited.copyWith(
+      lines: sited.lines.copyWith(
+        lines: {
+          ...sited.lines.lines,
+          'scandal_headline_sited': ['{name} / {clause} / {place}'],
+        },
+      ),
+    );
+    final story = journalistRoll(
+      s.copyWith(
+        rngState: s.rngState,
+        resources: s.resources.copyWith(heat: 100),
+      ),
+      pack.copyWith(
+        tunables: pack.tunables.copyWith(journalistBase: 1, journalistMax: 1),
+      ),
+    );
+    final e = story.log.lastWhere((x) => x.kind == LogKind.scandalPublished);
+    final player = s.characters.firstWhere((x) => x.id == s.playerId);
+    expect(
+      scandalHeadline(story, pack, e),
+      '${player.name.toUpperCase()} / INCINERATOR / RIVERSIDE',
+    );
+    // Shipped lines mention no money.
+    final shipped = _shipped().lines.lines['scandal_headline_sited']!;
+    expect(shipped, hasLength(3));
+    for (final line in shipped) {
+      expect(line, isNot(contains('{amount}')));
+      expect(line.toLowerCase(), isNot(contains('cash')));
+      expect(line.toLowerCase(), isNot(contains('paid')));
+    }
+  });
+
+  group('organising', () {
+    final always = sited.copyWith(
+      tunables: sited.tunables.copyWith(organiseChance: 1),
+    );
+
+    CareerState angry({int burden = 3, int mood = -45}) => withPlace(
+      career(),
+      'riverside',
+      PlaceState(burden: burden, mood: mood, burdened: true),
+    );
+
+    test('a place organises', () {
+      final s = angry();
+      final out = organiseRoll(s, always);
+      expect(out.places['riverside']!.organised, isTrue);
+      expect(effectiveClout(out, always, 'riverside'), 3);
+      expect(out.resources.publicOpinion, s.resources.publicOpinion - 3);
+      expect(
+        out.log.where((e) => e.kind == LogKind.placeOrganised).single.data,
+        {'placeId': 'riverside'},
+      );
+      // Once only.
+      final again = organiseRoll(out, always);
+      expect(again.resources.publicOpinion, out.resources.publicOpinion);
+      expect(
+        again.log.where((e) => e.kind == LogKind.placeOrganised),
+        hasLength(1),
+      );
+      expect(again.rngState, out.rngState);
+    });
+
+    test('it takes enough anger, burden and a burden this term', () {
+      for (final s in [
+        angry(mood: -29),
+        angry(burden: 2),
+        withPlace(
+          career(),
+          'riverside',
+          const PlaceState(burden: 3, mood: -45),
+        ),
+      ]) {
+        final out = organiseRoll(s, always);
+        expect(out.places, s.places);
+        expect(out.rngState, s.rngState);
+        expect(out.log, s.log);
+      }
+      expect(
+        organiseRoll(angry(mood: -30), always).places['riverside']!.organised,
+        isTrue,
+      );
+    });
+
+    test('it follows the chance, and only draws for eligible places', () {
+      final none = organiseRoll(career(), sited);
+      expect(none.rngState, career().rngState);
+      final never = sited.copyWith(
+        tunables: sited.tunables.copyWith(organiseChance: 0),
+      );
+      final s = angry();
+      final out = organiseRoll(s, never);
+      expect(out.places, s.places);
+      expect(out.rngState, isNot(s.rngState));
+    });
+
+    test('it happens as the week closes, also before an election', () {
+      for (final last in [false, true]) {
+        var s = angry().copyWith(
+          phase: WeekPhase.recap,
+          week: last ? always.tunables.weeksFor(1) : 2,
+        );
+        s = reduce(s, always, const PlayerAction.nextWeek());
+        expect(s.places['riverside']!.organised, isTrue, reason: '$last');
+        final week = last ? always.tunables.weeksFor(1) : 2;
+        expect(
+          closingWeekEntries(
+            s,
+            week,
+          ).where((e) => e.kind == LogKind.placeOrganised),
+          hasLength(1),
+        );
+      }
+    });
+  });
+
+  test('the election counts places', () {
+    final s = withPlace(
+      career(),
+      'riverside',
+      const PlaceState(burden: 3, mood: -45),
+    );
+    expect(placesTerm(s, sited), closeTo(-1.62, 1e-9));
+    expect(placesTerm(organise(s, 'riverside'), sited), closeTo(-4.05, 1e-9));
+    final r = electionResult(s, sited);
+    expect(r.breakdown['places'], closeTo(-1.62, 1e-9));
+    expect(
+      r.breakdown.values.fold<double>(0, (a, b) => a + b),
+      closeTo(r.share, 1e-9),
+    );
+    expect(placesTerm(career(), sited), 0);
+    final plain = generateCareer(content: loadFixturePack(), seed: 1);
+    expect(placesTerm(plain, loadFixturePack()), 0);
+    expect(electionResult(plain, loadFixturePack()).breakdown['places'], 0);
+  });
+
+  test('the log reads plainly', () {
+    final s = vote(billAt('incinerator', 'riverside'), yes: true, passes: true);
+    final sitedEntry = s.log.firstWhere((e) => e.kind == LogKind.sited);
+    expect(logText(sitedEntry, s, sited), 'Incinerator: built at riverside.');
+    expect(
+      logText(
+        const LogEntry(
+          kind: LogKind.placeOrganised,
+          week: 1,
+          data: {'placeId': 'riverside'},
+        ),
+        s,
+        sited,
+      ),
+      'riverside has organised against you.',
+    );
+  });
+
+  test('whoLivesWithIt', () {
+    LogEntry entry(String kind, int size, int week, {int tier = 1}) => LogEntry(
+      kind: LogKind.sited,
+      week: week,
+      tier: tier,
+      billId: 'b$week',
+      data: {
+        'clauseId': 'x',
+        'placeId': 'riverside',
+        'kind': kind,
+        'size': size,
+        'blamed': week.isEven,
+      },
+    );
+    final log = [
+      entry('eyesore', 3, 1),
+      entry('benefit', 3, 2),
+      entry('pollution', 1, 3),
+      entry('pollution', 2, 4),
+      entry('pollution', 2, 5),
+      entry('eyesore', 1, 6),
+    ];
+    final s = career().copyWith(log: log);
+    final out = whoLivesWithIt(s);
+    expect(out, [log[4], log[3], log[2]]);
+    final more = whoLivesWithIt(
+      s.copyWith(log: [...log.sublist(0, 2), entry('eyesore', 3, 1, tier: 2)]),
+    );
+    expect(more.map((e) => e.data['kind']), ['eyesore', 'eyesore']);
+    expect(more.first.tier, 2);
+    expect(more.first.data['size'], 3);
+    expect(whoLivesWithIt(career()), isEmpty);
+    expect(whoLivesWithIt(s.copyWith(log: [log[1]])), isEmpty);
+  });
+
+  test('whoLivesWithIt survives promotion', () {
+    var s = vote(billAt('incinerator', 'riverside'), yes: true, passes: true);
+    s = _climb(s, sited);
+    expect(s.tier, 2);
+    final out = whoLivesWithIt(s);
+    expect(out, hasLength(1));
+    expect(out.single.data['placeId'], 'riverside');
+  });
+
+  test('with no places the sim is untouched', () {
+    final plain = loadFixturePack();
+    var s = generateCareer(content: plain, seed: 3);
+    s = reduce(s, plain, const PlayerAction.startWeek());
+    final before = s.rngState;
+    s = reduce(s, plain, const PlayerAction.toVote());
+    s = reduce(s, plain, const PlayerAction.castVote(true));
+    expect(s.log.where((e) => e.kind == LogKind.sited), isEmpty);
+    expect(s.places, isEmpty);
+    final rolled = organiseRoll(s, plain);
+    expect(rolled, s);
+    expect(before, isNotNull);
   });
 }

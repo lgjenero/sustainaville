@@ -130,5 +130,11 @@
   "siteMoodPerSize": 15,
   "siteTurnout": [0.4, 0.7, 1.0],
   "siteElectionFactor": 0.3,
-  "siteCourierOpinion": 3
+  "siteCourierOpinion": 3,
+  "siteHarmFactor": 0.5,
+  "siteEvidenceBurden": 2,
+  "organiseChance": 0.15,
+  "organiseBurden": 3,
+  "organiseMood": -30,
+  "organiseOpinion": 3
 }

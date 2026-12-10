@@ -166,7 +166,9 @@ String scandalHeadline(CareerState s, ContentPack c, LogEntry e) {
   final journalist = s.characters
       .where((x) => x.id == s.journalistId)
       .firstOrNull;
-  final amount = ev == null ? null : scandalDealAmount(s, c, ev);
+  final amount = ev == null || ev.kind == LogKind.sited.name
+      ? null
+      : scandalDealAmount(s, c, ev);
   final clauseId = ev == null
       ? null
       : scandalDealEntry(s, ev)?.data['clauseId'];
@@ -174,11 +176,20 @@ String scandalHeadline(CareerState s, ContentPack c, LogEntry e) {
       ? c.clauses.where((x) => x.id == clauseId).firstOrNull
       : null;
   final index = ev == null ? s.log.indexOf(e) : s.evidence.indexOf(ev);
+  final siteId = ev?.kind == LogKind.sited.name
+      ? scandalDealEntry(s, ev!)?.data['placeId']
+      : null;
+  final place = siteId is String
+      ? c.places.where((p) => p.id == siteId).firstOrNull
+      : null;
   return renderLine(
     c.lines,
     journalist?.archetypeId ?? '',
-    'scandal_headline',
+    ev?.kind == LogKind.sited.name
+        ? 'scandal_headline_sited'
+        : 'scandal_headline',
     {
+      if (place != null) 'place': place.name.toUpperCase(),
       'name': player.name.toUpperCase(),
       'title': seatTitle(s.tier),
       'amount': amount == null ? 'A' : formatMoney(amount),

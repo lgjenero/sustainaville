@@ -134,6 +134,8 @@ const Map<String, String> outcomeSentences = {
   'donation_taken': 'The Councillor accepted your donation to their campaign.',
   'public_campaign': 'The Councillor has taken their case to the public.',
   'scandal_headline': 'A scandal about the Councillor has made the news.',
+  'scandal_headline_sited':
+      'A story about where the Councillor put something has made the news.',
   'event_news':
       'Something has happened in town that everyone is talking about.',
   'threaten_works':

@@ -1,6 +1,7 @@
 import '../content/content.dart';
 import '../content/tunables.dart';
 import '../model/career.dart';
+import '../model/world.dart';
 import '../rng.dart';
 
 /// Salts the stream places are dealt from, so seating councillors draws
@@ -188,3 +189,178 @@ int siteLean(CareerState s, ContentPack c, Bill bill, SimCharacter ch) {
 bool allowsOneSite(CareerState s, ContentPack c, Iterable<String> clauseIds) =>
     s.places.isEmpty ||
     clauseIds.where((id) => c.clause(id).site != null).length <= 1;
+
+// --------------------------------------------------------------- effects
+
+/// Whether the player answers for [bill]'s site: their own bill, a crisis
+/// bill, or a rival's they voted for.
+bool _blamed(Bill bill, bool playerYes) => bill.sponsor != 'rival' || playerYes;
+
+/// What a passed [bill]'s sited clause does to the place it goes to, with
+/// the player's vote [playerYes]. Resolves the site first and stores it in
+/// the passed bill (and the current one) so the recap agrees. Blame moves
+/// the mood; a burden always lands on the place and, for pollution, on air
+/// and water. Draws nothing. [s] is unchanged without a sited clause.
+CareerState applySite(
+  CareerState s,
+  ContentPack c,
+  Bill bill, {
+  required bool playerYes,
+}) {
+  final clause = sitedClause(s, c, bill);
+  final placeId = siteOf(s, c, bill);
+  if (clause == null || placeId == null) return s;
+  final t = c.tunables;
+  final site = clause.site!;
+  final blamed = _blamed(bill, playerYes);
+  final place = s.places[placeId]!;
+  final clout = effectiveClout(s, c, placeId);
+  final burden = site.kind != SiteKind.benefit;
+  final pollution = site.kind == SiteKind.pollution;
+
+  final shift = site.size * t.siteMoodPerSize;
+  final mood = !blamed
+      ? place.mood
+      : (burden ? place.mood - shift : place.mood + shift).clamp(-100, 100);
+  final next = place.copyWith(
+    mood: mood,
+    burden: pollution ? (place.burden + site.size).clamp(0, 5) : place.burden,
+    burdened: place.burdened || burden,
+  );
+
+  var world = s.world;
+  if (pollution) {
+    world = world.apply({
+      Stat.airWater: -site.size * place.burden * t.siteHarmFactor,
+    });
+  }
+
+  var resources = s.resources;
+  int? opinionDelta;
+  if (blamed && burden && clout == 3) {
+    final before = resources.publicOpinion;
+    final after = (before - t.siteCourierOpinion).clamp(0, 100);
+    opinionDelta = after - before;
+    resources = resources.copyWith(publicOpinion: after);
+  }
+
+  final evidence = [...s.evidence];
+  if (blamed &&
+      pollution &&
+      clout == 1 &&
+      place.burden >= t.siteEvidenceBurden) {
+    evidence.add(
+      Evidence(
+        id: 'ev${evidence.length}',
+        kind: LogKind.sited.name,
+        severity: 1,
+        week: s.week,
+        tier: s.tier,
+      ),
+    );
+  }
+
+  Bill stamp(Bill b) => b.id == bill.id ? b.copyWith(sitePlaceId: placeId) : b;
+  return s.copyWith(
+    places: {...s.places, placeId: next},
+    world: world,
+    resources: resources,
+    evidence: evidence,
+    passedBills: [for (final b in s.passedBills) stamp(b)],
+    currentBill: s.currentBill == null ? null : stamp(s.currentBill!),
+    log: [
+      ...s.log,
+      LogEntry(
+        kind: LogKind.sited,
+        week: s.week,
+        tier: s.tier,
+        billId: bill.id,
+        data: {
+          'clauseId': clause.id,
+          'placeId': placeId,
+          'kind': site.kind.name,
+          'size': site.size,
+          'blamed': blamed,
+          'opinionDelta': ?opinionDelta,
+        },
+      ),
+    ],
+  );
+}
+
+/// Week-end: each place given pollution or an eyesore this term, still
+/// unorganised, with burden and anger enough, organises with chance
+/// `organiseChance`. It then counts as clout 3 and the player loses
+/// `organiseOpinion` public opinion. Draws only for eligible places.
+CareerState organiseRoll(CareerState s, ContentPack c) {
+  final t = c.tunables;
+  final eligible = [
+    for (final e in s.places.entries)
+      if (e.value.burdened &&
+          !e.value.organised &&
+          e.value.burden >= t.organiseBurden &&
+          e.value.mood <= t.organiseMood)
+        e.key,
+  ];
+  if (eligible.isEmpty) return s;
+  final rng = SimRng(s.rngState);
+  final places = {...s.places};
+  final log = [...s.log];
+  var opinion = s.resources.publicOpinion;
+  for (final id in eligible) {
+    if (!rng.chance(t.organiseChance)) continue;
+    places[id] = places[id]!.copyWith(organised: true);
+    opinion = (opinion - t.organiseOpinion).clamp(0, 100);
+    log.add(
+      LogEntry(
+        kind: LogKind.placeOrganised,
+        week: s.week,
+        tier: s.tier,
+        data: {'placeId': id},
+      ),
+    );
+  }
+  return s.copyWith(
+    rngState: rng.state,
+    places: places,
+    resources: s.resources.copyWith(publicOpinion: opinion),
+    log: log,
+  );
+}
+
+/// The election's places term: each place's [placeElectionPoints] at its
+/// mood and current clout, summed. 0 with no places.
+double placesTerm(CareerState s, ContentPack c) {
+  var sum = 0.0;
+  for (final e in s.places.entries) {
+    sum += placeElectionPoints(
+      c.tunables,
+      c.place(e.key),
+      effectiveClout(s, c, e.key),
+      e.value.mood,
+    );
+  }
+  return sum;
+}
+
+/// Up to three `sited` log entries for the ending: the pollution and
+/// eyesores that passed, blamed or not, from every tier. Pollution first,
+/// then the larger, then the latest. Benefits never appear.
+List<LogEntry> whoLivesWithIt(CareerState s) {
+  final burdens = [
+    for (var i = 0; i < s.log.length; i++)
+      if (s.log[i].kind == LogKind.sited &&
+          s.log[i].data['kind'] != SiteKind.benefit.name)
+        (i, s.log[i]),
+  ];
+  int rank(LogEntry e) => e.data['kind'] == SiteKind.pollution.name ? 0 : 1;
+  burdens.sort((a, b) {
+    final r = rank(a.$2).compareTo(rank(b.$2));
+    if (r != 0) return r;
+    final size = ((b.$2.data['size'] as int?) ?? 0).compareTo(
+      (a.$2.data['size'] as int?) ?? 0,
+    );
+    return size != 0 ? size : b.$1.compareTo(a.$1);
+  });
+  return [for (final b in burdens.take(3)) b.$2];
+}

@@ -3,6 +3,7 @@ import 'dart:math';
 import '../content/content.dart';
 import '../model/career.dart';
 import '../rng.dart';
+import 'places.dart';
 
 /// The player's vote share at the election ending the current tier, with
 /// each term listed in [breakdown] (the terms sum to `share`). A share of 50
@@ -35,6 +36,7 @@ import '../rng.dart';
     'populist': populist ? -t.populistPenalty.toDouble() : 0,
     'party': partyTerm(s, c),
     'debate': debateTerm(s, c),
+    'places': placesTerm(s, c),
     'noise': (rng.nextDouble() * 2 - 1) * t.electionNoise,
   };
   final share = breakdown.values.fold<double>(0, (a, b) => a + b);

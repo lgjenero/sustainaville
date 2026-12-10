@@ -160,6 +160,11 @@
       "CASH ROW: {name} 'CANNOT RECALL' {amount} PAYMENT",
       "{name} FACES CALLS TO QUIT OVER BACKROOM DEAL"
     ],
+    "scandal_headline_sited": [
+      "{place} ASKS: WHY US?",
+      "RESIDENTS SAY {name} PUT {clause} AT {place}",
+      "{clause} FOR {place}: {name} CHOSE THE SITE"
+    ],
     "event_news": [
       "WEND VALLEY COURIER: Breaking news from across the valley.",
       "FRONT PAGE: The chamber wakes up to the news.",

@@ -108,6 +108,10 @@
       "scandal_headline: {name} on {clause} ({amount}).",
       "scandal_headline alt: {name}."
     ],
+    "scandal_headline_sited": [
+      "scandal_headline_sited: {name} put {clause} at {place}.",
+      "scandal_headline_sited alt: {place}."
+    ],
     "event_news": [
       "event_news: {name} on {clause} ({amount}).",
       "event_news alt: {name}."

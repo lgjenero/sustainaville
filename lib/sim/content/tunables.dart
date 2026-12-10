@@ -142,6 +142,18 @@ abstract class Tunables with _$Tunables {
     @Default(0.3) double siteElectionFactor,
     @Default(3) int siteCourierOpinion,
 
+    // Places: pollution's harm to air and water is size x the burden before
+    // x this. Evidence needs this much burden already. Each week-end a
+    // burdened place with mood at or below [organiseMood] and burden at or
+    // above [organiseBurden] organises with this chance, and the player
+    // loses [organiseOpinion] public opinion.
+    @Default(0.5) double siteHarmFactor,
+    @Default(2) int siteEvidenceBurden,
+    @Default(0.15) double organiseChance,
+    @Default(3) int organiseBurden,
+    @Default(-30) int organiseMood,
+    @Default(3) int organiseOpinion,
+
     // Factions and whip.
     @Default(0.3) double allyShare,
     @Default(5) int factionFundTrust,

@@ -146,6 +146,7 @@ class _ElectionResultViewState extends State<ElectionResultView> {
     'populist' => 'Populist challenger',
     'party' => 'Your party',
     'debate' => 'The debate',
+    'places' => 'The places you changed',
     'noise' => 'Luck on the night',
     _ => key,
   };

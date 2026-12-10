@@ -332,6 +332,13 @@ String scandalText(LogEntry e, CareerState s, ContentPack c) {
     'moneyOffered' => 'the $sum you gave $name',
     'moneyRefused' => 'the $sum you offered $name, who turned it down',
     'dirtyDonation' => 'the dirty money ($sum) you took from $name',
+    'sited' => () {
+      final place = scandalDealEntry(s, ev)?.data['placeId'];
+      final name = place is String
+          ? c.places.where((p) => p.id == place).firstOrNull?.name
+          : null;
+      return 'what you put at ${name ?? 'a place'}';
+    }(),
     'riderAdded' =>
       rider == null
           ? 'the rider you attached for $name'
@@ -429,6 +436,28 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
                 'promised to bury it.'
           : "You leaked ${who()}'s secret to the press.",
     LogKind.rivalDug => '${who()} has been digging into your past.',
+    LogKind.sited => () {
+      final clause = e.data['clauseId'];
+      final place = e.data['placeId'];
+      final noun = clause is String
+          ? c.clauses.where((x) => x.id == clause).firstOrNull?.site?.noun
+          : null;
+      final name = place is String
+          ? c.places.where((p) => p.id == place).firstOrNull?.name
+          : null;
+      final what = noun == null
+          ? 'Something'
+          : '${noun[0].toUpperCase()}${noun.substring(1)}';
+      return '$what: ${e.data['kind'] == 'benefit' ? 'given to' : 'built at'} '
+          '${name ?? 'a place'}.';
+    }(),
+    LogKind.placeOrganised => () {
+      final place = e.data['placeId'];
+      final name = place is String
+          ? c.places.where((p) => p.id == place).firstOrNull?.name
+          : null;
+      return '${name ?? 'A place'} has organised against you.';
+    }(),
     LogKind.debateHeld => 'You faced ${who()} in the televised debate.',
     LogKind.papersDrift =>
       'The papers ran against you (${e.data['amount']} opinion).',

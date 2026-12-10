@@ -275,6 +275,9 @@ CareerState _castVote(CareerState s, ContentPack c, bool yes) {
       ),
     ],
   );
+  if (tally.passed) {
+    out = applySite(out, c, bill, playerYes: yes);
+  }
   out = journalistRoll(out, c);
   return out.phase == WeekPhase.ended ? _endCareer(out, c) : out;
 }
@@ -282,6 +285,7 @@ CareerState _castVote(CareerState s, ContentPack c, bool yes) {
 CareerState _nextWeek(CareerState s, ContentPack c) {
   s = rivalDigRoll(s, c);
   s = _papersDrift(s, c);
+  s = organiseRoll(s, c);
   if (s.week >= c.tunables.weeksFor(s.tier)) {
     // Tier 3 debates the rival before the election.
     return s.tier == 3
@@ -298,14 +302,16 @@ CareerState _nextWeek(CareerState s, ContentPack c) {
 }
 
 /// What happened as [week] of the current tier closed, after its recap:
-/// the papers' drift and the rival's digging (logged by `nextWeek`), in log
-/// order. After the last week they come before the election (or the
+/// the papers' drift, the rival's digging and a place organising (logged by
+/// `nextWeek`), in log order. After the last week they come before the election (or the
 /// debate), so no recap shows them.
 List<LogEntry> closingWeekEntries(CareerState s, int week) => [
   for (final e in s.log)
     if (e.tier == s.tier &&
         e.week == week &&
-        (e.kind == LogKind.papersDrift || e.kind == LogKind.rivalDug))
+        (e.kind == LogKind.papersDrift ||
+            e.kind == LogKind.rivalDug ||
+            e.kind == LogKind.placeOrganised))
       e,
 ];
 
