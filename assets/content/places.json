@@ -6,7 +6,8 @@
     "blurb": "Rented flats, right by the plant",
     "voters": 20,
     "clout": 1,
-    "burden": 3
+    "burden": 3,
+    "wealth": "poor"
   },
   {
     "id": "hillcrest",
@@ -15,7 +16,8 @@
     "blurb": "Big, poor, end of the bus line",
     "voters": 40,
     "clout": 1,
-    "burden": 1
+    "burden": 1,
+    "wealth": "poor"
   },
   {
     "id": "market_row",
@@ -24,7 +26,8 @@
     "blurb": "Shops, well connected",
     "voters": 25,
     "clout": 3,
-    "burden": 1
+    "burden": 1,
+    "wealth": "middling"
   },
   {
     "id": "sutton",
@@ -33,7 +36,8 @@
     "blurb": "Small and wealthy",
     "voters": 15,
     "clout": 3,
-    "burden": 0
+    "burden": 0,
+    "wealth": "wealthy"
   },
   {
     "id": "hollow_moor",
@@ -42,7 +46,8 @@
     "blurb": "The coal towns",
     "voters": 15,
     "clout": 1,
-    "burden": 4
+    "burden": 4,
+    "wealth": "poor"
   },
   {
     "id": "saltmouth",
@@ -51,7 +56,8 @@
     "blurb": "The port",
     "voters": 25,
     "clout": 1,
-    "burden": 2
+    "burden": 2,
+    "wealth": "middling"
   },
   {
     "id": "kingsford",
@@ -60,7 +66,8 @@
     "blurb": "The city",
     "voters": 45,
     "clout": 3,
-    "burden": 1
+    "burden": 1,
+    "wealth": "middling"
   },
   {
     "id": "moor_villages",
@@ -69,7 +76,8 @@
     "blurb": "Scattered, some of them wealthy",
     "voters": 15,
     "clout": 2,
-    "burden": 0
+    "burden": 0,
+    "wealth": "wealthy"
   },
   {
     "id": "carrow",
@@ -78,7 +86,8 @@
     "blurb": "The steel coast",
     "voters": 15,
     "clout": 1,
-    "burden": 4
+    "burden": 4,
+    "wealth": "poor"
   },
   {
     "id": "uplands",
@@ -87,7 +96,8 @@
     "blurb": "Farms and hill towns",
     "voters": 20,
     "clout": 1,
-    "burden": 1
+    "burden": 1,
+    "wealth": "middling"
   },
   {
     "id": "northern_cities",
@@ -96,7 +106,8 @@
     "blurb": "Big cities, hard times",
     "voters": 35,
     "clout": 2,
-    "burden": 2
+    "burden": 2,
+    "wealth": "middling"
   },
   {
     "id": "capital_belt",
@@ -105,6 +116,7 @@
     "blurb": "Rich, crowded, well connected",
     "voters": 30,
     "clout": 3,
-    "burden": 1
+    "burden": 1,
+    "wealth": "wealthy"
   }
 ]

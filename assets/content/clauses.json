@@ -14,7 +14,7 @@
       "business": -1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -34,7 +34,7 @@
       "business": -2,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -53,7 +53,7 @@
       "air": 1,
       "business": -2
     },
-    "budgetCost": 1,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -72,7 +72,7 @@
       "business": -2,
       "transit": 1
     },
-    "budgetCost": 1,
+    "budgetCost": -1,
     "isRider": false,
     "crisisTag": "smog"
   },
@@ -91,7 +91,7 @@
       "business": -2,
       "jobs": -2
     },
-    "budgetCost": 1,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": "smog"
   },
@@ -110,7 +110,7 @@
       "jobs": -3,
       "business": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": null
   },
@@ -127,7 +127,7 @@
       "tax": 1,
       "business": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": "smog"
   },
@@ -182,7 +182,7 @@
       "jobs": 1,
       "health": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -201,7 +201,7 @@
       "business": 1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -218,7 +218,7 @@
       "tax": 1,
       "business": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -234,7 +234,7 @@
       "housing": 1,
       "health": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -252,7 +252,7 @@
       "farming": -2,
       "growth": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -269,7 +269,7 @@
       "farming": -2,
       "health": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -288,7 +288,7 @@
       "farming": -3,
       "health": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": null
   },
@@ -325,7 +325,7 @@
       "tax": 3,
       "nature": 1
     },
-    "budgetCost": 3,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": "dumpfire"
   },
@@ -342,7 +342,7 @@
       "health": 1,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": "heatwave",
     "site": {
@@ -366,7 +366,7 @@
       "health": 1,
       "nature": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -383,7 +383,7 @@
       "housing": -2,
       "growth": -2
     },
-    "budgetCost": 1,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -427,7 +427,7 @@
       "growth": 1,
       "housing": 1
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "flood",
     "site": {
@@ -473,7 +473,7 @@
       "nature": -3,
       "transit": -1
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -511,7 +511,7 @@
       "transit": -2,
       "tax": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -547,7 +547,7 @@
       "business": 1,
       "health": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -696,7 +696,7 @@
       "tax": 1,
       "business": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -716,7 +716,7 @@
       "business": 1,
       "nature": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -734,7 +734,7 @@
       "transit": 1,
       "business": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -753,7 +753,7 @@
       "tax": 2,
       "business": -3
     },
-    "budgetCost": 0,
+    "budgetCost": -1,
     "isRider": false,
     "crisisTag": null
   },
@@ -770,7 +770,7 @@
       "tax": 2,
       "health": 1
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -786,7 +786,7 @@
       "tax": 1,
       "growth": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -854,7 +854,7 @@
       "business": 3,
       "tax": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -873,7 +873,7 @@
       "health": 1,
       "business": -2
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -908,7 +908,7 @@
       "air": 1,
       "business": -2
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -927,7 +927,7 @@
       "tax": 2,
       "growth": 1
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null,
     "site": {
@@ -947,7 +947,7 @@
       "housing": 2,
       "tax": 2
     },
-    "budgetCost": 0,
+    "budgetCost": -2,
     "isRider": false,
     "crisisTag": null
   },
@@ -965,7 +965,7 @@
       "air": 1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -982,7 +982,7 @@
       "tax": 1,
       "business": -2
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -999,7 +999,7 @@
       "tax": 2,
       "nature": 1
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -1034,7 +1034,7 @@
       "health": 1,
       "tax": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -1053,7 +1053,7 @@
       "jobs": 1,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null,
     "site": {
@@ -1095,7 +1095,7 @@
       "farming": -2,
       "health": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -1112,7 +1112,7 @@
       "housing": -3,
       "growth": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -1146,7 +1146,7 @@
       "tax": 2,
       "health": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -1164,7 +1164,7 @@
       "tax": 2,
       "nature": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -1248,7 +1248,7 @@
       "transit": -2,
       "growth": 1
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null,
     "site": {
@@ -1271,7 +1271,7 @@
       "business": 1,
       "growth": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -1381,7 +1381,7 @@
       "nature": 1,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": "sewage"
   },
@@ -1415,7 +1415,7 @@
       "farming": -2,
       "nature": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": "sewage"
   },
@@ -1432,7 +1432,7 @@
       "business": -1,
       "farming": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "drought"
   },
@@ -1450,7 +1450,7 @@
       "health": 1,
       "jobs": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "drought"
   },
@@ -1467,7 +1467,7 @@
       "nature": 2,
       "farming": -3
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "drought"
   },
@@ -1483,7 +1483,7 @@
       "jobs": 1,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "storm"
   },
@@ -1499,7 +1499,7 @@
       "tax": 2,
       "health": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "storm"
   },
@@ -1517,7 +1517,7 @@
       "housing": 1,
       "jobs": 1
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "storm"
   },
@@ -1534,7 +1534,7 @@
       "business": 2,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "bridge"
   },
@@ -1553,7 +1553,7 @@
       "business": -2,
       "air": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": "bridge"
   },
@@ -1569,7 +1569,7 @@
       "transit": 2,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "bridge"
   },
@@ -1673,7 +1673,7 @@
       "jobs": -3,
       "business": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": null
   },
@@ -1692,7 +1692,7 @@
       "jobs": 3,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -1713,7 +1713,7 @@
       "business": 1,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -1735,7 +1735,7 @@
       "nature": 1,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": "ash",
     "site": {
@@ -1760,7 +1760,7 @@
       "nature": 3,
       "farming": -2
     },
-    "budgetCost": 1,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -1782,7 +1782,7 @@
       "farming": -3,
       "health": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": null
   },
@@ -1803,7 +1803,7 @@
       "nature": 1,
       "business": -2
     },
-    "budgetCost": 1,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": null
   },
@@ -1825,7 +1825,7 @@
       "jobs": 1,
       "nature": -2
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": "drought"
   },
@@ -1846,7 +1846,7 @@
       "nature": 2,
       "tax": 1
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -1868,7 +1868,7 @@
       "jobs": 1,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": null
   },
@@ -1889,7 +1889,7 @@
       "business": -2,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -1910,7 +1910,7 @@
       "air": 2,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": null
   },
@@ -1932,7 +1932,7 @@
       "business": -2,
       "tax": 1
     },
-    "budgetCost": 1,
+    "budgetCost": -1,
     "isRider": false,
     "crisisTag": null
   },
@@ -1978,7 +1978,7 @@
       "nature": -3,
       "transit": -1
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -2028,7 +2028,7 @@
       "farming": 1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -2048,7 +2048,7 @@
       "growth": 1,
       "jobs": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -2069,7 +2069,7 @@
       "nature": 1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -2090,7 +2090,7 @@
       "farming": 1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -2133,7 +2133,7 @@
       "growth": 1,
       "nature": -2
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -2155,7 +2155,7 @@
       "air": 1,
       "nature": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -2177,7 +2177,7 @@
       "health": 1,
       "business": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": null
   },
@@ -2240,7 +2240,7 @@
       "nature": 3,
       "farming": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -2279,7 +2279,7 @@
       "jobs": 2,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "spill"
   },
@@ -2298,7 +2298,7 @@
       "housing": 2,
       "growth": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -2318,7 +2318,7 @@
       "business": 1,
       "jobs": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -2360,7 +2360,7 @@
       "jobs": 1,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "hospital"
   },
@@ -2380,7 +2380,7 @@
       "transit": 2,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "hospital",
     "site": {
@@ -2446,7 +2446,7 @@
       "farming": 1,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "hospital",
     "site": {
@@ -2471,7 +2471,7 @@
       "business": 2,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "hospital"
   },
@@ -2491,7 +2491,7 @@
       "health": 2,
       "nature": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -2512,7 +2512,7 @@
       "tax": 1,
       "air": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "blackout"
   },
@@ -2535,7 +2535,7 @@
       "jobs": 1,
       "business": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": "drought"
   },
@@ -2575,7 +2575,7 @@
       "business": -3,
       "tax": 3
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "water"
   },
@@ -2594,7 +2594,7 @@
       "health": 2,
       "business": -3
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "water"
   },
@@ -2616,7 +2616,7 @@
       "nature": 1,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": "water"
   },
@@ -2638,7 +2638,7 @@
       "farming": -2,
       "nature": -2
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": "drought"
   },
@@ -2659,7 +2659,7 @@
       "farming": -2,
       "business": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": "drought"
   },
@@ -2699,7 +2699,7 @@
       "nature": 2,
       "business": -2
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "landslip"
   },
@@ -2721,7 +2721,7 @@
       "business": -1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -2741,7 +2741,7 @@
       "business": -2,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "landslip"
   },
@@ -2760,7 +2760,7 @@
       "health": 1,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "landslip"
   },
@@ -2782,7 +2782,7 @@
       "nature": -2,
       "farming": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null,
     "site": {
@@ -2808,7 +2808,7 @@
       "growth": 1,
       "farming": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "blackout"
   },
@@ -2829,7 +2829,7 @@
       "business": 2,
       "air": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "blackout",
     "site": {
@@ -2855,7 +2855,7 @@
       "housing": 1,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -2875,7 +2875,7 @@
       "housing": -2,
       "business": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -2895,7 +2895,7 @@
       "jobs": 1,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -2916,7 +2916,7 @@
       "air": 1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "blackout",
     "site": {
@@ -2941,7 +2941,7 @@
       "business": 1,
       "health": 1
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "blackout"
   },
@@ -2961,7 +2961,7 @@
       "growth": 2,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -2980,7 +2980,7 @@
       "health": 1,
       "tax": 3
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3002,7 +3002,7 @@
       "tax": 2,
       "air": 1
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null,
     "site": {
@@ -3029,7 +3029,7 @@
       "nature": -2,
       "transit": -1
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -3047,7 +3047,7 @@
       "transit": 2,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3068,7 +3068,7 @@
       "business": 1,
       "nature": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3111,7 +3111,7 @@
       "health": 1,
       "business": -2
     },
-    "budgetCost": 0,
+    "budgetCost": -1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3131,7 +3131,7 @@
       "jobs": 1,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3173,7 +3173,7 @@
       "business": 2,
       "air": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3194,7 +3194,7 @@
       "health": 2,
       "business": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3214,7 +3214,7 @@
       "farming": 1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -3234,7 +3234,7 @@
       "farming": 3,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3254,7 +3254,7 @@
       "nature": 3,
       "farming": -3
     },
-    "budgetCost": 2,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -3276,7 +3276,7 @@
       "health": 1,
       "farming": -3
     },
-    "budgetCost": 0,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": null
   },
@@ -3296,7 +3296,7 @@
       "business": 1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null,
     "site": {
@@ -3339,7 +3339,7 @@
       "housing": 2,
       "farming": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3401,7 +3401,7 @@
       "tax": 2,
       "business": -1
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null,
     "site": {
@@ -3426,7 +3426,7 @@
       "tax": 1,
       "business": -1
     },
-    "budgetCost": 0,
+    "budgetCost": -2,
     "isRider": false,
     "crisisTag": null
   },
@@ -3470,7 +3470,7 @@
       "business": 1,
       "tax": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": "ash"
   },
@@ -3490,7 +3490,7 @@
       "business": -3,
       "jobs": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "ash"
   },
@@ -3513,7 +3513,7 @@
       "tax": 1,
       "business": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": "spill"
   },
@@ -3535,7 +3535,7 @@
       "jobs": -2,
       "business": -2
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": "spill"
   },
@@ -3750,7 +3750,7 @@
       "business": -2,
       "cost_of_living": -2
     },
-    "budgetCost": 1,
+    "budgetCost": -1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3768,7 +3768,7 @@
       "cost_of_living": 3,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "price_spike"
   },
@@ -3790,7 +3790,7 @@
       "tax": 1,
       "business": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -3810,7 +3810,7 @@
       "cost_of_living": 1,
       "emissions": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -3832,7 +3832,7 @@
       "tax": 2,
       "cost_of_living": -1
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": "price_spike"
   },
@@ -3853,7 +3853,7 @@
       "air": 3,
       "business": -2
     },
-    "budgetCost": 1,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -3875,7 +3875,7 @@
       "jobs": -2,
       "business": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -3898,7 +3898,7 @@
       "jobs": -2,
       "business": -2
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -3917,7 +3917,7 @@
       "jobs": 3,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3938,7 +3938,7 @@
       "emissions": 1,
       "farming": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": "wildfire"
   },
@@ -3959,7 +3959,7 @@
       "emissions": 1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -3981,7 +3981,7 @@
       "emissions": 1,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -4003,7 +4003,7 @@
       "jobs": 1,
       "nature": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -4050,7 +4050,7 @@
       "tax": 2,
       "growth": -1
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -4072,7 +4072,7 @@
       "business": -1,
       "nature": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -4095,7 +4095,7 @@
       "tax": 1,
       "cost_of_living": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "blackout"
   },
@@ -4185,7 +4185,7 @@
       "business": 2,
       "emissions": -3
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -4208,7 +4208,7 @@
       "nature": -2,
       "transit": -1
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -4386,7 +4386,7 @@
       "cost_of_living": -1,
       "business": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -4408,7 +4408,7 @@
       "business": -1,
       "cost_of_living": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -4433,7 +4433,7 @@
       "tax": 1,
       "cost_of_living": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -4452,7 +4452,7 @@
       "jobs": 1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null,
     "site": {
@@ -4479,7 +4479,7 @@
       "farming": -2,
       "cost_of_living": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -4501,7 +4501,7 @@
       "cost_of_living": -1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -4522,7 +4522,7 @@
       "business": -1,
       "cost_of_living": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -4541,7 +4541,7 @@
       "housing": 1,
       "business": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -4560,7 +4560,7 @@
       "health": 1,
       "business": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -4581,7 +4581,7 @@
       "business": -1,
       "cost_of_living": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -4602,7 +4602,7 @@
       "business": -2,
       "growth": -1
     },
-    "budgetCost": 0,
+    "budgetCost": -1,
     "isRider": false,
     "crisisTag": null
   },
@@ -4624,7 +4624,7 @@
       "growth": -3,
       "jobs": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -4645,7 +4645,7 @@
       "business": -1,
       "cost_of_living": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -4666,7 +4666,7 @@
       "growth": -1,
       "tax": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -4685,7 +4685,7 @@
       "housing": 1,
       "business": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -4724,7 +4724,7 @@
       "tax": 3,
       "business": -1
     },
-    "budgetCost": 3,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -4743,7 +4743,7 @@
       "cost_of_living": 1,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -4764,7 +4764,7 @@
       "health": 1,
       "tax": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -4786,7 +4786,7 @@
       "emissions": 1,
       "jobs": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -4807,7 +4807,7 @@
       "health": 2,
       "housing": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null,
     "site": {
@@ -4833,7 +4833,7 @@
       "tax": 2,
       "nature": -1
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null,
     "site": {
@@ -4860,7 +4860,7 @@
       "jobs": -2,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": null
   },
@@ -4880,7 +4880,7 @@
       "business": 1,
       "tax": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -4919,7 +4919,7 @@
       "growth": 1,
       "tax": 1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -4939,7 +4939,7 @@
       "growth": -1,
       "business": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -4959,7 +4959,7 @@
       "farming": 1,
       "business": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -4980,7 +4980,7 @@
       "farming": -2,
       "cost_of_living": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -4999,7 +4999,7 @@
       "tax": 2,
       "cost_of_living": 1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -5020,7 +5020,7 @@
       "emissions": 1,
       "farming": -3
     },
-    "budgetCost": 2,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -5039,7 +5039,7 @@
       "farming": 1,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -5058,7 +5058,7 @@
       "farming": 1,
       "cost_of_living": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -5080,7 +5080,7 @@
       "health": 1,
       "cost_of_living": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -5101,7 +5101,7 @@
       "air": 1,
       "farming": -2
     },
-    "budgetCost": 0,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -5122,7 +5122,7 @@
       "tax": 1,
       "cost_of_living": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -5142,7 +5142,7 @@
       "housing": -2,
       "growth": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -5186,7 +5186,7 @@
       "nature": 1,
       "business": -1
     },
-    "budgetCost": 1,
+    "budgetCost": 0,
     "isRider": false,
     "crisisTag": null
   },
@@ -5210,7 +5210,7 @@
       "jobs": -2,
       "business": -2
     },
-    "budgetCost": 0,
+    "budgetCost": 5,
     "isRider": false,
     "crisisTag": null
   },
@@ -5230,7 +5230,7 @@
       "cost_of_living": -3,
       "housing": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -5250,7 +5250,7 @@
       "tax": 3,
       "cost_of_living": -3
     },
-    "budgetCost": 0,
+    "budgetCost": -1,
     "isRider": false,
     "crisisTag": null
   },
@@ -5273,7 +5273,7 @@
       "cost_of_living": -2,
       "tax": 2
     },
-    "budgetCost": 0,
+    "budgetCost": -1,
     "isRider": false,
     "crisisTag": null
   },
@@ -5296,7 +5296,7 @@
       "housing": -1,
       "cost_of_living": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -5316,7 +5316,7 @@
       "jobs": -2,
       "business": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null
   },
@@ -5358,7 +5358,7 @@
       "emissions": -3,
       "nature": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -5400,7 +5400,7 @@
       "tax": 2,
       "emissions": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -5419,7 +5419,7 @@
       "tax": -3,
       "growth": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 3,
     "isRider": false,
     "crisisTag": null
   },
@@ -5532,7 +5532,7 @@
       "cost_of_living": -2,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": null,
     "site": {
@@ -5559,7 +5559,7 @@
       "cost_of_living": -2,
       "business": -2
     },
-    "budgetCost": 0,
+    "budgetCost": 4,
     "isRider": false,
     "crisisTag": null
   },
@@ -5579,7 +5579,7 @@
       "business": 1,
       "nature": -2
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": null
   },
@@ -5599,7 +5599,7 @@
       "business": 1,
       "emissions": -1
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "blackout",
     "site": {
@@ -5625,7 +5625,7 @@
       "emissions": -2,
       "air": -2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "blackout"
   },
@@ -5646,7 +5646,7 @@
       "air": 1,
       "business": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "wildfire"
   },
@@ -5665,7 +5665,7 @@
       "health": 1,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "wildfire"
   },
@@ -5685,7 +5685,7 @@
       "housing": 2,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -5705,7 +5705,7 @@
       "farming": 1,
       "tax": 2
     },
-    "budgetCost": 2,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -5726,7 +5726,7 @@
       "growth": -1,
       "cost_of_living": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "flood"
   },
@@ -5745,7 +5745,7 @@
       "tax": 3,
       "business": -2
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": "steel"
   },
@@ -5784,7 +5784,7 @@
       "nature": 1,
       "business": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "drought"
   },
@@ -5805,7 +5805,7 @@
       "farming": -2,
       "tax": 2
     },
-    "budgetCost": 3,
+    "budgetCost": 2,
     "isRider": false,
     "crisisTag": "drought",
     "site": {
@@ -5830,7 +5830,7 @@
       "farming": -2,
       "cost_of_living": -1
     },
-    "budgetCost": 0,
+    "budgetCost": 1,
     "isRider": false,
     "crisisTag": "drought"
   },
@@ -5869,7 +5869,7 @@
       "business": -3,
       "cost_of_living": 1
     },
-    "budgetCost": 0,
+    "budgetCost": -3,
     "isRider": false,
     "crisisTag": "markets"
   },
@@ -5887,7 +5887,7 @@
       "tax": 3,
       "cost_of_living": -3
     },
-    "budgetCost": 0,
+    "budgetCost": -3,
     "isRider": false,
     "crisisTag": "markets"
   }

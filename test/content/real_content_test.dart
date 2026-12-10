@@ -1168,4 +1168,178 @@ void main() {
       expect(places.fold<int>(0, (a, p) => a + p.voters), 100);
     }
   });
+
+  group('public budget', () {
+    final p = _shipped();
+
+    test('funders match the design', () {
+      expect(p.funders.map((f) => f.id), [
+        'wealthy',
+        'fuel',
+        'fuel_rebate',
+        'everyone',
+      ]);
+      expect(p.funders.map((f) => f.raises), [4, 6, 4, 6]);
+      expect(p.funder('wealthy').mood, {Wealth.wealthy: -20});
+      expect(p.funder('fuel').mood, {Wealth.poor: -15, Wealth.middling: -8});
+      expect(p.funder('fuel_rebate').mood, {
+        Wealth.poor: -5,
+        Wealth.middling: -8,
+      });
+      expect(p.funder('everyone').mood, {
+        Wealth.poor: -8,
+        Wealth.middling: -8,
+        Wealth.wealthy: -8,
+      });
+      expect(p.funder('wealthy').effects, {Stat.jobs: -1});
+      expect(p.funder('wealthy').cutsDonors, isTrue);
+      expect(p.funder('fuel').effects, {
+        Stat.emissions: -2,
+        Stat.costOfLiving: 2,
+      });
+      expect(p.funder('fuel_rebate').effects, {Stat.emissions: -2});
+      expect(p.funder('fuel_rebate').rebateOf, 'fuel');
+      expect(p.funder('everyone').effects, {Stat.costOfLiving: 1});
+      expect(p.funder('everyone').opinion, -2);
+      expect(p.funder('wealthy').tags, {'tax': 1, 'business': -1});
+      expect(p.funder('fuel').tags, {
+        'tax': 1,
+        'emissions': 1,
+        'cost_of_living': -1,
+      });
+      expect(p.funder('fuel_rebate').tags, {'tax': 1, 'emissions': 1});
+      expect(p.funder('everyone').tags, {'tax': 2, 'cost_of_living': -1});
+      for (final f in p.funders) {
+        expect(f.opinion, lessThanOrEqualTo(0), reason: f.id);
+        if (f.id != 'fuel_rebate') expect(f.rebateOf, isNull, reason: f.id);
+        if (f.id != 'wealthy') expect(f.cutsDonors, isFalse, reason: f.id);
+      }
+      expect(p.tunables.potPerWeek, 4);
+      expect(p.tunables.potMax, 12);
+      expect(p.tunables.donorCut, closeTo(1 / 3, 1e-9));
+      expect(p.tunables.dealSeverity, 2);
+      expect(p.tunables.dealHeat, 10);
+      expect(validateContent(p), isEmpty);
+      expect(unknownTags(p), isEmpty);
+    });
+
+    test('places know their wealth', () {
+      Set<String> of(Wealth w) => {
+        for (final pl in p.places)
+          if (pl.wealth == w) pl.id,
+      };
+      expect(of(Wealth.wealthy), {'sutton', 'moor_villages', 'capital_belt'});
+      expect(of(Wealth.poor), {
+        'riverside',
+        'hillcrest',
+        'hollow_moor',
+        'carrow',
+      });
+      expect(of(Wealth.middling), {
+        for (final pl in p.places)
+          if (!of(Wealth.wealthy).contains(pl.id) &&
+              !of(Wealth.poor).contains(pl.id))
+            pl.id,
+      });
+      expect(of(Wealth.middling), hasLength(p.places.length - 7));
+    });
+
+    /// The player templates of [tier] with every legal clause set: the
+    /// bill's minClauses..maxClauses distinct non-rider clauses, at most
+    /// one of them sited.
+    Iterable<(BillTemplate, List<List<ClauseDef>>)> legal(int tier) sync* {
+      for (final b in p.billsFor(tier)) {
+        if (b.sponsor != 'player') continue;
+        final pool = [
+          for (final id in b.clausePool)
+            if (!p.clause(id).isRider) p.clause(id),
+        ];
+        final sets = <List<ClauseDef>>[];
+        void grow(int from, List<ClauseDef> chosen) {
+          if (chosen.length >= b.minClauses) sets.add(List.of(chosen));
+          if (chosen.length == b.maxClauses) return;
+          for (var i = from; i < pool.length; i++) {
+            if (pool[i].site != null && chosen.any((c) => c.site != null)) {
+              continue;
+            }
+            grow(i + 1, [...chosen, pool[i]]);
+          }
+        }
+
+        grow(0, []);
+        yield (b, sets);
+      }
+    }
+
+    double green(List<ClauseDef> set) => set.fold<double>(
+      0,
+      (a, c) =>
+          a +
+          (c.effects[Stat.airWater] ?? 0) +
+          (c.effects[Stat.nature] ?? 0) -
+          (c.effects[Stat.emissions] ?? 0),
+    );
+    int cost(List<ClauseDef> set) => set.fold(0, (a, c) => a + c.budgetCost);
+    double mean(Iterable<num> xs) =>
+        xs.fold<double>(0, (a, x) => a + x) / xs.length;
+
+    for (var tier = 1; tier <= 3; tier++) {
+      test('ambition costs money (tier $tier)', () {
+        final greenest = <double>[];
+        final overall = <double>[];
+        for (final (_, sets) in legal(tier)) {
+          final top = sets.map(green).reduce((a, b) => a > b ? a : b);
+          // A tie in green is priced as the mean of the tied sets.
+          greenest.add(
+            mean([
+              for (final s in sets)
+                if (green(s) == top) cost(s),
+            ]),
+          );
+          overall.add(mean(sets.map(cost)));
+        }
+        expect(greenest, isNotEmpty);
+        expect(mean(greenest), inInclusiveRange(10, 13));
+        expect(mean(overall), inInclusiveRange(4, 7));
+      });
+    }
+
+    test('no clause costs more than 5, or less than its kind allows', () {
+      for (final c in p.clauses) {
+        if (c.isRider) {
+          expect(c.budgetCost, greaterThanOrEqualTo(0), reason: c.id);
+        } else {
+          expect(c.budgetCost, inInclusiveRange(-3, 5), reason: c.id);
+        }
+      }
+    });
+
+    test('taxes bring money in', () {
+      for (final id in [
+        'carbon_levy',
+        'household_carbon_price',
+        'energy_windfall_tax',
+        'sales_tax_rise',
+        'frequent_flyer_levy',
+        'meat_and_dairy_levy',
+        'kingsford_congestion_charge',
+        'lorry_mile_charge',
+        'second_homes_levy',
+        'workplace_parking_levy',
+        'empty_homes_tax',
+        'clean_air_zone',
+      ]) {
+        expect(p.clause(id).budgetCost, inInclusiveRange(-3, -1), reason: id);
+      }
+      for (final id in [
+        'council_tax_freeze',
+        'fuel_duty_freeze',
+        'levy_repeal',
+        'corporation_tax_cut',
+        'air_passenger_tax_cut',
+      ]) {
+        expect(p.clause(id).budgetCost, greaterThanOrEqualTo(2), reason: id);
+      }
+    });
+  });
 }

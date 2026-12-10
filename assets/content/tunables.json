@@ -135,5 +135,10 @@
   "siteEvidenceBurden": 2,
   "organiseChance": 0.12,
   "organiseMood": -30,
-  "organiseOpinion": 3
+  "organiseOpinion": 3,
+  "potPerWeek": 4,
+  "potMax": 12,
+  "donorCut": 0.3333333333333333,
+  "dealSeverity": 2,
+  "dealHeat": 10
 }

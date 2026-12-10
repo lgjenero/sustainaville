@@ -153,6 +153,16 @@ abstract class Tunables with _$Tunables {
     @Default(-30) int organiseMood,
     @Default(3) int organiseOpinion,
 
+    // Public budget: the pot gains [potPerWeek] a week and holds at most
+    // [potMax]. A funder that cuts donors leaves them giving [donorCut]
+    // less. A corporate deal leaves evidence of [dealSeverity] and [dealHeat]
+    // heat.
+    @Default(4) int potPerWeek,
+    @Default(12) int potMax,
+    @Default(1 / 3) double donorCut,
+    @Default(2) int dealSeverity,
+    @Default(10) int dealHeat,
+
     // Factions and whip.
     @Default(0.3) double allyShare,
     @Default(5) int factionFundTrust,

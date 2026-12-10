@@ -32,6 +32,8 @@ _PlaceDef _$PlaceDefFromJson(Map<String, dynamic> json) => _PlaceDef(
   voters: (json['voters'] as num).toInt(),
   clout: (json['clout'] as num).toInt(),
   burden: (json['burden'] as num).toInt(),
+  wealth:
+      $enumDecodeNullable(_$WealthEnumMap, json['wealth']) ?? Wealth.middling,
 );
 
 Map<String, dynamic> _$PlaceDefToJson(_PlaceDef instance) => <String, dynamic>{
@@ -42,6 +44,59 @@ Map<String, dynamic> _$PlaceDefToJson(_PlaceDef instance) => <String, dynamic>{
   'voters': instance.voters,
   'clout': instance.clout,
   'burden': instance.burden,
+  'wealth': _$WealthEnumMap[instance.wealth]!,
+};
+
+const _$WealthEnumMap = {
+  Wealth.poor: 'poor',
+  Wealth.middling: 'middling',
+  Wealth.wealthy: 'wealthy',
+};
+
+_FunderDef _$FunderDefFromJson(Map<String, dynamic> json) => _FunderDef(
+  id: json['id'] as String,
+  title: json['title'] as String,
+  raises: (json['raises'] as num).toInt(),
+  effects:
+      (json['effects'] as Map<String, dynamic>?)?.map(
+        (k, e) =>
+            MapEntry($enumDecode(_$StatEnumMap, k), (e as num).toDouble()),
+      ) ??
+      const {},
+  tags:
+      (json['tags'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toInt()),
+      ) ??
+      const {},
+  mood:
+      (json['mood'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry($enumDecode(_$WealthEnumMap, k), (e as num).toInt()),
+      ) ??
+      const {},
+  opinion: (json['opinion'] as num?)?.toInt() ?? 0,
+  cutsDonors: json['cutsDonors'] as bool? ?? false,
+  rebateOf: json['rebateOf'] as String?,
+);
+
+Map<String, dynamic> _$FunderDefToJson(_FunderDef instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'title': instance.title,
+      'raises': instance.raises,
+      'effects': instance.effects.map((k, e) => MapEntry(_$StatEnumMap[k]!, e)),
+      'tags': instance.tags,
+      'mood': instance.mood.map((k, e) => MapEntry(_$WealthEnumMap[k]!, e)),
+      'opinion': instance.opinion,
+      'cutsDonors': instance.cutsDonors,
+      'rebateOf': instance.rebateOf,
+    };
+
+const _$StatEnumMap = {
+  Stat.emissions: 'emissions',
+  Stat.airWater: 'airWater',
+  Stat.nature: 'nature',
+  Stat.jobs: 'jobs',
+  Stat.costOfLiving: 'costOfLiving',
 };
 
 _PriceDef _$PriceDefFromJson(Map<String, dynamic> json) => _PriceDef(
@@ -178,14 +233,6 @@ Map<String, dynamic> _$ClauseDefToJson(_ClauseDef instance) =>
       'crisisTag': instance.crisisTag,
       'site': instance.site?.toJson(),
     };
-
-const _$StatEnumMap = {
-  Stat.emissions: 'emissions',
-  Stat.airWater: 'airWater',
-  Stat.nature: 'nature',
-  Stat.jobs: 'jobs',
-  Stat.costOfLiving: 'costOfLiving',
-};
 
 _BillTemplate _$BillTemplateFromJson(Map<String, dynamic> json) =>
     _BillTemplate(

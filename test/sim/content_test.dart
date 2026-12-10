@@ -6,6 +6,7 @@ import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/content/tunables.dart';
 import 'package:sustainaville/sim/content/validate.dart';
+import 'package:sustainaville/sim/model/world.dart';
 import 'package:sustainaville/sim/rules/ending.dart';
 
 Map<String, String> _load() => {
@@ -18,6 +19,7 @@ ContentPack _pack() => parseContent(_load());
 void main() {
   _backgroundTests();
   _placeTests();
+  _funderTests();
 
   test('parses the fixture pack', () {
     final p = _pack();
@@ -1247,6 +1249,163 @@ void _placeTests() {
     expect(
       PlaceDef.fromJson(_placed().places.first.toJson()),
       _placed().places.first,
+    );
+  });
+}
+
+/// The fixture pack with places and the four funders of the design.
+ContentPack _funded() => _placed().copyWith(
+  funders: const [
+    FunderDef(
+      id: 'wealthy',
+      title: 'Tax the wealthy',
+      raises: 4,
+      effects: {Stat.jobs: -1},
+      tags: {'tax': 1, 'business': -1},
+      mood: {Wealth.wealthy: -20},
+      cutsDonors: true,
+    ),
+    FunderDef(
+      id: 'fuel',
+      title: 'Tax fuel',
+      raises: 6,
+      effects: {Stat.emissions: -2, Stat.costOfLiving: 2},
+      tags: {'tax': 1, 'emissions': 1, 'cost_of_living': -1},
+      mood: {Wealth.poor: -15, Wealth.middling: -8},
+    ),
+    FunderDef(
+      id: 'fuel_rebate',
+      title: 'Tax fuel, with a rebate',
+      raises: 4,
+      effects: {Stat.emissions: -2},
+      tags: {'tax': 1, 'emissions': 1},
+      mood: {Wealth.poor: -5, Wealth.middling: -8},
+      rebateOf: 'fuel',
+    ),
+  ],
+);
+
+void _funderTests() {
+  List<FunderDef> edited(
+    ContentPack p,
+    String id,
+    FunderDef Function(FunderDef) f,
+  ) => [for (final x in p.funders) x.id == id ? f(x) : x];
+
+  ContentPack withClause(ContentPack p, ClauseDef c) =>
+      p.copyWith(clauses: [for (final x in p.clauses) x.id == c.id ? c : x]);
+
+  test('a pack with no funders is valid, and one with funders too', () {
+    expect(_pack().funders, isEmpty);
+    expect(_funded().funders, hasLength(3));
+    expect(validateContent(_funded()), isEmpty);
+    expect(
+      unknownTags(_funded()).where((x) => x.startsWith('Funder')),
+      isEmpty,
+    );
+  });
+
+  test('a funder and a place wealth survive a round trip through json', () {
+    final f = _funded().funders.last;
+    expect(FunderDef.fromJson(f.toJson()), f);
+    expect(
+      PlaceDef.fromJson(_funded().places.first.toJson()).wealth,
+      Wealth.middling,
+    );
+    final rich = _funded().places.first.copyWith(wealth: Wealth.wealthy);
+    expect(PlaceDef.fromJson(rich.toJson()).wealth, Wealth.wealthy);
+  });
+
+  test('validator rejects duplicate funder ids', () {
+    final p = _funded();
+    final bad = p.copyWith(funders: [...p.funders, p.funders.first]);
+    expect(validateContent(bad), contains('Duplicate funder id "wealthy"'));
+  });
+
+  test('validator needs a funder to raise at least 1', () {
+    final p = _funded();
+    for (final raises in [0, -2]) {
+      final bad = p.copyWith(
+        funders: edited(p, 'fuel', (f) => f.copyWith(raises: raises)),
+      );
+      expect(
+        validateContent(bad),
+        contains('Funder "fuel" raises $raises; must be at least 1'),
+      );
+    }
+  });
+
+  test('validator rejects a funder tag outside the vocabulary', () {
+    final p = _funded();
+    final bad = p.copyWith(
+      funders: edited(
+        p,
+        'fuel',
+        (f) => f.copyWith(tags: {'tax': 1, 'nope': 1}),
+      ),
+    );
+    expect(
+      unknownTags(
+        bad,
+        known: {'tax', 'business', 'emissions', 'cost_of_living'},
+      ),
+      contains('Funder "fuel" uses unknown tag "nope"'),
+    );
+  });
+
+  test('validator rejects a funder that raises public opinion', () {
+    final p = _funded();
+    final bad = p.copyWith(
+      funders: edited(p, 'fuel', (f) => f.copyWith(opinion: 1)),
+    );
+    expect(
+      validateContent(bad),
+      contains('Funder "fuel" opinion 1 must not be above 0'),
+    );
+  });
+
+  test('validator rejects a rebate of a funder that does not exist', () {
+    final p = _funded();
+    final bad = p.copyWith(
+      funders: edited(p, 'fuel_rebate', (f) => f.copyWith(rebateOf: 'petrol')),
+    );
+    expect(
+      validateContent(bad),
+      contains('Funder "fuel_rebate" is a rebate of unknown funder "petrol"'),
+    );
+  });
+
+  test('validator needs places wherever there are funders', () {
+    final bad = _pack().copyWith(funders: _funded().funders);
+    expect(
+      validateContent(bad),
+      contains('Funders need places: this pack has none'),
+    );
+  });
+
+  test('validator keeps a non-rider clause cost within -3..5', () {
+    final p = _pack();
+    final plain = p.clauses.firstWhere((c) => !c.isRider);
+    for (final cost in [-3, 0, 5]) {
+      expect(
+        validateContent(withClause(p, plain.copyWith(budgetCost: cost))),
+        isEmpty,
+      );
+    }
+    for (final cost in [6, -4]) {
+      expect(
+        validateContent(withClause(p, plain.copyWith(budgetCost: cost))),
+        contains('Clause "${plain.id}" cost $cost is outside -3..5'),
+      );
+    }
+  });
+
+  test('validator keeps a rider cost at 0 or more', () {
+    final p = _pack();
+    final rider = p.clauses.firstWhere((c) => c.isRider);
+    expect(
+      validateContent(withClause(p, rider.copyWith(budgetCost: -1))),
+      contains('Rider "${rider.id}" cost -1 must not be negative'),
     );
   });
 }

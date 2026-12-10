@@ -225,6 +225,9 @@ abstract class SiteDef with _$SiteDef {
       _$SiteDefFromJson(json);
 }
 
+/// How well off a place is; a funder moves each kind of place differently.
+enum Wealth { poor, middling, wealthy }
+
 /// A place a tier's councillors represent. [voters] (the tier's four total
 /// 100), [clout] (1..3) and the starting [burden] (0..5) are fixed traits.
 @freezed
@@ -237,10 +240,35 @@ abstract class PlaceDef with _$PlaceDef {
     required int voters,
     required int clout,
     required int burden,
+
+    /// How well off the place is; fixed.
+    @Default(Wealth.middling) Wealth wealth,
   }) = _PlaceDef;
 
   factory PlaceDef.fromJson(Map<String, dynamic> json) =>
       _$PlaceDefFromJson(json);
+}
+
+/// Who pays for a bill: what [raises] in public money, and what it does if
+/// the bill passes. [mood] is the change per place of that wealth (absent is
+/// 0); [opinion] is the public opinion change, never above 0. [rebateOf]
+/// names the funder this one is the rebate variant of.
+@freezed
+abstract class FunderDef with _$FunderDef {
+  const factory FunderDef({
+    required String id,
+    required String title,
+    required int raises,
+    @Default({}) Map<Stat, double> effects,
+    @Default({}) Map<String, int> tags,
+    @Default({}) Map<Wealth, int> mood,
+    @Default(0) int opinion,
+    @Default(false) bool cutsDonors,
+    String? rebateOf,
+  }) = _FunderDef;
+
+  factory FunderDef.fromJson(Map<String, dynamic> json) =>
+      _$FunderDefFromJson(json);
 }
 
 @freezed
@@ -578,6 +606,9 @@ abstract class ContentPack with _$ContentPack {
     /// The places of every tier; empty switches the places feature off.
     @Default([]) List<PlaceDef> places,
 
+    /// Who can pay for the player's bills; empty switches funders off.
+    @Default([]) List<FunderDef> funders,
+
     /// Speakers for character voices.
     @Default(VoiceCast()) VoiceCast voices,
 
@@ -599,6 +630,7 @@ abstract class ContentPack with _$ContentPack {
       backgrounds.firstWhere((b) => b.id == id);
 
   PlaceDef place(String id) => places.firstWhere((p) => p.id == id);
+  FunderDef funder(String id) => funders.firstWhere((f) => f.id == id);
 
   WorldStats worldStart(int tier) => worlds[tier]!.start;
   WorldStats worldTarget(int tier) => worlds[tier]!.target;

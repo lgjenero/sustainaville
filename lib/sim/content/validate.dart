@@ -37,6 +37,7 @@ List<String> validateContent(ContentPack p) {
   unique('party', p.parties.map((e) => e.id));
   unique('debate question', p.debate.map((e) => e.id));
   unique('background', p.backgrounds.map((e) => e.id));
+  unique('funder', p.funders.map((e) => e.id));
 
   final clauseById = {for (final c in p.clauses) c.id: c};
   final archetypeIds = p.archetypes.map((a) => a.id).toSet();
@@ -44,6 +45,15 @@ List<String> validateContent(ContentPack p) {
 
   for (final c in p.clauses) {
     range('Clause "${c.id}"', c.tags);
+    if (c.isRider) {
+      if (c.budgetCost < 0) {
+        problems.add(
+          'Rider "${c.id}" cost ${c.budgetCost} must not be negative',
+        );
+      }
+    } else if (c.budgetCost < -3 || c.budgetCost > 5) {
+      problems.add('Clause "${c.id}" cost ${c.budgetCost} is outside -3..5');
+    }
   }
 
   for (final b in p.bills) {
@@ -286,6 +296,7 @@ List<String> validateContent(ContentPack p) {
 
   _validateBackgrounds(p, problems);
   _validatePlaces(p, problems);
+  _validateFunders(p, problems);
 
   for (final f in p.factions) {
     range('Faction "${f.id}" agenda', f.agenda);
@@ -651,6 +662,9 @@ List<String> unknownTags(ContentPack p, {Set<String> known = agendaTags}) {
   for (final d in p.donors) {
     check('Donor "${d.id}" demand', [d.demandTag]);
   }
+  for (final f in p.funders) {
+    check('Funder "${f.id}"', f.tags.keys);
+  }
   for (final f in p.factions) {
     check('Faction "${f.id}" agenda', f.agenda.keys);
   }
@@ -670,6 +684,27 @@ bool _isHttpUrl(String s) {
       (u.scheme == 'http' || u.scheme == 'https') &&
       u.host.isNotEmpty &&
       !s.contains(' ');
+}
+
+/// Funders: a real raise, no gain in opinion, a rebate of a real funder, and
+/// places for them to move.
+void _validateFunders(ContentPack p, List<String> problems) {
+  if (p.funders.isNotEmpty && p.places.isEmpty) {
+    problems.add('Funders need places: this pack has none');
+  }
+  final ids = p.funders.map((f) => f.id).toSet();
+  for (final f in p.funders) {
+    if (f.raises < 1) {
+      problems.add('Funder "${f.id}" raises ${f.raises}; must be at least 1');
+    }
+    if (f.opinion > 0) {
+      problems.add('Funder "${f.id}" opinion ${f.opinion} must not be above 0');
+    }
+    final base = f.rebateOf;
+    if (base != null && !ids.contains(base)) {
+      problems.add('Funder "${f.id}" is a rebate of unknown funder "$base"');
+    }
+  }
 }
 
 /// Places: four to a tier, voters totalling 100; sites well formed.
