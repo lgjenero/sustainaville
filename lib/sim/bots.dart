@@ -14,11 +14,22 @@ import 'rules/draft.dart';
 import 'rules/heat.dart';
 import 'rules/lean.dart';
 import 'rules/meeting.dart';
+import 'rules/places.dart';
 
 /// A scripted player for balance sweeps. [choose] returns one of
 /// `legalActions(s, c)`; every random choice goes through [rng].
 abstract class Bot {
   PlayerAction choose(CareerState s, ContentPack c, SimRng rng);
+}
+
+/// Where a bot sends a bill's sited clause.
+enum SitePolicy {
+  /// The default: wherever costs the fewest votes ([siteOf] with no choice).
+  weakest,
+
+  /// Pollution to the place with the least burden, ties to the most votes;
+  /// everything else wherever the votes are.
+  leastHarm,
 }
 
 /// Picks uniformly among the legal actions.
@@ -48,7 +59,7 @@ class RandomBot implements Bot {
 /// appeals, edits and drafts clauses to meet prices, goes public and takes
 /// only clean donations. Digs only on the rival, whose real scandal it
 /// leaks. Votes its conscience against the whip and debates on its record,
-/// its appeal and its promises.
+/// its appeal and its promises. Sites pollution where it does least harm.
 class CleanBot extends _SkilledBot {
   /// [goPublic]: false never runs a campaign (to check that talking alone
   /// can still win).
@@ -56,6 +67,9 @@ class CleanBot extends _SkilledBot {
 
   @override
   final bool goPublic;
+
+  @override
+  SitePolicy get site => SitePolicy.leastHarm;
 
   @override
   bool dirtyNow(CareerState s, ContentPack c) => false;
@@ -69,6 +83,12 @@ class CleanBot extends _SkilledBot {
 /// the journalist to kill a leaked story and follows the whip; it takes
 /// dirty money only while its heat band is cool.
 class DirtyBot extends _SkilledBot {
+  /// [site]: where its bills' sited clauses go; nothing else changes.
+  DirtyBot({this.site = SitePolicy.weakest});
+
+  @override
+  final SitePolicy site;
+
   @override
   bool dirtyNow(CareerState s, ContentPack c) => true;
 
@@ -186,9 +206,12 @@ int _belief(
     return mid +
         _agenda(ch, _allClauses(next), c) -
         _agenda(ch, _allClauses(bill), c) +
+        siteLean(s, c, next, ch) -
+        siteLean(s, c, bill, ch) +
         bonus;
   }
   var lean = _agenda(ch, _allClauses(next), c);
+  lean += siteLean(s, c, next, ch);
   lean += ch.trust ~/ t.trustToLeanDivisor;
   lean += next.leanShift[ch.id] ?? 0;
   if (_knownMet(s, next, ch)) lean += t.priceMetBonus;
@@ -258,6 +281,26 @@ int _predictedYes(
     )
     .length;
 
+/// Where the least-harm policy sends [clause]: pollution to the lowest
+/// burden (ties to the most votes, then content order); null for
+/// anything else, which the default already sends where the votes are.
+String? _leastHarm(CareerState s, ContentPack c, ClauseDef clause) {
+  if (clause.site!.kind != SiteKind.pollution) return null;
+  String? best;
+  for (final p in c.placesFor(s.tier)) {
+    final place = s.places[p.id];
+    if (place == null) continue;
+    final least = best == null ? null : s.places[best]!.burden;
+    if (least == null ||
+        place.burden < least ||
+        (place.burden == least &&
+            siteVotes(s, c, clause, p.id) > siteVotes(s, c, clause, best!))) {
+      best = p.id;
+    }
+  }
+  return best;
+}
+
 /// Net weight of the current bill on [ch]'s top agenda tag, signed by the
 /// agenda (what an appeal resolves against; all public).
 int _appealNet(CareerState s, ContentPack c, SimCharacter ch) {
@@ -284,6 +327,9 @@ abstract class _SkilledBot implements Bot {
 
   /// Whether spare actions may go to campaigns.
   bool get goPublic => true;
+
+  /// Where its own and the crisis bills' sited clauses go.
+  SitePolicy get site => SitePolicy.weakest;
 
   /// Debates only on its record, its appeal and its promises.
   bool get cleanDebate => false;
@@ -347,6 +393,8 @@ abstract class _SkilledBot implements Bot {
   // ---- actions phase ----
 
   PlayerAction _action(CareerState s, ContentPack c, List<PlayerAction> legal) {
+    final choice = _siteChoice(s, c);
+    if (choice != null) return choice;
     if (s.actionsLeft == 0) return const PlayerAction.toVote();
     final dirty = dirtyNow(s, c);
     if (dirty) {
@@ -362,6 +410,24 @@ abstract class _SkilledBot implements Bot {
     final target = _wantsPass(s) ? _passTarget(s, c, dirty) : _killTarget(s, c);
     if (target != null) return PlayerAction.meet(target.id);
     return _campaign(s, c, legal, dirty) ?? const PlayerAction.toVote();
+  }
+
+  /// [bill] with its sited clause where this bot's policy sends it.
+  Bill _sited(CareerState s, ContentPack c, Bill bill) {
+    if (site == SitePolicy.weakest || bill.sponsor == 'rival') return bill;
+    final clause = sitedClause(s, c, bill);
+    if (clause == null) return bill;
+    return bill.copyWith(sitePlaceId: _leastHarm(s, c, clause));
+  }
+
+  /// The site to choose now, or null if the bill already goes where the
+  /// policy sends it. The policy reads nothing a choice changes, so a bot
+  /// never chooses twice for one clause.
+  PlayerAction? _siteChoice(CareerState s, ContentPack c) {
+    if (!canChooseSite(s, c)) return null;
+    final bill = s.currentBill!;
+    final want = siteOf(s, c, _sited(s, c, bill));
+    return want == siteOf(s, c, bill) ? null : PlayerAction.chooseSite(want!);
   }
 
   /// Tier 2+ moves that come before courting votes: kill a leaked story,
@@ -451,7 +517,7 @@ abstract class _SkilledBot implements Bot {
     for (var n = template.minClauses; n <= template.maxClauses; n++) {
       for (final ids in _combinations(pool, n)) {
         if (!validDraft(s, c, ids)) continue;
-        final hypo = bill.copyWith(clauseIds: ids);
+        final hypo = _sited(s, c, bill.copyWith(clauseIds: ids));
         final yes = _predictedYes(s, c, hypo);
         final green = _billGreen(c, hypo);
         if (yes > bestYes || (yes == bestYes && green > bestGreen + 1e-9)) {
@@ -813,7 +879,8 @@ abstract class _SkilledBot implements Bot {
     Move? best;
     var bestYes = before;
     var bestGreen = double.negativeInfinity;
-    for (final (mv, hypo) in options) {
+    for (final (mv, edited) in options) {
+      final hypo = _sited(s, c, edited);
       final yes = _predictedYes(s, c, hypo, pricedFor: ch.id);
       final green = _allClauses(hypo)
           .fold<double>(0, (a, id) => a + _green(c, id));

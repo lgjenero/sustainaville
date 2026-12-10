@@ -18,10 +18,21 @@ class SweepReport {
     required this.disgracedAtTier,
     required this.won,
     required this.codexUnlocks,
+    required this.organised,
+    required this.careerEndings,
   });
 
   final Map<Ending, int> endings;
+
+  /// Final scores in seed order, like [careerEndings]: two sweeps of the
+  /// same seeds can be compared career by career.
   final List<double> scores;
+
+  /// How each career ended, in seed order.
+  final List<Ending> careerEndings;
+
+  /// Careers in which at least one place organised.
+  final int organised;
 
   /// Action-spending choices made (meet, fundraise, goPublic, dig, leak,
   /// draft) by kind.
@@ -66,6 +77,7 @@ class SweepReport {
   double get completedRate => rate(Ending.completed);
   double get careerWonRate => _share(won);
   double get disgraceRate => rate(Ending.disgraced);
+  double get organisedRate => _share(organised);
   double disgraceRateAt(int tier) => _share(disgracedAtTier[tier] ?? 0);
   double titleRate(EndingTitle t) => _share(titles[t] ?? 0);
   double get meanScore =>
@@ -82,14 +94,15 @@ class SweepReport {
   /// Markdown header for [toRow].
   static const tableHeader =
       '| bot | to tier 2 | to tier 3 | completed | won | disgraced '
-      '| mean final score |\n|---|---|---|---|---|---|---|';
+      '| organised | mean final score |\n|---|---|---|---|---|---|---|---|';
 
   /// One markdown row: promoted to tier 2, to tier 3, completed, won,
-  /// disgraced, mean final score.
+  /// disgraced, a place organised, mean final score.
   String toRow(String name) =>
       '| $name | ${_pct(reachedRate(2))} | ${_pct(reachedRate(3))} '
       '| ${_pct(completedRate)} | ${_pct(careerWonRate)} '
-      '| ${_pct(disgraceRate)} | ${meanScore.toStringAsFixed(1)} |';
+      '| ${_pct(disgraceRate)} | ${_pct(organisedRate)} '
+      '| ${meanScore.toStringAsFixed(1)} |';
 
   /// Everything, one item a line.
   String toTable(String name) {
@@ -103,6 +116,7 @@ class SweepReport {
       '  titles    ${[for (final t in EndingTitle.values) '${t.name} ${_pct(titleRate(t))}'].join(', ')}',
       '  finalScore mean ${meanScore.toStringAsFixed(1)}'
           ' median ${medianScore.toStringAsFixed(1)}',
+      '  organised ${_pct(organisedRate)}',
       '  goPublic  ${_pct(goPublicShare)} of actions',
     ].join('\n');
   }
@@ -129,7 +143,9 @@ SweepReport runSweep(
   final titles = <EndingTitle, int>{};
   final disgraced = <int, int>{};
   final codex = <String, int>{};
+  final careerEndings = <Ending>[];
   var won = 0;
+  var organised = 0;
   for (var i = 0; i < careers; i++) {
     final seed = seedBase + i;
     var s = generateCareer(content: c, seed: seed, backgroundId: backgroundId);
@@ -154,6 +170,7 @@ SweepReport runSweep(
       s = s.copyWith(ending: Ending.promoted, finalScore: s.tierScores.last);
     }
     final ending = s.ending!;
+    careerEndings.add(ending);
     endings[ending] = (endings[ending] ?? 0) + 1;
     final tier = s.phase == WeekPhase.promotion ? s.tier + 1 : s.tier;
     reached[tier] = (reached[tier] ?? 0) + 1;
@@ -163,6 +180,7 @@ SweepReport runSweep(
     final title = careerEndingTitle(s, c)!;
     titles[title] = (titles[title] ?? 0) + 1;
     if (careerWon(s, c)) won++;
+    if (s.log.any((e) => e.kind == LogKind.placeOrganised)) organised++;
     for (final id in s.codexUnlocked) {
       codex[id] = (codex[id] ?? 0) + 1;
     }
@@ -177,5 +195,7 @@ SweepReport runSweep(
     disgracedAtTier: disgraced,
     won: won,
     codexUnlocks: codex,
+    organised: organised,
+    careerEndings: careerEndings,
   );
 }

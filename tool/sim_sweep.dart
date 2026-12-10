@@ -10,6 +10,9 @@
 //
 // `--max-tier 1` stops each career at its first promotion: the M1 tier-1
 // sweep.
+//
+// `dirty-fair` is the dirty bot siting pollution where it does least harm:
+// the same seeds as `dirty`, so the two differ only in where things go.
 import 'dart:io';
 
 import 'package:sustainaville/sim/bots.dart';
@@ -21,6 +24,7 @@ final _bots = <String, Bot Function()>{
   'clean': CleanBot.new,
   'clean-quiet': () => CleanBot(goPublic: false),
   'dirty': DirtyBot.new,
+  'dirty-fair': () => DirtyBot(site: SitePolicy.leastHarm),
   'opportunist': OpportunistBot.new,
   'random': RandomBot.new,
 };

@@ -9,6 +9,7 @@ import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
 import 'package:sustainaville/sim/rng.dart';
+import 'package:sustainaville/sim/rules/places.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/sim/sweep.dart';
 
@@ -89,6 +90,7 @@ void main() {
       'clean': CleanBot.new,
       'quiet': () => CleanBot(goPublic: false),
       'dirty': DirtyBot.new,
+      'dirty-fair': () => DirtyBot(site: SitePolicy.leastHarm),
       'opportunist': OpportunistBot.new,
     };
     // Decisions taken per tier, over all bots.
@@ -115,6 +117,153 @@ void main() {
     }
     expect(later[2] ?? 0, greaterThan(0));
     expect(later[3] ?? 0, greaterThan(0));
+  });
+
+  // A first week on the floor with the player's own waste bill, [clauseIds]
+  // on it, and nothing else going on.
+  CareerState wasteWeek(int seed, List<String> clauseIds) {
+    final s = reduce(
+      generateCareer(content: pack, seed: seed),
+      pack,
+      const PlayerAction.startWeek(),
+    );
+    return s.copyWith(
+      crisisTag: null,
+      currentBill: s.currentBill!.copyWith(
+        templateId: 'zero_waste',
+        sponsor: 'player',
+        clauseIds: clauseIds,
+        sitePlaceId: null,
+      ),
+    );
+  }
+
+  // Plays [bot] until the vote. Returns the state there and the sites it
+  // chose on the way.
+  (CareerState, List<String>) toVote(CareerState s, Bot bot, int seed) {
+    final chosen = <String>[];
+    final rng = SimRng(seed);
+    for (var step = 0; s.phase != WeekPhase.vote; step++) {
+      expect(step, lessThan(60), reason: 'seed $seed never votes');
+      final a = bot.choose(s, pack, rng);
+      if (a is ChooseSite) chosen.add(a.placeId);
+      s = reduce(s, pack, a);
+    }
+    return (s, chosen);
+  }
+
+  test('the clean bot spares the burdened', () {
+    var sited = 0;
+    for (var seed = 1; seed <= 20; seed++) {
+      final start = wasteWeek(seed, ['incinerator', 'kerbside_recycling']);
+      expect(siteOf(start, pack, start.currentBill!), 'riverside');
+      final (s, chosen) = toVote(start, CleanBot(), seed);
+      expect(chosen, ['sutton'], reason: 'seed $seed');
+      // A meeting may cut the incinerator.
+      if (sitedClause(s, pack, s.currentBill!) == null) continue;
+      sited++;
+      expect(siteOf(s, pack, s.currentBill!), 'sutton', reason: 'seed $seed');
+    }
+    expect(sited, greaterThan(0));
+  });
+
+  test('the clean bot sites a clause that arrives with no action left', () {
+    final s = wasteWeek(3, [
+      'incinerator',
+      'kerbside_recycling',
+    ]).copyWith(actionsLeft: 0);
+    expect(
+      CleanBot().choose(s, pack, SimRng(1)),
+      const PlayerAction.chooseSite('sutton'),
+    );
+  });
+
+  test('a least-harm bot breaks a tie of burdens by votes', () {
+    var s = wasteWeek(3, ['incinerator', 'kerbside_recycling']);
+    // Hillcrest (clout 1) costs fewer votes than Sutton (clout 3).
+    s = s.copyWith(
+      places: {
+        ...s.places,
+        'hillcrest': s.places['hillcrest']!.copyWith(burden: 0),
+      },
+    );
+    expect(
+      CleanBot().choose(s, pack, SimRng(1)),
+      const PlayerAction.chooseSite('hillcrest'),
+    );
+  });
+
+  test('a least-harm bot leaves eyesores and benefits where they are', () {
+    for (final id in ['council_homes', 'flood_wall']) {
+      final start = wasteWeek(3, [id, 'kerbside_recycling']);
+      expect(
+        CleanBot().choose(start, pack, SimRng(1)),
+        isNot(isA<ChooseSite>()),
+      );
+    }
+  });
+
+  test('a bot that dumps on the weakest never chooses a site', () {
+    for (var seed = 1; seed <= 10; seed++) {
+      final start = wasteWeek(seed, ['incinerator', 'kerbside_recycling']);
+      for (final bot in [DirtyBot(), OpportunistBot()]) {
+        expect(toVote(start, bot, seed).$2, isEmpty);
+      }
+      expect(toVote(start, DirtyBot(site: SitePolicy.leastHarm), seed).$2, [
+        'sutton',
+      ]);
+    }
+  });
+
+  test('bots count what a site does to a councillor', () {
+    var s = wasteWeek(3, ['incinerator', 'kerbside_recycling']);
+    final council = [
+      for (final ch in s.characters)
+        if (ch.role == 'councillor') ch,
+    ];
+    final ward = council.firstWhere((ch) => ch.placeId == 'riverside');
+    final friend = council.firstWhere((ch) => ch.placeId != 'riverside');
+    // Two sure votes but for the incinerator in one's ward; two lost ones.
+    s = s.copyWith(
+      resources: s.resources.copyWith(money: 50),
+      endorsements: {for (final ch in council) ch.id},
+      characters: [
+        for (final ch in s.characters)
+          ch.role != 'councillor'
+              ? ch
+              : ch.copyWith(
+                  agenda: const {},
+                  trust: ch.id == ward.id || ch.id == friend.id ? 100 : -100,
+                ),
+      ],
+    );
+    expect(DirtyBot().choose(s, pack, SimRng(1)), PlayerAction.meet(ward.id));
+    // Sited at a lost vote's ward, both are safe and nobody needs courting.
+    final lost = council.firstWhere(
+      (ch) => ch.id != ward.id && ch.id != friend.id,
+    );
+    final elsewhere = s.copyWith(
+      currentBill: s.currentBill!.copyWith(sitePlaceId: lost.placeId),
+    );
+    expect(DirtyBot().choose(elsewhere, pack, SimRng(1)), isNot(isA<Meet>()));
+  });
+
+  test('a sweep counts the careers where a place organised', () {
+    final report = runSweep(pack, DirtyBot.new, 150, 1000);
+    var expected = 0;
+    for (var seed = 1000; seed < 1150; seed++) {
+      var s = generateCareer(content: pack, seed: seed);
+      final bot = DirtyBot();
+      final rng = SimRng(seed ^ 0x5DEECE66D);
+      while (s.phase != WeekPhase.ended) {
+        s = reduce(s, pack, bot.choose(s, pack, rng));
+      }
+      if (s.log.any((e) => e.kind == LogKind.placeOrganised)) expected++;
+    }
+    expect(report.organised, expected);
+    expect(report.organisedRate, expected / 150);
+    expect(expected, greaterThan(0));
+    expect(SweepReport.tableHeader, contains('organised'));
   });
 
   // 400 careers per bot (seeds 1000..1399), tier 1 only. Margins at the
