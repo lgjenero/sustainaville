@@ -24,8 +24,10 @@ import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rules/ending.dart';
+import 'package:sustainaville/sim/rules/places.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/ui/career/election_view.dart';
+import 'package:sustainaville/ui/career/greybox.dart' show livesWithText;
 import 'package:sustainaville/ui/career/vote_view.dart';
 import 'package:sustainaville/ui/gallery/endings_gallery_screen.dart';
 
@@ -137,6 +139,7 @@ void main() {
     // player's real save is untouched. Chips only: the model stays off.
     final pack = await loadShippedPack();
     final seed = completingSeed(pack, backgroundId: scriptedBackground);
+    final picks = <String>[];
     final ended = playScripted(
       pack,
       generateCareer(
@@ -144,6 +147,7 @@ void main() {
         seed: seed,
         backgroundId: scriptedBackground,
       ),
+      picks: picks,
     );
     await app.runGame(
       overrides: [
@@ -204,6 +208,8 @@ void main() {
     final answer = debateMoveLabel(scriptedDebateAnswer);
     var shotHub = false, shotPromotion = false, shotDebate = false;
     var promoted = 0, debated = 0, electionShown = false;
+    final picked = <String>[];
+    var wherePasses = 0;
     for (var step = 0; step < 400 && !has('Back to the menu'); step++) {
       if (has('Got it')) {
         await tap(tester, find.text('Got it'));
@@ -214,16 +220,55 @@ void main() {
         }
         await tap(tester, find.text('Start week'));
       } else if (has('Go to the vote')) {
+        final s = c.read(careerProvider).requireValue!;
+        final pick = scriptedPick(s, pack);
+        if (pick != null) {
+          // Through the UI: open the bill, tap the place's row.
+          await tap(tester, find.text('Read the bill'));
+          await waitFor(tester, find.byKey(ValueKey('site-$pick')));
+          expect(find.textContaining('Where does the '), findsOneWidget);
+          await shot(tester, 'picker-site');
+          await tap(tester, find.byKey(ValueKey('site-$pick')));
+          expect(
+            c.read(careerProvider).requireValue!.currentBill!.sitePlaceId,
+            pick,
+          );
+          picked.add(pick);
+          await shot(tester, 'picker-site-chosen');
+          // Close the sheet by tapping the barrier above it.
+          await tester.tapAt(const Offset(10, 10));
+          await pumpFor(tester, const Duration(milliseconds: 800));
+          expect(find.text('Go to the vote'), findsOneWidget);
+        }
         await tap(tester, find.text('Go to the vote'));
       } else if (has('Vote yes')) {
         await tap(tester, find.text('Vote yes'));
         await pumpFor(tester, RollCallView.step * 8);
       } else if (has('See the recap')) {
         await tap(tester, find.text('See the recap'));
-      } else if (has('Next week')) {
-        await tap(tester, find.text('Next week'));
-      } else if (has('On to election night')) {
-        await tap(tester, find.text('On to election night'));
+      } else if (has('Next week') || has('On to election night')) {
+        final s = c.read(careerProvider).requireValue!;
+        final sited = s.log.where(
+          (e) =>
+              e.kind == LogKind.sited &&
+              e.billId == s.currentBill?.id &&
+              e.tier == s.tier &&
+              e.week == s.week,
+        );
+        if (sited.isNotEmpty) {
+          wherePasses++;
+          final at = pack.place(sited.last.data['placeId'] as String).name;
+          expect(find.text('Where it went'), findsOneWidget);
+          expect(find.textContaining('Mood at $at: '), findsOneWidget);
+          expect(find.textContaining(at), findsWidgets);
+          await shot(tester, 'recap-where');
+        } else {
+          expect(find.text('Where it went'), findsNothing);
+        }
+        await tap(
+          tester,
+          find.text(has('Next week') ? 'Next week' : 'On to election night'),
+        );
       } else if (has(answer)) {
         if (!shotDebate) {
           await shot(tester, 'debate');
@@ -252,6 +297,20 @@ void main() {
 
     expect(find.text('Back to the menu'), findsOneWidget);
     await shot(tester, 'ending');
+    // The site was picked in the UI at the planned place and went there.
+    expect(picked, picks);
+    expect(picked, isNotEmpty);
+    expect(wherePasses, greaterThan(0));
+    final lives = whoLivesWithIt(ended);
+    expect(lives, isNotEmpty);
+    expect(find.text('Who lives with it'), findsOneWidget);
+    for (final e in lives) {
+      expect(find.text(livesWithText(e, pack)), findsWidgets);
+    }
+    debugPrint(
+      'DEVICE_RESULT sites picked=$picked recapsWithWhereItWent=$wherePasses '
+      'livesWith=${[for (final e in lives) livesWithText(e, pack)]}',
+    );
     expect(promoted, 2);
     expect(debated, pack.tunables.debateQuestions);
     expect(electionShown, isTrue);
@@ -331,19 +390,46 @@ Future<ContentPack> loadShippedPack() async => parseContent({
 /// The answer the scripted career gives every debate question.
 const scriptedDebateAnswer = DebateMove.promise;
 
-/// Straight to the vote each week, votes yes, answers every debate question
-/// the same way; every other phase has one way on.
-PlayerAction scriptedAction(CareerState s, ContentPack pack) =>
-    switch (s.phase) {
-      WeekPhase.actions => const PlayerAction.toVote(),
-      WeekPhase.vote => const PlayerAction.castVote(true),
-      WeekPhase.debate => const PlayerAction.debate(scriptedDebateAnswer),
-      _ => legalActions(s, pack).single,
-    };
+/// The place the scripted career sites a clause at, when it may choose:
+/// from week 4 of tier 1, the first place other than the chief's suggestion,
+/// once per bill. Null otherwise.
+String? scriptedPick(CareerState s, ContentPack pack) {
+  final bill = s.currentBill;
+  if (s.tier != 1 || s.week < 4 || bill == null || bill.sitePlaceId != null) {
+    return null;
+  }
+  if (!canChooseSite(s, pack)) return null;
+  return legalActions(
+    s,
+    pack,
+  ).whereType<ChooseSite>().map((a) => a.placeId).firstOrNull;
+}
 
-CareerState playScripted(ContentPack pack, CareerState s) {
+/// Picks a site where it may (see [scriptedPick]), then straight to the vote
+/// each week, votes yes, answers every debate question the same way; every
+/// other phase has one way on.
+PlayerAction scriptedAction(CareerState s, ContentPack pack) {
+  if (scriptedPick(s, pack) case final place?) {
+    return PlayerAction.chooseSite(place);
+  }
+  return switch (s.phase) {
+    WeekPhase.actions => const PlayerAction.toVote(),
+    WeekPhase.vote => const PlayerAction.castVote(true),
+    WeekPhase.debate => const PlayerAction.debate(scriptedDebateAnswer),
+    _ => legalActions(s, pack).single,
+  };
+}
+
+/// Plays [s] to the end; the places chosen are added to [picks].
+CareerState playScripted(
+  ContentPack pack,
+  CareerState s, {
+  List<String>? picks,
+}) {
   while (s.phase != WeekPhase.ended) {
-    s = reduce(s, pack, scriptedAction(s, pack));
+    final a = scriptedAction(s, pack);
+    if (a case ChooseSite(:final placeId)) picks?.add(placeId);
+    s = reduce(s, pack, a);
   }
   return s;
 }
@@ -353,17 +439,24 @@ CareerState playScripted(ContentPack pack, CareerState s) {
 const scriptedBackground = 'journalist';
 
 /// The first seed whose scripted career as [backgroundId] completes all
-/// three tiers.
+/// three tiers and also passes a burden at a place it chose in tier 1, so
+/// the recap and the ending have a site to show. Nothing is seeded by hand:
+/// the career is played through the reducer and the seed only picked.
 int completingSeed(ContentPack pack, {required String backgroundId}) {
-  for (var seed = 1; seed <= 200; seed++) {
+  for (var seed = 1; seed <= 400; seed++) {
     final s = generateCareer(
       content: pack,
       seed: seed,
       backgroundId: backgroundId,
     );
-    if (playScripted(pack, s).ending == Ending.completed) {
-      return seed;
-    }
+    final picks = <String>[];
+    final ended = playScripted(pack, s, picks: picks);
+    if (ended.ending != Ending.completed) continue;
+    final burdens = [
+      for (final e in whoLivesWithIt(ended))
+        if (e.tier == 1 && picks.contains(e.data['placeId'])) e,
+    ];
+    if (burdens.isNotEmpty) return seed;
   }
-  fail('no completing seed');
+  fail('no completing seed that sites a burden');
 }

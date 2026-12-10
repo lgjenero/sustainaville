@@ -87,7 +87,7 @@ A bill has at most one sited clause; generation, drafting and amending respect t
 - **The Courier:** a pollution or eyesore clause the player is to blame for at a clout 3 or organised place costs 3 public opinion.
 - **Evidence:** pollution the player is to blame for, in a clout 1 place that already had burden 2 or more, leaves severity 1 evidence of a new kind. The journalist finds it the same way as any other. A second one can cost a clean win.
 
-**Organising:** each week-end, a place given pollution or an eyesore this term, with mood of −30 or worse, has a 15% chance to organise. It then counts as clout 3 for the rest of the term, and public opinion falls by 3.
+**Organising:** each week-end, a place given pollution or an eyesore this term, with mood of −30 or worse, has a 12% chance to organise (tuned from 15%). It then counts as clout 3 for the rest of the term, and public opinion falls by 3.
 
 **Election:** a new term, **places** = sum of voters% × mood × turnout × 0.3, with turnout 0.4 / 0.7 / 1.0 for clout 1 / 2 / 3. Example: size 3 pollution gives −45 mood. At Riverside that is −1.6 points, and at Market Row −3.4. Organised, Riverside's becomes −4.1.
 
