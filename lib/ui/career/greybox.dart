@@ -337,6 +337,12 @@ String livesWithText(LogEntry e, ContentPack c) {
 String opinionText(int delta) =>
     delta == 0 ? 'public opinion unchanged' : 'public opinion ${signed(delta)}';
 
+/// The title of the voted bill [id], if known.
+String? _billTitle(CareerState s, String? id) => [
+  ...s.passedBills,
+  ...s.failedBills,
+].where((b) => b.id == id).firstOrNull?.title;
+
 /// Which deal a published scandal exposed, e.g. "The Courier ran a story on
 /// the $15k you gave Victor Lamb."
 String scandalText(LogEntry e, CareerState s, ContentPack c) {
@@ -354,7 +360,13 @@ String scandalText(LogEntry e, CareerState s, ContentPack c) {
   final deal = switch (ev.kind) {
     'moneyOffered' => 'the $sum you gave $name',
     'moneyRefused' => 'the $sum you offered $name, who turned it down',
-    'corporateDeal' => 'the bill you let $name pay for',
+    'corporateDeal' => () {
+      // Several may run at once, so each names its bill.
+      final bill = _billTitle(s, scandalDealEntry(s, ev)?.billId);
+      return bill == null
+          ? 'the bill you let $name pay for'
+          : '$bill, which you let $name pay for';
+    }(),
     'dirtyDonation' => 'the dirty money ($sum) you took from $name',
     'sited' => () {
       final place = scandalDealEntry(s, ev)?.data['placeId'];
@@ -419,10 +431,7 @@ String logText(LogEntry e, CareerState s, ContentPack c) {
     return id is String ? c.clause(id).title : 'a clause';
   }
 
-  String bill() {
-    final all = [...s.passedBills, ...s.failedBills];
-    return all.where((b) => b.id == e.billId).firstOrNull?.title ?? 'The bill';
-  }
+  String bill() => _billTitle(s, e.billId) ?? 'The bill';
 
   final amount = e.data['amount'];
   final opinion = e.data['opinionDelta'];

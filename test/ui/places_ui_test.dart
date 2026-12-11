@@ -925,6 +925,39 @@ void main() {
       expect(find.text('Riverside flats: the incinerator'), findsOneWidget);
     });
 
+    testWidgets('promotion counts what could still come out', (t) async {
+      final s = _incinerator().copyWith(
+        phase: WeekPhase.promotion,
+        tierScores: [10.0],
+      );
+      // Bribes and sites count too, not only deals.
+      Evidence of(LogKind kind) =>
+          Evidence(id: kind.name, kind: kind.name, severity: 1, week: 1);
+      final out = of(LogKind.moneyOffered).copyWith(published: true);
+      for (final (open, line) in [
+        (<Evidence>[], 'Nothing on the record that could still come out.'),
+        (
+          [of(LogKind.sited)],
+          '1 thing on the record that could still come out.',
+        ),
+        (
+          [of(LogKind.sited), of(LogKind.dirtyDonation)],
+          '2 things on the record that could still come out.',
+        ),
+      ]) {
+        await t.pumpWidget(
+          _app(
+            PromotionView(
+              state: s.copyWith(evidence: [out, ...open]),
+              content: shipped,
+              onPromote: () {},
+            ),
+          ),
+        );
+        expect(find.text(line), findsOneWidget);
+      }
+    });
+
     testWidgets('promotion lists only what the player answers for', (t) async {
       LogEntry sited(int week, String place, int size, bool blamed) => LogEntry(
         kind: LogKind.sited,

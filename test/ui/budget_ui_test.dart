@@ -102,6 +102,16 @@ CareerState _floor({
 
 const _kessler = 'deal:kessler_homes';
 
+/// [pack] where stories of [severity] in all end a career, at any tier, and a
+/// deal's is of severity 2.
+ContentPack _disgraceAt(int severity) => pack.copyWith(
+  tunables: pack.tunables.copyWith(
+    disgraceSeverity: severity,
+    disgraceSeverityPerTier: 0,
+    dealSeverity: 2,
+  ),
+);
+
 /// [s]'s bill voted through, or down, by everyone.
 CareerState _voted(CareerState s, {bool pass = true, ContentPack? content}) =>
     reduce(
@@ -128,13 +138,22 @@ Widget _page(Widget body) => MaterialApp(
   ),
 );
 
-Widget _picker(CareerState s, [ValueChanged<PlayerAction>? onAction]) =>
-    _page(FunderPicker(state: s, content: pack, onAction: onAction ?? (_) {}));
+Widget _picker(
+  CareerState s, [
+  ValueChanged<PlayerAction>? onAction,
+  ContentPack? content,
+]) => _page(
+  FunderPicker(
+    state: s,
+    content: content ?? pack,
+    onAction: onAction ?? (_) {},
+  ),
+);
 
-Widget _recap(CareerState s) => _page(
+Widget _recap(CareerState s, {ContentPack? content}) => _page(
   RecapView(
     state: s,
-    content: pack,
+    content: content ?? pack,
     actions: legalActions(s, pack),
     onAction: (_) {},
   ),
@@ -388,6 +407,8 @@ void main() {
           _floor().copyWith(
             evidence: [...others, for (var i = 0; i < hidden; i++) deal('d$i')],
           ),
+          null,
+          _disgraceAt(99),
         ),
       );
       expect(t.takeException(), isNull);
@@ -396,6 +417,66 @@ void main() {
       expect(
         t.getSemantics(find.bySemanticsLabel(RegExp('^Kessler'))).label,
         contains(line),
+      );
+    }
+    handle.dispose();
+  });
+
+  testWidgets('a deal says when being found out ends it', (t) async {
+    _phone(t);
+    final handle = t.ensureSemantics();
+    Evidence deal(int i, int severity) => Evidence(
+      id: 'd$i',
+      kind: LogKind.corporateDeal.name,
+      severity: severity,
+      week: 1,
+    );
+    const alone = 'The Courier may look into it';
+    const both =
+        '$alone. If it finds one of your 2 hidden deals, it finds both';
+    const all =
+        '$alone. If it finds one of your 3 hidden deals, it finds them all';
+    const over = ', and your career is over';
+    // This one is of severity 2; those from old saves are of 1.
+    for (final (limit, out, hidden, line) in [
+      (3, 0, <int>[], alone),
+      (2, 0, <int>[], '$alone. If it finds out, your career is over'),
+      (3, 1, <int>[], '$alone. If it finds out, your career is over'),
+      (4, 0, [1], both),
+      (3, 0, [1], '$both$over'),
+      (5, 0, [2], both),
+      (5, 1, [2], '$both$over'),
+      (5, 0, [1, 1], all),
+      (5, 0, [1, 2], '$all$over'),
+    ]) {
+      final why = '$limit, $out out, $hidden hidden';
+      await t.pumpWidget(
+        _picker(
+          _floor().copyWith(
+            evidence: [for (final (i, x) in hidden.indexed) deal(i, x)],
+            scandals: [
+              if (out > 0) Scandal(evidenceId: 'x', severity: out, week: 1),
+            ],
+          ),
+          null,
+          _disgraceAt(limit),
+        ),
+      );
+      expect(t.takeException(), isNull, reason: why);
+      expect(_in(_kessler, line), findsOneWidget, reason: why);
+      final box = t.getRect(_in(_kessler, line));
+      expect(box.left, greaterThanOrEqualTo(0), reason: why);
+      expect(box.right, lessThanOrEqualTo(375), reason: why);
+      expect(
+        t.getSemantics(find.bySemanticsLabel(RegExp('^Kessler'))).label,
+        contains(line),
+      );
+      expect(
+        find.textContaining('career is over'),
+        line.contains('over')
+            // Fenwick's row says the same.
+            ? findsNWidgets(2)
+            : findsNothing,
       );
     }
     handle.dispose();
@@ -898,13 +979,14 @@ void main() {
     testWidgets('the recap says what else the Courier would find', (t) async {
       _tall(t);
       // Nothing may run the very week it is made.
-      final quiet = pack.copyWith(
-        tunables: pack.tunables.copyWith(
-          journalistMax: 0,
-          dealPublishChance: 0,
-        ),
-      );
-      for (final hidden in [0, 1]) {
+      for (final (hidden, limit) in [(0, 99), (1, 99), (1, 4), (0, 2)]) {
+        final at = _disgraceAt(limit);
+        final quiet = at.copyWith(
+          tunables: at.tunables.copyWith(
+            journalistMax: 0,
+            dealPublishChance: 0,
+          ),
+        );
         final s = _voted(
           _floor(funder: _kessler).copyWith(
             backgroundId: 'activist',
@@ -921,13 +1003,16 @@ void main() {
           content: quiet,
         );
         expect(s.scandals, isEmpty);
-        await t.pumpWidget(_recap(s));
+        await t.pumpWidget(_recap(s, content: quiet));
+        final over = limit < 99;
         expect(
           find.text(
             hidden == 0
                 ? 'The Courier may look into it.'
+                      '${over ? ' If it finds out, your career is over.' : ''}'
                 : 'The Courier may look into it. If it finds one of your 2 '
-                      'hidden deals, it finds both.',
+                      'hidden deals, it finds both'
+                      '${over ? ', and your career is over' : ''}.',
           ),
           findsOneWidget,
         );

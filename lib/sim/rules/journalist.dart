@@ -44,6 +44,19 @@ List<Evidence> hiddenDeals(CareerState s) => [
     if (_isDeal(e) && !e.published && !e.buried) e,
 ];
 
+/// Whether the Courier finding a deal now would end the career: every hidden
+/// one's story, on top of those already out. [another]: as if one more deal
+/// had been made.
+bool dealsWouldDisgrace(CareerState s, ContentPack c, {bool another = false}) {
+  final t = c.tunables;
+  final total = [
+    for (final x in s.playerScandals) x.severity,
+    for (final e in hiddenDeals(s)) e.severity,
+    if (another) t.dealSeverity,
+  ].fold<int>(0, (a, x) => a + x);
+  return total >= t.disgraceAt(s.tier);
+}
+
 /// Week-end heat decay and the journalist's chance to publish evidence.
 CareerState journalistRoll(CareerState s, ContentPack c) {
   final t = c.tunables;

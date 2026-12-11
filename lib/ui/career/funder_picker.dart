@@ -7,7 +7,7 @@ import '../../sim/model/world.dart';
 import '../../sim/rules/actions.dart' show donorCharacter;
 import '../../sim/rules/budget.dart';
 import '../../sim/rules/draft.dart' show askedToDrop;
-import '../../sim/rules/journalist.dart' show hiddenDeals;
+import '../../sim/rules/journalist.dart' show dealsWouldDisgrace, hiddenDeals;
 import '../../sim/rules/places.dart' show placeInSentence;
 import 'choice_row.dart';
 import 'greybox.dart';
@@ -69,14 +69,22 @@ List<String> taxLines(
   if (tax.cutsDonors) 'Donors give less for the rest of the term',
 ];
 
-/// What the Courier may do about a deal, with [hidden] deals for it to find,
-/// that one included. No full stop.
-String dealRiskText(int hidden) => [
-  'The Courier may look into it',
-  if (hidden > 1)
-    'If it finds one of your $hidden hidden deals, it finds '
-        '${hidden == 2 ? 'both' : 'them all'}',
-].join('. ');
+/// What the Courier may do about the hidden deals, [another] one among them
+/// if it has yet to be made. Says when finding them would end the career. No
+/// full stop.
+String dealRiskText(CareerState s, ContentPack c, {bool another = false}) {
+  final hidden = hiddenDeals(s).length + (another ? 1 : 0);
+  final over = dealsWouldDisgrace(s, c, another: another);
+  return [
+    'The Courier may look into it',
+    if (hidden > 1)
+      'If it finds one of your $hidden hidden deals, it finds '
+          '${hidden == 2 ? 'both' : 'them all'}'
+          '${over ? ', and your career is over' : ''}'
+    else if (over)
+      'If it finds out, your career is over',
+  ].join('. ');
+}
 
 /// What a funder is called: a tax's title, or the donor of a deal.
 String _funderName(CareerState s, ContentPack c, String id) {
@@ -369,7 +377,7 @@ class _FunderRow extends StatelessWidget {
       content.archetype(who.archetypeId).title,
       "No tax. You'll owe them a favour${wants == null ? '' : ' ($wants)'}",
       // This one is hidden too, once the bill passes.
-      dealRiskText(hiddenDeals(state).length + 1),
+      dealRiskText(state, content, another: true),
     ];
   }
 }

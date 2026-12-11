@@ -7,7 +7,6 @@ import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/actions.dart' show hostileBaronCount;
 import '../../sim/rules/budget.dart';
-import '../../sim/rules/journalist.dart' show hiddenDeals;
 import '../../sim/rules/score.dart';
 import 'funder_picker.dart' show billImpact, dealRiskText, taxLines;
 import 'greybox.dart';
@@ -268,7 +267,7 @@ class _WhoPaid extends StatelessWidget {
         ],
         if (entry?.kind == LogKind.corporateDeal) ...[
           const Text('You owe them a favour.'),
-          if (!out) Text('${dealRiskText(hiddenDeals(s).length)}.'),
+          if (!out) Text('${dealRiskText(s, c)}.'),
         ],
       ],
     );

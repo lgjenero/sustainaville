@@ -12,8 +12,9 @@
 // sweep.
 //
 // `dirty` cheats recklessly; `opportunist` only when one vote short, or when
-// short of public money with its heat cool and few deals made, and is the one that shows whether
-// dirt pays. Each bot's details end with who paid for the bills it passed.
+// short of public money with its heat cool and few deals made, and is the one
+// that shows whether dirt pays. Each bot's details end with who paid for the
+// bills it passed.
 //
 // `clean-deals` is the clean bot taking every deal when short: against `clean`
 // it shows what deals alone bring and cost.

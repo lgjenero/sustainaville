@@ -503,6 +503,77 @@ void main() {
         expect(two.log.where((e) => e.kind == LogKind.disgraced), hasLength(1));
       });
 
+      test('knows beforehand whether that would end the career', () {
+        final pack = sure.copyWith(
+          tunables: sure.tunables.copyWith(
+            journalistHeatFloor: 0,
+            disgraceSeverity: 3,
+            disgraceSeverityPerTier: 2,
+            dealSeverity: 2,
+          ),
+        );
+        Evidence hidden(int i, int severity) =>
+            deal.copyWith(id: 'h$i', severity: severity);
+        Scandal out(int severity, {String? about}) => Scandal(
+          evidenceId: 'out',
+          severity: severity,
+          week: 1,
+          subjectId: about,
+        );
+        // Deals from old saves have severity 1.
+        for (final (tier, stories, deals, ends) in [
+          (1, 0, [2], false),
+          (1, 0, [2, 1], true),
+          (1, 1, [2], true),
+          (2, 0, [2, 2], false),
+          (2, 0, [2, 1, 1], false),
+          (2, 0, [2, 2, 1], true),
+          (2, 2, [2], false),
+          (2, 3, [2], true),
+          (3, 0, [2, 2, 2], false),
+          (3, 1, [2, 2, 2], true),
+        ]) {
+          final why = 'tier $tier, $stories out, $deals hidden';
+          final s =
+              state(
+                heat: 0,
+                evidence: [
+                  for (final (i, x) in deals.indexed) hidden(i, x),
+                  hidden(8, 9).copyWith(buried: true),
+                  hidden(9, 9).copyWith(published: true),
+                ],
+              ).copyWith(
+                tier: tier,
+                scandals: [
+                  if (stories > 0) out(stories),
+                  out(9, about: 'someone'),
+                ],
+              );
+          expect(dealsWouldDisgrace(s, pack), ends, reason: why);
+          // As the Courier finds.
+          expect(
+            journalistRoll(
+              s,
+              pack.copyWith(
+                tunables: pack.tunables.copyWith(dealPublishChance: 1),
+              ),
+            ).ending,
+            ends ? Ending.disgraced : null,
+            reason: why,
+          );
+          // And with one of them, of severity 2, still to be made.
+          expect(
+            dealsWouldDisgrace(
+              s.copyWith(evidence: s.evidence.skip(1).toList()),
+              pack,
+              another: true,
+            ),
+            ends,
+            reason: why,
+          );
+        }
+      });
+
       test('another kind of story leaves the deals hidden', () {
         final s = state(
           evidence: [ev('a', 3).copyWith(leaked: true), deal, second],
@@ -695,10 +766,33 @@ void main() {
           expect(h, contains(donor.name.toUpperCase()), reason: line);
           expect(h, isNot(matches(RegExp(r'[{}$\d]|  '))), reason: line);
         }
-        expect(
-          scandalText(e, s, sure),
-          'The Courier ran a story on the bill you let ${donor.name} pay for.',
-        );
+        // Several can run in one week: each names its bill, passed or not.
+        for (final x in [
+          s,
+          s.copyWith(passedBills: const [], failedBills: [bill]),
+        ]) {
+          expect(
+            scandalText(e, x, sure),
+            'The Courier ran a story on ${bill.title}, which you let '
+            '${donor.name} pay for.',
+          );
+        }
+        // The bill, or the deal, is nowhere to be found.
+        for (final x in [
+          s.copyWith(passedBills: const []),
+          s.copyWith(
+            log: [
+              for (final l in s.log)
+                if (l.kind != LogKind.corporateDeal) l,
+            ],
+          ),
+        ]) {
+          expect(
+            scandalText(e, x, sure),
+            'The Courier ran a story on the bill you let ${donor.name} pay '
+            'for.',
+          );
+        }
       }
       // It never says how much.
       for (final line in shipped) {

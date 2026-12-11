@@ -113,8 +113,8 @@ class PromotionView extends StatelessWidget {
               Text(
                 open.isEmpty
                     ? 'Nothing on the record that could still come out.'
-                    : '${open.length} deal(s) on the record that could '
-                          'still come out.',
+                    : '${open.length} ${open.length == 1 ? 'thing' : 'things'} '
+                          'on the record that could still come out.',
               ),
             ],
           ),
