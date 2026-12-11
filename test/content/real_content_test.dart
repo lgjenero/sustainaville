@@ -1214,11 +1214,17 @@ void main() {
         if (f.id != 'fuel_rebate') expect(f.rebateOf, isNull, reason: f.id);
         if (f.id != 'wealthy') expect(f.cutsDonors, isFalse, reason: f.id);
       }
-      expect(p.tunables.potPerWeek, 5);
-      expect(p.tunables.potMax, 6);
+      expect(p.tunables.potPerWeek, 4);
+      expect(p.tunables.potMax, 10);
+      // Room to save up: at least two weeks' worth.
+      expect(
+        p.tunables.potMax,
+        greaterThanOrEqualTo(2 * p.tunables.potPerWeek),
+      );
       expect(p.tunables.donorCut, closeTo(1 / 3, 1e-9));
       expect(p.tunables.dealSeverity, 1);
       expect(p.tunables.dealHeat, 1);
+      expect(p.tunables.dealPublishChance, greaterThan(0));
       expect(validateContent(p), isEmpty);
       expect(unknownTags(p), isEmpty);
     });

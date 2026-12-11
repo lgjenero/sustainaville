@@ -173,18 +173,19 @@ void main() {
   // Dumping against sparing at tier 1: promoted 60.4% vs 57.0%.
   //
   // The public budget (funders raise 4/4/3/5, national rules cost more, the
-  // pot gains 5 a week and holds 6, dealSeverity 1, dealHeat 1, startOpinion
-  // 36 -> 43, startMoney 5 -> 2, a harder tier-3 world, tier 2 starting with
-  // more jobs and cheaper living; a deal's story no longer waits for heat):
+  // pot gains 4 a week and holds 10, dealSeverity 1, dealHeat 1,
+  // dealPublishChance 0.05, scandalRepeat 0, startOpinion 36 -> 42,
+  // startMoney 5 -> 2, a harder tier-3 world):
   // clean won / dirty completed / dirty disgraced / random completed /
   // careful cheat won / careful cheat disgraced:
-  //   activist      3.9% / 31.1% / 32.5% / 0.5% / 7.9% / 7.2%
-  //   lawyer        3.5% / 40.1% / 26.8% / 0.6% / 8.9% / 6.0%
-  //   businessHeir  3.9% / 34.4% / 32.0% / 0.3% / 8.0% / 5.9%
-  //   journalist    3.7% / 42.1% / 30.3% / 1.4% / 9.6% / 7.0%
-  // Over all four: clean won 3.71%, the careful cheat 8.59%. A deal's story
-  // broke in 24% of the careful cheat's careers, but only 7% of its
-  // disgraces had one: what ends it is nearly always a tier-1 bribe.
+  //   activist      3.3% / 32.7% / 32.1% / 0.6% / 7.7% / 6.8%
+  //   lawyer        3.5% / 39.8% / 27.0% / 0.6% / 7.5% / 6.0%
+  //   businessHeir  3.3% / 31.4% / 31.1% / 0.2% / 7.3% / 5.9%
+  //   journalist    3.8% / 41.2% / 29.1% / 1.6% / 9.3% / 6.9%
+  // Over all four: clean won 3.44%, the careful cheat 7.97%. A deal's story
+  // broke in 46% of the careful cheat's careers. It seldom ends one at once
+  // (49 of 511 disgraces), but it loses elections: with one it won 36% of
+  // those at tier 1 against 79% without, and 80% against 97% at tier 2.
   group('shipped balance', () {
     const n = 2000;
     const extra = 500;
