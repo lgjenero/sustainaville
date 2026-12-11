@@ -1074,6 +1074,16 @@ void main() {
       }
     });
 
+    test('the Codex covers a tax and a corporate deal', () {
+      for (final trigger in ['taxed', 'corporateDeal']) {
+        expect(
+          p.codex.where((e) => e.trigger == trigger),
+          isNotEmpty,
+          reason: trigger,
+        );
+      }
+    });
+
     // Every bill as it comes to the floor in 2,000 clean-bot careers, before
     // anyone edits it: how many per tier, and their sited clauses. The
     // guaranteed week-4 bill counts; week 1 of a career never has one.
@@ -1141,10 +1151,10 @@ void main() {
     final c = _shipped();
     for (var tier = 1; tier <= 3; tier++) {
       final places = c.placesFor(tier);
-      final s = generateCareer(content: c, seed: 1).copyWith(
-        tier: tier,
-        places: startPlaces(c, tier),
-      );
+      final s = generateCareer(
+        content: c,
+        seed: 1,
+      ).copyWith(tier: tier, places: startPlaces(c, tier));
       final worst = places.reduce((a, b) => b.burden > a.burden ? b : a);
       final rest = places.where((p) => p.id != worst.id);
       expect(rest.where((p) => p.burden == worst.burden), isEmpty);

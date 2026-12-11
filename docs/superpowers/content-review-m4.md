@@ -4,7 +4,7 @@ Tick a Codex box once the entry and its sources are checked, then set its `revie
 
 ## Codex
 
-32 entries, 0 reviewed.
+34 entries, 0 reviewed.
 
 ### Trigger: `billPassed`
 
@@ -325,6 +325,31 @@ Tick a Codex box once the entry and its sources are checked, then set its `revie
   - <https://blogs.lse.ac.uk/usappblog/2015/11/18/governments-who-push-popular-climate-policies-can-be-punished-at-the-ballot-box-by-local-and-vocal-minorities>
   - <https://ajps.org/2015/11/13/electoral-backlash-against-climate-policy-a-natural-experiment-on-retrospective-voting-and-local-resistance-to-public-policy/>
   - <https://ideas.repec.org/a/wly/amposc/v60y2016i4p958-974.html>
+
+### Trigger: `taxed`
+
+- [ ] **The yellow vests and the fuel tax** (`gilets_jaunes`)
+
+  In 2018 France raised its tax on diesel by 7.6 cents a litre and on petrol by 3.9, with more due in January 2019. President Macron said it was needed to fight climate change. In November drivers from rural areas with long commutes began protests in yellow vests, which French law makes them carry. They said taxes fell too heavily on working people; Macron had already scrapped a wealth tax. In December the government dropped the 2019 rise. Two economists later surveyed the French and found most would reject a carbon tax even if all of it were paid back equally to every adult. People overestimated what they would lose.
+
+  Sources:
+
+  - <https://en.wikipedia.org/wiki/Yellow_vests_protests>
+  - <https://www.cbc.ca/lite/story/1.4933806>
+  - <https://www.aeaweb.org/articles?id=10.1257/pol.20200092>
+
+### Trigger: `corporateDeal`
+
+- [ ] **Lotte and the sports foundation** (`lotte_k_sports`)
+
+  In 2016 Lotte, one of South Korea's largest companies, gave 7 billion won to a nonprofit sports foundation. Prosecutors said the money was to build a sports facility. The foundation was controlled by a friend of President Park Geun-hye, and Lotte wanted a licence for a duty-free shop. It took the money back shortly before prosecutors searched the company, and said it had been coerced. In 2018 a court ruled that the gift was still a bribe and jailed Lotte's chairman, Shin Dong-bin. An appeal court suspended the sentence, finding that he had not been entirely free to refuse. The Supreme Court upheld his conviction in 2019. He was pardoned in 2022.
+
+  Sources:
+
+  - <https://www.koreajoongangdaily.com/korea/lottes-shin-dongbin-sent-to-jail-for-25-years/10645154>
+  - <https://www.koreatimes.co.kr/southkorea/law-crime/20191017/top-court-upholds-suspended-jail-term-for-lotte-chief-1>
+  - <https://www.koreatimes.co.kr/southkorea/law-crime/20181005/lotte-chairman-freed-with-suspended-jail-term>
+  - <https://v.daum.net/v/20220812194951977>
 
 ### Trigger: `ending:cleanWin`
 
