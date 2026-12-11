@@ -45,12 +45,14 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
 
   // Leaked evidence is the journalist's first pick and ignores the heat
   // floor; otherwise the most severe unpublished, unburied evidence of any
-  // tier.
+  // tier. A corporate deal ignores the floor too, at every tier: keeping cool
+  // hides a bribe, but a bill somebody else paid for is there to be read.
   Evidence? target;
   for (final e in out.evidence) {
-    if (e.published || e.buried || (belowFloor && !(full && e.leaked))) {
-      continue;
-    }
+    if (e.published || e.buried) continue;
+    final unshielded =
+        (full && e.leaked) || e.kind == LogKind.corporateDeal.name;
+    if (belowFloor && !unshielded) continue;
     if (target == null ||
         (full && e.leaked && !target.leaked) ||
         ((!full || e.leaked == target.leaked) &&

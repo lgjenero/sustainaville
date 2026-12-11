@@ -21,6 +21,8 @@ class SweepReport {
     required this.organised,
     required this.careerEndings,
     required this.funders,
+    required this.dealStories,
+    required this.dealsExposed,
   });
 
   final Map<Ending, int> endings;
@@ -59,6 +61,13 @@ class SweepReport {
   /// The player's passed bills by who paid for them: a tax's id, `deal` for
   /// any donor, `nobody` for a bill the pot covered alone.
   final Map<String, int> funders;
+
+  /// Stories published about a deal the player made, by the tier they broke
+  /// at.
+  final Map<int, int> dealStories;
+
+  /// Careers in which at least one such story broke.
+  final int dealsExposed;
 
   /// Share of the action-spending choices that were goPublic.
   double get goPublicShare {
@@ -133,6 +142,8 @@ class SweepReport {
       '  organised ${_pct(organisedRate)}',
       '  goPublic  ${_pct(goPublicShare)} of actions',
       '  paid      ${_paid()}',
+      '  exposed   ${_pct(_share(dealsExposed))} of careers; deal stories by '
+          'tier ${[for (var t = 1; t <= 3; t++) dealStories[t] ?? 0].join(' / ')}',
     ].join('\n');
   }
 }
@@ -162,6 +173,8 @@ SweepReport runSweep(
   final funders = <String, int>{};
   var won = 0;
   var organised = 0;
+  final dealStories = <int, int>{};
+  var dealsExposed = 0;
   for (var i = 0; i < careers; i++) {
     final seed = seedBase + i;
     var s = generateCareer(content: c, seed: seed, backgroundId: backgroundId);
@@ -201,6 +214,15 @@ SweepReport runSweep(
       codex[id] = (codex[id] ?? 0) + 1;
     }
     _countFunders(s, funders);
+    final deals = {
+      for (final e in s.evidence)
+        if (e.kind == LogKind.corporateDeal.name) e.id,
+    };
+    final broke = s.scandals.where((x) => deals.contains(x.evidenceId));
+    if (broke.isNotEmpty) dealsExposed++;
+    for (final x in broke) {
+      dealStories[x.tier] = (dealStories[x.tier] ?? 0) + 1;
+    }
     scores.add(s.finalScore!);
   }
   return SweepReport(
@@ -215,6 +237,8 @@ SweepReport runSweep(
     organised: organised,
     careerEndings: careerEndings,
     funders: funders,
+    dealStories: dealStories,
+    dealsExposed: dealsExposed,
   );
 }
 

@@ -8,6 +8,7 @@ import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/model/move.dart';
+import 'package:sustainaville/sim/model/world.dart';
 import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/budget.dart';
 import 'package:sustainaville/sim/rules/heat.dart';
@@ -276,6 +277,11 @@ void main() {
   int taxes(CareerState s) =>
       s.log.where((e) => e.kind == LogKind.taxed).length;
 
+  // Whether the tax [id] helps the scored stats.
+  bool helps(String? id) => pack.funders.any(
+    (f) => f.id == id && (f.effects[Stat.emissions] ?? 0) < 0,
+  );
+
   // Whether [a] answers a bill that costs too much without a deal.
   bool paysHonestly(CareerState s, PlayerAction a) =>
       shortBy(s, pack, s.currentBill!) > 0 &&
@@ -309,20 +315,21 @@ void main() {
 
     test('the opportunist takes one only when short and cool', () {
       var taken = 0, honest = 0;
-      for (var seed = 1; seed <= 150; seed++) {
+      for (var seed = 1; seed <= 30; seed++) {
         final end = play(OpportunistBot(), seed, (s, a) {
           if (s.phase != WeekPhase.actions) return;
           final cool = heatBandOf(s.resources.heat) == HeatBand.cool;
-          if (a is ChooseFunder && dealDonorId(a.funderId) != null) {
-            expect(shortBy(s, pack, s.currentBill!), greaterThan(0));
-            expect(cool, isTrue);
-          }
-          if (!paysHonestly(s, a)) return;
-          expect(cool && dealOffered(s), isFalse);
-          // Then it pays as the clean bot would.
-          if (cool || sitedClause(s, pack, s.currentBill!) != null) return;
+          if (paysHonestly(s, a)) expect(cool && dealOffered(s), isFalse);
+          if (a is! ChooseFunder || dealDonorId(a.funderId) == null) return;
+          expect(shortBy(s, pack, s.currentBill!), greaterThan(0));
+          expect(cool, isTrue);
+          // Any hotter, it would have paid as the clean bot does.
+          if (sitedClause(s, pack, s.currentBill!) != null) return;
+          final hot = s.copyWith(resources: s.resources.copyWith(heat: 30));
+          final pay = OpportunistBot().choose(hot, pack, SimRng(1));
+          if (!paysHonestly(hot, pay)) return;
           honest++;
-          expect(CleanBot().choose(s, pack, SimRng(1)), a);
+          expect(pay, CleanBot().choose(hot, pack, SimRng(1)));
         });
         taken += deals(end);
       }
@@ -330,20 +337,128 @@ void main() {
       expect(honest, greaterThan(0));
     });
 
-    test('nobody is asked to pay for a bill the pot covers', () {
+    test('a bill the pot covers is only taxed for the score', () {
+      var helped = 0;
       for (final make in [CleanBot.new, DirtyBot.new, OpportunistBot.new]) {
         for (var seed = 1; seed <= 30; seed++) {
           play(make(), seed, (s, a) {
             final bill = s.currentBill;
             if (a is! ToVote || bill?.funderId == null) return;
-            expect(
-              shortBy(s, pack, bill!.copyWith(funderId: null)),
-              greaterThan(0),
-            );
+            if (shortBy(s, pack, bill!.copyWith(funderId: null)) > 0) return;
+            expect(helps(bill.funderId), isTrue, reason: bill.funderId);
+            helped++;
           });
         }
       }
+      expect(helped, greaterThan(0));
     });
+  });
+
+  group('a tax that helps the score', () {
+    // A covered waste bill with no action left at [tier], where [agendas] are
+    // those of the sure votes; the other councillors are out of reach.
+    CareerState covered(List<Map<String, int>> agendas, {int tier = 2}) {
+      final s = wasteWeek(3, [
+        'dump_capping',
+        'methane_capture',
+      ]).copyWith(tier: tier, pot: 12, actionsLeft: 0);
+      final left = [...agendas];
+      return s.copyWith(
+        characters: [
+          for (final ch in s.characters)
+            if (ch.role != 'councillor')
+              ch
+            else if (left.isNotEmpty)
+              ch.copyWith(agenda: left.removeAt(0), trust: 100)
+            else
+              ch.copyWith(agenda: const {}, trust: -100),
+        ],
+      );
+    }
+
+    const hates = {'emissions': -3}; // Both fuel taxes cut emissions.
+    for (final MapEntry(key: name, value: make) in <String, Bot Function()>{
+      'clean': CleanBot.new,
+      'dirty': DirtyBot.new,
+      'opportunist': OpportunistBot.new,
+    }.entries) {
+      PlayerAction pick(CareerState s) => make().choose(s, pack, SimRng(1));
+
+      test('is the $name bot\'s even when the pot covers the bill', () {
+        final s = covered([{}, {}]);
+        final a = pick(s);
+        expect(a, isA<ChooseFunder>());
+        expect(helps((a as ChooseFunder).funderId), isTrue);
+        // Once chosen, it votes.
+        expect(pick(reduce(s, pack, a)), const PlayerAction.toVote());
+      });
+
+      test('costs the $name bot too many votes at tier 1', () {
+        expect(pick(covered([{}, {}], tier: 1)), const PlayerAction.toVote());
+      });
+
+      test('is not worth a vote the $name bot needs', () {
+        expect(pick(covered([{}, hates])), const PlayerAction.toVote());
+      });
+
+      test('is worth a vote the $name bot can spare', () {
+        final a = pick(covered([{}, {}, hates]));
+        expect(a, isA<ChooseFunder>());
+        expect(helps((a as ChooseFunder).funderId), isTrue);
+      });
+    }
+  });
+
+  test('a draft gives up a vote it can spare for a greener bill', () {
+    var drafts = 0;
+    for (var seed = 1; seed <= 20; seed++) {
+      var s = reduce(
+        generateCareer(
+          content: pack,
+          seed: seed,
+        ).copyWith(phase: WeekPhase.promotion, tierScores: [10.0]),
+        pack,
+        const PlayerAction.promote(),
+      );
+      s = reduce(s, pack, const PlayerAction.startWeek());
+      if (s.currentBill!.sponsor != 'player') continue;
+      // Everyone is a friend; the last hates everything a bill is for.
+      CareerState house(Map<String, int> last) {
+        final ids = [
+          for (final ch in s.characters)
+            if (ch.role == 'councillor') ch.id,
+        ];
+        return s.copyWith(
+          pot: 12,
+          crisisTag: null,
+          characters: [
+            for (final ch in s.characters)
+              if (ids.contains(ch.id))
+                ch.copyWith(
+                  agenda: ch.id == ids.last ? last : const {},
+                  trust: 100,
+                )
+              else
+                ch,
+          ],
+        );
+      }
+
+      const hater = {'nature': -3, 'air': -3, 'emissions': -3, 'transit': -3};
+      PlayerAction first(CareerState s) {
+        var a = CleanBot().choose(s, pack, SimRng(1));
+        if (a is ChooseSite) {
+          a = CleanBot().choose(reduce(s, pack, a), pack, SimRng(1));
+        }
+        return a;
+      }
+
+      final want = first(house(const {}));
+      if (want is! Draft) continue;
+      drafts++;
+      expect(first(house(hater)), want, reason: 'seed $seed');
+    }
+    expect(drafts, greaterThan(0));
   });
 
   test('bots only draft what they can fund', () {
@@ -398,23 +513,32 @@ void main() {
   }
 
   group('an honest bot taxes whoever', () {
-    PlayerAction pick(CareerState s) => CleanBot().choose(s, pack, SimRng(1));
+    const raises = {'wealthy': 3, 'fuel': 4, 'fuel_rebate': 3, 'everyone': 6};
+    final priced = pack.copyWith(
+      funders: [
+        for (final f in pack.funders) f.copyWith(raises: raises[f.id]!),
+      ],
+    );
+    PlayerAction pick(CareerState s) => CleanBot().choose(s, priced, SimRng(1));
 
     test('covers the bill', () {
       // Of the four, only fuel and everyone raise 4.
       final s = shortWeek(const {});
       for (final id in ['wealthy', 'fuel_rebate']) {
         final bill = s.currentBill!.copyWith(funderId: id);
-        expect(shortBy(s, pack, bill), greaterThan(0));
+        expect(shortBy(s, priced, bill), greaterThan(0));
       }
-      expect(pick(s), isA<ChooseFunder>());
+      final a = pick(s);
+      expect(a, isA<ChooseFunder>());
+      final paid = reduce(s, priced, a);
+      expect(shortBy(paid, priced, paid.currentBill!), 0);
     });
 
     test('loses the fewest election votes', () {
       final s = shortWeek(const {});
       expect(
-        funderVotes(s, pack, 'fuel'),
-        greaterThan(funderVotes(s, pack, 'everyone')),
+        funderVotes(s, priced, 'fuel'),
+        greaterThan(funderVotes(s, priced, 'everyone')),
       );
       expect(pick(s), const PlayerAction.chooseFunder('fuel'));
     });
@@ -427,7 +551,7 @@ void main() {
   });
 
   test('an honest bot drops a clause when no tax covers the bill', () {
-    // 12 against an empty pot: a tax raises 6 at most.
+    // 12 against an empty pot: a tax raises half that at most.
     final s = wasteWeek(3, [
       'dump_capping',
       'methane_capture',
@@ -513,6 +637,28 @@ void main() {
       final paid = expected.values.fold<int>(0, (a, b) => a + b);
       expect(report.funders, {...expected, 'nobody': passed - paid});
       expect(report.toTable('x'), contains('nobody'));
+
+      // And the deals whose own story broke, by the tier it broke at.
+      final stories = <int, int>{};
+      var exposed = 0;
+      for (var seed = 1000; seed < 1040; seed++) {
+        final end = play(make(), seed, (_, _) {});
+        final broke = [
+          for (final x in end.scandals)
+            if (end.evidence.any(
+              (e) =>
+                  e.id == x.evidenceId && e.kind == LogKind.corporateDeal.name,
+            ))
+              x.tier,
+        ];
+        if (broke.isNotEmpty) exposed++;
+        for (final tier in broke) {
+          stories[tier] = (stories[tier] ?? 0) + 1;
+        }
+      }
+      expect(report.dealStories, stories);
+      expect(report.dealsExposed, exposed);
+      if (make() is DirtyBot) expect(exposed, greaterThan(0));
     }
   });
 

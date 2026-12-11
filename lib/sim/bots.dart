@@ -154,6 +154,11 @@ bool _coolEnough(CareerState s) =>
 /// Councillor yes votes a bill needs on top of the player's own.
 const _yesNeeded = 2;
 
+/// [yes] predicted votes, counting none past the [_yesNeeded]: a vote to spare
+/// is not worth a greener bill. Each is already a sure one ([_secureYes]), and
+/// that is the margin.
+int _useful(int yes) => math.min(yes, _yesNeeded);
+
 /// Whether the bill must be made to fit the public pot before the vote.
 bool _short(CareerState s, List<PlayerAction> legal) =>
     s.phase == WeekPhase.actions &&
@@ -215,6 +220,12 @@ double _taxGreen(ContentPack c, Bill b) {
   }
   return 0;
 }
+
+/// Whether the tax on [b] is worth it though the pot covers [b]: it helps the
+/// score. Not at tier 1, whose score hardly carries up and whose election is
+/// the hardest to win.
+bool _worthTaxing(CareerState s, ContentPack c, Bill b) =>
+    s.tier >= 2 && _taxGreen(c, b) > 0;
 
 List<String> _allClauses(Bill b) => [...b.clauseIds, ...b.riderClauseIds];
 
@@ -446,6 +457,11 @@ abstract class _SkilledBot implements Bot {
   // ---- actions phase ----
 
   PlayerAction _action(CareerState s, ContentPack c, List<PlayerAction> legal) {
+    final a = _next(s, c, legal);
+    return a is ToVote ? _greenTax(s, c) ?? a : a;
+  }
+
+  PlayerAction _next(CareerState s, ContentPack c, List<PlayerAction> legal) {
     final choice = _siteChoice(s, c);
     if (choice != null) return choice;
     // First, as a draft costs the week's first action: what is paid for, and
@@ -471,13 +487,14 @@ abstract class _SkilledBot implements Bot {
     return _campaign(s, c, legal, dirty) ?? const PlayerAction.toVote();
   }
 
-  /// Settles who pays: nobody once the pot covers the bill, and whoever
-  /// [_fitted] says when it doesn't, dropping a clause if it says so. Null
-  /// when the bill is already paid for.
+  /// Settles who pays for a bill: whoever [_fitted] says when the pot doesn't
+  /// cover it, dropping a clause if it says so, and nobody once the pot does,
+  /// unless the tax helps the score. Null when there is nothing to settle.
   PlayerAction? _payment(CareerState s, ContentPack c) {
     if (!canFund(s)) return null;
     final bill = s.currentBill!;
     if (bill.funderId != null &&
+        !_worthTaxing(s, c, bill) &&
         shortBy(s, c, bill.copyWith(funderId: null)) == 0) {
       return const PlayerAction.chooseFunder(null);
     }
@@ -489,13 +506,23 @@ abstract class _SkilledBot implements Bot {
     return PlayerAction.chooseFunder(fitted.funderId);
   }
 
-  /// [bill] with who this bot would have pay for it: nobody if the pot covers
-  /// it, else a donor if it [takesDeals], else the tax [_taxed] picks. Null
-  /// when none of those covers it.
+  /// As the bill goes to the vote: a tax that does more for the score than
+  /// whoever pays now, if the bill passes as surely with it. Never in place of
+  /// a deal. Only ever greener, so it ends.
+  PlayerAction? _greenTax(CareerState s, ContentPack c) {
+    if (s.tier < 2 || !canFund(s)) return null;
+    final bill = s.currentBill!;
+    if (dealDonorId(bill.funderId) != null) return null;
+    final taxed = _taxed(s, c, bill);
+    if (taxed == null || _taxGreen(c, taxed) <= _taxGreen(c, bill)) return null;
+    return PlayerAction.chooseFunder(taxed.funderId);
+  }
+
+  /// [bill] with who this bot would have pay for it: a donor if the pot won't
+  /// cover it and it [takesDeals], else whoever [_taxed] picks. Null when
+  /// nobody covers it.
   Bill? _funded(CareerState s, ContentPack c, Bill bill) {
-    final alone = bill.copyWith(funderId: null);
-    if (shortBy(s, c, alone) == 0) return alone;
-    if (takesDeals(s)) {
+    if (takesDeals(s) && shortBy(s, c, bill.copyWith(funderId: null)) > 0) {
       for (final id in funderChoices(s, c)) {
         if (dealDonorId(id) != null) return bill.copyWith(funderId: id);
       }
@@ -503,25 +530,36 @@ abstract class _SkilledBot implements Bot {
     return _taxed(s, c, bill);
   }
 
-  /// [bill] with the tax that covers it and wins the most votes in the
-  /// chamber, then at the election, then does most for the score. Null when
-  /// none covers it.
+  /// [bill] with the tax that covers it and wins the most useful votes in the
+  /// chamber, then does most for the score (past tier 1: [_worthTaxing]), then
+  /// loses the fewest votes at the election. A bill the pot covers may go
+  /// untaxed, and only a tax that helps the score is worth adding. Null when
+  /// nothing covers it.
   Bill? _taxed(CareerState s, ContentPack c, Bill bill) {
+    final alone = bill.copyWith(funderId: null);
+    final covered = shortBy(s, c, alone) == 0;
     Bill? best;
     var bestYes = 0;
     var bestVotes = 0.0;
     var bestGreen = 0.0;
-    for (final f in c.funders) {
-      final hypo = bill.copyWith(funderId: f.id);
+    for (final hypo in [
+      if (covered) alone,
+      for (final f in c.funders) bill.copyWith(funderId: f.id),
+    ]) {
       if (shortBy(s, c, hypo) > 0) continue;
-      final yes = _predictedYes(s, c, hypo);
-      final votes = funderVotes(s, c, f.id);
-      final green = _taxGreen(c, hypo);
+      if (covered && hypo.funderId != null && !_worthTaxing(s, c, hypo)) {
+        continue;
+      }
+      final id = hypo.funderId;
+      final yes = _useful(_predictedYes(s, c, hypo));
+      final votes = id == null ? 0.0 : funderVotes(s, c, id);
+      final green = _worthTaxing(s, c, hypo) ? _taxGreen(c, hypo) : 0.0;
       if (best == null ||
           yes > bestYes ||
           (yes == bestYes &&
-              (votes > bestVotes + 1e-9 ||
-                  ((votes - bestVotes).abs() <= 1e-9 && green > bestGreen)))) {
+              (green > bestGreen + 1e-9 ||
+                  ((green - bestGreen).abs() <= 1e-9 &&
+                      votes > bestVotes + 1e-9)))) {
         best = hypo;
         bestYes = yes;
         bestVotes = votes;
@@ -533,7 +571,7 @@ abstract class _SkilledBot implements Bot {
 
   /// [bill] as this bot would send it to the vote: paid for, with as many
   /// clauses dropped as that takes. Of what it could keep, it keeps what wins
-  /// the most votes, then what is greenest.
+  /// the most useful votes, then what is greenest.
   Bill _fitted(CareerState s, ContentPack c, Bill bill) {
     final whole = _funded(s, c, bill);
     if (whole != null) return whole;
@@ -544,7 +582,7 @@ abstract class _SkilledBot implements Bot {
       for (final ids in _combinations(bill.clauseIds, n)) {
         final cut = _funded(s, c, _sited(s, c, bill.copyWith(clauseIds: ids)));
         if (cut == null) continue;
-        final yes = _predictedYes(s, c, cut);
+        final yes = _useful(_predictedYes(s, c, cut));
         final green = _billGreen(c, cut) + _taxGreen(c, cut);
         if (yes > bestYes || (yes == bestYes && green > bestGreen + 1e-9)) {
           best = cut;
@@ -646,7 +684,7 @@ abstract class _SkilledBot implements Bot {
   }
 
   /// A redraft of the player's own bill, as the week's first action, when
-  /// it is predicted to win more votes, or as many and greener. It only
+  /// it is predicted to win more useful votes, or as many and greener. It only
   /// considers bills it could pay for, each with whoever would pay for it.
   PlayerAction? _draft(CareerState s, ContentPack c) {
     if (!canDraft(s, c) || s.actionsLeft < c.tunables.actionsPerWeek) {
@@ -657,7 +695,7 @@ abstract class _SkilledBot implements Bot {
     final pool = draftable(s, c);
     // What the bill as it stands would come to.
     final kept = _fitted(s, c, bill);
-    var bestYes = _predictedYes(s, c, kept);
+    var bestYes = _useful(_predictedYes(s, c, kept));
     var bestGreen = _billGreen(c, kept) + _taxGreen(c, kept);
     List<String>? best;
     for (var n = template.minClauses; n <= template.maxClauses; n++) {
@@ -665,7 +703,7 @@ abstract class _SkilledBot implements Bot {
         if (!validDraft(s, c, ids)) continue;
         final hypo = _funded(s, c, _sited(s, c, bill.copyWith(clauseIds: ids)));
         if (hypo == null) continue;
-        final yes = _predictedYes(s, c, hypo);
+        final yes = _useful(_predictedYes(s, c, hypo));
         final green = _billGreen(c, hypo) + _taxGreen(c, hypo);
         if (yes > bestYes || (yes == bestYes && green > bestGreen + 1e-9)) {
           best = ids;
@@ -986,13 +1024,13 @@ abstract class _SkilledBot implements Bot {
       size == 'large' ? c.tunables.moneyLarge : c.tunables.moneySmall;
 
   /// The clause edit that meets [ch]'s clause price without costing a
-  /// predicted yes vote or leaving a bill no tax can pay for, preferring the
-  /// greener bill.
+  /// predicted yes vote or leaving a bill this bot could not pay for,
+  /// preferring the greener bill.
   Move? _priceEdit(CareerState s, ContentPack c, SimCharacter ch, PriceDef p) {
     final bill = s.currentBill!;
     final tag = p.tag;
     if (tag == null) return null;
-    final before = _predictedYes(s, c, bill);
+    final before = _predictedYes(s, c, _funded(s, c, bill) ?? bill);
     final options = <(Move, Bill)>[];
     if (p.kind == 'cutClauseTag' && bill.clauseIds.length > 1) {
       for (final id in bill.clauseIds) {
@@ -1029,8 +1067,7 @@ abstract class _SkilledBot implements Bot {
     var bestYes = before;
     var bestGreen = double.negativeInfinity;
     for (final (mv, edited) in options) {
-      final placed = _sited(s, c, edited);
-      final hypo = shortBy(s, c, placed) == 0 ? placed : _taxed(s, c, placed);
+      final hypo = _funded(s, c, _sited(s, c, edited));
       if (hypo == null) continue;
       final yes = _predictedYes(s, c, hypo, pricedFor: ch.id);
       final green = _allClauses(hypo)

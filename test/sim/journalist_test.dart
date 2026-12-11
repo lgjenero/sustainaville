@@ -239,6 +239,36 @@ void main() {
       expect(hits(s, bonus), greaterThan(hits(s, flat)));
     });
 
+    test('the heat floor does not shield a corporate deal', () {
+      final deal = ev('d', 2).copyWith(kind: LogKind.corporateDeal.name);
+      for (final tier in [1, 2, 3]) {
+        final cold = state(
+          heat: 0,
+          evidence: [ev('a', 3), deal],
+        ).copyWith(tier: tier);
+        final n = journalistRoll(cold, sure);
+        expect(n.scandals.single.evidenceId, 'd', reason: 'tier $tier');
+        // Buried, or already out, it is as quiet as any other.
+        for (final quiet in [
+          deal.copyWith(buried: true),
+          deal.copyWith(published: true),
+        ]) {
+          final m = journalistRoll(
+            cold.copyWith(evidence: [ev('a', 3), quiet]),
+            sure,
+          );
+          expect(m.scandals, isEmpty, reason: 'tier $tier');
+          expect(m.rngState, cold.rngState);
+        }
+        // Over the floor it waits its turn behind worse.
+        final hot = journalistRoll(
+          cold.copyWith(resources: cold.resources.copyWith(heat: 50)),
+          sure,
+        );
+        expect(hot.scandals.single.evidenceId, 'a', reason: 'tier $tier');
+      }
+    });
+
     test('old-tier evidence can surface at tier 3', () {
       final s = state(evidence: [ev('old', 2).copyWith(tier: 1)])
           .copyWith(tier: 3);

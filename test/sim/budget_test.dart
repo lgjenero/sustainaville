@@ -30,9 +30,21 @@ final ContentPack pack = () {
   const raises = {'wealthy': 4, 'fuel': 6, 'fuel_rebate': 4, 'everyone': 6};
   const costs = {'bus_lanes': 4, 'plant_scrubbers': 5, 'air_monitors': 1};
   return shipped.copyWith(
-    tunables: shipped.tunables.copyWith(dealHeat: 10),
+    tunables: shipped.tunables.copyWith(
+      potPerWeek: 4,
+      potMax: 12,
+      dealSeverity: 2,
+      dealHeat: 10,
+    ),
     funders: [
-      for (final f in shipped.funders) f.copyWith(raises: raises[f.id]!),
+      for (final f in shipped.funders)
+        f.copyWith(
+          raises: raises[f.id]!,
+          effects: {
+            ...f.effects,
+            if (f.effects.containsKey(Stat.emissions)) Stat.emissions: -2,
+          },
+        ),
     ],
     clauses: [
       for (final x in shipped.clauses)
