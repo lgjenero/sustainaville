@@ -15,8 +15,10 @@ import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/model/move.dart';
+import '../../sim/rules/budget.dart' show usesPot;
 import '../../sim/rules/lean.dart';
 import '../../sim/rules/move_labels.dart';
+import 'funder_picker.dart';
 import 'greybox.dart';
 import 'push_to_talk.dart';
 
@@ -598,29 +600,15 @@ class _Chips extends StatelessWidget {
   ) async {
     final a = await showGreyboxSheet<MakeMove>(
       context,
-      (ctx) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(title, style: Theme.of(ctx).textTheme.titleLarge),
-          for (final o in options)
-            ListTile(
-              title: Text(moveLabel(o.move, state, content)),
-              subtitle: Text(
-                effectsText(content.clause(_clauseId(o.move)).effects),
-              ),
-              onTap: () => Navigator.of(ctx).pop(o),
-            ),
-        ],
+      (_) => ClauseMoveSheet(
+        title: title,
+        options: options,
+        state: state,
+        content: content,
       ),
     );
     if (a != null) onMove?.call(a.move);
   }
-
-  static String _clauseId(Move m) => switch (m) {
-    MoveCutClause(:final clauseId) => clauseId,
-    MoveAddClause(:final clauseId) => clauseId,
-    _ => throw ArgumentError.value(m, 'm', 'not a clause move'),
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -663,6 +651,71 @@ class _Chips extends StatelessWidget {
           ),
         for (final a in plain)
           if (a.move is MoveLeave) chip(a),
+      ],
+    );
+  }
+}
+
+/// The clauses a meeting could drop from the bill or add to it, each with
+/// what it does and, when the pot pays for the bill, what it costs and how
+/// the bill would then stand. Pops with the [MakeMove] tapped.
+class ClauseMoveSheet extends StatelessWidget {
+  const ClauseMoveSheet({
+    required this.title,
+    required this.options,
+    required this.state,
+    required this.content,
+    super.key,
+  });
+
+  final String title;
+
+  /// Only drops and adds.
+  final List<MakeMove> options;
+  final CareerState state;
+  final ContentPack content;
+
+  String _line(Move m) {
+    final bill = state.currentBill!;
+    final (id, after) = switch (m) {
+      MoveAddClause(:final clauseId) => (
+        clauseId,
+        [...bill.clauseIds, clauseId],
+      ),
+      MoveCutClause(:final clauseId) => (
+        clauseId,
+        [
+          for (final x in bill.clauseIds)
+            if (x != clauseId) x,
+        ],
+      ),
+      _ => throw ArgumentError.value(m, 'm', 'not a clause move'),
+    };
+    final clause = content.clause(id);
+    return [
+      effectsText(clause.effects),
+      if (usesPot(state, bill)) ...[
+        if (clause.budgetCost != 0) publicCostText(clause.budgetCost),
+        fitText(state, content, bill.copyWith(clauseIds: after)),
+      ],
+    ].join(' · ');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bill = state.currentBill;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(title, style: Theme.of(context).textTheme.titleLarge),
+        if (bill != null && usesPot(state, bill))
+          BudgetLine(state: state, content: content),
+        for (final o in options)
+          ListTile(
+            title: Text(moveLabel(o.move, state, content)),
+            subtitle: Text(_line(o.move)),
+            onTap: () => Navigator.of(context).pop(o),
+          ),
       ],
     );
   }

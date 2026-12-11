@@ -72,16 +72,7 @@ class BillSheet extends StatelessWidget {
         if (atFunder) _ScrolledTo(child: funder) else funder,
         Section(
           title: 'Projected impact if passed',
-          children: [
-            Text(
-              effectsText(
-                sumEffects(content, [
-                  ...bill.clauseIds,
-                  ...bill.riderClauseIds,
-                ]),
-              ),
-            ),
-          ],
+          children: [Text(effectsText(billImpact(state, content, bill)))],
         ),
         Section(
           title: 'Projected votes',

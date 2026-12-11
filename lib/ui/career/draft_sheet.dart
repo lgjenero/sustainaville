@@ -91,7 +91,7 @@ class _DraftSheetState extends State<DraftSheet> {
         Section(
           title: 'Projected impact if passed',
           children: [
-            Text(effectsText(sumEffects(c, [...ids, ...bill.riderClauseIds]))),
+            Text(effectsText(billImpact(after, c, after.currentBill!))),
           ],
         ),
         if (ids.isNotEmpty)

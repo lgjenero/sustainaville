@@ -2,12 +2,17 @@ import 'dart:io';
 import 'dart:ui' show CheckedState, SemanticsAction, Tristate;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sustainaville/game/providers.dart';
+import 'package:sustainaville/game/save_repository.dart';
 import 'package:sustainaville/sim/content/content.dart';
 import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/model/move.dart';
+import 'package:sustainaville/sim/model/world.dart';
 import 'package:sustainaville/sim/rules/actions.dart' show donorCharacter;
 import 'package:sustainaville/sim/rules/budget.dart';
 import 'package:sustainaville/sim/rules/places.dart';
@@ -19,6 +24,7 @@ import 'package:sustainaville/ui/career/ending_view.dart';
 import 'package:sustainaville/ui/career/funder_picker.dart';
 import 'package:sustainaville/ui/career/greybox.dart';
 import 'package:sustainaville/ui/career/hub_view.dart';
+import 'package:sustainaville/ui/career/meeting_view.dart';
 import 'package:sustainaville/ui/career/recap_view.dart';
 import 'package:sustainaville/ui/career/vote_view.dart';
 
@@ -206,7 +212,45 @@ Future<void> _tap(WidgetTester t, Finder f) async {
 }
 
 final _vote1 = find.widgetWithText(FilledButton, 'Go to the vote');
+final _change = find.widgetWithText(TextButton, 'Change');
 final _whoPays = find.widgetWithText(TextButton, 'Who pays?');
+
+/// The open sheet a meeting's "Add a clause" chip shows, over [start].
+Future<CareerState> _addSheet(WidgetTester t, CareerState start) async {
+  final meet = legalActions(start, pack).whereType<Meet>().first;
+  final s = reduce(start, pack, meet);
+  await t.pumpWidget(
+    ProviderScope(
+      key: UniqueKey(),
+      overrides: [
+        contentPackProvider.overrideWith((ref) async => pack),
+        saveRepositoryProvider.overrideWith(
+          (ref) async => SaveRepository(MemorySaveStore()),
+        ),
+      ],
+      child: MaterialApp(
+        home: Greybox(
+          child: Scaffold(
+            body: MeetingView(
+              state: s,
+              content: pack,
+              meeting: s.meeting!,
+              actions: legalActions(s, pack),
+              onAction: (_) {},
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  await t.pumpAndSettle();
+  await _tap(t, find.text('Add a clause…'));
+  return s;
+}
+
+/// The tile in that sheet that adds [id].
+Finder _add(String id) =>
+    find.widgetWithText(ListTile, 'Add: ${pack.clause(id).title}');
 
 /// Anything the budget could put on a screen.
 void _expectNoBudget() {
@@ -688,6 +732,219 @@ void main() {
         find.text('${weekLabel(1, 2)}: You let Kessler pay for Clean air.'),
         findsOneWidget,
       );
+    });
+  });
+
+  group('impact if passed counts the tax', () {
+    final clauses = sumEffects(pack, _nine);
+    Map<Stat, double> with_(String? id) => {
+      for (final x in Stat.values)
+        x:
+            (clauses[x] ?? 0) +
+            (id == null ? 0 : pack.funder(id).effects[x] ?? 0),
+    };
+
+    testWidgets('on the hub, the bill sheet and the draft sheet', (t) async {
+      _tall(t);
+      expect(effectsText(with_('fuel')), isNot(effectsText(with_(null))));
+      for (final MapEntry(key: funder, value: tax) in {
+        null: null,
+        'fuel': 'fuel',
+        'fuel_rebate': 'fuel_rebate',
+        'wealthy': 'wealthy',
+        // A company's money changes nothing in the world.
+        _kessler: null,
+      }.entries) {
+        final s = _floor(funder: funder);
+        final text = effectsText(with_(tax));
+        await _hub(t, s);
+        expect(find.text('Impact if passed: $text'), findsOneWidget);
+        for (final page in [
+          BillSheet(state: s, content: pack),
+          DraftSheet(state: s.copyWith(tier: 2), content: pack),
+        ]) {
+          await t.pumpWidget(_page(page));
+          expect(
+            find.descendant(
+              of: find.widgetWithText(Section, 'Projected impact if passed'),
+              matching: find.text(text),
+            ),
+            findsOneWidget,
+            reason: '$funder ${page.runtimeType}',
+          );
+        }
+      }
+    });
+
+    testWidgets('and what the bill then does is what it said', (t) async {
+      final s = _floor(funder: 'fuel');
+      final after = _voted(s).world;
+      for (final x in Stat.values) {
+        expect(after[x], closeTo(s.world[x] + with_('fuel')[x]!, 0.001));
+      }
+    });
+
+    testWidgets('but not without a pot', (t) async {
+      _tall(t);
+      for (final s in [
+        _floor(pot: null, funder: 'fuel'),
+        _floor(sponsor: 'rival', funder: 'fuel'),
+      ]) {
+        await _hub(t, s);
+        expect(
+          find.text('Impact if passed: ${effectsText(clauses)}'),
+          findsOneWidget,
+        );
+      }
+    });
+  });
+
+  group('adding a clause in a meeting', () {
+    const one = ['air_monitors'];
+
+    testWidgets('shows what it costs and whether the bill still fits', (
+      t,
+    ) async {
+      _phone(t);
+      final handle = t.ensureSemantics();
+      final start = _floor(clauses: one);
+      final s = reduce(
+        start,
+        pack,
+        legalActions(start, pack).whereType<Meet>().first,
+      );
+      await t.pumpWidget(
+        _page(
+          ClauseMoveSheet(
+            title: 'Add which clause?',
+            options: [
+              for (final a in legalActions(s, pack).whereType<MakeMove>())
+                if (a.move is MoveAddClause) a,
+            ],
+            state: s,
+            content: pack,
+          ),
+        ),
+      );
+      expect(t.takeException(), isNull);
+      expect(find.text('Costs 1'), findsOneWidget);
+      expect(find.text('Pot 4'), findsOneWidget);
+      for (final (id, bits) in [
+        ('plant_scrubbers', ['Costs 5', 'Short by 2']),
+        ('clean_air_zone', ['Brings in 1', 'Leaves 4']),
+      ]) {
+        await t.ensureVisible(_add(id));
+        expect(t.getSize(_add(id)).height, greaterThanOrEqualTo(44));
+        final label = t.getSemantics(_add(id)).label;
+        for (final bit in [effectsText(pack.clause(id).effects), ...bits]) {
+          expect(label, contains(bit));
+        }
+      }
+      handle.dispose();
+    });
+
+    testWidgets('counts a payer', (t) async {
+      _tall(t);
+      await _addSheet(t, _floor(clauses: one, funder: 'fuel'));
+      expect(
+        find.descendant(
+          of: _add('plant_scrubbers'),
+          matching: find.textContaining('Costs 5 · Leaves 4'),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('says nothing for a bill the pot does not pay for', (t) async {
+      _tall(t);
+      for (final s in [
+        _floor(clauses: one, pot: null),
+        _floor(clauses: one, sponsor: 'rival'),
+      ]) {
+        await _addSheet(t, s);
+        expect(
+          find.descendant(
+            of: _add('plant_scrubbers'),
+            matching: find.text(
+              effectsText(pack.clause('plant_scrubbers').effects),
+            ),
+          ),
+          findsOneWidget,
+        );
+        _expectNoBudget();
+      }
+    });
+  });
+
+  group('a payer on the hub', () {
+    testWidgets('can be changed, and the hub says when it is not needed', (
+      t,
+    ) async {
+      _phone(t);
+      final handle = t.ensureSemantics();
+      final live = await _hub(t, _floor(pot: 9, funder: _kessler));
+      expect(
+        find.text(
+          "The bill no longer needs Kessler, but you'd still owe them a favour.",
+        ),
+        findsOneWidget,
+      );
+      expect(t.getSize(_change).height, greaterThanOrEqualTo(44));
+      expect(t.getSemantics(_change).label, 'Change who pays');
+      expect(t.takeException(), isNull);
+      await _tap(t, _change);
+      expect(t.takeException(), isNull);
+      expect(
+        t
+            .getTopLeft(
+              find.descendant(
+                of: find.byType(FunderPicker),
+                matching: find.text('Who pays?'),
+              ),
+            )
+            .dy,
+        inInclusiveRange(0, 560),
+      );
+      await _tap(t, _row('nobody'));
+      expect(live().currentBill!.funderId, isNull);
+      await t.tapAt(const Offset(10, 10));
+      await t.pumpAndSettle();
+      expect(_change, findsNothing);
+      expect(find.textContaining('no longer needs'), findsNothing);
+      handle.dispose();
+    });
+
+    testWidgets('a tax that is not needed', (t) async {
+      _tall(t);
+      await _hub(t, _floor(pot: 9, funder: 'fuel'));
+      expect(find.text('The bill no longer needs this tax.'), findsOneWidget);
+      expect(_change, findsOneWidget);
+    });
+
+    testWidgets('a payer that is needed can still be changed', (t) async {
+      _tall(t);
+      // It covers the bill, then it does not.
+      for (final funder in [_kessler, 'fuel', 'wealthy']) {
+        await _hub(t, _floor(funder: funder));
+        expect(_change, findsOneWidget, reason: funder);
+        expect(find.textContaining('no longer needs'), findsNothing);
+      }
+    });
+
+    testWidgets('nothing without a payer, or without a pot', (t) async {
+      _tall(t);
+      for (final s in [
+        _floor(),
+        _floor(pot: 9),
+        _floor(pot: null, funder: 'fuel'),
+        _floor(sponsor: 'rival', funder: 'fuel'),
+        // A deal no longer on offer pays for nothing.
+        _floor(pot: 9, funder: 'deal:nobody'),
+      ]) {
+        await _hub(t, s);
+        expect(_change, findsNothing);
+        expect(find.textContaining('no longer needs'), findsNothing);
+      }
     });
   });
 

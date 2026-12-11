@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
+import '../../sim/model/world.dart';
 import '../../sim/rules/actions.dart' show donorCharacter;
 import '../../sim/rules/budget.dart';
 import '../../sim/rules/places.dart' show placeInSentence;
@@ -86,6 +87,31 @@ List<String> budgetParts(CareerState s, ContentPack c, Bill bill) {
     'Pot ${s.pot}',
     if (id != null) '${_funderName(s, c, id)}: $verb ${raisedBy(s, c, bill)}',
   ];
+}
+
+/// What [bill] does to the world if it passes: its clauses, its riders and
+/// the tax that pays for it. A deal adds nothing.
+Map<Stat, double> billImpact(CareerState s, ContentPack c, Bill bill) {
+  final out = sumEffects(c, [...bill.clauseIds, ...bill.riderClauseIds]);
+  final id = funderOf(s, c, bill);
+  if (id != null && dealDonorId(id) == null) {
+    c.funder(id).effects.forEach((x, v) => out[x] = (out[x] ?? 0) + v);
+  }
+  return out;
+}
+
+/// Says that the pot alone now covers [bill], though someone is set to pay;
+/// null while they are needed, and when nobody is set.
+String? notNeededText(CareerState s, ContentPack c, Bill bill) {
+  final id = funderOf(s, c, bill);
+  if (id == null || shortBy(s, c, bill.copyWith(funderId: null)) > 0) {
+    return null;
+  }
+  // A deal binds even when it pays nothing.
+  return dealDonorId(id) == null
+      ? 'The bill no longer needs this tax.'
+      : "The bill no longer needs ${_funderName(s, c, id)}, "
+            "but you'd still owe them a favour.";
 }
 
 /// The current bill's sum: "Costs 9", "Pot 4", "Short by 5".

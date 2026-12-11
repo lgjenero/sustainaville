@@ -477,6 +477,8 @@ class _BillCardState extends State<_BillCard> {
     final noun = sitedClause(state, content, bill)?.site?.noun;
     final at = siteOf(state, content, bill);
     final short = shortBy(state, content, bill);
+    final payer = funderOf(state, content, bill);
+    final notNeeded = notNeededText(state, content, bill);
     const link = ButtonStyle(
       minimumSize: WidgetStatePropertyAll(Size(44, 44)),
       // Desktop density would shrink it under 44.
@@ -491,7 +493,7 @@ class _BillCardState extends State<_BillCard> {
           '${bill.riderClauseIds.isEmpty ? '' : ' + ${bill.riderClauseIds.length} rider(s)'}',
         ),
         Text(
-          'Impact if passed: ${effectsText(sumEffects(content, [...bill.clauseIds, ...bill.riderClauseIds]))}',
+          'Impact if passed: ${effectsText(billImpact(state, content, bill))}',
         ),
         if (noun != null && at != null)
           Wrap(
@@ -520,19 +522,23 @@ class _BillCardState extends State<_BillCard> {
               if (short == 0) fitText(state, content, bill),
             ].join(' · '),
           ),
-          if (short > 0)
+          if (notNeeded != null) Text(notNeeded),
+          if (short > 0 || (payer != null && canFund(state)))
             Wrap(
               spacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text(
-                  fitText(state, content, bill),
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
+                if (short > 0)
+                  Text(
+                    fitText(state, content, bill),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
                 TextButton(
                   style: link,
                   onPressed: () => _read(atFunder: true),
-                  child: const Text('Who pays?'),
+                  child: payer == null
+                      ? const Text('Who pays?')
+                      : const Text('Change', semanticsLabel: 'Change who pays'),
                 ),
               ],
             ),
