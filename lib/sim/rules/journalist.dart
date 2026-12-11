@@ -35,6 +35,15 @@ double publishChance(
   return (p + effectsOf(s, c).publishChance).clamp(0.0, 1.0);
 }
 
+bool _isDeal(Evidence e) => e.kind == LogKind.corporateDeal.name;
+
+/// The corporate deals the Courier has yet to find: made at any tier, not
+/// published and not paid to stay quiet.
+List<Evidence> hiddenDeals(CareerState s) => [
+  for (final e in s.evidence)
+    if (_isDeal(e) && !e.published && !e.buried) e,
+];
+
 /// Week-end heat decay and the journalist's chance to publish evidence.
 CareerState journalistRoll(CareerState s, ContentPack c) {
   final t = c.tunables;
@@ -49,7 +58,6 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   // floor; otherwise the most severe unpublished, unburied evidence of any
   // tier. A corporate deal ignores the floor too, at every tier: keeping cool
   // hides a bribe, but a bill somebody else paid for is there to be read.
-  bool isDeal(Evidence e) => e.kind == LogKind.corporateDeal.name;
   Evidence? target;
   Evidence? deal;
   for (final e in out.evidence) {
@@ -58,8 +66,8 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
         best == null ||
         (full && e.leaked && !best.leaked) ||
         ((!full || e.leaked == best.leaked) && e.severity > best.severity);
-    if (isDeal(e) && beats(deal)) deal = e;
-    if (belowFloor && !(full && e.leaked) && !isDeal(e)) continue;
+    if (_isDeal(e) && beats(deal)) deal = e;
+    if (belowFloor && !(full && e.leaked) && !_isDeal(e)) continue;
     if (beats(target)) target = e;
   }
   if (target == null) return out;
@@ -76,20 +84,31 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   out = out.copyWith(rngState: rng.state);
   if (!hit) return out;
 
+  // Whoever finds one deal finds them all: the same books hold the rest.
+  final told = [
+    target,
+    if (_isDeal(target))
+      for (final e in hiddenDeals(out))
+        if (e.id != target.id) e,
+  ];
+  final toldIds = {for (final e in told) e.id};
+  final gravest = told.fold<int>(0, (a, e) => max(a, e.severity));
+
   // A term costs what its worst story costs, whatever order they break in.
   final worst = out.playerScandals
       .where((x) => x.tier == out.tier)
       .fold<int>(0, (a, x) => max(a, x.severity));
   final opinionLost =
-      max(0, target.severity - worst) * t.scandalOpinionPerSeverity;
+      max(0, gravest - worst) * t.scandalOpinionPerSeverity;
   final scandals = [
     ...out.scandals,
-    Scandal(
-      evidenceId: target.id,
-      severity: target.severity,
-      week: out.week,
-      tier: out.tier,
-    ),
+    for (final e in told)
+      Scandal(
+        evidenceId: e.id,
+        severity: e.severity,
+        week: out.week,
+        tier: out.tier,
+      ),
   ];
   final total = scandals
       .where((x) => x.subjectId == null)
@@ -98,7 +117,7 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   return out.copyWith(
     evidence: [
       for (final e in out.evidence)
-        e.id == target.id ? e.copyWith(published: true) : e,
+        toldIds.contains(e.id) ? e.copyWith(published: true) : e,
     ],
     scandals: scandals,
     resources: out.resources.copyWith(
@@ -120,17 +139,18 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
     phase: disgraced ? WeekPhase.ended : out.phase,
     log: [
       ...out.log,
-      LogEntry(
-        kind: LogKind.scandalPublished,
-        week: out.week,
-        tier: out.tier,
-        characterId: target.characterId,
-        data: {
-          'evidenceId': target.id,
-          'severity': target.severity,
-          'opinionLost': opinionLost,
-        },
-      ),
+      for (final (i, e) in told.indexed)
+        LogEntry(
+          kind: LogKind.scandalPublished,
+          week: out.week,
+          tier: out.tier,
+          characterId: e.characterId,
+          data: {
+            'evidenceId': e.id,
+            'severity': e.severity,
+            'opinionLost': i == 0 ? opinionLost : 0,
+          },
+        ),
       if (disgraced)
         LogEntry(kind: LogKind.disgraced, week: out.week, tier: out.tier),
     ],

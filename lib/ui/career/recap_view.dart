@@ -7,8 +7,9 @@ import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/actions.dart' show hostileBaronCount;
 import '../../sim/rules/budget.dart';
+import '../../sim/rules/journalist.dart' show hiddenDeals;
 import '../../sim/rules/score.dart';
-import 'funder_picker.dart' show billImpact, taxLines;
+import 'funder_picker.dart' show billImpact, dealRiskText, taxLines;
 import 'greybox.dart';
 
 /// One screen of what changed this week and why.
@@ -267,7 +268,7 @@ class _WhoPaid extends StatelessWidget {
         ],
         if (entry?.kind == LogKind.corporateDeal) ...[
           const Text('You owe them a favour.'),
-          if (!out) const Text('The Courier may look into it.'),
+          if (!out) Text('${dealRiskText(hiddenDeals(s).length)}.'),
         ],
       ],
     );

@@ -18,7 +18,7 @@
   "moneySmall": 5,
   "moneyLarge": 15,
   "heatMoneySmall": 10,
-  "heatMoneyLarge": 20,
+  "heatMoneyLarge": 22,
   "heatRider": 5,
   "heatIncorruptibleRefusal": 15,
   "heatDecayPerWeek": 8,
@@ -26,8 +26,8 @@
   "journalistPerHeat": 0.015,
   "journalistMax": 0.6,
   "journalistHeatFloor": 20,
-  "scandalOpinionPerSeverity": 6,
-  "scandalHeatRelief": 5,
+  "scandalOpinionPerSeverity": 3,
+  "scandalHeatRelief": 20,
   "disgraceSeverity": 3,
   "brokenPromiseTrust": -40,
   "electionOpinionFactor": 0.6,
@@ -49,9 +49,9 @@
   "incorruptibleRefusalTrust": -30,
   "moneyLargeLean": 10,
   "brokenDonorPromiseOpinion": -3,
-  "dirtyDonationHeat": 10,
+  "dirtyDonationHeat": 4,
   "scandalIncorruptibleTrust": -15,
-  "dirtyDonationSeverity": 2,
+  "dirtyDonationSeverity": 1,
   "billPassedOpinion": 4,
   "billFailedOpinion": 4,
   "campaignRepeatDecay": 0.3,
@@ -89,7 +89,7 @@
   "journalistTierBase": [
     0.0,
     0.02,
-    0.08
+    0.03
   ],
   "factionTieChance": 0.5,
   "payJournalistCost": 20,
@@ -139,7 +139,7 @@
   "potPerWeek": 4,
   "potMax": 10,
   "donorCut": 0.3333333333333333,
-  "dealSeverity": 1,
+  "dealSeverity": 2,
   "dealHeat": 1,
-  "dealPublishChance": 0.05
+  "dealPublishChance": 0.025
 }

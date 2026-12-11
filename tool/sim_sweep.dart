@@ -12,8 +12,11 @@
 // sweep.
 //
 // `dirty` cheats recklessly; `opportunist` only when one vote short, or when
-// short of public money with its heat cool, and is the one that shows whether
+// short of public money with its heat cool and few deals made, and is the one that shows whether
 // dirt pays. Each bot's details end with who paid for the bills it passed.
+//
+// `clean-deals` is the clean bot taking every deal when short: against `clean`
+// it shows what deals alone bring and cost.
 //
 // `dirty-fair` is the dirty bot siting pollution where it does least harm:
 // the same seeds as `dirty`, so the two differ only in where things go.
@@ -26,6 +29,7 @@ import 'package:sustainaville/sim/sweep.dart';
 
 final _bots = <String, Bot Function()>{
   'clean': CleanBot.new,
+  'clean-deals': HonestDealsBot.new,
   'clean-quiet': () => CleanBot(goPublic: false),
   'dirty': DirtyBot.new,
   'dirty-fair': () => DirtyBot(site: SitePolicy.leastHarm),

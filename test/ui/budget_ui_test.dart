@@ -103,14 +103,18 @@ CareerState _floor({
 const _kessler = 'deal:kessler_homes';
 
 /// [s]'s bill voted through, or down, by everyone.
-CareerState _voted(CareerState s, {bool pass = true}) => reduce(
+CareerState _voted(
+  CareerState s, {
+  bool pass = true,
+  ContentPack? content,
+}) => reduce(
   s.copyWith(
     phase: WeekPhase.vote,
     currentBill: s.currentBill!.copyWith(
       leanShift: {for (final ch in s.characters) ch.id: pass ? 1000 : -1000},
     ),
   ),
-  pack,
+  content ?? pack,
   PlayerAction.castVote(pass),
 );
 
@@ -349,6 +353,53 @@ void main() {
     expect(_in(_kessler, 'The Courier may look into it'), findsOneWidget);
     // Only a deal interests the Courier.
     expect(_inBit('fuel', 'Courier'), findsNothing);
+  });
+
+  testWidgets('a deal says what else the Courier would find', (t) async {
+    _phone(t);
+    final handle = t.ensureSemantics();
+    Evidence deal(String id) => Evidence(
+      id: id,
+      kind: LogKind.corporateDeal.name,
+      severity: 2,
+      week: 1,
+    );
+    // One out already and one paid to stay quiet don't count; nor does a
+    // bribe.
+    final others = [
+      deal('out').copyWith(published: true),
+      deal('quiet').copyWith(buried: true),
+      const Evidence(id: 'x', kind: 'dirtyDonation', severity: 2, week: 1),
+    ];
+    for (final (hidden, line) in [
+      (0, 'The Courier may look into it'),
+      (
+        1,
+        'The Courier may look into it. If it finds one of your 2 hidden '
+            'deals, it finds both',
+      ),
+      (
+        2,
+        'The Courier may look into it. If it finds one of your 3 hidden '
+            'deals, it finds them all',
+      ),
+    ]) {
+      await t.pumpWidget(
+        _picker(
+          _floor().copyWith(
+            evidence: [...others, for (var i = 0; i < hidden; i++) deal('d$i')],
+          ),
+        ),
+      );
+      expect(t.takeException(), isNull);
+      expect(_in(_kessler, line), findsOneWidget, reason: '$hidden');
+      expect(_inBit('fuel', 'Courier'), findsNothing);
+      expect(
+        t.getSemantics(find.bySemanticsLabel(RegExp('^Kessler'))).label,
+        contains(line),
+      );
+    }
+    handle.dispose();
   });
 
   testWidgets('moods are words, and places are this term\'s', (t) async {
@@ -843,6 +894,42 @@ void main() {
       expect(find.text('You let Kessler pay for Clean air.'), findsOneWidget);
       expect(find.text('You owe them a favour.'), findsOneWidget);
       expect(find.text('Cost 9 · Raised 5 · Pot now 0'), findsOneWidget);
+    });
+
+    testWidgets('the recap says what else the Courier would find', (t) async {
+      _tall(t);
+      // Nothing may run the very week it is made.
+      final quiet = pack.copyWith(
+        tunables: pack.tunables.copyWith(journalistMax: 0, dealPublishChance: 0),
+      );
+      for (final hidden in [0, 1]) {
+        final s = _voted(
+          _floor(funder: _kessler).copyWith(
+            backgroundId: 'activist',
+            evidence: [
+              for (var i = 0; i < hidden; i++)
+                Evidence(
+                  id: 'd$i',
+                  kind: LogKind.corporateDeal.name,
+                  severity: 2,
+                  week: 1,
+                ),
+            ],
+          ),
+          content: quiet,
+        );
+        expect(s.scandals, isEmpty);
+        await t.pumpWidget(_recap(s));
+        expect(
+          find.text(
+            hidden == 0
+                ? 'The Courier may look into it.'
+                : 'The Courier may look into it. If it finds one of your 2 '
+                      'hidden deals, it finds both.',
+          ),
+          findsOneWidget,
+        );
+      }
     });
 
     testWidgets('the recap says the pot paid', (t) async {

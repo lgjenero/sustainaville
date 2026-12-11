@@ -13,6 +13,7 @@ import 'rules/debate.dart';
 import 'rules/dig.dart';
 import 'rules/draft.dart';
 import 'rules/heat.dart';
+import 'rules/journalist.dart';
 import 'rules/lean.dart';
 import 'rules/meeting.dart';
 import 'rules/places.dart';
@@ -97,6 +98,14 @@ class CleanBot extends _SkilledBot {
   bool get cleanDebate => true;
 }
 
+/// The clean bot, but for one vice: whenever its bill is short and a donor
+/// will pay, it makes a deal. Against [CleanBot] it shows what deals alone
+/// bring and cost.
+class HonestDealsBot extends CleanBot {
+  @override
+  bool takesDeals(CareerState s) => true;
+}
+
 /// Buys the cheapest undecided voters with money, riders and favours, and
 /// takes dirty donations. From tier 2 it digs every week, threatens, pays
 /// the journalist to kill a leaked story and follows the whip; it takes
@@ -123,8 +132,10 @@ class DirtyBot extends _SkilledBot {
 }
 
 /// Plays clean, except when the player's bill is exactly one vote short, or
-/// short of money while its heat band is cool: then a donor pays. Follows the
-/// whip only when defying it would cost the party's endorsement.
+/// short of money while its heat band is cool: then a donor pays. One hidden
+/// deal found is all of them found, so it rations them ([_fewDeals]) until
+/// there is little time left to find any ([_lastWeeks]). Follows the whip
+/// only when defying it would cost the party's endorsement.
 class OpportunistBot extends _SkilledBot {
   @override
   bool dirtyNow(CareerState s, ContentPack c) =>
@@ -132,7 +143,8 @@ class OpportunistBot extends _SkilledBot {
 
   @override
   bool takesDeals(CareerState s) =>
-      heatBandOf(s.resources.heat) == HeatBand.cool;
+      heatBandOf(s.resources.heat) == HeatBand.cool &&
+      (_fewDeals(s) || _lastWeeks(s));
 
   @override
   bool followsWhip(CareerState s, ContentPack c) =>
@@ -150,6 +162,14 @@ class OpportunistBot extends _SkilledBot {
 /// dirty disgraced 18.6% -> 18.1%, promoted 59.0% -> 59.3%).
 bool _coolEnough(CareerState s) =>
     s.tier == 1 || heatBandOf(s.resources.heat) == HeatBand.cool;
+
+/// Whether the player can risk another deal: the ones still hidden and the
+/// stories already out about them come to fewer than their tier.
+bool _fewDeals(CareerState s) =>
+    hiddenDeals(s).length + s.playerScandals.length < s.tier;
+
+/// Whether the career's last term is in its last two weeks.
+bool _lastWeeks(CareerState s) => s.tier == 3 && s.week >= termWeeks(s) - 1;
 
 /// Councillor yes votes a bill needs on top of the player's own.
 const _yesNeeded = 2;

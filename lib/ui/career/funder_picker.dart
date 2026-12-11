@@ -7,6 +7,7 @@ import '../../sim/model/world.dart';
 import '../../sim/rules/actions.dart' show donorCharacter;
 import '../../sim/rules/budget.dart';
 import '../../sim/rules/draft.dart' show askedToDrop;
+import '../../sim/rules/journalist.dart' show hiddenDeals;
 import '../../sim/rules/places.dart' show placeInSentence;
 import 'choice_row.dart';
 import 'greybox.dart';
@@ -67,6 +68,15 @@ List<String> taxLines(
   if (opinion && tax.opinion != 0) 'Public opinion ${signed(tax.opinion)}',
   if (tax.cutsDonors) 'Donors give less for the rest of the term',
 ];
+
+/// What the Courier may do about a deal, with [hidden] deals for it to find,
+/// that one included. No full stop.
+String dealRiskText(int hidden) => [
+  'The Courier may look into it',
+  if (hidden > 1)
+    'If it finds one of your $hidden hidden deals, it finds '
+        '${hidden == 2 ? 'both' : 'them all'}',
+].join('. ');
 
 /// What a funder is called: a tax's title, or the donor of a deal.
 String _funderName(CareerState s, ContentPack c, String id) {
@@ -358,7 +368,8 @@ class _FunderRow extends StatelessWidget {
     return [
       content.archetype(who.archetypeId).title,
       "No tax. You'll owe them a favour${wants == null ? '' : ' ($wants)'}",
-      'The Courier may look into it',
+      // This one is hidden too, once the bill passes.
+      dealRiskText(hiddenDeals(state).length + 1),
     ];
   }
 }

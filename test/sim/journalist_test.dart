@@ -402,7 +402,7 @@ void main() {
             journalistRoll(
               s.copyWith(evidence: [other, deal, worse]),
               at(1),
-            ).scandals.single.evidenceId,
+            ).scandals.first.evidenceId,
             'e',
           );
           expect(
@@ -434,6 +434,92 @@ void main() {
         final n = journalistRoll(s, usual);
         final m = journalistRoll(s.copyWith(evidence: [s.evidence[0]]), usual);
         expect(n.rngState, m.rngState);
+      });
+
+      // Nobody is disgraced, so the whole story can be seen.
+      final lenient = at(1).copyWith(
+        tunables: at(1).tunables.copyWith(
+          disgraceSeverity: 99,
+          scandalOpinionPerSeverity: 4,
+        ),
+      );
+      final second = deal.copyWith(id: 'e', severity: 3, tier: 2);
+
+      test('brings every other hidden one out with it', () {
+        for (final tier in [1, 2, 3]) {
+          final s = state(
+            heat: 0,
+            evidence: [
+              ev('a', 3),
+              deal,
+              second,
+              deal.copyWith(id: 'buried', buried: true),
+              deal.copyWith(id: 'out', published: true),
+            ],
+          ).copyWith(tier: tier);
+          final n = journalistRoll(s, lenient);
+          expect([for (final x in n.scandals) x.evidenceId], ['e', 'd']);
+          expect([for (final x in n.scandals) x.severity], [3, 2]);
+          expect(
+            [
+              for (final e in n.evidence)
+                if (e.published) e.id,
+            ],
+            ['d', 'e', 'out'],
+          );
+          expect(hiddenDeals(s).map((e) => e.id), ['d', 'e']);
+          expect(hiddenDeals(n), isEmpty);
+          // One roll, and one story's price: the gravest's.
+          expect(
+            n.rngState,
+            journalistRoll(s.copyWith(evidence: [deal]), lenient).rngState,
+          );
+          expect(n.resources.publicOpinion, 50 - 3 * 4);
+          final told = n.log
+              .where((e) => e.kind == LogKind.scandalPublished)
+              .toList();
+          expect([for (final e in told) e.data['evidenceId']], ['e', 'd']);
+          expect([for (final e in told) e.data['opinionLost']], [12, 0]);
+        }
+      });
+
+      test('a leaked deal leads, and the gravest still sets the price', () {
+        final s = state(
+          heat: 0,
+          evidence: [deal.copyWith(leaked: true), second],
+        ).copyWith(tier: 2);
+        final n = journalistRoll(s, lenient);
+        expect([for (final x in n.scandals) x.evidenceId], ['d', 'e']);
+        expect(n.resources.publicOpinion, 50 - 3 * 4);
+      });
+
+      test('every one that comes out counts towards disgrace', () {
+        final strict = lenient.copyWith(
+          tunables: lenient.tunables.copyWith(disgraceSeverity: 4),
+        );
+        CareerState told(List<Evidence> evidence) =>
+            journalistRoll(state(heat: 0, evidence: evidence), strict);
+        expect(told([deal]).ending, isNull);
+        final two = told([deal, deal.copyWith(id: 'e')]);
+        expect(two.ending, Ending.disgraced);
+        expect(
+          two.log.where((e) => e.kind == LogKind.disgraced),
+          hasLength(1),
+        );
+      });
+
+      test('another kind of story leaves the deals hidden', () {
+        final s = state(
+          evidence: [ev('a', 3).copyWith(leaked: true), deal, second],
+        ).copyWith(tier: 2);
+        final n = journalistRoll(
+          s,
+          sure.copyWith(
+            tunables: sure.tunables.copyWith(disgraceSeverity: 99),
+          ),
+        );
+        expect(n.scandals.single.evidenceId, 'a');
+        expect(hiddenDeals(n), hasLength(2));
       });
 
       test('leaves other evidence, and careers without one, alone', () {

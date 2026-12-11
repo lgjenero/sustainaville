@@ -12,6 +12,7 @@ import 'package:sustainaville/sim/model/world.dart';
 import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/budget.dart';
 import 'package:sustainaville/sim/rules/heat.dart';
+import 'package:sustainaville/sim/rules/journalist.dart';
 import 'package:sustainaville/sim/rules/places.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/sim/sweep.dart';
@@ -313,16 +314,65 @@ void main() {
       expect(taken, greaterThan(0));
     });
 
-    test('the opportunist takes one only when short and cool', () {
+    test('the honest bot with deals is the clean bot but for deals', () {
+      var taken = 0;
+      for (var seed = 1; seed <= 30; seed++) {
+        final end = play(HonestDealsBot(), seed, (s, a) {
+          if (s.phase != WeekPhase.actions) return;
+          if (paysHonestly(s, a)) expect(dealOffered(s), isFalse);
+          if (a is Fundraise) {
+            expect(pack.donor(a.donorId).dirty, isFalse);
+          }
+        });
+        taken += deals(end);
+        // Deals are all it has to hide.
+        expect(
+          end.evidence.where((e) => e.kind != LogKind.corporateDeal.name),
+          end.evidence.where((e) => e.kind == LogKind.sited.name),
+        );
+      }
+      expect(taken, greaterThan(0));
+    });
+
+    // Whether the careful cheat would add to the deals it has made: those
+    // still hidden and the stories already out about it come to fewer than
+    // its tier, or the last term is nearly over.
+    bool spare(CareerState s) =>
+        hiddenDeals(s).length + s.playerScandals.length < s.tier ||
+        (s.tier == 3 && s.week >= termWeeks(s) - 1);
+
+    test('the opportunist rations its deals', () {
+      var held = 0, late = 0;
+      for (var seed = 1; seed <= 60; seed++) {
+        play(OpportunistBot(), seed, (s, a) {
+          if (s.phase != WeekPhase.actions) return;
+          final cool = heatBandOf(s.resources.heat) == HeatBand.cool;
+          if (!cool || !dealOffered(s)) return;
+          if (paysHonestly(s, a) && !spare(s)) held++;
+          if (a is ChooseFunder &&
+              dealDonorId(a.funderId) != null &&
+              hiddenDeals(s).length + s.playerScandals.length >= s.tier) {
+            late++;
+          }
+        });
+      }
+      expect(held, greaterThan(0));
+      expect(late, greaterThan(0));
+    });
+
+    test('the opportunist takes one only when short, cool and few', () {
       var taken = 0, honest = 0;
       for (var seed = 1; seed <= 30; seed++) {
         final end = play(OpportunistBot(), seed, (s, a) {
           if (s.phase != WeekPhase.actions) return;
           final cool = heatBandOf(s.resources.heat) == HeatBand.cool;
-          if (paysHonestly(s, a)) expect(cool && dealOffered(s), isFalse);
+          if (paysHonestly(s, a)) {
+            expect(cool && dealOffered(s) && spare(s), isFalse);
+          }
           if (a is! ChooseFunder || dealDonorId(a.funderId) == null) return;
           expect(shortBy(s, pack, s.currentBill!), greaterThan(0));
           expect(cool, isTrue);
+          expect(spare(s), isTrue);
           // Any hotter, it would have paid as the clean bot does.
           if (sitedClause(s, pack, s.currentBill!) != null) return;
           final hot = s.copyWith(resources: s.resources.copyWith(heat: 30));

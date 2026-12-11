@@ -199,6 +199,8 @@ void main() {
       // The careful cheat, whose careers say whether dirt pays; `dirty` is
       // the reckless one, whose careers say what overdoing it costs.
       'opportunist': OpportunistBot.new,
+      // The clean bot living off deals: what they alone cost.
+      'clean-deals': HonestDealsBot.new,
     };
     final unbanded = <String, Bot Function()>{
       'clean-quiet': () => CleanBot(goPublic: false),
@@ -312,6 +314,36 @@ void main() {
         honest += r['clean']!.won;
       }
       expect(careful, greaterThanOrEqualTo(1.7 * honest), reason: why);
+    });
+
+    // Public budget spec §2: a deal's price is scandal and debt. The clean bot
+    // and the one that differs only in taking every deal it is offered when
+    // short, over every background together.
+    slowTest('living off deals is dangerous', () {
+      final why = [for (final bg in backgroundIds) '$bg\n${table(full[bg]!)}']
+          .join('\n');
+      double pooled(String bot, double Function(SweepReport) of) =>
+          backgroundIds.fold<double>(0, (a, bg) => a + of(full[bg]![bot]!)) /
+          backgroundIds.length;
+      double done(SweepReport r) => r.completedRate;
+      expect(
+        pooled('clean-deals', (r) => r.disgraceRate),
+        greaterThanOrEqualTo(0.10),
+        reason: why,
+      );
+      expect(
+        pooled('clean-deals', done),
+        lessThanOrEqualTo(pooled('clean', done) - 0.05),
+        reason: why,
+      );
+      // At every tier, not only the first.
+      for (final tier in [1, 2, 3]) {
+        expect(
+          pooled('clean-deals', (r) => r.disgraceRateAt(tier)),
+          greaterThan(0),
+          reason: 'tier $tier\n$why',
+        );
+      }
     });
 
     // Public budget spec §7. Of the banded bots only the clean one never
