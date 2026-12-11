@@ -277,6 +277,39 @@ void main() {
     }
   });
 
+  test('who would pay as things stand', () {
+    String? of(CareerState s) => funderOf(s, pack, s.currentBill!);
+    final s = withDonors(floor(), ['kessler_homes']);
+    CareerState on(String? id, [CareerState? from]) => (from ?? s).copyWith(
+      currentBill: (from ?? s).currentBill!.copyWith(funderId: id),
+    );
+    expect(of(s), isNull);
+    expect(of(on('fuel_rebate')), 'fuel_rebate');
+    expect(of(on('deal:kessler_homes')), 'deal:kessler_homes');
+    // Not serving, not a funder at all: nobody.
+    expect(of(on('deal:brightmarket')), isNull);
+    expect(of(on('gone')), isNull);
+    expect(of(on('fuel', floor(sponsor: 'rival'))), isNull);
+    expect(of(on('fuel', floor(pot: null))), isNull);
+  });
+
+  test('what would be left in the pot', () {
+    int? left(CareerState s) => potAfter(s, pack, s.currentBill!);
+    for (final (pot, funder, want) in [
+      (9, null, 0),
+      (11, null, 2),
+      (4, 'fuel', 1),
+      (12, 'fuel', 9),
+    ]) {
+      final s = floor(pot: pot, funder: funder);
+      expect(left(s), want, reason: '$pot $funder');
+      expect(paid(s, funder).pot, want, reason: '$pot $funder');
+    }
+    expect(left(floor(pot: 12, clauses: ['air_monitors'], funder: 'fuel')), 12);
+    expect(left(floor(pot: null)), isNull);
+    expect(left(floor(sponsor: 'rival')), 4);
+  });
+
   test('choosing who pays is free and changeable', () {
     var s = withDonors(floor(), ['kessler_homes']);
     const taxes = ['wealthy', 'fuel', 'fuel_rebate', 'everyone'];

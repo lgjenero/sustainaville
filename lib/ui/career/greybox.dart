@@ -122,6 +122,11 @@ String effectsText(Map<Stat, double> effects) {
   return parts.isEmpty ? 'No effect' : parts.join(' · ');
 }
 
+/// What a clause or bill of [cost] takes from the public pot, or adds to it:
+/// "Costs 3", or "Brings in 2" for a negative cost.
+String publicCostText(int cost) =>
+    cost < 0 ? 'Brings in ${-cost}' : 'Costs $cost';
+
 /// Summed effects of [clauseIds].
 Map<Stat, double> sumEffects(ContentPack c, Iterable<String> clauseIds) {
   final out = <Stat, double>{};

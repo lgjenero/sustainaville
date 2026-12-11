@@ -6,7 +6,9 @@ import '../../sim/engine.dart' show closingWeekEntries, termWeeks;
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/actions.dart' show hostileBaronCount;
+import '../../sim/rules/budget.dart';
 import '../../sim/rules/score.dart';
+import 'funder_picker.dart' show taxLines;
 import 'greybox.dart';
 
 /// One screen of what changed this week and why.
@@ -48,7 +50,9 @@ class RecapView extends StatelessWidget {
             !(e.billId == bill?.id &&
                 (e.kind == LogKind.billPassed ||
                     e.kind == LogKind.billFailed ||
-                    e.kind == LogKind.sited)))
+                    e.kind == LogKind.sited ||
+                    e.kind == LogKind.taxed ||
+                    e.kind == LogKind.corporateDeal)))
           e,
     ];
     // Weekly drift, the rival's digging and a place organising land as a week
@@ -105,6 +109,8 @@ class RecapView extends StatelessWidget {
               ],
             ),
           if (sited != null) _WhereItWent(entry: sited, state: s, content: c),
+          if (passed && usesPot(s, bill))
+            _WhoPaid(bill: bill, state: s, content: c),
           Section(
             title: 'This week',
             children: [
@@ -192,6 +198,72 @@ class _WhereItWent extends StatelessWidget {
           Text('Air ${air == 0 ? '0' : '\u2212${(-air).toStringAsFixed(1)}'}'),
         if (opinion is int && opinion != 0)
           Text('The Courier: ${opinionText(opinion)}'),
+      ],
+    );
+  }
+}
+
+/// What a passed bill cost the public pot, who else paid, and what that did.
+/// Nothing for a bill that cost nothing and that nobody paid for.
+class _WhoPaid extends StatelessWidget {
+  const _WhoPaid({
+    required this.bill,
+    required this.state,
+    required this.content,
+  });
+
+  final Bill bill;
+  final CareerState state;
+  final ContentPack content;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = state;
+    final c = content;
+    final cost = billCost(c, bill);
+    final entry = s.log
+        .where(
+          (e) =>
+              e.billId == bill.id &&
+              e.tier == s.tier &&
+              (e.kind == LogKind.taxed || e.kind == LogKind.corporateDeal),
+        )
+        .lastOrNull;
+    if (entry == null && cost == 0) return const SizedBox.shrink();
+    final raised = entry?.data['raised'];
+    final tax = c.funders
+        .where((f) => f.id == entry?.data['funderId'])
+        .firstOrNull;
+    // The Courier may have run it already, this very week.
+    final out = s.evidence.any(
+      (e) =>
+          e.published &&
+          e.kind == LogKind.corporateDeal.name &&
+          e.characterId == entry?.characterId &&
+          e.week == entry?.week &&
+          e.tier == entry?.tier,
+    );
+    return Section(
+      title: 'Who paid',
+      children: [
+        if (entry != null)
+          LogLine(entry: entry, state: s, content: c, prefix: '')
+        else if (cost > 0)
+          const Text('The pot paid for it.'),
+        Text(
+          [
+            cost < 0 ? 'Brought in ${-cost}' : 'Cost $cost',
+            if (raised is int && raised > 0) 'Raised $raised',
+            'Pot now ${s.pot}',
+          ].join(' · '),
+        ),
+        // The log line has said what it did to public opinion.
+        if (tax != null)
+          for (final line in taxLines(s, c, tax, opinion: false)) Text(line),
+        if (entry?.kind == LogKind.corporateDeal) ...[
+          const Text('You owe them a favour.'),
+          if (!out) const Text('The Courier may look into it.'),
+        ],
       ],
     );
   }

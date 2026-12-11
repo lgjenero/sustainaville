@@ -20,7 +20,7 @@ String? dealDonorId(String? funderId) =>
 
 /// Whether public money matters to [bill]: the career has a pot and the bill
 /// is the player's own. Nothing else is charged, funded or held back.
-bool _usesPot(CareerState s, Bill bill) =>
+bool usesPot(CareerState s, Bill bill) =>
     s.pot != null && bill.sponsor == 'player';
 
 /// What [bill]'s clauses cost in public money; negative when they raise more
@@ -53,19 +53,41 @@ List<String> _dealDonors(CareerState s, ContentPack c) {
   ];
 }
 
+/// Who would pay for [bill] as things stand: its funder, or null for nobody,
+/// for a choice no longer open, and for a bill the pot does not pay for.
+String? funderOf(CareerState s, ContentPack c, Bill bill) {
+  final id = bill.funderId;
+  if (!usesPot(s, bill)) return null;
+  final donor = dealDonorId(id);
+  final open = donor == null
+      ? _tax(c, id) != null
+      : _dealDonors(s, c).contains(donor);
+  return open ? id : null;
+}
+
 /// What [bill]'s funder raises: a tax its fixed sum, a deal exactly the
-/// shortfall. 0 for nobody, for a choice no longer open, and for a bill the
-/// pot does not pay for.
+/// shortfall. 0 when [funderOf] is nobody.
 int raisedBy(CareerState s, ContentPack c, Bill bill) {
-  if (!_usesPot(s, bill)) return 0;
-  final donor = dealDonorId(bill.funderId);
-  if (donor == null) return _tax(c, bill.funderId)?.raises ?? 0;
-  return _dealDonors(s, c).contains(donor) ? _shortfall(s, c, bill) : 0;
+  final id = funderOf(s, c, bill);
+  return dealDonorId(id) == null
+      ? _tax(c, id)?.raises ?? 0
+      : _shortfall(s, c, bill);
+}
+
+/// What the pot would hold once [bill] passed and was paid for. Null when
+/// the career has no pot; unchanged by a bill the pot does not pay for.
+int? potAfter(CareerState s, ContentPack c, Bill bill) {
+  final pot = s.pot;
+  if (pot == null || !usesPot(s, bill)) return pot;
+  return (pot + raisedBy(s, c, bill) - billCost(c, bill)).clamp(
+    0,
+    c.tunables.potMax,
+  );
 }
 
 /// How far [bill] is from affordable with its funder: 0 when it fits, when
 /// it is not the player's, and when the career has no pot.
-int shortBy(CareerState s, ContentPack c, Bill bill) => _usesPot(s, bill)
+int shortBy(CareerState s, ContentPack c, Bill bill) => usesPot(s, bill)
     ? max(0, _shortfall(s, c, bill) - raisedBy(s, c, bill))
     : 0;
 
@@ -73,7 +95,7 @@ int shortBy(CareerState s, ContentPack c, Bill bill) => _usesPot(s, bill)
 /// own bill, in a career with a pot.
 bool canFund(CareerState s) {
   final bill = s.currentBill;
-  return s.phase == WeekPhase.actions && bill != null && _usesPot(s, bill);
+  return s.phase == WeekPhase.actions && bill != null && usesPot(s, bill);
 }
 
 /// Who could pay for a bill this week: every tax, then every deal on offer.
@@ -88,7 +110,7 @@ List<String> funderChoices(CareerState s, ContentPack c) => s.pot == null
 /// The lean [bill]'s tax gives [ch], as a clause with its tags would. Public,
 /// so estimates count it; a deal is secret and moves nobody.
 int funderLean(CareerState s, ContentPack c, Bill bill, SimCharacter ch) {
-  final tax = _usesPot(s, bill) ? _tax(c, bill.funderId) : null;
+  final tax = usesPot(s, bill) ? _tax(c, bill.funderId) : null;
   return tax == null ? 0 : tagTerm(ch.agenda, tax.tags, c.tunables);
 }
 
@@ -118,13 +140,10 @@ double funderVotes(CareerState s, ContentPack c, String funderId) {
 /// bill the pot does not pay for. Call once, after the bill passes. Draws
 /// nothing.
 CareerState payForBill(CareerState s, ContentPack c, Bill bill) {
-  final pot = s.pot;
-  if (pot == null || !_usesPot(s, bill)) return s;
+  if (!usesPot(s, bill)) return s;
   // Before the deal is logged: from then on its donor counts as used.
   final raised = raisedBy(s, c, bill);
-  final out = s.copyWith(
-    pot: (pot + raised - billCost(c, bill)).clamp(0, c.tunables.potMax),
-  );
+  final out = s.copyWith(pot: potAfter(s, c, bill));
   final tax = _tax(c, bill.funderId);
   if (tax != null) return _applyTax(out, c, bill, tax, raised);
   final donor = dealDonorId(bill.funderId);

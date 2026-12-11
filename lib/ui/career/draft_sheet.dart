@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
+import '../../sim/rules/budget.dart' show usesPot;
 import '../../sim/rules/draft.dart';
 import '../../sim/rules/places.dart';
+import 'funder_picker.dart';
 import 'greybox.dart';
 import 'hub_view.dart';
 
@@ -39,6 +41,7 @@ class _DraftSheetState extends State<DraftSheet> {
     final valid = validDraft(s, c, ids);
     // The bill as it would stand: exactly what committing does.
     final after = draft(s, c, ids);
+    final public = usesPot(s, bill);
     final cost = c.tunables.draftActionCost;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -59,6 +62,9 @@ class _DraftSheetState extends State<DraftSheet> {
             title: Text(c.clause(id).title),
             subtitle: Text(
               effectsText(c.clause(id).effects) +
+                  (public && c.clause(id).budgetCost != 0
+                      ? ' · ${publicCostText(c.clause(id).budgetCost)}'
+                      : '') +
                   (!_chosen.contains(id) &&
                           !allowsOneSite(s, c, [..._chosen, id])
                       ? ' · A bill can send only one thing to a place'
@@ -76,6 +82,11 @@ class _DraftSheetState extends State<DraftSheet> {
                       _chosen.remove(id);
                     }
                   }),
+          ),
+        if (public)
+          Section(
+            title: 'What it would cost',
+            children: [BudgetLine(state: after, content: c)],
           ),
         Section(
           title: 'Projected impact if passed',

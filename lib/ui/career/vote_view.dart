@@ -6,8 +6,10 @@ import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/rules/actions.dart';
+import '../../sim/rules/budget.dart' show usesPot;
 import '../../sim/rules/lean.dart' show whipFor;
 import 'bill_sheet.dart';
+import 'funder_picker.dart';
 import 'greybox.dart';
 import 'hub_view.dart';
 import 'site_picker.dart';
@@ -58,6 +60,7 @@ class VoteView extends StatelessWidget {
               ),
             ),
           SitePicker(state: s, content: content),
+          FunderPicker(state: s, content: content),
           Section(
             title: 'Where the chamber stands',
             children: [VoteBoard(state: s, content: content)],
@@ -74,7 +77,10 @@ class VoteView extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           for (final id in bill.clauseIds)
-            ClauseCard(clause: content.clause(id)),
+            ClauseCard(
+              clause: content.clause(id),
+              publicCost: usesPot(s, bill),
+            ),
           for (final id in bill.riderClauseIds)
             ClauseCard(clause: content.clause(id), rider: true),
         ],

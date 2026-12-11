@@ -5,6 +5,7 @@ import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
 import '../../sim/model/world.dart';
+import '../../sim/rules/budget.dart';
 import '../../sim/rules/dig.dart';
 import '../../sim/rules/lean.dart';
 import '../../sim/rules/places.dart';
@@ -12,6 +13,7 @@ import '../../sim/rules/score.dart';
 import 'bill_sheet.dart';
 import 'dig_sheet.dart';
 import 'draft_sheet.dart';
+import 'funder_picker.dart';
 import 'fundraise_sheet.dart';
 import 'go_public_sheet.dart';
 import 'greybox.dart';
@@ -54,6 +56,12 @@ class HubView extends StatelessWidget {
     // The empty draft only says a draft is possible (see legalActions).
     final canDraft = actions.whereType<Draft>().isNotEmpty;
     final toVote = actions.whereType<ToVote>();
+    // Only a bill not yet paid for holds the vote back: say so.
+    final bill = s.currentBill;
+    final short = bill == null ? 0 : shortBy(s, c, bill);
+    final why = short > 0 && toVote.isEmpty
+        ? "You can't vote yet: the bill is short by $short."
+        : null;
     final councillors = {for (final ch in council(s)) ch.id};
     final otherMeets = [
       for (final a in actions.whereType<Meet>())
@@ -134,8 +142,23 @@ class HubView extends StatelessWidget {
                   onPressed: () => onAction(a),
                   child: const Text('Go to the vote'),
                 ),
+              if (why != null)
+                Semantics(
+                  key: const ValueKey('vote-off'),
+                  container: true,
+                  button: true,
+                  enabled: false,
+                  label: 'Go to the vote. $why',
+                  excludeSemantics: true,
+                  child: const FilledButton(
+                    onPressed: null,
+                    child: Text('Go to the vote'),
+                  ),
+                ),
             ],
           ),
+          if (why != null)
+            Padding(padding: const EdgeInsets.only(top: 8), child: Text(why)),
           if (s.actionsLeft == 0)
             const Padding(
               padding: EdgeInsets.only(top: 8),
@@ -428,19 +451,22 @@ class _BillCardState extends State<_BillCard> {
     super.dispose();
   }
 
-  /// Opens the bill, [atSite] scrolled to the site picker.
-  void _read({bool atSite = false}) => showGreyboxSheet<void>(
-    context,
-    (_) => ValueListenableBuilder<CareerState>(
-      valueListenable: _live,
-      builder: (_, s, _) => BillSheet(
-        state: s,
-        content: widget.content,
-        onAction: widget.onAction,
-        atSite: atSite,
-      ),
-    ),
-  );
+  /// Opens the bill, [atSite] scrolled to the site picker or [atFunder] to
+  /// who pays.
+  void _read({bool atSite = false, bool atFunder = false}) =>
+      showGreyboxSheet<void>(
+        context,
+        (_) => ValueListenableBuilder<CareerState>(
+          valueListenable: _live,
+          builder: (_, s, _) => BillSheet(
+            state: s,
+            content: widget.content,
+            onAction: widget.onAction,
+            atSite: atSite,
+            atFunder: atFunder,
+          ),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -450,6 +476,12 @@ class _BillCardState extends State<_BillCard> {
     if (bill == null) return const SizedBox.shrink();
     final noun = sitedClause(state, content, bill)?.site?.noun;
     final at = siteOf(state, content, bill);
+    final short = shortBy(state, content, bill);
+    const link = ButtonStyle(
+      minimumSize: WidgetStatePropertyAll(Size(44, 44)),
+      // Desktop density would shrink it under 44.
+      visualDensity: VisualDensity.standard,
+    );
     return Section(
       title: "This week's bill",
       children: [
@@ -472,11 +504,7 @@ class _BillCardState extends State<_BillCard> {
               ),
               if (canChooseSite(state, content))
                 TextButton(
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(44, 44),
-                    // Desktop density would shrink it under 44.
-                    visualDensity: VisualDensity.standard,
-                  ),
+                  style: link,
                   onPressed: () => _read(atSite: true),
                   child: Text(
                     'Change',
@@ -485,6 +513,30 @@ class _BillCardState extends State<_BillCard> {
                 ),
             ],
           ),
+        if (usesPot(state, bill)) ...[
+          Text(
+            [
+              ...budgetParts(state, content, bill),
+              if (short == 0) fitText(state, content, bill),
+            ].join(' · '),
+          ),
+          if (short > 0)
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  fitText(state, content, bill),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                TextButton(
+                  style: link,
+                  onPressed: () => _read(atFunder: true),
+                  child: const Text('Who pays?'),
+                ),
+              ],
+            ),
+        ],
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(
@@ -547,6 +599,8 @@ class _ResourcesCard extends StatelessWidget {
       title: 'You',
       children: [
         Text('Money: ${money(r.money)}'),
+        if (s.pot case final pot?)
+          Text('Public pot: $pot of ${content.tunables.potMax}'),
         Text('Public opinion: ${r.publicOpinion}%'),
         Text('Heat: ${heatBand(r.heat)}'),
         if (s.endorsements.isNotEmpty)

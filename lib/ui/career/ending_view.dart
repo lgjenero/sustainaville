@@ -4,6 +4,7 @@ import '../../game/profile.dart';
 import '../../game/unlocks.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/career.dart';
+import '../../sim/rules/budget.dart' show whoPaidForIt;
 import '../../sim/rules/ending.dart';
 import '../../sim/rules/places.dart';
 import '../gallery/endings_gallery_screen.dart';
@@ -20,6 +21,7 @@ const _deals = {
   LogKind.moneyRefused,
   LogKind.donorStrings,
   LogKind.dirtyDonation,
+  LogKind.corporateDeal,
   LogKind.secretLeaked,
   LogKind.threatened,
   LogKind.secretBuried,
@@ -66,6 +68,7 @@ class EndingView extends StatelessWidget {
         if (e.kind == LogKind.scandalPublished) e,
     ];
     final livesWith = whoLivesWithIt(s);
+    final paid = whoPaidForIt(s);
     final title = careerEndingTitle(s, c);
     final before = profileBefore;
     final after = profileAfter;
@@ -152,6 +155,11 @@ class EndingView extends StatelessWidget {
             Section(
               title: 'Who lives with it',
               children: [for (final e in livesWith) Text(livesWithText(e, c))],
+            ),
+          if (paid.isNotEmpty)
+            Section(
+              title: 'Who paid for it',
+              children: [for (final e in paid) Text(logText(e, s, c))],
             ),
           Section(
             title: 'Deals that mattered',

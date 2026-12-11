@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../sim/content/content.dart';
 import '../../sim/model/action.dart';
 import '../../sim/model/career.dart';
+import '../../sim/rules/budget.dart' show usesPot;
+import 'funder_picker.dart';
 import 'greybox.dart';
 import 'hub_view.dart';
 import 'site_picker.dart';
@@ -14,17 +16,21 @@ class BillSheet extends StatelessWidget {
     required this.content,
     this.onAction,
     this.atSite = false,
+    this.atFunder = false,
     super.key,
   });
 
   final CareerState state;
   final ContentPack content;
 
-  /// Where a chosen site goes; null makes the sheet read-only.
+  /// Where a choice made here goes; null makes the sheet read-only.
   final ValueChanged<PlayerAction>? onAction;
 
   /// Opens scrolled to the site picker instead of the top.
   final bool atSite;
+
+  /// Opens scrolled to who pays instead of the top.
+  final bool atFunder;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +38,11 @@ class BillSheet extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     if (bill == null) return const Text('No bill on the table.');
     final picker = SitePicker(
+      state: state,
+      content: content,
+      onAction: onAction,
+    );
+    final funder = FunderPicker(
       state: state,
       content: content,
       onAction: onAction,
@@ -50,10 +61,15 @@ class BillSheet extends StatelessWidget {
             ' told to vote ${bill.whip}.',
           ),
         const SizedBox(height: 8),
-        for (final id in bill.clauseIds) ClauseCard(clause: content.clause(id)),
+        for (final id in bill.clauseIds)
+          ClauseCard(
+            clause: content.clause(id),
+            publicCost: usesPot(state, bill),
+          ),
         for (final id in bill.riderClauseIds)
           ClauseCard(clause: content.clause(id), rider: true),
         if (atSite) _ScrolledTo(child: picker) else picker,
+        if (atFunder) _ScrolledTo(child: funder) else funder,
         Section(
           title: 'Projected impact if passed',
           children: [
@@ -101,10 +117,19 @@ class _ScrolledToState extends State<_ScrolledTo> {
 
 /// One clause: title, text, world effects and who it pleases or angers.
 class ClauseCard extends StatelessWidget {
-  const ClauseCard({required this.clause, this.rider = false, super.key});
+  const ClauseCard({
+    required this.clause,
+    this.rider = false,
+    this.publicCost = false,
+    super.key,
+  });
 
   final ClauseDef clause;
   final bool rider;
+
+  /// Whether the bill is paid for from the public pot, so the clause shows
+  /// what it costs there. A rider's cost is always campaign money.
+  final bool publicCost;
 
   @override
   Widget build(BuildContext context) => Section(
@@ -113,7 +138,11 @@ class ClauseCard extends StatelessWidget {
       Text(clause.text),
       Text('Effect: ${effectsText(clause.effects)}'),
       if (clause.tags.isNotEmpty) Text('Agenda: ${tagsText(clause.tags)}'),
-      if (clause.budgetCost != 0) Text('Costs ${money(clause.budgetCost)}'),
+      if (clause.budgetCost != 0)
+        if (rider)
+          Text('Costs ${money(clause.budgetCost)}')
+        else if (publicCost)
+          Text(publicCostText(clause.budgetCost)),
       if (clause.crisisTag != null)
         Text('Answers the ${clause.crisisTag} crisis'),
     ],
