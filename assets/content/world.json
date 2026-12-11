@@ -21,31 +21,31 @@
         "emissions": 76,
         "airWater": 38,
         "nature": 40,
-        "jobs": 56,
-        "costOfLiving": 54
+        "jobs": 68,
+        "costOfLiving": 42
       },
       "target": {
         "emissions": 36,
         "airWater": 76,
         "nature": 76,
-        "jobs": 56,
-        "costOfLiving": 54
+        "jobs": 68,
+        "costOfLiving": 42
       }
     },
     "3": {
       "start": {
-        "emissions": 82,
-        "airWater": 34,
-        "nature": 30,
-        "jobs": 58,
-        "costOfLiving": 56
+        "emissions": 92,
+        "airWater": 24,
+        "nature": 20,
+        "jobs": 52,
+        "costOfLiving": 60
       },
       "target": {
-        "emissions": 8,
-        "airWater": 99,
-        "nature": 97,
-        "jobs": 58,
-        "costOfLiving": 56
+        "emissions": 0,
+        "airWater": 100,
+        "nature": 100,
+        "jobs": 52,
+        "costOfLiving": 60
       }
     }
   }

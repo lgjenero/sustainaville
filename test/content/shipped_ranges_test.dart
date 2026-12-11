@@ -172,15 +172,19 @@ void main() {
   //   journalist    5.7% / 45.4% / 29.4% / 1.1%, organised 25.1%
   // Dumping against sparing at tier 1: promoted 60.4% vs 57.0%.
   //
-  // The public budget (funders raise 3/4/3/6, national rules cost more,
-  // dealHeat 3, startOpinion 36 -> 37, brokenDonorPromiseOpinion -3 -> -2):
+  // The public budget (funders raise 4/4/3/5, national rules cost more, the
+  // pot gains 5 a week and holds 8, dealSeverity 1, dealHeat 1, startOpinion
+  // 36 -> 42, startMoney 5 -> 2, a harder tier-3 world, tier 2 starting with
+  // more jobs and cheaper living; a deal's story no longer waits for heat):
   // clean won / dirty completed / dirty disgraced / random completed /
   // careful cheat won / careful cheat disgraced:
-  //   activist      3.1% / 36.0% / 38.1% / 0.4% / 6.0% / 7.6%
-  //   lawyer        2.8% / 40.9% / 33.4% / 0.4% / 5.8% / 6.3%
-  //   businessHeir  3.2% / 33.4% / 37.0% / 0.3% / 5.9% / 5.1%
-  //   journalist    4.0% / 42.8% / 34.8% / 0.8% / 6.6% / 6.6%
-  // Over all four: clean won 3.30%, the careful cheat 6.09%.
+  //   activist      4.6% / 30.4% / 32.1% / 0.6% /  9.4% / 7.0%
+  //   lawyer        4.8% / 39.1% / 26.3% / 0.9% /  9.8% / 5.9%
+  //   businessHeir  4.9% / 33.1% / 30.7% / 0.4% /  8.9% / 5.7%
+  //   journalist    5.9% / 41.9% / 29.4% / 1.9% / 10.8% / 6.8%
+  // Over all four: clean won 5.05%, the careful cheat 9.74%. A deal's story
+  // broke in 23% of the careful cheat's careers, but 6% of its disgraces
+  // had one: what ends it is a tier-1 bribe.
   group('shipped balance', () {
     const n = 2000;
     const extra = 500;

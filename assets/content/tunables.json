@@ -44,11 +44,11 @@
   "populistPenalty": 6,
   "electionNoise": 3,
   "endorsementTrust": 30,
-  "startMoney": 5,
-  "startOpinion": 37,
+  "startMoney": 2,
+  "startOpinion": 42,
   "incorruptibleRefusalTrust": -30,
   "moneyLargeLean": 10,
-  "brokenDonorPromiseOpinion": -2,
+  "brokenDonorPromiseOpinion": -3,
   "dirtyDonationHeat": 10,
   "scandalIncorruptibleTrust": -15,
   "dirtyDonationSeverity": 2,
@@ -136,9 +136,9 @@
   "organiseChance": 0.12,
   "organiseMood": -30,
   "organiseOpinion": 3,
-  "potPerWeek": 4,
-  "potMax": 12,
+  "potPerWeek": 5,
+  "potMax": 8,
   "donorCut": 0.3333333333333333,
-  "dealSeverity": 2,
-  "dealHeat": 3
+  "dealSeverity": 1,
+  "dealHeat": 1
 }

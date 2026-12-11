@@ -1179,7 +1179,7 @@ void main() {
         'fuel_rebate',
         'everyone',
       ]);
-      expect(p.funders.map((f) => f.raises), [3, 4, 3, 6]);
+      expect(p.funders.map((f) => f.raises), [4, 4, 3, 5]);
       expect(p.funder('wealthy').mood, {Wealth.wealthy: -20});
       expect(p.funder('fuel').mood, {Wealth.poor: -15, Wealth.middling: -8});
       expect(p.funder('fuel_rebate').mood, {
@@ -1194,10 +1194,10 @@ void main() {
       expect(p.funder('wealthy').effects, {Stat.jobs: -1});
       expect(p.funder('wealthy').cutsDonors, isTrue);
       expect(p.funder('fuel').effects, {
-        Stat.emissions: -2,
+        Stat.emissions: -1,
         Stat.costOfLiving: 2,
       });
-      expect(p.funder('fuel_rebate').effects, {Stat.emissions: -2});
+      expect(p.funder('fuel_rebate').effects, {Stat.emissions: -1});
       expect(p.funder('fuel_rebate').rebateOf, 'fuel');
       expect(p.funder('everyone').effects, {Stat.costOfLiving: 1});
       expect(p.funder('everyone').opinion, -2);
@@ -1214,11 +1214,11 @@ void main() {
         if (f.id != 'fuel_rebate') expect(f.rebateOf, isNull, reason: f.id);
         if (f.id != 'wealthy') expect(f.cutsDonors, isFalse, reason: f.id);
       }
-      expect(p.tunables.potPerWeek, 4);
-      expect(p.tunables.potMax, 12);
+      expect(p.tunables.potPerWeek, 5);
+      expect(p.tunables.potMax, 8);
       expect(p.tunables.donorCut, closeTo(1 / 3, 1e-9));
-      expect(p.tunables.dealSeverity, 2);
-      expect(p.tunables.dealHeat, 3);
+      expect(p.tunables.dealSeverity, 1);
+      expect(p.tunables.dealHeat, 1);
       expect(validateContent(p), isEmpty);
       expect(unknownTags(p), isEmpty);
     });
@@ -1313,6 +1313,17 @@ void main() {
           expect(c.budgetCost, inInclusiveRange(-3, 5), reason: c.id);
         }
       }
+    });
+
+    test('the broadest tax and one week of the pot cover any one clause', () {
+      // So a bill can always be made to fit by dropping clauses.
+      int most(Iterable<int> xs) => xs.reduce((a, b) => a > b ? a : b);
+      final dearest = most([
+        for (final c in p.clauses)
+          if (!c.isRider) c.budgetCost,
+      ]);
+      final broadest = most(p.funders.map((f) => f.raises));
+      expect(dearest, lessThanOrEqualTo(p.tunables.potPerWeek + broadest));
     });
 
     test('taxes bring money in', () {
