@@ -58,7 +58,16 @@ So passing on seeds 1000 alone proves little. The same numbers give 2.27 on one 
 - Careful business heir disgraced 5.6%, against a floor of 5.
 
 ### What a deal risks
-On seeds 1000 the careful cheat took 4.4 deals a career, and a deal's story broke in 48% of careers. Of its 511 disgraces 491 were at tier 1, and only 45 of the 511 had a deal among the scandals. A deal more often costs an election than ends a career: at tier 1 the cheat won 36% of elections in terms with a deal story and 80% without. Those careers differ in other ways too.
+Almost nothing. The same bots with and without deals, 2,000 careers for each background, all four together:
+
+| Seeds 1000-2999 | Won | Finished | Voted out | Disgraced | A deal's story broke |
+|---|---|---|---|---|---|
+| Honest | 3.6 | 53.3 | 46.8 | 0 | |
+| Honest, but takes deals when short | 7.7 | 51.3 | 48.6 | 0.03 | 42 |
+| Careful cheat, no deals | 4.1 | 62.5 | 30.2 | 7.3 | |
+| Careful cheat | 8.2 | 62.1 | 31.5 | 6.4 | 48 |
+
+Seeds 700000-701999 agree: 4.6 to 8.1 won for the honest bot, 5.0 to 8.2 for the cheat. Deals about double wins and cost at most 2 points of finishing; the cheat's disgraces come from its other dirt. So nearly all of the careful cheat's lead is the deals, which are nearly free. The spec (section 2) says their price is "scandal and debt". See "Owner to-do".
 
 ## What differs from the design
 
@@ -82,6 +91,7 @@ Outside the design's own numbers, these also moved:
 | Tier-3 target: the same | 8 / 99 / 97 | 0 / 100 / 100 |
 
 - **A term costs what its worst scandal costs.** A second story hurts opinion only as far as it is graver than the first, and scandals cost election points once a term. All of them still count towards disgrace. This applies to old saves too.
+- **Councillors never mention a tax.** Section 5 says they may. It does move their vote.
 - **A careful cheat is not shielded by a cool head.** A deal's story can run however low the player's heat.
 - **The wealthy notice pays at least $1k.** "A third less" never rounds a donor down to nothing.
 - **Believable prices came first (Ruling C).** The plan's target for an average bill's cost was dropped, because it made odd prices. The greenest bills still average 10-13.
@@ -94,7 +104,6 @@ Outside the design's own numbers, these also moved:
 - **Dropping a clause can't be undone at tier 1.** The list says so, but there is no confirm step.
 
 ## Deferred
-- The drop list moves under the finger as clauses go.
 - A clause added by typing or speaking in a meeting, or from "Did you mean…?", still doesn't show its price first. The "Add a clause" list does.
 - The meeting screen itself overflows at 375x667 with text scale 1.5 in a widget test (its header, not this feature). The clause list fits.
 - Small code debts: `budget.dart` and `lean.dart` import each other; `payForBill` and `funderLean` don't use `funderOf`; `funderVotes` doesn't clamp opinion; the drop row repeats `ChoiceRow`.
@@ -104,4 +113,5 @@ Outside the design's own numbers, these also moved:
 - **Review the two Codex entries**, `gilets_jaunes` and `lotte_k_sports`, both `reviewed: false`. They are in `docs/superpowers/content-review-m4.md`. The second is Lotte rather than Odebrecht, which bribed officials to win work instead of giving money to a cause. It names the company and the president but not the chairman, who was convicted and has been pardoned. It says what the courts accepted in his favour: the president asked, and it was hard to refuse. Check that it reads fairly. The money went to a nonprofit foundation, so "public works" is a loose fit.
 - **Review the re-priced clauses:** 148 of 261 ordinary clauses changed cost, and 15 now bring money in.
 - **Playtest.** Does choosing a payer feel like a choice, is the deal tempting, and is a short bill a puzzle or a nuisance? The terms' length is still unmeasured too.
+- **Decide: should a deal cost more?** See "What a deal risks". Raising its price would mean re-checking the balance: the 1.7 target rests on deals.
 - **Decide: should a payer be offered only when the bill is short?** See "Taxing when nobody needs to pay". Leaving it costs nothing now; closing it would mean re-checking the balance.

@@ -183,10 +183,11 @@ void main() {
   //   businessHeir  3.3% / 31.4% / 31.1% / 0.3% / 7.5% / 5.8%
   //   journalist    4.0% / 41.1% / 29.8% / 1.4% / 9.7% / 6.7%
   // Over all four: clean won 3.61%, the careful cheat 8.19%. A deal's story
-  // broke in 48% of the careful cheat's careers. It seldom ends one at once
-  // (45 of 511 disgraces had one), but it loses elections: with one, the
-  // cheat won 36% at tier 1 against 80% without, and 79% against 97% at
-  // tier 2.
+  // broke in 48% of the careful cheat's careers, but deals are nearly free.
+  // Same bots, with deals against without: the honest one won 7.7% v 3.6%,
+  // finished 51.3% v 53.3% and was disgraced in 2 careers of 8,000; the
+  // careful cheat won 8.2% v 4.1%, finished 62.1% v 62.5% and was disgraced
+  // in 6.4% v 7.3%.
   group('shipped balance', () {
     const n = 2000;
     const extra = 500;
@@ -288,7 +289,7 @@ void main() {
     // Public budget spec §7. A donor who pays lets the careful cheat pass
     // greener bills, and takes none of its votes, so it wins far more often
     // than the honest player. Wins are few, so they are compared over every
-    // background together. The price: the Courier ruins it now and then.
+    // background together. Its other dirt gets it disgraced now and then.
     slowTest('careful cheating pays', () {
       var careful = 0, honest = 0;
       final why = [for (final bg in backgroundIds) '$bg\n${table(full[bg]!)}']

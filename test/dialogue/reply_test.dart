@@ -463,7 +463,7 @@ void main() {
       });
     });
 
-    test('nobody mentions a deal', () {
+    test('nobody mentions a deal, or a tax by its id', () {
       const donor = 'kessler_homes';
       final id = s.characters.firstWhere((x) => x.role == 'donor').id;
       CareerState funded(String? funder) => s.copyWith(
@@ -505,7 +505,7 @@ void main() {
           expect(said, isNot(contains(n)));
         }
         expect(f.allowedNames, isNot(contains('zephyrine')));
-        // A taxed bill may name the tax, never by its id.
+        // A tax's id is never said.
         expect(
           _facts(funded('fuel_rebate'), pack, m).facts.cleared.join(),
           isNot(contains('fuel_rebate')),
