@@ -1,9 +1,19 @@
 import 'dart:math';
 
 import '../content/content.dart';
+import '../content/tunables.dart';
 import '../model/career.dart';
+import '../model/world.dart';
 import '../rng.dart';
 import 'places.dart';
+
+/// What in [w] brings a populist challenger, and their penalty, to an
+/// election held now: jobs too low, the cost of living too high. Empty for
+/// neither.
+Set<Stat> populistStats(WorldStats w, Tunables t) => {
+  if (w.jobs < t.populistJobsBelow) Stat.jobs,
+  if (w.costOfLiving > t.populistCostAbove) Stat.costOfLiving,
+};
 
 /// The player's vote share at the election ending the current tier, with
 /// each term listed in [breakdown] (the terms sum to `share`). A share of 50
@@ -14,9 +24,7 @@ import 'places.dart';
   ContentPack c,
 ) {
   final t = c.tunables;
-  final populist =
-      s.world.jobs < t.populistJobsBelow ||
-      s.world.costOfLiving > t.populistCostAbove;
+  final populist = populistStats(s.world, t).isNotEmpty;
   // The worst story of the term costs votes; the rest add nothing to it.
   final scandal = s.playerScandals.any((x) => x.tier == s.tier);
   final rng = SimRng(s.rngState);

@@ -2,7 +2,9 @@ import 'dart:math' show max;
 
 import '../content/content.dart';
 import '../model/career.dart';
+import '../model/world.dart';
 import 'actions.dart';
+import 'election.dart' show populistStats;
 import 'lean.dart';
 import 'places.dart';
 
@@ -131,6 +133,29 @@ double funderVotes(CareerState s, ContentPack c, String funderId) {
         placeElectionPoints(t, place, clout, state.mood);
   }
   return votes;
+}
+
+/// The stats [funderId]'s tax would take over a line the election punishes
+/// ([populistStats]) if [bill] passed. Empty when it takes none over, and when
+/// the bill passed without it would bring that penalty anyway: it comes once.
+/// [funderVotes] leaves this out.
+Set<Stat> funderPopulist(
+  CareerState s,
+  ContentPack c,
+  Bill bill,
+  String? funderId,
+) {
+  final tax = _tax(c, funderId);
+  if (tax == null || !usesPot(s, bill)) return const {};
+  final deltas = <Stat, double>{};
+  for (final id in [...bill.clauseIds, ...bill.riderClauseIds]) {
+    c.clause(id).effects.forEach((x, v) => deltas[x] = (deltas[x] ?? 0) + v);
+  }
+  // In the order a vote applies them: the clauses, then the tax.
+  final without = s.world.apply(deltas);
+  return populistStats(without, c.tunables).isNotEmpty
+      ? const {}
+      : populistStats(without.apply(tax.effects), c.tunables);
 }
 
 // --------------------------------------------------------------- effects

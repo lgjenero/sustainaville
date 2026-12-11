@@ -489,6 +489,158 @@ void main() {
     );
   });
 
+  testWidgets('the drop list folds after each drop', (t) async {
+    _tall(t);
+    final live = await _hub(t, _floor(clauses: [..._nine, 'air_monitors']));
+    await _tap(t, _whoPays);
+    await _tap(t, find.text('Drop a clause'));
+    final row = find.byKey(const ValueKey('drop-bus_lanes'));
+    final at = t.getCenter(row);
+    await t.tapAt(at);
+    // A second tap before the list has gone does nothing either.
+    await t.tapAt(at);
+    await t.pumpAndSettle();
+    expect(live().currentBill!.clauseIds, ['plant_scrubbers', 'air_monitors']);
+    expect(find.byKey(const ValueKey('drop-plant_scrubbers')), findsNothing);
+    await t.tapAt(at);
+    await t.pumpAndSettle();
+    expect(live().currentBill!.clauseIds, ['plant_scrubbers', 'air_monitors']);
+    await _tap(t, find.text('Drop a clause'));
+    await _tap(t, find.byKey(const ValueKey('drop-air_monitors')));
+    expect(live().currentBill!.clauseIds, ['plant_scrubbers']);
+  });
+
+  group('a clause a councillor wants dropped', () {
+    // The first [n] councillors want a transit clause gone: the bus lanes.
+    CareerState asked({
+      int n = 1,
+      bool known = true,
+      bool met = false,
+      int? pot = 4,
+    }) {
+      final s = _floor(pot: pot);
+      expect(pack.clause('bus_lanes').tags['transit'], greaterThan(0));
+      expect(pack.clause('plant_scrubbers').tags['transit'] ?? 0, 0);
+      final ids = [
+        for (final ch in s.characters)
+          if (ch.role == 'councillor') ch.id,
+      ].take(n).toList();
+      return s.copyWith(
+        characters: [
+          for (final ch in s.characters)
+            if (ids.contains(ch.id))
+              ch.copyWith(
+                name: ['Ana Reyes', 'Bo Lind'][ids.indexOf(ch.id)],
+                price: const PriceDef(kind: 'cutClauseTag', tag: 'transit'),
+              )
+            else
+              ch.copyWith(price: const PriceDef(kind: 'money', amount: 5)),
+        ],
+        knowledge: {for (final id in ids) id: Knowledge(priceKnown: known)},
+        currentBill: s.currentBill!.copyWith(
+          priceMetFor: met ? ids.toSet() : const {},
+        ),
+      );
+    }
+
+    const one =
+        'Ana Reyes wants this dropped. It only counts if you drop it in a '
+        'meeting with them.';
+    Finder drop(String id) => find.byKey(ValueKey('drop-$id'));
+
+    testWidgets('says dropping it here gives no credit', (t) async {
+      _phone(t);
+      final handle = t.ensureSemantics();
+      await t.pumpWidget(_picker(asked()));
+      await _tap(t, find.text('Drop a clause'));
+      expect(t.takeException(), isNull);
+      expect(
+        find.descendant(of: drop('bus_lanes'), matching: find.text(one)),
+        findsOneWidget,
+      );
+      expect(find.text(one), findsOneWidget);
+      expect(t.getSemantics(drop('bus_lanes')).label, contains(one));
+      handle.dispose();
+
+      await t.pumpWidget(_picker(asked(n: 2)));
+      expect(
+        find.text(
+          'Ana Reyes and Bo Lind want this dropped. It only counts if you '
+          'drop it in a meeting with them.',
+        ),
+        findsOneWidget,
+      );
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('is not given away, nor said once met', (t) async {
+      for (final s in [asked(known: false), asked(met: true), _floor()]) {
+        await t.pumpWidget(_picker(s));
+        await t.pumpAndSettle();
+        if (drop('bus_lanes').evaluate().isEmpty) {
+          await _tap(t, find.text('Drop a clause'));
+        }
+        expect(drop('bus_lanes'), findsOneWidget);
+        expect(find.textContaining('only counts'), findsNothing);
+      }
+    });
+  });
+
+  group('a payer that brings the populist penalty', () {
+    const costly = 'Voters punish a cost of living above 60';
+    const jobless = 'Voters punish jobs below 50';
+    CareerState world({
+      double jobs = 80,
+      double cost = 40,
+      int? pot = 4,
+      String? funder,
+    }) {
+      final s = _floor(clauses: ['air_monitors'], pot: pot, funder: funder);
+      final e = pack.clause('air_monitors').effects;
+      // As the bill alone leaves them.
+      return s.copyWith(
+        world: s.world.copyWith(
+          jobs: jobs - (e[Stat.jobs] ?? 0),
+          costOfLiving: cost - (e[Stat.costOfLiving] ?? 0),
+        ),
+      );
+    }
+
+    testWidgets('says so on its row', (t) async {
+      _phone(t);
+      final handle = t.ensureSemantics();
+      await t.pumpWidget(_picker(world(cost: 59.5)));
+      expect(t.takeException(), isNull);
+      expect(_in('fuel', costly), findsOneWidget);
+      expect(_in('everyone', costly), findsOneWidget);
+      expect(find.text(costly), findsNWidgets(2));
+      expect(
+        t.getSemantics(find.bySemanticsLabel(RegExp('^Tax fuel'))).label,
+        contains(costly),
+      );
+      // The rebate takes it away.
+      await t.pumpWidget(_picker(world(cost: 59.5, funder: 'fuel_rebate')));
+      expect(_in('fuel', costly), findsNothing);
+
+      await t.pumpWidget(_picker(world(jobs: 50)));
+      expect(_in('wealthy', jobless), findsOneWidget);
+      expect(find.text(jobless), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('and not otherwise', (t) async {
+      for (final s in [
+        world(),
+        world(cost: 70),
+        world(jobs: 40),
+        world(cost: 60, pot: null),
+      ]) {
+        await t.pumpWidget(_picker(s));
+        expect(find.textContaining('Voters punish'), findsNothing);
+      }
+    });
+  });
+
   group('the hub says why you cannot vote', () {
     testWidgets('a short bill', (t) async {
       _phone(t);

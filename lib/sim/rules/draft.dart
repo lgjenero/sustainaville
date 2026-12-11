@@ -1,7 +1,9 @@
 import '../content/content.dart';
 import '../model/career.dart';
+import 'lean.dart';
 import 'meeting.dart';
 import 'places.dart';
+import 'vote.dart';
 
 /// Whether the player may draft now: tier 2 and up, in the actions phase, on
 /// their own bill, with enough actions left.
@@ -55,6 +57,19 @@ Bill _rewrite(CareerState s, ContentPack c, Bill bill, List<String> clauseIds) {
   };
   return next.copyWith(priceMetFor: bill.priceMetFor.difference(stale));
 }
+
+/// The voters the player knows want [clauseId] off the bill, and whose price
+/// is not met: only cutting it in a meeting with them meets it.
+List<SimCharacter> askedToDrop(CareerState s, ContentPack c, String clauseId) =>
+    [
+      for (final ch in s.characters)
+        if (isVoter(s, ch) &&
+            (s.knowledge[ch.id]?.priceKnown ?? false) &&
+            ch.price.kind == 'cutClauseTag' &&
+            (c.clause(clauseId).tags[ch.price.tag] ?? 0) > 0 &&
+            !priceMet(s.currentBill!, ch))
+          ch,
+    ];
 
 /// Drops [clauseId] from the player's bill, which costs nothing.
 CareerState dropClause(CareerState s, ContentPack c, String clauseId) {

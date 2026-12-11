@@ -13,6 +13,7 @@ import 'package:sustainaville/sim/model/world.dart';
 import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/actions.dart';
 import 'package:sustainaville/sim/rules/budget.dart';
+import 'package:sustainaville/sim/rules/election.dart';
 import 'package:sustainaville/sim/rules/lean.dart';
 import 'package:sustainaville/sim/rules/places.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
@@ -574,6 +575,94 @@ void main() {
     );
     expect(funderVotes(s, pack, 'wealthy'), closeTo(-0.9, 0.05));
     expect(funderVotes(s, pack, 'deal:kessler_homes'), 0);
+  });
+
+  group('a payer that brings the populist penalty', () {
+    CareerState at({
+      double jobs = 80,
+      double cost = 40,
+      int? pot = 4,
+      String sponsor = 'player',
+    }) {
+      final s = floor(pot: pot, sponsor: sponsor, clauses: ['air_monitors']);
+      return s.copyWith(
+        world: s.world.copyWith(jobs: jobs, costOfLiving: cost),
+      );
+    }
+
+    final t = pack.tunables;
+    double clause(Stat x) => pack.clause('air_monitors').effects[x] ?? 0;
+    // Where the bill alone lands exactly on a line.
+    final costLine = t.populistCostAbove - clause(Stat.costOfLiving);
+    final jobsLine = t.populistJobsBelow - clause(Stat.jobs);
+    Set<Stat> by(CareerState s, String? id) =>
+        funderPopulist(s, pack, s.currentBill!, id);
+
+    test('is named by the line it crosses', () {
+      expect(by(at(cost: costLine), 'fuel'), {Stat.costOfLiving});
+      expect(by(at(jobs: jobsLine), 'wealthy'), {Stat.jobs});
+      // On the line is not over it.
+      expect(by(at(cost: costLine - 2), 'fuel'), isEmpty);
+      expect(by(at(cost: costLine - 1.5), 'fuel'), {Stat.costOfLiving});
+      // It does nothing to that stat.
+      expect(by(at(cost: costLine), 'wealthy'), isEmpty);
+    });
+
+    test('counts the whole bill', () {
+      final s = floor(clauses: ['bus_lanes']);
+      final levy = pack.copyWith(
+        clauses: [
+          for (final x in pack.clauses)
+            x.id == 'bus_lanes'
+                ? x.copyWith(effects: {Stat.costOfLiving: 5})
+                : x,
+        ],
+      );
+      Set<Stat> from(double cost) {
+        final at = s.copyWith(
+          world: s.world.copyWith(jobs: 80, costOfLiving: cost),
+        );
+        return funderPopulist(at, levy, at.currentBill!, 'fuel');
+      }
+
+      expect(from(50), isEmpty);
+      expect(from(54), {Stat.costOfLiving});
+      // Over without this payer.
+      expect(from(56), isEmpty);
+    });
+
+    test('is not named when voters would punish the player anyway', () {
+      expect(by(at(cost: costLine + 1), 'fuel'), isEmpty);
+      // The penalty comes once, so a second line adds nothing.
+      expect(by(at(cost: costLine, jobs: jobsLine - 1), 'fuel'), isEmpty);
+    });
+
+    test('is never nobody, a deal, or anyone without a pot', () {
+      final s = withDonors(at(cost: costLine), ['kessler_homes']);
+      expect(by(s, null), isEmpty);
+      expect(by(s, 'deal:kessler_homes'), isEmpty);
+      expect(by(at(cost: costLine, pot: null), 'fuel'), isEmpty);
+      expect(by(at(cost: costLine, sponsor: 'rival'), 'fuel'), isEmpty);
+    });
+
+    test('matches the election', () {
+      for (final cost in [costLine - 2, costLine - 1, costLine]) {
+        for (final id in ['wealthy', 'fuel', 'fuel_rebate', 'everyone']) {
+          double penalty(String? id) {
+            final start = at(cost: cost);
+            final s = voted(id == null ? start : choose(start, id));
+            expect(s.passedBills, hasLength(1));
+            return electionResult(s, pack).breakdown['populist']!;
+          }
+
+          expect(
+            by(at(cost: cost), id).isNotEmpty,
+            penalty(id) < penalty(null),
+            reason: '$cost $id',
+          );
+        }
+      }
+    });
   });
 
   group('paying', () {

@@ -6,6 +6,7 @@ import '../../sim/model/career.dart';
 import '../../sim/model/world.dart';
 import '../../sim/rules/actions.dart' show donorCharacter;
 import '../../sim/rules/budget.dart';
+import '../../sim/rules/draft.dart' show askedToDrop;
 import '../../sim/rules/places.dart' show placeInSentence;
 import 'choice_row.dart';
 import 'greybox.dart';
@@ -212,7 +213,7 @@ class FunderPicker extends StatelessWidget {
             ),
         if (choose && bill.clauseIds.length > 1)
           _DropClause(
-            bill: bill,
+            state: s,
             content: c,
             onDrop: (id) => onAction!(PlayerAction.dropClause(id)),
           ),
@@ -297,6 +298,7 @@ class _FunderRow extends StatelessWidget {
     final figures = [raises, if (!on) ..._figures(r.id).skip(1)];
     final lines = [
       if (!on && r.effects.values.any((v) => v != 0)) effectsText(r.effects),
+      if (!on) ..._populistLines(r.id),
       if (calmer.isNotEmpty) _named('Calmer', calmer),
     ];
     return ChoiceRow(
@@ -330,12 +332,26 @@ class _FunderRow extends StatelessWidget {
     ];
   }
 
+  /// The election penalty [funderId] would bring, which its votes leave out.
+  List<String> _populistLines(String funderId) {
+    final t = content.tunables;
+    return [
+      for (final x in funderPopulist(state, content, bill, funderId))
+        x == Stat.jobs
+            ? 'Voters punish jobs below ${t.populistJobsBelow}'
+            : 'Voters punish a cost of living above ${t.populistCostAbove}',
+    ];
+  }
+
   /// What choosing [funderId] does, if the bill passes.
   List<String> _lines(String? funderId) {
     if (funderId == null) return const [];
     final donor = dealDonorId(funderId);
     if (donor == null) {
-      return taxLines(state, content, content.funder(funderId));
+      return [
+        ...taxLines(state, content, content.funder(funderId)),
+        ..._populistLines(funderId),
+      ];
     }
     final wants = content.donor(donor).demandTag?.replaceAll('_', ' ');
     final who = donorCharacter(state, donor);
@@ -348,15 +364,16 @@ class _FunderRow extends StatelessWidget {
 }
 
 /// The bill's clauses, each a button that drops it. Folded away at first:
-/// a drop cannot be taken back.
+/// a drop cannot be taken back. Folds again after each one, so that a second
+/// tap cannot land on the clause that moved up.
 class _DropClause extends StatefulWidget {
   const _DropClause({
-    required this.bill,
+    required this.state,
     required this.content,
     required this.onDrop,
   });
 
-  final Bill bill;
+  final CareerState state;
   final ContentPack content;
   final ValueChanged<String> onDrop;
 
@@ -396,19 +413,42 @@ class _DropClauseState extends State<_DropClause> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
-        for (final id in widget.bill.clauseIds) _row(widget.content.clause(id)),
+        for (final id in widget.state.currentBill!.clauseIds)
+          _row(widget.content.clause(id)),
       ],
     ],
   );
 
+  /// Says that a councillor who wants [clauseId] gone gives no credit for
+  /// dropping it here; null when the player knows of none.
+  String? _credit(String clauseId) {
+    final names = [
+      for (final ch in askedToDrop(widget.state, widget.content, clauseId))
+        ch.name,
+    ];
+    if (names.isEmpty) return null;
+    final who = names.length == 1
+        ? '${names.single} wants'
+        : '${names.sublist(0, names.length - 1).join(', ')} and '
+              '${names.last} want';
+    return '$who this dropped. It only counts if you drop it in a meeting '
+        'with them.';
+  }
+
   Widget _row(ClauseDef clause) {
     final cost = publicCostText(clause.budgetCost);
-    void drop() => widget.onDrop(clause.id);
+    final credit = _credit(clause.id);
+    void drop() {
+      if (!_open) return;
+      setState(() => _open = false);
+      widget.onDrop(clause.id);
+    }
+
     return Semantics(
       key: ValueKey('drop-${clause.id}'),
       container: true,
       button: true,
-      label: 'Drop ${clause.title}. $cost',
+      label: ['Drop ${clause.title}', cost, ?credit].join('. '),
       excludeSemantics: true,
       onTap: drop,
       child: InkWell(
@@ -424,9 +464,19 @@ class _DropClauseState extends State<_DropClause> {
                   child: Icon(Icons.remove_circle_outline, size: 20),
                 ),
                 Expanded(
-                  child: Wrap(
-                    spacing: 12,
-                    children: [Text(clause.title), Text(cost)],
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        spacing: 12,
+                        children: [Text(clause.title), Text(cost)],
+                      ),
+                      if (credit != null)
+                        Text(
+                          credit,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                    ],
                   ),
                 ),
               ],
