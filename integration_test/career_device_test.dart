@@ -142,6 +142,7 @@ void main() {
     final pack = await loadShippedPack();
     final seed = completingSeed(pack, backgroundId: scriptedBackground);
     final picks = <String>[];
+    final planned = <String>[];
     final ended = playScripted(
       pack,
       generateCareer(
@@ -150,6 +151,7 @@ void main() {
         backgroundId: scriptedBackground,
       ),
       picks: picks,
+      dropped: planned,
     );
     await app.runGame(
       overrides: [
@@ -214,7 +216,8 @@ void main() {
     // The bills a site was picked for in the UI, and where.
     final pickedSites = <String, String>{};
     var wherePasses = 0, pickedRecaps = 0;
-    var taxPicks = 0, drops = 0, taxRecaps = 0;
+    var taxPicks = 0, taxRecaps = 0, potRecaps = 0, nobodyRecaps = 0;
+    final dropped = <String>[];
     for (var step = 0; step < 400 && !has('Back to the menu'); step++) {
       if (has('Got it')) {
         await tap(tester, find.text('Got it'));
@@ -257,7 +260,7 @@ void main() {
                   live().currentBill!.clauseIds,
                   isNot(contains(clauseId)),
                 );
-                drops++;
+                dropped.add(clauseId);
               default:
                 fail('not a way to fund a bill: $step');
             }
@@ -352,6 +355,25 @@ void main() {
           await tester.ensureVisible(paid);
           await shot(tester, 'recap-paid');
           taxRecaps++;
+        } else {
+          // Nobody was taxed: either the pot paid, and that is said, or
+          // there is nothing to say.
+          final bill = s.currentBill;
+          final potPaid =
+              bill != null &&
+              usesPot(s, bill) &&
+              billCost(pack, bill) != 0 &&
+              s.passedBills.any((b) => b.id == bill.id);
+          expect(
+            find.text('Who paid'),
+            potPaid ? findsOneWidget : findsNothing,
+          );
+          if (potPaid && billCost(pack, bill) > 0) {
+            expect(find.text('The pot paid for it.'), findsOneWidget);
+            potRecaps++;
+          }
+          expect(find.textContaining('you chose to'), findsNothing);
+          if (!potPaid) nobodyRecaps++;
         }
         await tap(
           tester,
@@ -407,6 +429,10 @@ void main() {
     expect(taxes, greaterThan(0));
     expect(taxPicks, greaterThanOrEqualTo(taxes));
     expect(taxRecaps, taxes);
+    expect(nobodyRecaps, greaterThan(0));
+    // The clauses dropped in the UI are the ones planned, and there are some.
+    expect(dropped, planned);
+    expect(dropped, isNotEmpty);
     final paidFor = whoPaidForIt(ended);
     expect(paidFor, isNotEmpty);
     expect(find.text('Who paid for it'), findsOneWidget);
@@ -423,8 +449,8 @@ void main() {
     await tester.ensureVisible(find.text('Who paid for it'));
     await shot(tester, 'ending-paid');
     debugPrint(
-      'DEVICE_RESULT taxPicks=$taxPicks drops=$drops recapsWithWhoPaid='
-      '$taxRecaps paidFor=${[for (final e in paidFor) logText(e, ended, pack)]}',
+      'DEVICE_RESULT taxPicks=$taxPicks dropped=$dropped recapsWithWhoPaid='
+      '$taxRecaps potPaid=$potRecaps nobody=$nobodyRecaps paidFor=${[for (final e in paidFor) logText(e, ended, pack)]}',
     );
     expect(promoted, 2);
     expect(debated, pack.tunables.debateQuestions);
@@ -555,15 +581,18 @@ PlayerAction scriptedAction(CareerState s, ContentPack pack) {
   };
 }
 
-/// Plays [s] to the end; the places chosen are added to [picks].
+/// Plays [s] to the end; the places chosen are added to [picks] and the
+/// clauses dropped to [dropped].
 CareerState playScripted(
   ContentPack pack,
   CareerState s, {
   List<String>? picks,
+  List<String>? dropped,
 }) {
   while (s.phase != WeekPhase.ended) {
     final a = scriptedAction(s, pack);
     if (a case ChooseSite(:final placeId)) picks?.add(placeId);
+    if (a case DropClause(:final clauseId)) dropped?.add(clauseId);
     s = reduce(s, pack, a);
   }
   return s;
@@ -574,8 +603,8 @@ CareerState playScripted(
 const scriptedBackground = 'journalist';
 
 /// The first seed whose scripted career as [backgroundId] completes all
-/// three tiers, passes a burden at a place it chose in tier 1, and passes a
-/// bill that was short until it was taxed for, so the recap and the ending
+/// three tiers, passes a burden at a place it chose in tier 1, passes a bill
+/// that was short until it was taxed for, and drops a clause, so the recap and the ending
 /// have a site and a payer to show. Nothing is seeded by hand:
 /// the career is played through the reducer and the seed only picked.
 int completingSeed(ContentPack pack, {required String backgroundId}) {
@@ -586,14 +615,17 @@ int completingSeed(ContentPack pack, {required String backgroundId}) {
       backgroundId: backgroundId,
     );
     final picks = <String>[];
-    final ended = playScripted(pack, s, picks: picks);
+    final dropped = <String>[];
+    final ended = playScripted(pack, s, picks: picks, dropped: dropped);
     if (ended.ending != Ending.completed) continue;
     final burdens = [
       for (final e in whoLivesWithIt(ended))
         if (e.tier == 1 && picks.contains(e.data['placeId'])) e,
     ];
     final taxed = ended.log.any((e) => e.kind == LogKind.taxed);
-    if (burdens.isNotEmpty && taxed) return seed;
+    if (burdens.isNotEmpty && taxed && dropped.isNotEmpty) return seed;
   }
-  fail('no completing seed that sites a burden and raises a tax');
+  fail(
+    'no completing seed that sites a burden, raises a tax and drops a clause',
+  );
 }

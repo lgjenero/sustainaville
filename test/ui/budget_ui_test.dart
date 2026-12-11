@@ -655,8 +655,22 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Cost 9 · Raised 6 · Pot now 1'), findsOneWidget);
+      // The total counts the tax, as the hub's did; its part is marked so.
       expect(
-        find.text(effectsText(pack.funder('fuel').effects)),
+        find.text(
+          'Applied to the town: '
+          '${effectsText(billImpact(s, pack, s.currentBill!))}',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        effectsText(billImpact(s, pack, s.currentBill!)),
+        isNot(effectsText(sumEffects(pack, _nine))),
+      );
+      expect(
+        find.text(
+          'Included above: ${effectsText(pack.funder('fuel').effects)}',
+        ),
         findsOneWidget,
       );
       expect(
@@ -885,7 +899,8 @@ void main() {
       final live = await _hub(t, _floor(pot: 9, funder: _kessler));
       expect(
         find.text(
-          "The bill no longer needs Kessler, but you'd still owe them a favour.",
+          "The bill doesn't need Kessler. If it passes, the deal still counts: "
+          "you'll owe them a favour.",
         ),
         findsOneWidget,
       );
@@ -910,14 +925,14 @@ void main() {
       await t.tapAt(const Offset(10, 10));
       await t.pumpAndSettle();
       expect(_change, findsNothing);
-      expect(find.textContaining('no longer needs'), findsNothing);
+      expect(find.textContaining("doesn't need"), findsNothing);
       handle.dispose();
     });
 
     testWidgets('a tax that is not needed', (t) async {
       _tall(t);
       await _hub(t, _floor(pot: 9, funder: 'fuel'));
-      expect(find.text('The bill no longer needs this tax.'), findsOneWidget);
+      expect(find.text("The bill doesn't need this tax."), findsOneWidget);
       expect(_change, findsOneWidget);
     });
 
@@ -927,7 +942,7 @@ void main() {
       for (final funder in [_kessler, 'fuel', 'wealthy']) {
         await _hub(t, _floor(funder: funder));
         expect(_change, findsOneWidget, reason: funder);
-        expect(find.textContaining('no longer needs'), findsNothing);
+        expect(find.textContaining("doesn't need"), findsNothing);
       }
     });
 
@@ -943,7 +958,7 @@ void main() {
       ]) {
         await _hub(t, s);
         expect(_change, findsNothing);
-        expect(find.textContaining('no longer needs'), findsNothing);
+        expect(find.textContaining("doesn't need"), findsNothing);
       }
     });
   });

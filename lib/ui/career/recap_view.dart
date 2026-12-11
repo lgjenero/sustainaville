@@ -8,7 +8,7 @@ import '../../sim/model/career.dart';
 import '../../sim/rules/actions.dart' show hostileBaronCount;
 import '../../sim/rules/budget.dart';
 import '../../sim/rules/score.dart';
-import 'funder_picker.dart' show taxLines;
+import 'funder_picker.dart' show billImpact, taxLines;
 import 'greybox.dart';
 
 /// One screen of what changed this week and why.
@@ -97,7 +97,7 @@ class RecapView extends StatelessWidget {
               children: [
                 Text(
                   passed
-                      ? 'Applied to the town: ${effectsText(sumEffects(c, [...bill.clauseIds, ...bill.riderClauseIds]))}'
+                      ? 'Applied to the town: ${effectsText(billImpact(s, c, bill))}'
                       : 'Nothing in the bill takes effect.',
                 ),
                 if (record is int)
@@ -257,9 +257,14 @@ class _WhoPaid extends StatelessWidget {
             'Pot now ${s.pot}',
           ].join(' · '),
         ),
-        // The log line has said what it did to public opinion.
-        if (tax != null)
-          for (final line in taxLines(s, c, tax, opinion: false)) Text(line),
+        // The bill's total, above, has counted what it did to the world; the
+        // log line has said what it did to public opinion.
+        if (tax != null) ...[
+          if (tax.effects.values.any((v) => v != 0))
+            Text('Included above: ${effectsText(tax.effects)}'),
+          for (final line in taxLines(s, c, tax, world: false, opinion: false))
+            Text(line),
+        ],
         if (entry?.kind == LogKind.corporateDeal) ...[
           const Text('You owe them a favour.'),
           if (!out) const Text('The Courier may look into it.'),

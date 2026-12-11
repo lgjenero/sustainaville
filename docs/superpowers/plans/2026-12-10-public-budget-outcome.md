@@ -19,7 +19,7 @@ Six tasks: content and prices, the sim rules, what payers do, bots and balance, 
 ### The macOS playthrough
 `integration_test/career_device_test.dart`, run with `-d macos`. It passed. The scripted journalist career, seed 87, plays all three tiers through the real app:
 - On every bill that is short, it checks that "Go to the vote" is off, taps "Who pays?" on the hub, and taps the row that taxes the wealthy. If the bill is still short it drops its dearest clause from the list in the picker. It then checks that the vote is on. This happened on 7 bills, one of which needed a clause dropped as well.
-- All 7 passed. On each one's recap it checks that "Who paid" names the bill and the tax.
+- All 7 passed. On each one's recap it checks that "Who paid" names the bill and the tax. On the other recaps it checks that the section is absent, or says that the pot paid.
 - At the ending it checks "Who paid for it" and its three lines: the Clean Rivers Act, the Fair Pay and Prices Act and the Industrial Strategy Act, each with "you chose to tax the wealthy". It also checks that the career unlocked the yellow vests Codex entry.
 - Nothing is set up by hand: the test tries seeds in order and takes the first whose career finishes, raises a tax and builds a burden at a place it chose. No check can be skipped: the recaps must match the taxes in the career's log one for one, and there must be some.
 - It taxes but never makes a deal. Deals on screen are covered by widget tests only.
@@ -88,9 +88,9 @@ Outside the design's own numbers, these also moved:
 - **Saved careers keep their tier's targets.** The new tier-3 world applies from the next promotion.
 
 ## What to know
-- **A bill can be short with no tax that covers it.** The greenest bills average 10-13 and a tax raises at most 5, so some need a deal or a dropped clause. That is the temptation working, but it may feel like a wall.
+- **A bill can be short with no tax that covers it.** The greenest bills average 10-13. The pot gains 4 a week and holds at most 10, and a tax raises at most 5, so early in a term, or with the pot just spent, some need a deal or a dropped clause. That is the temptation working, but it may feel like a wall.
 - **Taxing when nobody needs to pay.** The spec allows it. Fuel with a rebate is worth -1 emissions and tops up the pot, so a sharp honest player may do it as routine. The bots already do from tier 2, and the ratios above include it.
-- **The tax is in the bill's impact before the vote.** The recap still lists the clauses' effects and the tax's in two places, as "Applied to the town" and "Who paid".
+- **The tax is in the bill's impact,** both before the vote and in the recap's "Applied to the town". "Who paid" then marks the tax's share as "Included above".
 - **Dropping a clause can't be undone at tier 1.** The list says so, but there is no confirm step.
 
 ## Deferred
@@ -101,7 +101,7 @@ Outside the design's own numbers, these also moved:
 - Untested: the order of effects in a vote, `_priceEdit` capping, leaving a meeting newly short.
 
 ## Owner to-do
-- **Review the two Codex entries**, `gilets_jaunes` and `lotte_k_sports`, both `reviewed: false`. They are in `docs/superpowers/content-review-m4.md`. The second is Lotte rather than Odebrecht: Lotte gave money for a sports facility in return for a favour, where Odebrecht bribed officials to win work. It names a living man, since pardoned.
+- **Review the two Codex entries**, `gilets_jaunes` and `lotte_k_sports`, both `reviewed: false`. They are in `docs/superpowers/content-review-m4.md`. The second is Lotte rather than Odebrecht, which bribed officials to win work instead of giving money to a cause. It names the company and the president but not the chairman, who was convicted and has been pardoned. It says what the courts accepted in his favour: the president asked, and it was hard to refuse. Check that it reads fairly. The money went to a nonprofit foundation, so "public works" is a loose fit.
 - **Review the re-priced clauses:** 148 of 261 ordinary clauses changed cost, and 15 now bring money in.
 - **Playtest.** Does choosing a payer feel like a choice, is the deal tempting, and is a short bill a puzzle or a nuisance? The terms' length is still unmeasured too.
 - **Decide: should a payer be offered only when the bill is short?** See "Taxing when nobody needs to pay". Leaving it costs nothing now; closing it would mean re-checking the balance.

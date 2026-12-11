@@ -342,7 +342,7 @@ Tick a Codex box once the entry and its sources are checked, then set its `revie
 
 - [ ] **Lotte and the sports foundation** (`lotte_k_sports`)
 
-  In 2016 Lotte, one of South Korea's largest companies, gave 7 billion won to a nonprofit sports foundation. Prosecutors said the money was to build a sports facility. The foundation was controlled by a friend of President Park Geun-hye, and Lotte wanted a licence for a duty-free shop. It took the money back shortly before prosecutors searched the company, and said it had been coerced. In 2018 a court ruled that the gift was still a bribe and jailed Lotte's chairman, Shin Dong-bin. An appeal court suspended the sentence, finding that he had not been entirely free to refuse. The Supreme Court upheld his conviction in 2019. He was pardoned in 2022.
+  In 2016 Lotte, one of South Korea's largest companies, donated 7 billion won to a nonprofit sports foundation. President Park Geun-hye, whose friend controlled the foundation, had asked for the money, and the courts accepted that Lotte's chairman would have found it hard to refuse. But they also found that he hoped for a licence for a duty-free shop in return. He was jailed in 2018. An appeal court suspended his sentence, which covered other charges too, saying he had agreed passively. The Supreme Court upheld that in 2019, and he was pardoned in 2022. On paper it was a gift to sport. The favour hoped for in return made it a bribe.
 
   Sources:
 

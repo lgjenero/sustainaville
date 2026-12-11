@@ -51,15 +51,17 @@ List<String> _moodLines(CareerState s, ContentPack c, FunderDef tax) {
   return [for (final e in byWord.entries) _named(e.key, e.value)];
 }
 
-/// What [tax] does if the bill it pays for passes, one line each; [opinion]
-/// includes what it costs in public opinion.
+/// What [tax] does if the bill it pays for passes, one line each; [world]
+/// includes what it does to the world, and [opinion] what it costs in public
+/// opinion.
 List<String> taxLines(
   CareerState s,
   ContentPack c,
   FunderDef tax, {
+  bool world = true,
   bool opinion = true,
 }) => [
-  if (tax.effects.values.any((v) => v != 0)) effectsText(tax.effects),
+  if (world && tax.effects.values.any((v) => v != 0)) effectsText(tax.effects),
   ..._moodLines(s, c, tax),
   if (opinion && tax.opinion != 0) 'Public opinion ${signed(tax.opinion)}',
   if (tax.cutsDonors) 'Donors give less for the rest of the term',
@@ -100,7 +102,7 @@ Map<Stat, double> billImpact(CareerState s, ContentPack c, Bill bill) {
   return out;
 }
 
-/// Says that the pot alone now covers [bill], though someone is set to pay;
+/// Says that the pot alone covers [bill], though someone is set to pay;
 /// null while they are needed, and when nobody is set.
 String? notNeededText(CareerState s, ContentPack c, Bill bill) {
   final id = funderOf(s, c, bill);
@@ -109,9 +111,9 @@ String? notNeededText(CareerState s, ContentPack c, Bill bill) {
   }
   // A deal binds even when it pays nothing.
   return dealDonorId(id) == null
-      ? 'The bill no longer needs this tax.'
-      : "The bill no longer needs ${_funderName(s, c, id)}, "
-            "but you'd still owe them a favour.";
+      ? "The bill doesn't need this tax."
+      : "The bill doesn't need ${_funderName(s, c, id)}. If it passes, "
+            "the deal still counts: you'll owe them a favour.";
 }
 
 /// The current bill's sum: "Costs 9", "Pot 4", "Short by 5".
