@@ -438,10 +438,8 @@ void main() {
 
       // Nobody is disgraced, so the whole story can be seen.
       final lenient = at(1).copyWith(
-        tunables: at(1).tunables.copyWith(
-          disgraceSeverity: 99,
-          scandalOpinionPerSeverity: 4,
-        ),
+        tunables: at(1).tunables
+            .copyWith(disgraceSeverity: 99, scandalOpinionPerSeverity: 4),
       );
       final second = deal.copyWith(id: 'e', severity: 3, tier: 2);
 
@@ -502,10 +500,7 @@ void main() {
         expect(told([deal]).ending, isNull);
         final two = told([deal, deal.copyWith(id: 'e')]);
         expect(two.ending, Ending.disgraced);
-        expect(
-          two.log.where((e) => e.kind == LogKind.disgraced),
-          hasLength(1),
-        );
+        expect(two.log.where((e) => e.kind == LogKind.disgraced), hasLength(1));
       });
 
       test('another kind of story leaves the deals hidden', () {
@@ -514,9 +509,7 @@ void main() {
         ).copyWith(tier: 2);
         final n = journalistRoll(
           s,
-          sure.copyWith(
-            tunables: sure.tunables.copyWith(disgraceSeverity: 99),
-          ),
+          sure.copyWith(tunables: sure.tunables.copyWith(disgraceSeverity: 99)),
         );
         expect(n.scandals.single.evidenceId, 'a');
         expect(hiddenDeals(n), hasLength(2));

@@ -103,20 +103,19 @@ CareerState _floor({
 const _kessler = 'deal:kessler_homes';
 
 /// [s]'s bill voted through, or down, by everyone.
-CareerState _voted(
-  CareerState s, {
-  bool pass = true,
-  ContentPack? content,
-}) => reduce(
-  s.copyWith(
-    phase: WeekPhase.vote,
-    currentBill: s.currentBill!.copyWith(
-      leanShift: {for (final ch in s.characters) ch.id: pass ? 1000 : -1000},
-    ),
-  ),
-  content ?? pack,
-  PlayerAction.castVote(pass),
-);
+CareerState _voted(CareerState s, {bool pass = true, ContentPack? content}) =>
+    reduce(
+      s.copyWith(
+        phase: WeekPhase.vote,
+        currentBill: s.currentBill!.copyWith(
+          leanShift: {
+            for (final ch in s.characters) ch.id: pass ? 1000 : -1000,
+          },
+        ),
+      ),
+      content ?? pack,
+      PlayerAction.castVote(pass),
+    );
 
 Widget _page(Widget body) => MaterialApp(
   home: Greybox(
@@ -900,7 +899,10 @@ void main() {
       _tall(t);
       // Nothing may run the very week it is made.
       final quiet = pack.copyWith(
-        tunables: pack.tunables.copyWith(journalistMax: 0, dealPublishChance: 0),
+        tunables: pack.tunables.copyWith(
+          journalistMax: 0,
+          dealPublishChance: 0,
+        ),
       );
       for (final hidden in [0, 1]) {
         final s = _voted(

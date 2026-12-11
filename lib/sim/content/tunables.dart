@@ -158,7 +158,7 @@ abstract class Tunables with _$Tunables {
     // less. A corporate deal leaves evidence of [dealSeverity] and [dealHeat]
     // heat. The Courier publishes that evidence with a chance of at least
     // [dealPublishChance] a week, however cool the heat and however friendly
-    // the press.
+    // the press, and every other hidden deal's with it.
     @Default(4) int potPerWeek,
     @Default(12) int potMax,
     @Default(1 / 3) double donorCut,

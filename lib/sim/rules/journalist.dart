@@ -98,8 +98,7 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   final worst = out.playerScandals
       .where((x) => x.tier == out.tier)
       .fold<int>(0, (a, x) => max(a, x.severity));
-  final opinionLost =
-      max(0, gravest - worst) * t.scandalOpinionPerSeverity;
+  final opinionLost = max(0, gravest - worst) * t.scandalOpinionPerSeverity;
   final scandals = [
     ...out.scandals,
     for (final e in told)

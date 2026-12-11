@@ -182,12 +182,23 @@ void main() {
   //   lawyer        3.8% / 39.6% / 28.0% / 0.8% / 7.8% / 5.9%
   //   businessHeir  3.3% / 31.4% / 31.1% / 0.3% / 7.5% / 5.8%
   //   journalist    4.0% / 41.1% / 29.8% / 1.4% / 9.7% / 6.7%
-  // Over all four: clean won 3.61%, the careful cheat 8.19%. A deal's story
-  // broke in 48% of the careful cheat's careers, but deals are nearly free.
-  // Same bots, with deals against without: the honest one won 7.7% v 3.6%,
-  // finished 51.3% v 53.3% and was disgraced in 2 careers of 8,000; the
-  // careful cheat won 8.2% v 4.1%, finished 62.1% v 62.5% and was disgraced
-  // in 6.4% v 7.3%.
+  // Over all four: clean won 3.61%, the careful cheat 8.19%. Deals were
+  // nearly free: taking every one lifted the honest bot to 7.7%, and
+  // disgraced it in 2 careers of 8,000.
+  //
+  // One deal found is every deal found (dealSeverity 2, dealPublishChance
+  // 0.025), and the careful cheat rations them. To keep the reckless one
+  // finishing: dirtyDonationHeat 4, dirtyDonationSeverity 1,
+  // scandalOpinionPerSeverity 3, scandalHeatRelief 30, journalistMax 0.4,
+  // journalistTierBase 0/0.02/0.02; and heatMoneyLarge 23. No band moved.
+  // Same columns, then the clean bot living off deals, completed and
+  // disgraced:
+  //   activist      3.4% / 33.5% / 44.0% / 1.6% / 7.4% / 9.7%, 38.2% / 19.2%
+  //   lawyer        3.8% / 39.9% / 38.4% / 0.8% / 8.1% / 6.3%, 40.6% / 10.7%
+  //   businessHeir  3.3% / 35.2% / 39.1% / 0.5% / 6.6% / 6.3%, 44.3% / 13.5%
+  //   journalist    4.0% / 42.6% / 37.7% / 1.7% / 9.0% / 6.9%, 51.1% / 12.9%
+  // Over all four: clean won 3.6% and finished 53.3%; living off deals, 6.8%
+  // and 43.5%, disgraced 14.1%; the careful cheat won 7.8%.
   group('shipped balance', () {
     const n = 2000;
     const extra = 500;
