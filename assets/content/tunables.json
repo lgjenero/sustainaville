@@ -18,16 +18,16 @@
   "moneySmall": 5,
   "moneyLarge": 15,
   "heatMoneySmall": 10,
-  "heatMoneyLarge": 22,
+  "heatMoneyLarge": 23,
   "heatRider": 5,
   "heatIncorruptibleRefusal": 15,
   "heatDecayPerWeek": 8,
   "journalistBase": 0.0,
   "journalistPerHeat": 0.015,
-  "journalistMax": 0.6,
+  "journalistMax": 0.4,
   "journalistHeatFloor": 20,
   "scandalOpinionPerSeverity": 3,
-  "scandalHeatRelief": 20,
+  "scandalHeatRelief": 30,
   "disgraceSeverity": 3,
   "brokenPromiseTrust": -40,
   "electionOpinionFactor": 0.6,
@@ -89,7 +89,7 @@
   "journalistTierBase": [
     0.0,
     0.02,
-    0.03
+    0.02
   ],
   "factionTieChance": 0.5,
   "payJournalistCost": 20,
