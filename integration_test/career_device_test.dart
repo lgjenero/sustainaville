@@ -23,12 +23,13 @@ import 'package:sustainaville/sim/content/content_loader.dart';
 import 'package:sustainaville/sim/engine.dart';
 import 'package:sustainaville/sim/model/action.dart';
 import 'package:sustainaville/sim/model/career.dart';
+import 'package:sustainaville/sim/rules/budget.dart';
 import 'package:sustainaville/sim/rules/ending.dart';
 import 'package:sustainaville/sim/rules/places.dart';
 import 'package:sustainaville/sim/rules/run_generator.dart';
 import 'package:sustainaville/ui/career/election_view.dart';
 import 'package:sustainaville/ui/career/greybox.dart'
-    show livesWithText, logText;
+    show Section, livesWithText, logText;
 import 'package:sustainaville/ui/career/vote_view.dart';
 import 'package:sustainaville/ui/gallery/endings_gallery_screen.dart';
 
@@ -213,6 +214,7 @@ void main() {
     // The bills a site was picked for in the UI, and where.
     final pickedSites = <String, String>{};
     var wherePasses = 0, pickedRecaps = 0;
+    var taxPicks = 0, drops = 0, taxRecaps = 0;
     for (var step = 0; step < 400 && !has('Back to the menu'); step++) {
       if (has('Got it')) {
         await tap(tester, find.text('Got it'));
@@ -223,7 +225,53 @@ void main() {
         }
         await tap(tester, find.text('Start week'));
       } else if (has('Go to the vote')) {
-        final s = c.read(careerProvider).requireValue!;
+        CareerState live() => c.read(careerProvider).requireValue!;
+        FilledButton vote() => tester.widget<FilledButton>(
+          find.widgetWithText(FilledButton, 'Go to the vote'),
+        );
+        if (scriptedFunding(live(), pack) != null) {
+          // Through the UI: the vote is off, so open who pays from the hub.
+          final bill = live().currentBill!;
+          expect(vote().onPressed, isNull);
+          await shot(tester, 'hub-short');
+          await tap(tester, find.widgetWithText(TextButton, 'Who pays?'));
+          final row = find.byKey(const ValueKey('funder-$scriptedTax'));
+          await waitFor(tester, row);
+          await shot(tester, 'picker-funder');
+          // Tap its row; while that is not enough, drop the dearest clause.
+          while (true) {
+            final step = scriptedFunding(live(), pack);
+            if (step == null) break;
+            switch (step) {
+              case ChooseFunder():
+                await tap(tester, row);
+                expect(live().currentBill!.funderId, scriptedTax);
+                taxPicks++;
+              case DropClause(:final clauseId):
+                final drop = find.byKey(ValueKey('drop-$clauseId'));
+                if (drop.evaluate().isEmpty) {
+                  await tap(tester, find.text('Drop a clause'));
+                }
+                await tap(tester, drop);
+                expect(
+                  live().currentBill!.clauseIds,
+                  isNot(contains(clauseId)),
+                );
+                drops++;
+              default:
+                fail('not a way to fund a bill: $step');
+            }
+          }
+          expect(live().currentBill!.id, bill.id);
+          await shot(tester, 'picker-funder-chosen');
+          await tester.tapAt(const Offset(10, 10));
+          await pumpFor(tester, const Duration(milliseconds: 800));
+          expect(row, findsNothing);
+          expect(find.textContaining('Short by'), findsNothing);
+          await shot(tester, 'hub-funded');
+        }
+        expect(vote().onPressed, isNotNull);
+        final s = live();
         final pick = scriptedPick(s, pack);
         if (pick != null) {
           // Through the UI: open the bill, tap the place's row.
@@ -286,6 +334,25 @@ void main() {
         } else {
           expect(find.text('Where it went'), findsNothing);
         }
+        final taxed = s.log.where(
+          (e) =>
+              e.kind == LogKind.taxed &&
+              e.billId == s.currentBill?.id &&
+              e.tier == s.tier &&
+              e.week == s.week,
+        );
+        if (taxed.isNotEmpty) {
+          // Who paid, in the recap's own words.
+          expect(taxed.last.data['funderId'], scriptedTax);
+          final paid = find.descendant(
+            of: find.widgetWithText(Section, 'Who paid'),
+            matching: find.text(logText(taxed.last, s, pack)),
+          );
+          expect(paid, findsOneWidget);
+          await tester.ensureVisible(paid);
+          await shot(tester, 'recap-paid');
+          taxRecaps++;
+        }
         await tap(
           tester,
           find.text(has('Next week') ? 'Next week' : 'On to election night'),
@@ -333,6 +400,31 @@ void main() {
       'DEVICE_RESULT sites picked=$picked recapsWithWhereItWent=$wherePasses '
       'recapsOfPickedSites=$pickedRecaps '
       'livesWith=${[for (final e in lives) livesWithText(e, pack)]}',
+    );
+    // Every tax the script's career raised was picked in the UI, shown in the
+    // recap of the bill it paid for, and is in the ending.
+    final taxes = ended.log.where((e) => e.kind == LogKind.taxed).length;
+    expect(taxes, greaterThan(0));
+    expect(taxPicks, greaterThanOrEqualTo(taxes));
+    expect(taxRecaps, taxes);
+    final paidFor = whoPaidForIt(ended);
+    expect(paidFor, isNotEmpty);
+    expect(find.text('Who paid for it'), findsOneWidget);
+    for (final e in paidFor) {
+      expect(
+        find.descendant(
+          of: find.widgetWithText(Section, 'Who paid for it'),
+          matching: find.text(logText(e, ended, pack)),
+        ),
+        findsWidgets,
+      );
+    }
+    expect(ended.codexUnlocked, contains('gilets_jaunes'));
+    await tester.ensureVisible(find.text('Who paid for it'));
+    await shot(tester, 'ending-paid');
+    debugPrint(
+      'DEVICE_RESULT taxPicks=$taxPicks drops=$drops recapsWithWhoPaid='
+      '$taxRecaps paidFor=${[for (final e in paidFor) logText(e, ended, pack)]}',
     );
     expect(promoted, 2);
     expect(debated, pack.tunables.debateQuestions);
@@ -428,10 +520,30 @@ String? scriptedPick(CareerState s, ContentPack pack) {
   ).whereType<ChooseSite>().map((a) => a.placeId).firstOrNull;
 }
 
-/// Picks a site where it may (see [scriptedPick]), then straight to the vote
+/// Who the scripted career has pay for a bill that is short.
+const scriptedTax = 'wealthy';
+
+/// What the scripted career does about a bill that is short: has
+/// [scriptedTax] pay for it, then drops its dearest clause for as long as
+/// that is not enough. Null when the bill can go to the vote.
+PlayerAction? scriptedFunding(CareerState s, ContentPack pack) {
+  final bill = s.currentBill;
+  if (bill == null || !canFund(s) || shortBy(s, pack, bill) == 0) return null;
+  if (bill.funderId != scriptedTax) {
+    return const PlayerAction.chooseFunder(scriptedTax);
+  }
+  final dearest = bill.clauseIds.reduce(
+    (a, b) => pack.clause(b).budgetCost > pack.clause(a).budgetCost ? b : a,
+  );
+  return PlayerAction.dropClause(dearest);
+}
+
+/// Pays for a bill that is short (see [scriptedFunding]), picks a site where
+/// it may (see [scriptedPick]), then straight to the vote
 /// each week, votes yes, answers every debate question the same way; every
 /// other phase has one way on.
 PlayerAction scriptedAction(CareerState s, ContentPack pack) {
+  if (scriptedFunding(s, pack) case final pay?) return pay;
   if (scriptedPick(s, pack) case final place?) {
     return PlayerAction.chooseSite(place);
   }
@@ -462,8 +574,9 @@ CareerState playScripted(
 const scriptedBackground = 'journalist';
 
 /// The first seed whose scripted career as [backgroundId] completes all
-/// three tiers and also passes a burden at a place it chose in tier 1, so
-/// the recap and the ending have a site to show. Nothing is seeded by hand:
+/// three tiers, passes a burden at a place it chose in tier 1, and passes a
+/// bill that was short until it was taxed for, so the recap and the ending
+/// have a site and a payer to show. Nothing is seeded by hand:
 /// the career is played through the reducer and the seed only picked.
 int completingSeed(ContentPack pack, {required String backgroundId}) {
   for (var seed = 1; seed <= 400; seed++) {
@@ -479,7 +592,8 @@ int completingSeed(ContentPack pack, {required String backgroundId}) {
       for (final e in whoLivesWithIt(ended))
         if (e.tier == 1 && picks.contains(e.data['placeId'])) e,
     ];
-    if (burdens.isNotEmpty) return seed;
+    final taxed = ended.log.any((e) => e.kind == LogKind.taxed);
+    if (burdens.isNotEmpty && taxed) return seed;
   }
-  fail('no completing seed that sites a burden');
+  fail('no completing seed that sites a burden and raises a tax');
 }
