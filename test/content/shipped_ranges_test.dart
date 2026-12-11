@@ -175,17 +175,18 @@ void main() {
   // The public budget (funders raise 4/4/3/5, national rules cost more, the
   // pot gains 4 a week and holds 10, dealSeverity 1, dealHeat 1,
   // dealPublishChance 0.05, scandalRepeat 0, startOpinion 36 -> 42,
-  // startMoney 5 -> 2, a harder tier-3 world):
+  // startMoney 5 -> 3, a harder tier-3 world):
   // clean won / dirty completed / dirty disgraced / random completed /
   // careful cheat won / careful cheat disgraced:
-  //   activist      3.3% / 32.7% / 32.1% / 0.6% / 7.7% / 6.8%
-  //   lawyer        3.5% / 39.8% / 27.0% / 0.6% / 7.5% / 6.0%
-  //   businessHeir  3.3% / 31.4% / 31.1% / 0.2% / 7.3% / 5.9%
-  //   journalist    3.8% / 41.2% / 29.1% / 1.6% / 9.3% / 6.9%
-  // Over all four: clean won 3.44%, the careful cheat 7.97%. A deal's story
-  // broke in 46% of the careful cheat's careers. It seldom ends one at once
-  // (49 of 511 disgraces), but it loses elections: with one it won 36% of
-  // those at tier 1 against 79% without, and 80% against 97% at tier 2.
+  //   activist      3.4% / 32.9% / 32.4% / 0.8% / 7.8% / 7.2%
+  //   lawyer        3.8% / 40.0% / 28.1% / 0.9% / 7.7% / 5.9%
+  //   businessHeir  3.3% / 31.7% / 31.3% / 0.3% / 7.5% / 5.8%
+  //   journalist    4.0% / 41.4% / 29.9% / 1.6% / 9.7% / 6.6%
+  // Over all four: clean won 3.61%, the careful cheat 8.18%. A deal's story
+  // broke in 47% of the careful cheat's careers. It seldom ends one at once
+  // (45 of 511 disgraces had one), but it loses elections: with one, the
+  // cheat won 36% at tier 1 against 80% without, and 79% against 97% at
+  // tier 2.
   group('shipped balance', () {
     const n = 2000;
     const extra = 500;

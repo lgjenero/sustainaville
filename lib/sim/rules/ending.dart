@@ -27,9 +27,10 @@ int favoursHeld(CareerState s) => s.ious
 ///
 /// A completed career is graded by its final score against `careerWinScore`
 /// and by whether its evidence stays within `cleanEvidenceMax`, with no
-/// corporate deal in it: one of those is never clean. One below the win that still holds `kingmakerFavours` favours is a kingmaker's, clean or
-/// not. An M1 career that ended `promoted` never reached tier 3, so it can at
-/// best be a saint or a survivor.
+/// corporate deal in it: one of those is never clean. One below the win that
+/// still holds `kingmakerFavours` favours is a kingmaker's, clean or not. An
+/// M1 career that ended `promoted` never reached tier 3, so it can at best be
+/// a saint or a survivor.
 EndingTitle? careerEndingTitle(CareerState s, ContentPack c) {
   final ending = s.ending;
   if (ending == null) return null;

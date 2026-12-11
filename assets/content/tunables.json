@@ -44,7 +44,7 @@
   "populistPenalty": 6,
   "electionNoise": 3,
   "endorsementTrust": 30,
-  "startMoney": 2,
+  "startMoney": 3,
   "startOpinion": 42,
   "incorruptibleRefusalTrust": -30,
   "moneyLargeLean": 10,
