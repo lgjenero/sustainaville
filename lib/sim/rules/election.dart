@@ -17,6 +17,9 @@ import 'places.dart';
   final populist =
       s.world.jobs < t.populistJobsBelow ||
       s.world.costOfLiving > t.populistCostAbove;
+  // The first story at full price, the rest at `scandalRepeat` of it.
+  final stories = s.playerScandals.where((x) => x.tier == s.tier).length;
+  final scandals = stories == 0 ? 0 : 1 + (stories - 1) * t.scandalRepeat;
   final rng = SimRng(s.rngState);
   final breakdown = <String, double>{
     'base': 50,
@@ -29,10 +32,7 @@ import 'places.dart';
         ((s.endorsements.length + (s.partyEndorsed ? 1 : 0)) *
                 t.endorsementPoints)
             .toDouble(),
-    'scandals':
-        -(s.playerScandals.where((x) => x.tier == s.tier).length *
-                t.scandalElectionPenalty)
-            .toDouble(),
+    'scandals': -scandals.toDouble() * t.scandalElectionPenalty,
     'populist': populist ? -t.populistPenalty.toDouble() : 0,
     'party': partyTerm(s, c),
     'debate': debateTerm(s, c),

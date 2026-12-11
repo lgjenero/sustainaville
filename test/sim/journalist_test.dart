@@ -10,6 +10,7 @@ import 'package:sustainaville/sim/model/career.dart';
 import 'package:sustainaville/sim/rng.dart';
 import 'package:sustainaville/sim/rules/actions.dart';
 import 'package:sustainaville/sim/rules/budget.dart';
+import 'package:sustainaville/sim/rules/election.dart';
 import 'package:sustainaville/sim/rules/journalist.dart';
 import 'package:sustainaville/sim/rules/seats.dart';
 import 'package:sustainaville/ui/career/greybox.dart' show scandalText;
@@ -61,6 +62,39 @@ void main() {
     expect(n.log.last.kind, LogKind.scandalPublished);
     final n2 = journalistRoll(n, sure);
     expect(n2.scandals.last.evidenceId, 'c');
+  });
+
+  test('a second story in a term costs a share of the first', () {
+    final half = sure.copyWith(
+      tunables: sure.tunables.copyWith(scandalRepeat: 0.5),
+    );
+    final per = half.tunables.scandalOpinionPerSeverity;
+    final s = state(heat: 100, evidence: [ev('a', 1), ev('b', 1)]);
+    final one = journalistRoll(s, half);
+    expect(one.resources.publicOpinion, 50 - per);
+    final two = journalistRoll(one, half);
+    expect(two.resources.publicOpinion, 50 - per - (per * 0.5).round());
+    // A story from the term before, or about somebody else, is not a first.
+    for (final old in [
+      const Scandal(evidenceId: 'x', severity: 1, week: 1, tier: 2),
+      const Scandal(
+        evidenceId: 'x',
+        severity: 1,
+        week: 1,
+        tier: 1,
+        subjectId: 'c1',
+      ),
+    ]) {
+      final n = journalistRoll(s.copyWith(scandals: [old]), half);
+      expect(n.resources.publicOpinion, 50 - per);
+    }
+    // The same at the election.
+    double lost(CareerState s, ContentPack c) =>
+        electionResult(s, c).breakdown['scandals']!;
+    final price = half.tunables.scandalElectionPenalty;
+    expect(lost(one, half), -price);
+    expect(lost(two, half), -price * 1.5);
+    expect(lost(two, sure), -price * 2);
   });
 
   test('incorruptible characters lose trust', () {
@@ -267,6 +301,53 @@ void main() {
         );
         expect(hot.scandals.single.evidenceId, 'a', reason: 'tier $tier');
       }
+    });
+
+    group('a corporate deal', () {
+      final deal = ev('d', 2).copyWith(kind: LogKind.corporateDeal.name);
+      // No chance at all but the deal's own.
+      ContentPack at(double chance) => flat.copyWith(
+        tunables: flat.tunables.copyWith(
+          journalistBase: 0,
+          dealPublishChance: chance,
+        ),
+      );
+
+      test('gets out at its own least chance, whoever the player is', () {
+        for (final tier in [1, 2, 3]) {
+          for (final bg in base.backgrounds) {
+            final s = withTrust(
+              state(heat: 0, evidence: [deal]),
+              100,
+            ).copyWith(tier: tier, backgroundId: bg.id);
+            final why = 'tier $tier ${bg.id}';
+            expect(hits(s, at(0)), 0, reason: why);
+            expect(hits(s, at(1)), 300, reason: why);
+            expect(hits(s, at(0.2)), inInclusiveRange(35, 90), reason: why);
+          }
+        }
+      });
+
+      test('and never at less than any other story', () {
+        final s = state(heat: 0, evidence: [deal]);
+        final usual = flat.copyWith(
+          tunables: flat.tunables.copyWith(dealPublishChance: 0.1),
+        );
+        expect(hits(s, usual), hits(s, flat));
+      });
+
+      test('leaves other evidence, and careers without one, alone', () {
+        for (final tier in [1, 2, 3]) {
+          final s = state(heat: 0, evidence: [ev('a', 3)]).copyWith(tier: tier);
+          expect(hits(s, at(1)), 0, reason: 'tier $tier');
+          final floored = at(1).copyWith(
+            tunables: at(1).tunables.copyWith(journalistHeatFloor: 20),
+          );
+          final n = journalistRoll(s, floored);
+          expect(n.scandals, isEmpty);
+          expect(n.rngState, s.rngState);
+        }
+      });
     });
 
     test('old-tier evidence can surface at tier 3', () {

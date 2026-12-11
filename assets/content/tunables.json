@@ -140,5 +140,7 @@
   "potMax": 6,
   "donorCut": 0.3333333333333333,
   "dealSeverity": 1,
-  "dealHeat": 1
+  "dealHeat": 1,
+  "dealPublishChance": 0.0,
+  "scandalRepeat": 1.0
 }

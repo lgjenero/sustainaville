@@ -1024,13 +1024,13 @@ abstract class _SkilledBot implements Bot {
       size == 'large' ? c.tunables.moneyLarge : c.tunables.moneySmall;
 
   /// The clause edit that meets [ch]'s clause price without costing a
-  /// predicted yes vote or leaving a bill this bot could not pay for,
+  /// vote the bill needs or leaving a bill this bot could not pay for,
   /// preferring the greener bill.
   Move? _priceEdit(CareerState s, ContentPack c, SimCharacter ch, PriceDef p) {
     final bill = s.currentBill!;
     final tag = p.tag;
     if (tag == null) return null;
-    final before = _predictedYes(s, c, _funded(s, c, bill) ?? bill);
+    final before = _useful(_predictedYes(s, c, _funded(s, c, bill) ?? bill));
     final options = <(Move, Bill)>[];
     if (p.kind == 'cutClauseTag' && bill.clauseIds.length > 1) {
       for (final id in bill.clauseIds) {
@@ -1069,7 +1069,7 @@ abstract class _SkilledBot implements Bot {
     for (final (mv, edited) in options) {
       final hypo = _funded(s, c, _sited(s, c, edited));
       if (hypo == null) continue;
-      final yes = _predictedYes(s, c, hypo, pricedFor: ch.id);
+      final yes = _useful(_predictedYes(s, c, hypo, pricedFor: ch.id));
       final green = _allClauses(hypo)
           .fold<double>(0, (a, id) => a + _green(c, id));
       if (yes > bestYes || (yes == bestYes && green > bestGreen)) {

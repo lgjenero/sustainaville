@@ -113,6 +113,30 @@ void main() {
     }
   });
 
+  test('a corporate deal rules out a clean win, however small', () {
+    for (final severity in [0, 1]) {
+      for (final (score, title) in [
+        (win, EndingTitle.fixer),
+        (win - 1, EndingTitle.survivor),
+      ]) {
+        final s = ended(Ending.completed, score: score);
+        final deal = Evidence(
+          id: 'd',
+          kind: LogKind.corporateDeal.name,
+          severity: severity,
+          week: 1,
+        );
+        for (final e in [
+          deal,
+          deal.copyWith(buried: true),
+          deal.copyWith(published: true),
+        ]) {
+          expect(careerEndingTitle(s.copyWith(evidence: [e]), pack), title);
+        }
+      }
+    }
+  });
+
   test('favoursHeld counts uncalled IOUs owed to the player', () {
     final s = base.copyWith(
       ious: const [

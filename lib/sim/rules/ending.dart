@@ -26,15 +26,17 @@ int favoursHeld(CareerState s) => s.ious
 /// The title of an ended career; null while it is still running.
 ///
 /// A completed career is graded by its final score against `careerWinScore`
-/// and by whether its evidence stays within `cleanEvidenceMax`. One below the
-/// win that still holds `kingmakerFavours` favours is a kingmaker's, clean or
+/// and by whether its evidence stays within `cleanEvidenceMax`, with no
+/// corporate deal in it: one of those is never clean. One below the win that still holds `kingmakerFavours` favours is a kingmaker's, clean or
 /// not. An M1 career that ended `promoted` never reached tier 3, so it can at
 /// best be a saint or a survivor.
 EndingTitle? careerEndingTitle(CareerState s, ContentPack c) {
   final ending = s.ending;
   if (ending == null) return null;
   final t = c.tunables;
-  final clean = evidenceSeverity(s) <= t.cleanEvidenceMax;
+  final clean =
+      evidenceSeverity(s) <= t.cleanEvidenceMax &&
+      !s.evidence.any((e) => e.kind == LogKind.corporateDeal.name);
   final high = (s.finalScore ?? 0) >= t.careerWinScore;
   return switch (ending) {
     Ending.disgraced => EndingTitle.disgraced,

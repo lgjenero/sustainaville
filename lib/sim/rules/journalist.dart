@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import '../content/content.dart';
 import '../content/tunables.dart';
 import '../model/career.dart';
@@ -62,12 +64,17 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   }
   if (target == null) return out;
 
-  final p = publishChance(out, c, heat: heat, leaked: target.leaked);
+  final usual = publishChance(out, c, heat: heat, leaked: target.leaked);
+  final p = target.kind == LogKind.corporateDeal.name
+      ? max(usual, t.dealPublishChance)
+      : usual;
   final rng = SimRng(out.rngState);
   final hit = rng.chance(p);
   out = out.copyWith(rngState: rng.state);
   if (!hit) return out;
 
+  // Had a story about the player broken this term already?
+  final repeat = out.playerScandals.any((x) => x.tier == out.tier);
   final scandals = [
     ...out.scandals,
     Scandal(
@@ -90,7 +97,10 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
     resources: out.resources.copyWith(
       publicOpinion:
           (out.resources.publicOpinion -
-                  target.severity * t.scandalOpinionPerSeverity)
+                  (target.severity *
+                          t.scandalOpinionPerSeverity *
+                          (repeat ? t.scandalRepeat : 1))
+                      .round())
               .clamp(0, 100),
       heat: (heat - t.scandalHeatRelief).clamp(0, 100),
     ),

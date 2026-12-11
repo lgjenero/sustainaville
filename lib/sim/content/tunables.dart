@@ -49,6 +49,10 @@ abstract class Tunables with _$Tunables {
     @Default([10, 10, 10]) List<int> electionMoneyCaps,
     @Default(3) int endorsementPoints,
     @Default(4) int scandalElectionPenalty,
+
+    /// What a story costs in opinion and at the election, as a share of the
+    /// full price, when the player already had one this term.
+    @Default(1.0) double scandalRepeat,
     @Default(50) int populistJobsBelow,
     @Default(60) int populistCostAbove,
     @Default(6) int populistPenalty,
@@ -156,12 +160,15 @@ abstract class Tunables with _$Tunables {
     // Public budget: the pot gains [potPerWeek] a week and holds at most
     // [potMax]. A funder that cuts donors leaves them giving [donorCut]
     // less. A corporate deal leaves evidence of [dealSeverity] and [dealHeat]
-    // heat.
+    // heat. While that evidence is the Courier's best story it publishes it
+    // with at least [dealPublishChance] a week, however cool the heat and
+    // however friendly the press.
     @Default(4) int potPerWeek,
     @Default(12) int potMax,
     @Default(1 / 3) double donorCut,
     @Default(2) int dealSeverity,
     @Default(10) int dealHeat,
+    @Default(0.0) double dealPublishChance,
 
     // Factions and whip.
     @Default(0.3) double allyShare,
