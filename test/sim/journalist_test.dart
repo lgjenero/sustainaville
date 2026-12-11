@@ -64,37 +64,85 @@ void main() {
     expect(n2.scandals.last.evidenceId, 'c');
   });
 
-  test('a second story in a term costs a share of the first', () {
-    final half = sure.copyWith(
-      tunables: sure.tunables.copyWith(scandalRepeat: 0.5),
-    );
-    final per = half.tunables.scandalOpinionPerSeverity;
-    final s = state(heat: 100, evidence: [ev('a', 1), ev('b', 1)]);
-    final one = journalistRoll(s, half);
-    expect(one.resources.publicOpinion, 50 - per);
-    final two = journalistRoll(one, half);
-    expect(two.resources.publicOpinion, 50 - per - (per * 0.5).round());
-    // A story from the term before, or about somebody else, is not a first.
-    for (final old in [
-      const Scandal(evidenceId: 'x', severity: 1, week: 1, tier: 2),
-      const Scandal(
-        evidenceId: 'x',
-        severity: 1,
-        week: 1,
-        tier: 1,
-        subjectId: 'c1',
+  group('a term costs what its worst story costs', () {
+    // Nobody is disgraced, so every story can be told.
+    final pack = always.copyWith(
+      tunables: always.tunables.copyWith(
+        disgraceSeverity: 99,
+        scandalOpinionPerSeverity: 4,
       ),
-    ]) {
-      final n = journalistRoll(s.copyWith(scandals: [old]), half);
-      expect(n.resources.publicOpinion, 50 - per);
+    );
+    final price = pack.tunables.scandalElectionPenalty;
+    double lost(CareerState s) =>
+        electionResult(s, pack).breakdown['scandals']!;
+
+    // Publishes one story of each severity in turn.
+    CareerState tell(CareerState s, List<int> severities) {
+      for (final sev in severities) {
+        final id = 'sev$sev-${s.evidence.length}';
+        s = journalistRoll(
+          s.copyWith(evidence: [...s.evidence, ev(id, sev)]),
+          pack,
+        );
+        expect(s.scandals.last.evidenceId, id);
+      }
+      return s;
     }
-    // The same at the election.
-    double lost(CareerState s, ContentPack c) =>
-        electionResult(s, c).breakdown['scandals']!;
-    final price = half.tunables.scandalElectionPenalty;
-    expect(lost(one, half), -price);
-    expect(lost(two, half), -price * 1.5);
-    expect(lost(two, sure), -price * 2);
+
+    final start = state(heat: 100, evidence: const []);
+
+    test('in whatever order they break', () {
+      for (final order in [
+        [1, 3],
+        [3, 1],
+        [1, 2, 3],
+        [2, 3, 1],
+        [3, 3],
+        [3],
+      ]) {
+        final n = tell(start, order);
+        expect(n.resources.publicOpinion, 50 - 3 * 4, reason: '$order');
+        expect(lost(n), -price, reason: '$order');
+        // Disgrace still counts them all.
+        expect(
+          n.playerScandals.fold<int>(0, (a, x) => a + x.severity),
+          order.fold<int>(0, (a, x) => a + x),
+        );
+      }
+    });
+
+    test('and each story logs what it cost', () {
+      final n = tell(start, [1, 3, 2]);
+      expect(
+        [
+          for (final e in n.log)
+            if (e.kind == LogKind.scandalPublished) e.data['opinionLost'],
+        ],
+        [4, 8, 0],
+      );
+    });
+
+    test('afresh each term, and not for other people\'s stories', () {
+      final one = tell(start, [3]);
+      final two = tell(one.copyWith(tier: 2), [1]);
+      expect(two.resources.publicOpinion, 50 - 4 * 4);
+      expect(lost(two), -price);
+      final theirs = start.copyWith(
+        scandals: const [
+          Scandal(
+            evidenceId: 'x',
+            severity: 3,
+            week: 1,
+            tier: 1,
+            subjectId: 'c1',
+          ),
+        ],
+      );
+      expect(lost(theirs), 0);
+      expect(tell(theirs, [1]).resources.publicOpinion, 50 - 4);
+    });
+
+    test('and nothing without one', () => expect(lost(start), 0));
   });
 
   test('incorruptible characters lose trust', () {
@@ -334,6 +382,58 @@ void main() {
           tunables: flat.tunables.copyWith(dealPublishChance: 0.1),
         );
         expect(hits(s, usual), hits(s, flat));
+      });
+
+      test('cannot be kept in by a story that will never run', () {
+        final graver = ev('a', 3);
+        // Trusted, the journalist sits on the leak; over the floor, on the
+        // graver story.
+        for (final other in [graver.copyWith(leaked: true), graver]) {
+          final s = withTrust(
+            state(heat: 0, evidence: [other, deal]),
+            100,
+          ).copyWith(tier: 2);
+          expect(journalistRoll(s, at(0)).scandals, isEmpty);
+          final n = journalistRoll(s, at(1));
+          expect(n.scandals.single.evidenceId, 'd');
+          // The gravest deal goes first, and one already dealt with, never.
+          final worse = deal.copyWith(id: 'e', severity: 3);
+          expect(
+            journalistRoll(
+              s.copyWith(evidence: [other, deal, worse]),
+              at(1),
+            ).scandals.single.evidenceId,
+            'e',
+          );
+          expect(
+            journalistRoll(
+              s.copyWith(
+                evidence: [
+                  other,
+                  deal.copyWith(published: true),
+                  worse.copyWith(buried: true),
+                ],
+              ),
+              at(1),
+            ).scandals,
+            isEmpty,
+          );
+        }
+      });
+
+      test('waits behind a story at least as likely', () {
+        final s = state(
+          heat: 0,
+          evidence: [ev('a', 3).copyWith(leaked: true), deal],
+        ).copyWith(tier: 2);
+        // The usual chance is 0.3, and one roll is drawn either way.
+        final usual = flat.copyWith(
+          tunables: flat.tunables.copyWith(dealPublishChance: 0.1),
+        );
+        expect(hits(s, usual), hits(s, flat));
+        final n = journalistRoll(s, usual);
+        final m = journalistRoll(s.copyWith(evidence: [s.evidence[0]]), usual);
+        expect(n.rngState, m.rngState);
       });
 
       test('leaves other evidence, and careers without one, alone', () {

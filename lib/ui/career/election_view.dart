@@ -45,9 +45,10 @@ class ElectionView extends StatelessWidget {
             Text(seatName(s.tier)),
             const SizedBox(height: 12),
             Text(
-              'The voters judge your term. Public opinion, campaign money, '
-              'endorsements and this term\'s scandals all count'
-              '${s.tier >= 3 ? ', and so do your party and the debate' : ''}.',
+              'The voters judge your term. Public opinion, campaign money '
+              'and endorsements all count'
+              '${s.tier >= 3 ? ', and so do your party and the debate' : ''}. '
+              'Of any scandals this term, only the worst costs you votes.',
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),

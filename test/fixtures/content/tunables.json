@@ -141,6 +141,5 @@
   "donorCut": 0.3333333333333333,
   "dealSeverity": 2,
   "dealHeat": 10,
-  "dealPublishChance": 0.0,
-  "scandalRepeat": 1.0
+  "dealPublishChance": 0.0
 }

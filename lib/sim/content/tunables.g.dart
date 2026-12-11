@@ -54,7 +54,6 @@ _Tunables _$TunablesFromJson(Map<String, dynamic> json) => _Tunables(
   endorsementPoints: (json['endorsementPoints'] as num?)?.toInt() ?? 3,
   scandalElectionPenalty:
       (json['scandalElectionPenalty'] as num?)?.toInt() ?? 4,
-  scandalRepeat: (json['scandalRepeat'] as num?)?.toDouble() ?? 1.0,
   populistJobsBelow: (json['populistJobsBelow'] as num?)?.toInt() ?? 50,
   populistCostAbove: (json['populistCostAbove'] as num?)?.toInt() ?? 60,
   populistPenalty: (json['populistPenalty'] as num?)?.toInt() ?? 6,
@@ -213,7 +212,6 @@ Map<String, dynamic> _$TunablesToJson(_Tunables instance) => <String, dynamic>{
   'electionMoneyCaps': instance.electionMoneyCaps,
   'endorsementPoints': instance.endorsementPoints,
   'scandalElectionPenalty': instance.scandalElectionPenalty,
-  'scandalRepeat': instance.scandalRepeat,
   'populistJobsBelow': instance.populistJobsBelow,
   'populistCostAbove': instance.populistCostAbove,
   'populistPenalty': instance.populistPenalty,

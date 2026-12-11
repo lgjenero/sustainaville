@@ -72,7 +72,10 @@ void main() {
         ),
       );
       expect(r.breakdown['endorsements'], (seed % 4) * t.endorsementPoints);
-      expect(r.breakdown['scandals'], -(seed % 3) * t.scandalElectionPenalty);
+      expect(
+        r.breakdown['scandals'],
+        seed % 3 == 0 ? 0 : -t.scandalElectionPenalty,
+      );
       expect(r.breakdown['noise']!.abs(), lessThanOrEqualTo(t.electionNoise));
     }
   });

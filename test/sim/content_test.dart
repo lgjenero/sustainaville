@@ -313,6 +313,8 @@ void main() {
       p.tunables.copyWith(journalistBase: -0.1),
       p.tunables.copyWith(journalistPerHeat: 2),
       p.tunables.copyWith(journalistMax: 1.5),
+      p.tunables.copyWith(dealPublishChance: 1.5),
+      p.tunables.copyWith(dealPublishChance: -0.1),
       p.tunables.copyWith(campaignRepeatDecay: 1.1),
     ]) {
       expect(

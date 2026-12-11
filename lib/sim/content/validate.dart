@@ -333,6 +333,7 @@ List<String> validateContent(ContentPack p) {
     'factionTieChance': t.factionTieChance,
     'rivalDigChance': t.rivalDigChance,
     'leakedChanceBonus': t.leakedChanceBonus,
+    'dealPublishChance': t.dealPublishChance,
     'allyShare': t.allyShare,
     for (final (i, v) in t.journalistTierBase.indexed)
       'journalistTierBase[$i]': v,

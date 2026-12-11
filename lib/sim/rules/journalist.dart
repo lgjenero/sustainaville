@@ -49,32 +49,39 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
   // floor; otherwise the most severe unpublished, unburied evidence of any
   // tier. A corporate deal ignores the floor too, at every tier: keeping cool
   // hides a bribe, but a bill somebody else paid for is there to be read.
+  bool isDeal(Evidence e) => e.kind == LogKind.corporateDeal.name;
   Evidence? target;
+  Evidence? deal;
   for (final e in out.evidence) {
     if (e.published || e.buried) continue;
-    final unshielded =
-        (full && e.leaked) || e.kind == LogKind.corporateDeal.name;
-    if (belowFloor && !unshielded) continue;
-    if (target == null ||
-        (full && e.leaked && !target.leaked) ||
-        ((!full || e.leaked == target.leaked) &&
-            e.severity > target.severity)) {
-      target = e;
-    }
+    bool beats(Evidence? best) =>
+        best == null ||
+        (full && e.leaked && !best.leaked) ||
+        ((!full || e.leaked == best.leaked) && e.severity > best.severity);
+    if (isDeal(e) && beats(deal)) deal = e;
+    if (belowFloor && !(full && e.leaked) && !isDeal(e)) continue;
+    if (beats(target)) target = e;
   }
   if (target == null) return out;
 
-  final usual = publishChance(out, c, heat: heat, leaked: target.leaked);
-  final p = target.kind == LogKind.corporateDeal.name
-      ? max(usual, t.dealPublishChance)
-      : usual;
+  // A deal gets out at its own least chance, and no story that is less
+  // likely than that to run keeps one in.
+  var p = publishChance(out, c, heat: heat, leaked: target.leaked);
+  if (deal != null && p < t.dealPublishChance) {
+    target = deal;
+    p = t.dealPublishChance;
+  }
   final rng = SimRng(out.rngState);
   final hit = rng.chance(p);
   out = out.copyWith(rngState: rng.state);
   if (!hit) return out;
 
-  // Had a story about the player broken this term already?
-  final repeat = out.playerScandals.any((x) => x.tier == out.tier);
+  // A term costs what its worst story costs, whatever order they break in.
+  final worst = out.playerScandals
+      .where((x) => x.tier == out.tier)
+      .fold<int>(0, (a, x) => max(a, x.severity));
+  final opinionLost =
+      max(0, target.severity - worst) * t.scandalOpinionPerSeverity;
   final scandals = [
     ...out.scandals,
     Scandal(
@@ -95,13 +102,7 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
     ],
     scandals: scandals,
     resources: out.resources.copyWith(
-      publicOpinion:
-          (out.resources.publicOpinion -
-                  (target.severity *
-                          t.scandalOpinionPerSeverity *
-                          (repeat ? t.scandalRepeat : 1))
-                      .round())
-              .clamp(0, 100),
+      publicOpinion: (out.resources.publicOpinion - opinionLost).clamp(0, 100),
       heat: (heat - t.scandalHeatRelief).clamp(0, 100),
     ),
     characters: [
@@ -124,7 +125,11 @@ CareerState journalistRoll(CareerState s, ContentPack c) {
         week: out.week,
         tier: out.tier,
         characterId: target.characterId,
-        data: {'evidenceId': target.id, 'severity': target.severity},
+        data: {
+          'evidenceId': target.id,
+          'severity': target.severity,
+          'opinionLost': opinionLost,
+        },
       ),
       if (disgraced)
         LogEntry(kind: LogKind.disgraced, week: out.week, tier: out.tier),
