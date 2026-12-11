@@ -45,7 +45,7 @@
   "electionNoise": 3,
   "endorsementTrust": 30,
   "startMoney": 2,
-  "startOpinion": 42,
+  "startOpinion": 43,
   "incorruptibleRefusalTrust": -30,
   "moneyLargeLean": 10,
   "brokenDonorPromiseOpinion": -3,
@@ -137,7 +137,7 @@
   "organiseMood": -30,
   "organiseOpinion": 3,
   "potPerWeek": 5,
-  "potMax": 8,
+  "potMax": 6,
   "donorCut": 0.3333333333333333,
   "dealSeverity": 1,
   "dealHeat": 1

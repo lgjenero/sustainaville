@@ -173,18 +173,18 @@ void main() {
   // Dumping against sparing at tier 1: promoted 60.4% vs 57.0%.
   //
   // The public budget (funders raise 4/4/3/5, national rules cost more, the
-  // pot gains 5 a week and holds 8, dealSeverity 1, dealHeat 1, startOpinion
-  // 36 -> 42, startMoney 5 -> 2, a harder tier-3 world, tier 2 starting with
+  // pot gains 5 a week and holds 6, dealSeverity 1, dealHeat 1, startOpinion
+  // 36 -> 43, startMoney 5 -> 2, a harder tier-3 world, tier 2 starting with
   // more jobs and cheaper living; a deal's story no longer waits for heat):
   // clean won / dirty completed / dirty disgraced / random completed /
   // careful cheat won / careful cheat disgraced:
-  //   activist      4.6% / 30.4% / 32.1% / 0.6% /  9.4% / 7.0%
-  //   lawyer        4.8% / 39.1% / 26.3% / 0.9% /  9.8% / 5.9%
-  //   businessHeir  4.9% / 33.1% / 30.7% / 0.4% /  8.9% / 5.7%
-  //   journalist    5.9% / 41.9% / 29.4% / 1.9% / 10.8% / 6.8%
-  // Over all four: clean won 5.05%, the careful cheat 9.74%. A deal's story
-  // broke in 23% of the careful cheat's careers, but 6% of its disgraces
-  // had one: what ends it is a tier-1 bribe.
+  //   activist      3.9% / 31.1% / 32.5% / 0.5% / 7.9% / 7.2%
+  //   lawyer        3.5% / 40.1% / 26.8% / 0.6% / 8.9% / 6.0%
+  //   businessHeir  3.9% / 34.4% / 32.0% / 0.3% / 8.0% / 5.9%
+  //   journalist    3.7% / 42.1% / 30.3% / 1.4% / 9.6% / 7.0%
+  // Over all four: clean won 3.71%, the careful cheat 8.59%. A deal's story
+  // broke in 24% of the careful cheat's careers, but only 7% of its
+  // disgraces had one: what ends it is nearly always a tier-1 bribe.
   group('shipped balance', () {
     const n = 2000;
     const extra = 500;

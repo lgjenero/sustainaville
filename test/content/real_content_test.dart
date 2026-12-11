@@ -1215,7 +1215,7 @@ void main() {
         if (f.id != 'wealthy') expect(f.cutsDonors, isFalse, reason: f.id);
       }
       expect(p.tunables.potPerWeek, 5);
-      expect(p.tunables.potMax, 8);
+      expect(p.tunables.potMax, 6);
       expect(p.tunables.donorCut, closeTo(1 / 3, 1e-9));
       expect(p.tunables.dealSeverity, 1);
       expect(p.tunables.dealHeat, 1);
