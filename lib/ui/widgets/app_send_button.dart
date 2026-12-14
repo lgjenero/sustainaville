@@ -13,7 +13,10 @@ class AppSendButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        FlameAudio.play('sfx/click.mp3', audioContext: currentGameAudioContext());
+        FlameAudio.play(
+          'sfx/click.mp3',
+          audioContext: currentGameAudioContext(),
+        );
         onPressed?.call();
       },
       child: const NinePatchContainer(

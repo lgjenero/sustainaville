@@ -53,10 +53,9 @@ void main() {
       addTearDown(() => root.deleteSync(recursive: true));
     });
 
-    void bundleFile(String key, List<int> bytes) =>
-        File('${bundle.path}/$key')
-          ..createSync(recursive: true)
-          ..writeAsBytesSync(bytes);
+    void bundleFile(String key, List<int> bytes) => File('${bundle.path}/$key')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(bytes);
 
     test('bundledAssetFile finds a non-empty asset in the bundle', () {
       bundleFile('assets/models/m.litertlm', [1]);
@@ -76,8 +75,11 @@ void main() {
         bundledAssetFile('assets/models/none.litertlm', assetsDir: bundle.path),
         isNull,
       );
-      expect(bundledAssetFile('assets/models/m.litertlm'), isNull,
-          reason: 'flutter test has no app bundle');
+      expect(
+        bundledAssetFile('assets/models/m.litertlm'),
+        isNull,
+        reason: 'flutter test has no app bundle',
+      );
     });
 
     test('model files in the bundle are used in place: nothing copied, and '

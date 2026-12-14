@@ -170,9 +170,8 @@ void main() {
   test('after a crash mid-load, the next launch skips the model once, then '
       'the one after retries', () async {
     final store = MemorySaveStore();
-    await SaveRepository(
-      store,
-    ).saveProfile(const Profile(modelLoadInProgress: true));
+    await SaveRepository(store)
+        .saveProfile(const Profile(modelLoadInProgress: true));
 
     late final ProviderContainer c;
     final gemma = _RecordingGemma(() => c.read(aiStatusProvider));
@@ -257,9 +256,7 @@ ProviderContainer _withStore(MemorySaveStore store, GemmaLlm gemma) {
   final c = ProviderContainer(
     overrides: [
       gemmaLlmProvider.overrideWith((ref) => gemma),
-      saveRepositoryProvider.overrideWith(
-        (ref) async => SaveRepository(store),
-      ),
+      saveRepositoryProvider.overrideWith((ref) async => SaveRepository(store)),
     ],
   );
   addTearDown(c.dispose);

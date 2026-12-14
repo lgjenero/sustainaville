@@ -70,7 +70,10 @@ String _classifierPrompt(String name, String title, String utterance) {
 }
 
 final _classifierSchema = objectSchema({
-  'choice': {'type': 'integer', 'description': 'the move number, 1 to ${_menu.length}'},
+  'choice': {
+    'type': 'integer',
+    'description': 'the move number, 1 to ${_menu.length}',
+  },
 });
 
 // --------------------------------------------------------------------- reply
@@ -86,19 +89,35 @@ const _replySystem =
 
 /// One reply job: archetype id, the resolved outcome in plain English, the
 /// gist to say, and the last exchanges (player line, character line).
-typedef _ReplyCase = ({String archetype, String player, String outcome, String gist, List<(String, String)> history});
+typedef _ReplyCase = ({
+  String archetype,
+  String player,
+  String outcome,
+  String gist,
+  List<(String, String)> history,
+});
 
 const _sharedHistory = <(String, String)>[
-  ('Thanks for seeing me at short notice.', 'I always have time for the bill. Less so for its authors.'),
-  ('It cleans up the air along the valley road.', 'It also widens that road, which you skipped over.'),
-  ('The widening is small. The air gain is not.', 'Small to you. Not to the people who live by it.'),
+  (
+    'Thanks for seeing me at short notice.',
+    'I always have time for the bill. Less so for its authors.',
+  ),
+  (
+    'It cleans up the air along the valley road.',
+    'It also widens that road, which you skipped over.',
+  ),
+  (
+    'The widening is small. The air gain is not.',
+    'Small to you. Not to the people who live by it.',
+  ),
   ('Let me see what I can do.', 'Do. I will be watching what you bring back.'),
 ];
 
 const List<_ReplyCase> _replyCases = [
   (
     archetype: 'green_purist',
-    player: 'This bill protects the river you have fought for your whole career.',
+    player:
+        'This bill protects the river you have fought for your whole career.',
     outcome: 'The player argued the bill helps the river. It landed: they lean a step towards yes.',
     gist: 'Grudging approval; still wants the road widening gone.',
     history: _sharedHistory,
@@ -134,7 +153,8 @@ const List<_ReplyCase> _replyCases = [
   (
     archetype: 'union_steward',
     player: 'So can I count on your vote?',
-    outcome: 'The player asked for their vote. They are not ready: still undecided.',
+    outcome:
+        'The player asked for their vote. They are not ready: still undecided.',
     gist: 'Not yet; wants something for the workers first.',
     history: _sharedHistory,
   ),
@@ -147,7 +167,8 @@ const List<_ReplyCase> _replyCases = [
   ),
   (
     archetype: 'retired_judge',
-    player: 'The asthma figures along the valley road are the worst in the county.',
+    player:
+        'The asthma figures along the valley road are the worst in the county.',
     outcome: 'The player made the case on public health. It landed; they lean towards yes.',
     gist: 'Persuaded by evidence; asks for the evidence in writing.',
     history: _sharedHistory,
@@ -186,19 +207,28 @@ String _replyPrompt(Map<String, dynamic> archetype, _ReplyCase c) {
       'Write $name\'s reply: one or two sentences, British English.';
 }
 
-final _replySchema = objectSchema({'reply': stringSchema(maxLength: 300, description: 'what they say aloud')});
+final _replySchema = objectSchema({
+  'reply': stringSchema(maxLength: 300, description: 'what they say aloud'),
+});
 
 // ------------------------------------------------------------------- helpers
 
 int _tokensEstimate(LlmRequest r) =>
-    ((r.system.length + r.prompt.length + describeSchema(r.jsonSchema).length + 70) / 4).round();
+    ((r.system.length +
+                r.prompt.length +
+                describeSchema(r.jsonSchema).length +
+                70) /
+            4)
+        .round();
 
 String _mb(int bytes) => (bytes / (1024 * 1024)).toStringAsFixed(0);
 
-void _rss(String label) =>
-    print('MEASURE rss $label: current ${_mb(ProcessInfo.currentRss)} MB, max ${_mb(ProcessInfo.maxRss)} MB');
+void _rss(String label) => print(
+  'MEASURE rss $label: current ${_mb(ProcessInfo.currentRss)} MB, max ${_mb(ProcessInfo.maxRss)} MB',
+);
 
-int _percentile(List<int> sorted, double p) => sorted[((sorted.length - 1) * p).round()];
+int _percentile(List<int> sorted, double p) =>
+    sorted[((sorted.length - 1) * p).round()];
 
 String _stats(List<int> ms) {
   final s = [...ms]..sort();
@@ -213,7 +243,9 @@ void main() {
     await tester.runAsync(() async {
       _rss('at start');
       final archetypes = {
-        for (final a in jsonDecode(await rootBundle.loadString('assets/content/archetypes.json')) as List)
+        for (final a in jsonDecode(
+          await rootBundle.loadString('assets/content/archetypes.json'),
+        ) as List)
           (a as Map<String, dynamic>)['id'] as String: a,
       };
 
@@ -221,12 +253,16 @@ void main() {
       await GemmaLlm.initializeEngine();
       final llm = GemmaLlm();
       await llm.install();
-      print('MEASURE install: ${watch.elapsedMilliseconds} ms (a copy of 2.6 GB on first run; a check after)');
+      print(
+        'MEASURE install: ${watch.elapsedMilliseconds} ms (a copy of 2.6 GB on first run; a check after)',
+      );
       _rss('after install');
 
       watch.reset();
       await llm.load();
-      print('MEASURE load: ${watch.elapsedMilliseconds} ms, backend ${llm.activeBackend?.name ?? 'unknown'}');
+      print(
+        'MEASURE load: ${watch.elapsedMilliseconds} ms, backend ${llm.activeBackend?.name ?? 'unknown'}',
+      );
       _rss('after load');
 
       // ------------------------------------------------------ classification
@@ -236,12 +272,19 @@ void main() {
       for (final (utterance, expected) in _utterances) {
         final request = LlmRequest(
           system: _classifierSystem,
-          prompt: _classifierPrompt(((judge['namePool'] as List).first as Map)['name'] as String, judge['title'] as String, utterance),
+          prompt: _classifierPrompt(
+            ((judge['namePool'] as List).first as Map)['name'] as String,
+            judge['title'] as String,
+            utterance,
+          ),
           jsonSchema: _classifierSchema,
           temperature: 0,
           maxOutputTokens: 60,
         );
-        if (classifyMs.isEmpty) print('MEASURE classifier prompt: ~${_tokensEstimate(request)} tokens (chars/4)');
+        if (classifyMs.isEmpty)
+          print(
+            'MEASURE classifier prompt: ~${_tokensEstimate(request)} tokens (chars/4)',
+          );
         watch.reset();
         final raw = await llm.generate(request);
         final ms = watch.elapsedMilliseconds;
@@ -254,7 +297,9 @@ void main() {
           '"$utterance" raw=${raw.replaceAll('\n', ' ')}',
         );
       }
-      print('MEASURE classify summary: ${_stats(classifyMs)}; first call ${classifyMs.first} ms');
+      print(
+        'MEASURE classify summary: ${_stats(classifyMs)}; first call ${classifyMs.first} ms',
+      );
       print('MEASURE classify accuracy hint: $right/${_utterances.length}');
       _rss('after 10 classifications');
 
@@ -272,7 +317,10 @@ void main() {
           maxOutputTokens: 120,
           seed: i + 1,
         );
-        if (i == 0) print('MEASURE reply prompt: ~${_tokensEstimate(request)} tokens (chars/4)');
+        if (i == 0)
+          print(
+            'MEASURE reply prompt: ~${_tokensEstimate(request)} tokens (chars/4)',
+          );
         final parser = ReplyStreamParser();
         final splitter = SentenceSplitter();
         final sentences = <String>[];

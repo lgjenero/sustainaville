@@ -25,7 +25,10 @@ class AppCheckboxButton extends StatelessWidget {
         opacity: enabled ? 1 : 0.5,
         child: InkWell(
           onTap: () {
-            FlameAudio.play('sfx/click.mp3', audioContext: currentGameAudioContext());
+            FlameAudio.play(
+              'sfx/click.mp3',
+              audioContext: currentGameAudioContext(),
+            );
             onPressed?.call();
           },
           child: Icon(

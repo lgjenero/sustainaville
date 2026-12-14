@@ -112,10 +112,7 @@ class GemmaLlm implements StreamingLlmClient {
     final generation = _generation;
     InferenceModel model;
     try {
-      model = await _loadModel(
-        backend: preferredBackend,
-        maxTokens: maxTokens,
-      );
+      model = await _loadModel(backend: preferredBackend, maxTokens: maxTokens);
     } on Object catch (e) {
       if (preferredBackend == PreferredBackend.cpu) rethrow;
       if (generation != _generation) return;

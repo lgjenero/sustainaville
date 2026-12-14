@@ -389,9 +389,8 @@ void main() {
   testWidgets('after a crash mid-load the notice says talking is off this '
       'session', (tester) async {
     final (store, _) = await savedCareer(const []);
-    await SaveRepository(
-      store,
-    ).saveProfile(const Profile(modelLoadInProgress: true));
+    await SaveRepository(store)
+        .saveProfile(const Profile(modelLoadInProgress: true));
     final c = _container(store, llm: () => _FakeGemma((_) => ''));
     addTearDown(c.dispose);
 
@@ -565,9 +564,7 @@ void main() {
   });
 
   testWidgets('leaving mid-reply stores no reply, keeps the words, and shows '
-      'the written line', (
-    tester,
-  ) async {
+      'the written line', (tester) async {
     final (store, s) = await _inMeeting();
     final gemma = _FakeGemma(
       (_) => _choice(_menuNumber(s, const Move.appeal())),
